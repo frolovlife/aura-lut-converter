@@ -1,0 +1,18 @@
+name: Feature Request
+description: Suggest a new LUT format, test chart, or feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+      description: Explain what feature or format you would like to see in Aura LUT Converter (in English or Russian).
+    validations:
+      required: true
+
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Use case
+      description: How will this help in your photo/video/color grading workflow?

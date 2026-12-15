@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a bug, conversion error, or broken LUT file
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly in English or Russian.
+      placeholder: When converting a 33x33 .CUBE file to .3DL, the output colors look shifted...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Open Aura LUT Converter
+        2. Load file '...'
+        3. Select output format '...' and grid size '...'
+        4. Click Convert
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Google Chrome
+        - Microsoft Edge
+        - Mozilla Firefox
+        - Apple Safari
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context / Sample LUT
+      description: You can attach a ZIP archive with the problematic LUT file or screenshots here.
