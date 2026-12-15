@@ -39,7 +39,7 @@ export const FLAGS = {
 		<path fill="#dc2626" d="M0 8h16v4H0z"/>
 	</svg>`,
 
-	'sr-Latn': `<svg class="lang-flag" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
+	'sr': `<svg class="lang-flag" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
 		<path fill="#dc2626" d="m0 4 1 1h14l1-1V0H0z"/>
 		<path fill="#1d4ed8" d="m0 8 1 1h14l1-1V4H0z"/>
 		<path fill="#f4f4f5" d="M0 8h16v4H0z"/>
@@ -177,7 +177,8 @@ export const FLAGS = {
 export function hydrateFlags(root = document) {
 	root.querySelectorAll('[data-lang-btn]').forEach(btn => {
 		if (btn.dataset.flagReady === '1') return;
-		const svg = FLAGS[btn.dataset.langBtn];
+		const code = btn.dataset.langBtn;
+		const svg = FLAGS[code] || FLAGS[code.split('-')[0]];
 		if (!svg) return;
 		btn.insertAdjacentHTML('afterbegin', svg);
 		btn.dataset.flagReady = '1';
