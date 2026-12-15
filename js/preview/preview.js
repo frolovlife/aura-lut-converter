@@ -1,0 +1,374 @@
+import { t } from '../core/i18n.js';
+import { renderChart } from './charts.js';
+
+const MAX_PHOTOS = 10;
+const CS_STORAGE_KEY = 'aura_preview_cs';
+let canvas, ctx, splitLine, stage, noneOverlay = null, toggleBtn = null, toastEl = null, toastTimer = null, lastToast = null;
+let srcData = null, gradedData = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false;
+let userPhotos = [], nextPhotoId = 1;
+let colorSpace = 'srgb';
+
+function checkP3Support() {
+	try {
+		const hasScreenGamut = window.matchMedia && window.matchMedia('(color-gamut: p3)').matches;
+		if (!hasScreenGamut) return false;
+		const test = document.createElement('canvas');
+		const c = test.getContext('2d', { colorSpace: 'display-p3' });
+		if (!c || typeof c.getContextAttributes !== 'function') return false;
+		return c.getContextAttributes().colorSpace === 'display-p3';
+	} catch (e) {
+		return false;
+	}
+}
+
+const p3Supported = checkP3Support();
+
+function recreateContext() {
+	if (!canvas) return;
+	const opts = { willReadFrequently: true };
+	if (colorSpace === 'display-p3' && p3Supported) {
+		opts.colorSpace = 'display-p3';
+	}
+	ctx = canvas.getContext('2d', opts);
+}
+
+function showToast(key, vars) {
+	if (!stage) return;
+	lastToast = { key: key, vars: vars };
+	if (!toastEl) {
+		toastEl = document.createElement('div');
+		toastEl.className = 'preview-toast';
+		toastEl.addEventListener('pointerdown', e => e.stopPropagation());
+		toastEl.addEventListener('click', () => {
+			toastEl.classList.remove('visible');
+			lastToast = null;
+			clearTimeout(toastTimer);
+		});
+		stage.appendChild(toastEl);
+	}
+	toastEl.textContent = t(key, vars);
+	toastEl.classList.add('visible');
+	clearTimeout(toastTimer);
+	toastTimer = setTimeout(() => {
+		if (toastEl) toastEl.classList.remove('visible');
+		lastToast = null;
+	}, 7000);
+}
+
+function syncPreviewLabels() {
+	if (!stage) return;
+	const labels = stage.querySelector('.preview-labels');
+	if (labels) labels.style.display = isNoneMode ? 'none' : '';
+
+	const lblBefore = document.getElementById('lblBeforeSpan');
+	const lblAfter = document.getElementById('lblAfterSpan');
+	const lblWithLut = document.getElementById('lblWithLutSpan');
+	const lblWithoutLut = document.getElementById('lblWithoutLutSpan');
+	if (!lblBefore || !lblAfter || !lblWithLut || !lblWithoutLut) return;
+
+	const isLutOnly = splitHidden && splitPct === 0;
+	const isOrigOnly = splitHidden && splitPct === 100;
+	const isSplit = !splitHidden;
+
+	lblBefore.classList.toggle('hidden', !isSplit);
+	lblAfter.classList.toggle('hidden', !isSplit);
+	lblWithLut.classList.toggle('hidden', !isLutOnly);
+	lblWithoutLut.classList.toggle('hidden', !isOrigOnly);
+}
+
+function setNoneMode(active) {
+	isNoneMode = Boolean(active);
+	if (toggleBtn) toggleBtn.classList.toggle('is-off', isNoneMode);
+	if (noneOverlay) noneOverlay.hidden = !isNoneMode;
+	if (canvas) canvas.style.visibility = isNoneMode ? 'hidden' : '';
+	if (splitLine) splitLine.style.display = (isNoneMode || splitHidden) ? 'none' : '';
+	if (stage) {
+		stage.style.cursor = isNoneMode ? 'default' : '';
+	}
+	syncPreviewLabels();
+}
+
+function renderPhotoCanvas(img, w, h) {
+	const off = document.createElement('canvas');
+	off.width = w;
+	off.height = h;
+	const opts = { willReadFrequently: true };
+	if (colorSpace === 'display-p3' && p3Supported) opts.colorSpace = 'display-p3';
+	off.getContext('2d', opts).drawImage(img, 0, 0, w, h);
+	return off;
+}
+
+function draw() {
+	if (!srcData || !gradedData) return;
+	const w = canvas.width, h = canvas.height, sx = Math.round((splitPct / 100) * w);
+	ctx.putImageData(gradedData, 0, 0);
+	if (sx > 0) ctx.putImageData(srcData, 0, 0, 0, 0, sx, h);
+	const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+	splitLine.style.left = (sr.width > 0 && cr.width > 0) ? ((cr.left - sr.left) + (splitPct / 100) * cr.width) + 'px' : splitPct + '%';
+}
+
+function applyLut() {
+	if (!srcData || isNoneMode) return;
+	if (!currentLut || currentLut.error) { gradedData = srcData; draw(); return; }
+
+	const src = srcData.data;
+	const csOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
+	const dst = csOpts ? ctx.createImageData(srcData.width, srcData.height, csOpts) : ctx.createImageData(srcData.width, srcData.height);
+	const out = dst.data;
+	const lut = currentLut.floatRGB, sz = currentLut.autoLutSize, max = sz - 1, sG = sz, sB = sz * sz;
+
+	for (let i = 0; src.length > i; i += 4) {
+		const fr = (src[i] / 255) * max, fg = (src[i + 1] / 255) * max, fb = (src[i + 2] / 255) * max;
+		const r0 = fr | 0, r1 = max > r0 ? r0 + 1 : max, dr = fr - r0;
+		const g0 = fg | 0, g1 = max > g0 ? g0 + 1 : max, dg = fg - g0;
+		const b0 = fb | 0, b1 = max > b0 ? b0 + 1 : max, db = fb - b0;
+		const i000 = (b0 * sB + g0 * sG + r0) * 3, i111 = (b1 * sB + g1 * sG + r1) * 3;
+		let w0, w1, w2, w3, cA, cB;
+
+		if (dr >= dg) {
+			if (dg >= db) { w0 = 1 - dr; w1 = dr - dg; w2 = dg - db; w3 = db; cA = (b0 * sB + g0 * sG + r1) * 3; cB = (b0 * sB + g1 * sG + r1) * 3; }
+			else if (dr >= db) { w0 = 1 - dr; w1 = dr - db; w2 = db - dg; w3 = dg; cA = (b0 * sB + g0 * sG + r1) * 3; cB = (b1 * sB + g0 * sG + r1) * 3; }
+			else { w0 = 1 - db; w1 = db - dr; w2 = dr - dg; w3 = dg; cA = (b1 * sB + g0 * sG + r0) * 3; cB = (b1 * sB + g0 * sG + r1) * 3; }
+		} else {
+			if (db >= dg) { w0 = 1 - db; w1 = db - dg; w2 = dg - dr; w3 = dr; cA = (b1 * sB + g0 * sG + r0) * 3; cB = (b1 * sB + g1 * sG + r0) * 3; }
+			else if (db >= dr) { w0 = 1 - dg; w1 = dg - db; w2 = db - dr; w3 = dr; cA = (b0 * sB + g1 * sG + r0) * 3; cB = (b1 * sB + g1 * sG + r0) * 3; }
+			else { w0 = 1 - dg; w1 = dg - dr; w2 = dr - db; w3 = db; cA = (b0 * sB + g1 * sG + r0) * 3; cB = (b0 * sB + g1 * sG + r1) * 3; }
+		}
+
+		out[i]     = Math.min(255, Math.max(0, ((w0 * lut[i000]     + w1 * lut[cA]     + w2 * lut[cB]     + w3 * lut[i111])     * 255 + 0.5) | 0));
+		out[i + 1] = Math.min(255, Math.max(0, ((w0 * lut[i000 + 1] + w1 * lut[cA + 1] + w2 * lut[cB + 1] + w3 * lut[i111 + 1]) * 255 + 0.5) | 0));
+		out[i + 2] = Math.min(255, Math.max(0, ((w0 * lut[i000 + 2] + w1 * lut[cA + 2] + w2 * lut[cB + 2] + w3 * lut[i111 + 2]) * 255 + 0.5) | 0));
+		out[i + 3] = 255;
+	}
+	gradedData = dst; draw();
+}
+
+function setSource(off) {
+	if (isNoneMode) setNoneMode(false);
+	canvas.width = off.width;
+	canvas.height = off.height;
+	recreateContext();
+	const ctxOpts = { willReadFrequently: true };
+	const readOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
+	if (readOpts) ctxOpts.colorSpace = 'display-p3';
+	srcData = off.getContext('2d', ctxOpts).getImageData(0, 0, canvas.width, canvas.height, readOpts);
+	applyLut();
+}
+
+export function loadTestChart(type) {
+	const cs = (colorSpace === 'display-p3' && p3Supported) ? 'display-p3' : 'srgb';
+	setSource(renderChart(type, 1280, 880, cs));
+}
+
+export function showUserPhoto(id) {
+	const item = userPhotos.find(p => p.id === id);
+	if (!item) return;
+	if (item.cs !== colorSpace && item.img) {
+		item.canvas = renderPhotoCanvas(item.img, item.w, item.h);
+		item.cs = colorSpace;
+	}
+	setSource(item.canvas);
+}
+
+export function loadUserPhotos(fileList) {
+	const rawFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+	if (!rawFiles.length) return;
+
+	const seen = new Set(userPhotos.map(p => p.sig));
+	const files = [];
+	let dupCount = 0, existingMatch = null;
+
+	rawFiles.forEach(f => {
+		const sig = `${f.name}_${f.size}_${f.lastModified}`;
+		if (seen.has(sig)) {
+			dupCount++;
+			existingMatch = userPhotos.find(p => p.sig === sig) || existingMatch;
+		} else {
+			seen.add(sig);
+			files.push({ file: f, sig: sig });
+		}
+	});
+
+	if (!files.length) {
+		if (existingMatch) {
+			showUserPhoto(existingMatch.id);
+			window.dispatchEvent(new CustomEvent('photo-loaded', { detail: existingMatch.id }));
+		}
+		showToast('errPhotoDuplicate');
+		return;
+	}
+
+	const available = MAX_PHOTOS - userPhotos.length;
+	if (0 >= available) {
+		showToast('errPhotoLimit', { max: MAX_PHOTOS });
+		return;
+	}
+	if (files.length > available) {
+		showToast('errPhotoLimitPartial', { max: MAX_PHOTOS, added: available });
+	} else if (dupCount > 0) {
+		showToast('errPhotoDuplicatesSkipped', { count: dupCount });
+	}
+
+	const toLoad = files.slice(0, available);
+	toLoad.forEach(({ file, sig }) => {
+		const reader = new FileReader();
+		reader.onload = e => {
+			const img = new Image();
+			img.onload = () => {
+				if (userPhotos.length >= MAX_PHOTOS || userPhotos.some(p => p.sig === sig)) return;
+				let w = img.width, h = img.height;
+				if (w > 1280 || h > 1280) { const k = 1280 / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+				const off = renderPhotoCanvas(img, w, h);
+
+				const id = 'photo_' + (nextPhotoId++);
+				userPhotos.push({ id: id, name: file.name, sig: sig, img: img, w: w, h: h, canvas: off, cs: colorSpace });
+				setSource(off);
+				window.dispatchEvent(new CustomEvent('photo-loaded', { detail: id }));
+			};
+			img.src = e.target.result;
+		};
+		reader.readAsDataURL(file);
+	});
+}
+
+export function removeUserPhoto(id) {
+	userPhotos = userPhotos.filter(p => p.id !== id);
+}
+
+export function clearUserPhotos() {
+	userPhotos = [];
+}
+
+export function getUserPhotos() {
+	return userPhotos;
+}
+
+export function isPreviewDisabled() {
+	return isNoneMode;
+}
+
+export function setColorSpace(cs) {
+	const target = (cs === 'display-p3' && p3Supported) ? 'display-p3' : 'srgb';
+	if (target === colorSpace) return colorSpace;
+	colorSpace = target;
+	try { localStorage.setItem(CS_STORAGE_KEY, colorSpace); } catch (e) {}
+
+	if (!isNoneMode) {
+		const chartSelect = document.getElementById('testChartSelect');
+		const val = chartSelect ? chartSelect.value : 'cine';
+		if (val.startsWith('photo_')) showUserPhoto(val);
+		else loadTestChart(val);
+	}
+	return colorSpace;
+}
+
+export function getColorSpace() {
+	return colorSpace;
+}
+
+export function isP3Supported() {
+	return p3Supported;
+}
+
+export function setSplitViewMode(mode) {
+	if (isNoneMode) {
+		const chartSelect = document.getElementById('testChartSelect');
+		const val = chartSelect ? chartSelect.value : 'cine';
+		if (val.startsWith('photo_')) showUserPhoto(val);
+		else loadTestChart(val);
+	}
+	if (mode === 'lut') {
+		if (!splitHidden) savedSplitPct = splitPct;
+		splitHidden = true;
+		splitPct = 0;
+	} else if (mode === 'orig') {
+		if (!splitHidden) savedSplitPct = splitPct;
+		splitHidden = true;
+		splitPct = 100;
+	} else {
+		splitHidden = false;
+		splitPct = savedSplitPct;
+	}
+	if (splitLine) splitLine.style.display = splitHidden ? 'none' : '';
+	syncPreviewLabels();
+	draw();
+}
+
+export function setLut(lutItem) {
+	currentLut = lutItem;
+	applyLut();
+}
+
+export function initPreview() {
+	try {
+		const saved = localStorage.getItem(CS_STORAGE_KEY);
+		if (saved === 'display-p3' && p3Supported) colorSpace = 'display-p3';
+	} catch (e) {}
+
+	canvas = document.getElementById('previewCanvas');
+	recreateContext();
+	splitLine = document.getElementById('splitLine');
+	stage = document.getElementById('previewStage');
+	noneOverlay = document.getElementById('previewNoneOverlay');
+	toggleBtn = document.getElementById('btnTogglePreview');
+
+	if (toggleBtn) {
+		toggleBtn.addEventListener('click', () => {
+			if (isNoneMode) {
+				const chartSelect = document.getElementById('testChartSelect');
+				const val = chartSelect ? chartSelect.value : 'cine';
+				if (val.startsWith('photo_')) showUserPhoto(val);
+				else loadTestChart(val);
+			} else {
+				setNoneMode(true);
+			}
+			toggleBtn.classList.add('tip-dismissed');
+			toggleBtn.blur();
+		});
+		toggleBtn.addEventListener('mouseleave', () => {
+			toggleBtn.classList.remove('tip-dismissed');
+		});
+	}
+
+	const move = e => {
+		if (isNoneMode) return;
+		const rect = canvas.getBoundingClientRect();
+		if (!rect.width) return;
+		if (splitHidden) {
+			splitHidden = false;
+			if (splitLine) splitLine.style.display = '';
+			syncPreviewLabels();
+		}
+		const x = e.touches ? e.touches.item(0).clientX : e.clientX;
+		splitPct = Math.round(Math.min(100, Math.max(0, ((x - rect.left) / rect.width) * 100)) * 10) / 10;
+		savedSplitPct = splitPct;
+		draw();
+	};
+
+	stage.addEventListener('pointerdown', e => {
+		if (isNoneMode || (e.button !== 0 && e.pointerType === 'mouse')) return;
+		dragging = true;
+		stage.setPointerCapture(e.pointerId);
+		move(e);
+	});
+	stage.addEventListener('pointermove', e => { if (dragging) move(e); });
+	stage.addEventListener('pointerup', e => {
+		if (dragging) { dragging = false; stage.releasePointerCapture(e.pointerId); }
+	});
+
+	stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('dragover'); });
+	stage.addEventListener('dragleave', () => stage.classList.remove('dragover'));
+	stage.addEventListener('drop', e => {
+		e.preventDefault();
+		stage.classList.remove('dragover');
+		if (e.dataTransfer.files.length) loadUserPhotos(e.dataTransfer.files);
+	});
+
+	window.addEventListener('resize', draw);
+	window.addEventListener('lang-change', () => {
+		if (toastEl && toastEl.classList.contains('visible') && lastToast) {
+			toastEl.textContent = t(lastToast.key, lastToast.vars);
+		}
+	});
+	setNoneMode(true);
+}

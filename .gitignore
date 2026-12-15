@@ -1,0 +1,8 @@
+# Локальные вспомогательные скрипты
+start-server.cmd
+
+# Системные и временные файлы Windows
+Thumbs.db
+Desktop.ini
+*.bak
+*.tmp

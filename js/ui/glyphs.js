@@ -1,0 +1,176 @@
+export const ICONS = {
+	gamut: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<circle cx="12" cy="8.2" r="4.8"></circle>
+		<circle cx="8.6" cy="14.4" r="4.8"></circle>
+		<circle cx="15.4" cy="14.4" r="4.8"></circle>
+	</svg>`,
+
+	keyboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="8.9" y="4.8" width="6.2" height="6.2" rx="1.5"></rect>
+		<rect x="1.5" y="13.0" width="6.2" height="6.2" rx="1.5"></rect>
+		<rect x="8.9" y="13.0" width="6.2" height="6.2" rx="1.5"></rect>
+		<rect x="16.3" y="13.0" width="6.2" height="6.2" rx="1.5"></rect>
+	</svg>`,
+
+	docs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19V3H7.5A2.5 2.5 0 0 0 5 5.5v14z"></path>
+		<path d="M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5"></path>
+		<path d="M10.2 8.2a2.1 2.1 0 0 1 4 .7c0 1.4-2 1.9-2 3"></path>
+		<circle cx="12.2" cy="14.7" r="1.15" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	about: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M12 2.4L20.3 7.2V16.8L12 21.6L3.7 16.8V7.2L12 2.4Z"></path>
+		<line x1="12" y1="11.3" x2="12" y2="16.3"></line>
+		<circle cx="12" cy="7.9" r="1.2" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	extLink: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+		<line x1="3" y1="6" x2="21" y2="6"></line>
+		<path d="M16 10a4 4 0 0 1-8 0"></path>
+	</svg>`,
+
+	lang: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="2.5" y="2.5" width="11.5" height="11.5" rx="2.2"></rect>
+		<path d="M5.5 6.2h5.5M8.25 4.8v1.4M10 6.2c-.4 2.3-1.8 4-3.8 4.8M6.5 7.8c.8 1.3 2 2.4 3.5 3.1"></path>
+		<path d="M14 10h5.3a2.2 2.2 0 0 1 2.2 2.2v7.1a2.2 2.2 0 0 1-2.2 2.2h-7.1A2.2 2.2 0 0 1 10 19.3V14"></path>
+		<path d="M13.5 18.5l2.25-5.2 2.25 5.2M14.2 17h3.1"></path>
+	</svg>`,
+
+	info: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<circle cx="8" cy="8" r="6.25"></circle>
+		<line x1="8" y1="7.6" x2="8" y2="11.2"></line>
+		<circle cx="8" cy="5.0" r="0.9" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	help: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<circle cx="8" cy="8" r="6.75"></circle>
+		<path d="M6.1 6.1a2 2 0 0 1 3.8.7c0 1.2-1.9 1.6-1.9 2.7"></path>
+		<circle cx="8" cy="11.7" r="0.9" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	arrowUp: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M8 13V3M4 7l4-4 4 4"/>
+	</svg>`,
+
+	arrowDown: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M8 3v10M4 9l4 4 4-4"/>
+	</svg>`,
+
+	arrowLeft: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M13 8H3M7 4L3 8l4 4"/>
+	</svg>`,
+
+	arrowRight: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M3 8h10M9 4l4 4-4 4"/>
+	</svg>`,
+
+	back: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<line x1="13" y1="8" x2="3" y2="8"></line>
+		<polyline points="7.5 3.5 3 8 7.5 12.5"></polyline>
+	</svg>`,
+
+	close: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line>
+		<line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line>
+	</svg>`,
+
+	eyeOpen: `<svg class="icon-eye-open" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"></path>
+		<circle cx="8" cy="8" r="1.8"></circle>
+	</svg>`,
+
+	eyeClosed: `<svg class="icon-eye-closed" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+		<path d="M2.5 9.2a1 1 0 0 1 1.38-.31C6.16 10.33 8.95 11.2 12 11.2s5.84-.87 8.12-2.31a1 1 0 1 1 1.06 1.69c-1.15.73-2.43 1.32-3.8 1.74l1.16 2.33a1 1 0 1 1-1.79.9l-1.26-2.52a14.4 14.4 0 0 1-2.49.36V16.2a1 1 0 1 1-2 0v-2.81a14.4 14.4 0 0 1-2.49-.36l-1.26 2.52a1 1 0 1 1-1.79-.9l1.16-2.33a14.2 14.2 0 0 1-3.8-1.74 1 1 0 0 1-.32-1.38z"/>
+	</svg>`,
+
+	trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M3 6h18"></path>
+		<path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path>
+		<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+		<path d="M10 11v6M14 11v6"></path>
+	</svg>`,
+
+	reset: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+		<path d="M3 3v5h5"></path>
+	</svg>`,
+
+	chart: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="1.75" y="3" width="12.5" height="10" rx="1.8"></rect>
+		<line x1="5.9" y1="3" x2="5.9" y2="13"></line>
+		<line x1="10.1" y1="3" x2="10.1" y2="13"></line>
+		<line x1="1.75" y1="8" x2="14.25" y2="8"></line>
+	</svg>`,
+
+	photo: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M1.75 5.5A1.5 1.5 0 0 1 3.25 4h1.6l1.1-1.5h4.1L11.15 4h1.6a1.5 1.5 0 0 1 1.5 1.5v6.5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5V5.5z"></path>
+		<circle cx="8" cy="8.5" r="2.2"></circle>
+	</svg>`,
+
+	chevronDown: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M4 6l4 4 4-4"></path>
+	</svg>`,
+
+	fileLut: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M8 1.75L13.5 4.9v6.2L8 14.25 2.5 11.1V4.9L8 1.75z"></path>
+		<path d="M2.5 4.9L8 8l5.5-3.1"></path>
+		<path d="M8 8v6.25"></path>
+	</svg>`,
+
+	fileImg: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
+		<circle cx="5.6" cy="6" r="1.1"></circle>
+		<path d="M2.5 11.8l3.2-3.2 2.4 2.3 2.2-2.1 3.2 3"></path>
+	</svg>`,
+
+	fileDoc: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M5.2 2h4.1L12.5 5.2v7a1.8 1.8 0 0 1-1.8 1.8H5.2a1.8 1.8 0 0 1-1.8-1.8V3.8A1.8 1.8 0 0 1 5.2 2z"></path>
+		<path d="M9.3 2v3.2h3.2"></path>
+	</svg>`,
+
+	errCross: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<line x1="1.2" y1="1.2" x2="14.8" y2="14.8"></line>
+		<line x1="14.8" y1="1.2" x2="1.2" y2="14.8"></line>
+	</svg>`,
+
+	tipBulb: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M6 12.5h4"></path>
+		<path d="M6.7 14.5h2.6"></path>
+		<path d="M5.5 10.2C4.4 9.3 3.75 8 3.75 6.5a4.25 4.25 0 1 1 8.5 0c0 1.5-.65 2.8-1.75 3.7-.45.38-.75.92-.82 1.5H6.32c-.07-.58-.37-1.12-.82-1.5z"></path>
+	</svg>`,
+
+	important: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M2.5 3.2A1.7 1.7 0 0 1 4.2 1.5h7.6a1.7 1.7 0 0 1 1.7 1.7v6.6a1.7 1.7 0 0 1-1.7 1.7H6.6L3.4 14.2v-2.7H4.2a1.7 1.7 0 0 1-1.7-1.7V3.2z"></path>
+		<line x1="8" y1="4.6" x2="8" y2="7.6"></line>
+		<circle cx="8" cy="9.7" r="0.85" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	warning: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M7.13 2.5a1 1 0 0 1 1.74 0l5.18 9a1 1 0 0 1-.87 1.5H2.82a1 1 0 0 1-.87-1.5l5.18-9z"></path>
+		<path d="M8 6v3"></path>
+		<circle cx="8" cy="11.2" r="0.85" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	caution: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<polygon points="5.6 1.75 10.4 1.75 14.25 5.6 14.25 10.4 10.4 14.25 5.6 14.25 1.75 10.4 1.75 5.6"></polygon>
+		<line x1="8" y1="5" x2="8" y2="8.5"></line>
+		<circle cx="8" cy="10.9" r="0.85" fill="currentColor" stroke="none"></circle>
+	</svg>`,
+
+	macDel: `<svg class="kbd-icon-del" width="14" height="14" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M6.5 3h8.5a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 15 13H6.5L1.8 8l4.7-5z"/>
+		<path d="M9.2 6.2l3.6 3.6M12.8 6.2l-3.6 3.6"/>
+	</svg>`,
+
+};
+
+export function hydrateIcons(root = document) {
+	root.querySelectorAll('[data-icon]').forEach(el => {
+		const svg = ICONS[el.dataset.icon];
+		if (svg && !el.querySelector('svg')) {
+			el.insertAdjacentHTML('afterbegin', svg);
+		}
+	});
+}

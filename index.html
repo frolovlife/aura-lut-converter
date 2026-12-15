@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title data-i18n="pageTitle">Aura LUT Converter — Identity Hald CLUT Generator &amp; 3D LUT Converter (.CUBE, .3DL, .VLT)</title>
+	<link rel="stylesheet" href="assets/style.css">
+	<link rel="stylesheet" href="assets/docs.css">
+	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+	<meta name="description" content="Identity Hald CLUT generator, batch 3D LUT converter (Hald, .CUBE, .3DL, .VLT, OBS CLUT), and real-time LUT previewer.">
+
+	<!-- SEO & Canonical -->
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#121214">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="[SITE_URL]/">
+
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="apple-mobile-web-app-title" content="Aura LUT Converter">
+
+	<!-- Open Graph -->
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Aura LUT Converter">
+	<meta property="og:title" content="Aura LUT Converter — Hald CLUT Generator &amp; 3D LUT Converter">
+	<meta property="og:description" content="Identity Hald CLUT generator, batch 3D LUT converter (Hald, .CUBE, .3DL, .VLT, OBS CLUT), and real-time LUT previewer.">
+	<meta property="og:url" content="[SITE_URL]/">
+	<meta property="og:image" content="[SITE_URL]/assets/og-preview.png">
+	<meta property="og:image:type" content="image/png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Aura LUT Converter interface preview">
+
+	<!-- Twitter / X Card -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Aura LUT Converter — Hald CLUT Generator &amp; 3D LUT Converter">
+	<meta name="twitter:description" content="Identity Hald CLUT generator, batch 3D LUT converter (Hald, .CUBE, .3DL, .VLT, OBS CLUT), and real-time LUT previewer.">
+	<meta name="twitter:image" content="[SITE_URL]/assets/og-preview.png">
+
+	<!-- Микроразметка Schema.org (JSON-LD) для Google -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebApplication",
+		"name": "Aura LUT Converter",
+		"url": "[SITE_URL]/",
+		"description": "Identity Hald CLUT generator, batch 3D LUT converter (Hald, .CUBE, .3DL, .VLT, OBS CLUT), and real-time LUT previewer.",
+		"applicationCategory": "MultimediaApplication",
+		"operatingSystem": "Any",
+		"browserRequirements": "Requires JavaScript and HTML5 Canvas",
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "USD"
+		},
+		"author": {
+			"@type": "Person",
+			"name": "Alexey Frolov"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div class="page-wrapper">
+		<header class="page-header">
+			<div class="brand-lockup">
+				<svg class="brand-logo" width="56" height="56" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M14 1.3L25 7.65V20.35L14 26.7L3 20.35V7.65L14 1.3Z"/>
+					<circle cx="14" cy="14" r="6.3" stroke="var(--accent)" stroke-width="2.0"/>
+					<circle cx="14" cy="14" r="2.65" fill="currentColor" stroke="none"/>
+				</svg>
+				<div class="brand-text">
+					<h1 data-i18n="h1">Aura LUT Converter</h1>
+					<p class="subtitle" data-i18n="subtitle">Identity Hald CLUT generation, batch conversion of Hald, .CUBE, .3DL, .VLT, and more</p>
+				</div>
+			</div>
+
+			<nav class="header-nav" aria-label="Header navigation">
+
+				<!-- Цветовое пространство просмотра -->
+				<div class="header-cs" tabindex="0">
+					<div class="header-item" data-icon="gamut">
+						<span id="currentCsCode">sRGB</span>
+					</div>
+					<div class="header-lang-dropdown">
+						<div class="header-lang-menu header-cs-menu" role="menu">
+							<div class="header-menu-caption">
+								<span data-i18n="csMenuTitle">Preview gamut</span>
+								<span class="help-tip" tabindex="0" data-icon="info">
+									<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n-html="tipColorSpace">Preview color gamut.<br><br>• <strong>sRGB</strong> — for standard displays, web, and Rec.709.<br><br>• <strong>Display P3</strong> — for wide-gamut displays. Unavailable if&nbsp;your display only supports sRGB.</span>
+								</span>
+							</div>
+							<button type="button" class="header-lang-option active" data-cs-btn="srgb">sRGB</button>
+							<button type="button" class="header-lang-option" data-cs-btn="display-p3">Display P3</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Клавиатура (с тултипом) -->
+				<div class="header-item header-keys" tabindex="0" data-icon="keyboard">
+					<span data-i18n="navKeys">Hotkeys</span>
+					<div class="tooltip-box tooltip-bottom tooltip-right keys-tooltip">
+						<div class="keys-section-title" data-i18n="panelConverterTitle">LUT Converter</div>
+						<div class="keys-row">
+							<span class="keys-combo">
+								<kbd data-icon="arrowUp"></kbd>
+								<kbd data-icon="arrowDown"></kbd>
+							</span>
+							<span data-i18n="keyNavLuts">Switch LUTs in queue</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo">
+								<kbd class="kbd-wide" data-mac-kbd="Fn&nbsp;{macDel}">Del</kbd>
+								<kbd class="kbd-wide" data-mac-kbd="{macDel}">Backspace</kbd>
+							</span>
+							<span data-i18n="keyDeleteLut">Remove selected LUT file</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide kbd-enter" data-mac-kbd="Return">Enter</kbd></span>
+							<span data-i18n="keyConvert">Run conversion</span>
+						</div>
+
+						<div class="keys-section-title" data-i18n="panelPreviewTitle">LUT Preview</div>
+						<div class="keys-row">
+							<span class="keys-combo">
+								<kbd data-icon="arrowLeft"></kbd>
+								<kbd data-icon="arrowRight"></kbd>
+							</span>
+							<span data-i18n="keyNavCharts">Switch test charts &amp; photos</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide kbd-space" data-i18n="keySpace">Space</kbd></span>
+							<span data-i18n="keyTogglePreview">Toggle LUT preview on / off</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowUp}">PgUp</kbd></span>
+							<span data-i18n="keyModeLut">LUT only</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowDown}">PgDn</kbd></span>
+							<span data-i18n="keyModeOrig">Original only</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowLeft}">Home</kbd></span>
+							<span data-i18n="keyModeSplit">Split view</span>
+						</div>
+
+						<div class="keys-section-title" data-i18n="panelDocsTitle">Help &amp; Info</div>
+						<div class="keys-row">
+							<span class="keys-combo">
+								<kbd data-icon="arrowLeft"></kbd>
+								<kbd class="kbd-wide" data-mac-kbd="{macDel}">Backspace</kbd>
+							</span>
+							<span data-i18n="keyDocsBack">Back</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo">
+								<kbd data-icon="arrowRight"></kbd>
+							</span>
+							<span data-i18n="keyDocsForward">Forward</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide">Esc</kbd></span>
+							<span data-i18n="keyCloseModal">Close window</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Справка -->
+				<button type="button" class="header-item header-doc-btn" data-doc-open="help" data-icon="docs">
+					<span data-i18n="navHelp">Help</span>
+					<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipHelp">How to use the app</span>
+				</button>
+
+				<!-- О программе -->
+				<button type="button" class="header-item header-doc-btn" data-doc-open="about" data-icon="about">
+					<span data-i18n="navAbout">About</span>
+					<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipAbout">About the app &amp; features</span>
+				</button>
+
+				<!-- Внешняя ссылка
+				<a class="header-item header-extlink" href="#" target="_blank" rel="noopener noreferrer" data-icon="extLink">
+					<span data-i18n="navExtlink">External Link</span>
+					<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipExtlink">Get out of here ;)</span>
+				</a>
+				-->
+
+				<!-- Язык (выпадающее меню при наведении) -->
+				<div class="header-lang" tabindex="0">
+					<div class="header-item" data-icon="lang">
+						<span id="currentLangCode">EN</span>
+					</div>
+					<div class="header-lang-dropdown">
+						<div class="header-lang-menu" role="menu">
+							<button type="button" class="header-lang-option" data-lang-btn="en">English</button>
+							<button type="button" class="header-lang-option" data-lang-btn="ru">Русский</button>
+							<button type="button" class="header-lang-option" data-lang-btn="de">Deutsch</button>
+							<button type="button" class="header-lang-option" data-lang-btn="fr">Français</button>
+							<button type="button" class="header-lang-option" data-lang-btn="es">Español</button>
+							<button type="button" class="header-lang-option" data-lang-btn="it">Italiano</button>
+							<button type="button" class="header-lang-option" data-lang-btn="pt">Português</button>
+							<button type="button" class="header-lang-option" data-lang-btn="pt-BR">Português (Brasil)</button>
+							<button type="button" class="header-lang-option" data-lang-btn="nl">Nederlands</button>
+							<button type="button" class="header-lang-option" data-lang-btn="pl">Polski</button>
+							<button type="button" class="header-lang-option" data-lang-btn="cs">Čeština</button>
+							<button type="button" class="header-lang-option" data-lang-btn="ro">Română</button>
+							<button type="button" class="header-lang-option" data-lang-btn="sr-Latn">Srpski (gajica)</button>
+							<button type="button" class="header-lang-option" data-lang-btn="tr">Türkçe</button>
+							<button type="button" class="header-lang-option" data-lang-btn="vi">Tiếng Việt</button>
+							<button type="button" class="header-lang-option" data-lang-btn="id">Indonesia</button>
+							<button type="button" class="header-lang-option" data-lang-btn="ja">日本語</button>
+							<button type="button" class="header-lang-option" data-lang-btn="ko">한국어</button>
+							<button type="button" class="header-lang-option" data-lang-btn="zh">简体中文</button>
+							<button type="button" class="header-lang-option" data-lang-btn="zh-HK">繁體中文</button>
+						</div>
+					</div>
+				</div>
+			</nav>
+		</header>
+		<div class="workspace">
+			<div class="container">
+				<section class="card">
+					<div class="card-title">
+						<span data-i18n="panelGeneratorTitle">Identity Hald CLUT Generator</span>
+						<span class="badge" data-i18n="panelGeneratorBadge">16-bit PNG (Lossless)</span>
+					</div>
+					<div class="row">
+						<div>
+							<label for="genSize" class="label-with-help">
+								<span data-i18n="genSizeLabel">Grid Size (Level)</span>
+								<span class="help-tip" tabindex="0" data-icon="help">
+									<span class="tooltip-box tooltip-bottom" data-i18n-html="tipGenSize"><strong>Level</strong> defines the precision of the color cube.<br><br>• <strong>Level 8</strong> (64³ = 512×512 px) is the standard for most photo and video editors.<br><br>• <strong>Level 12–16</strong> provide maximum gradient smoothness for professional cinema grading.</span>
+								</span>
+							</label>
+							<select id="genSize">
+								<option value="4" data-i18n-html="optGen4">Level 4 – 16³ / 64×64 px</option>
+								<option value="5" data-i18n-html="optGen5">Level 5 – 25³ / 125×125 px</option>
+								<option value="6" data-i18n-html="optGen6">Level 6 – 36³ / 216×216 px</option>
+								<option value="8" selected data-i18n-html="optGen8">Level 8 – 64³ / 512×512 px (Recommended)</option>
+								<option value="12" data-i18n-html="optGen12">Level 12 – 144³ / 1728×1728 px</option>
+								<option value="16" data-i18n-html="optGen16">Level 16 – 256³ / 4096×4096 px</option>
+								<option value="obs_64" data-i18n="optGenObs8">OBS CLUT – 64³ / 512×512 px</option>
+							</select>
+						</div>
+						<div class="align-end">
+							<button class="secondary full-width" id="btnGenerate" data-i18n="btnGenerate">Generate &amp; Save PNG</button>
+						</div>
+					</div>
+				</section>
+				<section class="card">
+					<div class="card-title">
+						<span data-i18n="panelConverterTitle">Batch Converter</span>
+						<span class="badge" data-i18n="panelConverterBadge">Tetrahedral 3D Interpolation</span>
+					</div>
+					<label style="margin-bottom: 0;" data-i18n="dropSub">PNG, TIFF (8/16-bit, Level 4–16), as well as ready .CUBE, .3DL, and .VLT. Click a file in the list to preview.</label>
+					<div class="row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+						<div>
+							<label for="inputSizeFilter" class="label-with-help">
+								<span data-i18n="lblFilter">Input Hald Filter</span>
+								<span class="help-tip" tabindex="0" data-icon="help">
+									<span class="tooltip-box" data-i18n-html="tipFilter">Filters the queue when batch-processing of mixed files: convert all valid images or only charts of a specific Hald level. Does not affect ready .CUBE, .3DL, and .VLT files.</span>
+								</span>
+							</label>
+							<select id="inputSizeFilter">
+								<option value="auto" selected data-i18n-html="optFilterAuto">Any Size (Auto)</option>
+								<option value="16">64×64 px / 16³ (Level 4)</option>
+								<option value="25">125×125 px / 25³ (Level 5)</option>
+								<option value="36">216×216 px / 36³ (Level 6)</option>
+								<option value="64">512×512 px / 64³ (Level 8)</option>
+								<option value="144">1728×1728 px / 144³ (Level 12)</option>
+								<option value="256">4096×4096 px / 256³ (Level 16)</option>
+							</select>
+						</div>
+						<div>
+							<label for="outputFormatBtn" class="label-with-help">
+								<span data-i18n="lblFormat">Output LUT Format</span>
+								<span class="help-tip" tabindex="0" data-icon="help">
+									<span class="tooltip-box tooltip-center" data-i18n-html="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and certain hardware LUT boxes.<br><br><strong>.VLT</strong> — 12-bit 3D LUT format with fixed 17³ grid for Panasonic VariCam and Lumix cameras.<br><br><strong>OBS CLUT</strong> — a legacy yet still used tiled Hald CLUT format (512×512 px, 64³) for OBS Studio and XSplit.</span>
+								</span>
+							</label>
+							<div class="multi-select" id="outputFormatWrap">
+								<button type="button" class="multi-select-btn" id="outputFormatBtn" aria-haspopup="listbox" aria-expanded="false">
+									<span id="outputFormatLabel">.CUBE</span>
+									<span data-icon="chevronDown"></span>
+								</button>
+								<div class="multi-select-menu hidden" id="outputFormatMenu" role="listbox" aria-multiselectable="true">
+									<label class="multi-select-option">
+										<input type="checkbox" value="cube" checked>
+										<span>.CUBE</span>
+									</label>
+									<label class="multi-select-option">
+										<input type="checkbox" value="3dl">
+										<span>.3DL</span>
+									</label>
+									<label class="multi-select-option">
+										<input type="checkbox" value="vlt">
+										<span>.VLT</span>
+									</label>
+									<label class="multi-select-option">
+										<input type="checkbox" value="obs">
+										<span>OBS CLUT</span>
+									</label>
+								</div>
+							</div>
+						</div>
+						<div>
+							<label for="targetCubeSize" class="label-with-help">
+								<span data-i18n="lblGrid">Output Grid Size</span>
+								<span class="help-tip" tabindex="0" data-icon="help">
+									<span class="tooltip-box tooltip-right" data-i18n-html="tipGrid">Defines the resolution of the output 3D cube:<br>• <strong>17×17×17</strong> — lightweight LUT for on-camera monitors and some cameras.<br>• <strong>33×33×33</strong> — optimal standard for photo &amp; video editing and streaming.<br>• <strong>64×64×64 / 65×65×65</strong> — high precision for complex curves (cinema grading).<br>• <strong>Match Source</strong> — preserves the original grid density without resampling.<br><br><strong>Note:</strong> Does not affect on .VLT &amp; OBS CLUT output files.</span>
+								</span>
+							</label>
+							<select id="targetCubeSize">
+								<option value="17">17×17×17</option>
+								<option value="25">25×25×25</option>
+								<option value="32">32×32×32</option>
+								<option value="33" selected data-i18n-html="optGrid33">33×33×33 (Recommended)</option>
+								<option value="64">64×64×64</option>
+								<option value="65">65×65×65</option>
+								<option value="auto" data-i18n-html="optGridAuto">Match Source (1:1)</option>
+							</select>
+						</div>
+					</div>
+					<input type="file" id="fileInput" accept=".cube,.3dl,.vlt,.1dlut,.1dl,.ilut,.lut,.png,.tif,.tiff" multiple hidden>
+					<div class="file-list-wrapper" id="fileListContainer">
+						<div class="list-header">
+							<span id="fileCountLabel">Ready to convert: 0 of 0</span>
+							<div class="list-header-actions">
+								<button type="button" class="text-btn" id="btnAddMore" data-i18n="btnAddMore">Add files</button>
+								<button type="button" class="text-btn" id="btnClear" data-i18n="btnClear">Clear list</button>
+							</div>
+						</div>
+						<ul class="file-list" id="fileList"></ul>
+						<div class="empty-list-hint" id="emptyListHint" data-i18n="emptyListHint">Drag &amp; drop files here or click «Add files»</div>
+					</div>
+					<div class="status visible" id="statusBox">
+						<span id="statusText" data-i18n="statusIdle">Add files to get started.</span>
+						<div class="status-progress hidden" id="statusProgressWrap">
+							<div class="status-progress-bar" id="statusProgressBar"></div>
+						</div>
+					</div>
+					<div class="actions">
+						<button id="btnConvert" disabled data-i18n="btnConvertDefault">Convert &amp; Save</button>
+					</div>
+				</section>
+			</div>
+			<aside class="preview-panel card">
+				<div class="card-title">
+					<span data-i18n="panelPreviewTitle">LUT Preview</span>
+					<span class="badge" data-i18n="panelPreviewBadge">Visual 3D LUT Inspection</span>
+				</div>
+				<label style="margin-bottom: 0;" data-i18n-html="previewHint">Select one of the built-in test charts (below) or&nbsp;upload / drag &amp; drop your own photos (up to 10) into the preview area.</label>
+				<div class="preview-stage" id="previewStage">
+					<canvas id="previewCanvas"></canvas>
+					<div class="split-line" id="splitLine"><div class="split-handle"><span>&lt;&thinsp;&gt;</span></div></div>
+					<div class="preview-labels" id="previewLabels">
+						<span id="lblBeforeSpan" data-i18n="lblBefore">BEFORE</span>
+						<span id="lblWithLutSpan" class="preview-label-center hidden" data-i18n="lblWithLut">WITH LUT</span>
+						<span id="lblWithoutLutSpan" class="preview-label-center hidden" data-i18n="lblWithoutLut">WITHOUT LUT</span>
+						<span id="lblAfterSpan" data-i18n="lblAfter">AFTER</span>
+					</div>
+					<div id="previewNoneOverlay" class="preview-none-overlay" hidden aria-hidden="true" data-icon="eyeClosed"></div>
+				</div>
+				<div class="preview-controls">
+					<div class="preview-btns">
+						<div class="chart-select-wrap">
+							<button type="button" id="btnTogglePreview" class="remove-photo-btn help-tip" aria-label="Toggle preview">
+								<span data-icon="eyeOpen"></span>
+								<span data-icon="eyeClosed"></span>
+								<span class="tooltip-box tooltip-left-compact" data-i18n="tipTogglePreview">Toggle preview</span>
+							</button>
+							<select id="testChartSelect">
+								<option value="cine" data-i18n="chartCine" data-tip="tipChartCine">Cine Mix</option>
+								<option value="checker" data-i18n="chartChecker" data-tip="tipChartChecker">ColorChecker Classic</option>
+								<option value="skins" data-i18n="chartSkins" data-tip="tipChartSkins">Skin Tone Palette</option>
+								<option value="wheels" data-i18n="chartWheels" data-tip="tipChartWheels">HSL Color Wheels</option>
+								<option value="vector" data-i18n="chartVector" data-tip="tipChartVector">Vectorscope Patches</option>
+								<option value="zones" data-i18n="chartZones" data-tip="tipChartZones">Exposure Zones &amp; Tone Curves</option>
+								<option value="clipping" data-i18n="chartClipping" data-tip="tipChartClipping">Shadows &amp; Highlights Clipping</option>
+								<option value="banding" data-i18n="chartBanding" data-tip="tipChartBanding">Gradient Smoothness (Banding)</option>
+							</select>
+							<button type="button" class="remove-photo-btn help-tip hidden" id="btnRemovePhoto" data-i18n-aria="tipRemovePhoto" data-icon="trash">
+								<span class="tooltip-box tooltip-compact" data-i18n="tipRemovePhoto">Remove current photo</span>
+							</button>
+							<button type="button" class="remove-photo-btn help-tip hidden" id="btnRemoveAllPhotos" data-i18n-aria="tipRemoveAllPhotos" data-icon="reset">
+								<span class="tooltip-box tooltip-compact" data-i18n="tipRemoveAllPhotos">Remove all photos</span>
+							</button>
+						</div>
+						<button type="button" class="secondary" id="btnUploadPhoto" data-i18n="btnUploadPhoto">Upload Photos</button>
+						<input type="file" id="photoInput" accept="image/*" multiple hidden>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</div>
+
+	<!-- Модальное окно документации (Помощь / О программе) -->
+	<div id="docModal" class="doc-modal hidden" role="dialog" aria-modal="true">
+		<div class="doc-modal-backdrop" data-doc-close="1"></div>
+		<div class="doc-modal-window">
+			<button type="button" id="docModalBack" class="doc-modal-back hidden" aria-label="Back" data-icon="back"></button>
+			<button type="button" id="docModalClose" class="doc-modal-close" aria-label="Close" data-icon="close"></button>
+			<div id="docModalBody" class="doc-modal-body markdown-body"></div>
+		</div>
+	</div>
+
+<!-- Точка входа -->
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

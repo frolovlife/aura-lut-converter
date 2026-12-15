@@ -1,0 +1,815 @@
+/* ==========================================================================
+   Типографика и компоненты Markdown внутри модальных окон документации
+   ========================================================================== */
+
+/* Локальные CJK-шрифты для заголовков (со сдвигом веса 400/500 под оптическую плотность Onest 300/400) */
+@font-face {
+	font-family: 'Aura JP';
+	src: url('fonts/MPLUSRounded1c-Regular.ttf') format('truetype');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+	font-family: 'Aura JP';
+	src: url('fonts/MPLUSRounded1c-Medium.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+	font-family: 'Aura SC';
+	src: url('fonts/NotoSansSC-VariableFont_wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+	font-family: 'Aura TC';
+	src: url('fonts/NotoSansTC-VariableFont_wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+	font-family: 'Aura KR';
+	src: url('fonts/NotoSansKR-VariableFont_wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF, U+3000-303F, U+FF00-FFEF;
+}
+
+/* 0. Каркас модального окна документации */
+.doc-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1.5rem;
+	visibility: visible;
+	pointer-events: auto;
+	transition: visibility 0.25s ease;
+}
+
+.doc-modal.hidden {
+	display: flex !important;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.doc-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(28, 28, 31, 0.25);
+	backdrop-filter: blur(4px);
+	opacity: 1;
+	transition: opacity 0.25s ease;
+}
+
+.doc-modal.hidden .doc-modal-backdrop {
+	opacity: 0;
+}
+
+.doc-modal-window {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 840px;
+	min-height: 220px;
+	max-height: 86vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--modal);
+	border: 1px solid var(--modal-border);
+	border-radius: 14px;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+	overflow: hidden;
+	opacity: 1;
+	transform: scale(1) translateY(0);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.doc-modal.hidden .doc-modal-window {
+	opacity: 0;
+	transform: scale(0.97) translateY(6px);
+}
+
+.doc-modal-back,
+.doc-modal-close {
+	position: absolute;
+	top: 0.9rem;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 7px;
+	background: rgba(46, 46, 50, 0);
+	backdrop-filter: blur(4px);
+	color: var(--muted);
+	cursor: pointer;
+	transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.doc-modal-back {
+	left: 1.15rem;
+}
+
+.doc-modal-close {
+	right: 1.15rem;
+}
+
+.doc-modal-back svg,
+.doc-modal-close svg {
+	width: 22px;
+	height: 22px;
+	display: block;
+}
+
+.doc-modal-back svg {
+	transform: translate(-3px, -3px);
+}
+
+.doc-modal-close svg {
+	transform: translate(3px, -3px);
+}
+
+.doc-modal-back:hover:not(:disabled),
+.doc-modal-back:focus-visible,
+.doc-modal-close:hover:not(:disabled),
+.doc-modal-close:focus-visible {
+	background: rgba(46, 46, 50, 0);
+	color: var(--text);
+	outline: none;
+}
+
+.doc-modal-body {
+	flex: 1;
+	min-height: 0;
+	padding: 2.6rem 2.8rem 2.8rem 3.3rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-mask-image:
+		linear-gradient(to bottom, transparent 0px, transparent 30px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 30px), transparent 100%),
+		linear-gradient(to left, #000 0px, #000 16px, transparent 16px);
+	mask-image:
+		linear-gradient(to bottom, transparent 0px, transparent 30px, #000 48px, #000 calc(100% - 48px), transparent calc(100% - 30px), transparent 100%),
+		linear-gradient(to left, #000 0px, #000 16px, transparent 16px);
+}
+
+.doc-modal-body::-webkit-scrollbar {
+	width: 16px;
+}
+
+.doc-modal-body::-webkit-scrollbar-button {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+.doc-modal-body::-webkit-scrollbar-track {
+	background: transparent;
+	margin: 12px 0;
+}
+
+.doc-modal-body::-webkit-scrollbar-thumb {
+	background-color: #3a3a40;
+	border-radius: 999px;
+	border: 4px solid transparent;
+	background-clip: padding-box;
+	min-height: 40px;
+}
+
+.doc-modal-body::-webkit-scrollbar-thumb:hover {
+	background-color: #52525b;
+}
+
+.doc-modal-body::-webkit-scrollbar-thumb:active {
+	background-color: #71717a;
+}
+
+/* 1. Базовый контейнер документа */
+.markdown-body {
+	color: var(--text);
+	font-size: 0.92rem;
+	line-height: 1.65;
+}
+
+.markdown-body > *:first-child {
+	margin-top: 0;
+}
+
+.markdown-body > *:last-child {
+	margin-bottom: 0;
+}
+
+/* 2. Заголовки (H1–H6) и отступы при прокрутке к якорям */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+	clear: both;
+	font-family: inherit;
+	color: #f4f4f5;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	margin-top: 1.65rem;
+	margin-bottom: 0.65rem;
+}
+
+.markdown-body h1 {
+	font-family: 'Onest', sans-serif;
+	font-size: 1.85rem;
+	font-weight: 300;
+	color: #fde68a;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	margin-top: 0.25rem;
+	margin-bottom: 0.9rem;
+}
+
+.markdown-body h2 {
+	font-family: 'Onest', sans-serif;
+	font-size: 1.35rem;
+	font-weight: 400;
+	color: #a7f3d0;
+	padding-bottom: 0.35rem;
+	border-bottom: 2px solid rgba(167, 243, 208, 0.12);
+}
+
+.markdown-body h3 {
+	font-family: 'Onest', sans-serif;
+	font-size: 1.12rem;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+
+/* CJK-типографика заголовков для ja, zh, zh-HK, ko */
+:lang(ja) .markdown-body h1,
+:lang(ja) .markdown-body h2,
+:lang(ja) .markdown-body h3 {
+	font-family: 'Onest', 'Aura JP', sans-serif;
+}
+
+:lang(zh) .markdown-body h1,
+:lang(zh) .markdown-body h2,
+:lang(zh) .markdown-body h3 {
+	font-family: 'Onest', 'Aura SC', sans-serif;
+}
+
+:lang(zh-HK) .markdown-body h1,
+:lang(zh-HK) .markdown-body h2,
+:lang(zh-HK) .markdown-body h3 {
+	font-family: 'Onest', 'Aura TC', sans-serif;
+}
+
+:lang(ko) .markdown-body h1,
+:lang(ko) .markdown-body h2,
+:lang(ko) .markdown-body h3 {
+	font-family: 'Onest', 'Aura KR', sans-serif;
+}
+
+:lang(zh) .markdown-body h1,
+:lang(zh-HK) .markdown-body h1,
+:lang(ko) .markdown-body h1 {
+	font-variation-settings: 'wght' 400;
+}
+
+:lang(zh) .markdown-body h2,
+:lang(zh) .markdown-body h3,
+:lang(zh-HK) .markdown-body h2,
+:lang(zh-HK) .markdown-body h3,
+:lang(ko) .markdown-body h2,
+:lang(ko) .markdown-body h3 {
+	font-variation-settings: 'wght' 500;
+}
+
+/* 3. Абзацы, акценты текста, ссылки и разделители */
+.markdown-body p {
+	margin: 0.65rem 0;
+	color: #d4d4d8;
+}
+
+.markdown-body strong {
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.markdown-body em {
+	color: #e4e4e7;
+}
+
+.markdown-body del {
+	color: var(--muted);
+	text-decoration: line-through;
+}
+
+.markdown-body a {
+	color: #7ab8ff;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(122, 184, 255, 0.38);
+	transition: color 0.15s, border-color 0.15s;
+}
+
+.markdown-body a:hover,
+.markdown-body a:focus-visible {
+	color: #b8dbff;
+	border-bottom-color: #b8dbff;
+	outline: none;
+}
+
+.markdown-body a:has(img) {
+	border-bottom: none;
+}
+
+.markdown-body hr {
+	border: none;
+	border-top: 2px solid rgba(167, 243, 208, 0.12);
+	height: 0;
+	margin: 1.5rem 0;
+}
+
+/* 4. Списки и чекбоксы задач (Task Lists) */
+.markdown-body ul,
+.markdown-body ol {
+	margin: 0.6rem 0;
+	padding-left: 1.45rem;
+	color: #d4d4d8;
+}
+
+.markdown-body li {
+	margin: 0.32rem 0;
+}
+
+.markdown-body li > ul,
+.markdown-body li > ol {
+	margin: 0.25rem 0;
+}
+
+.markdown-body li:has(> input[type="checkbox"]) {
+	list-style: none;
+	margin-left: -1.15rem;
+}
+
+.markdown-body li > input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+	margin: 0 0.5rem 0 0;
+	border: 1.75px solid #71717a;
+	border-radius: 4px;
+	background: transparent;
+	vertical-align: -2px;
+	cursor: default;
+	position: relative;
+}
+
+.markdown-body li > input[type="checkbox"]:checked {
+	border-color: #10b981;
+	background: transparent;
+}
+
+.markdown-body li > input[type="checkbox"]:checked::after {
+	content: "";
+	width: 7px;
+	height: 4px;
+	border-left: 1.75px solid #10b981;
+	border-bottom: 1.75px solid #10b981;
+	transform: rotate(-45deg) translate(0.5px, -0.5px);
+}
+
+/* 5. Обычные цитаты (Blockquotes) */
+.markdown-body blockquote {
+	margin: 0.9rem 0;
+	padding: 0.65rem 1rem;
+	border-left: 3.5px solid #71717a;
+	background: rgba(255, 255, 255, 0.045);
+	border-radius: 8px;
+	color: #d4d4d8;
+}
+
+.markdown-body blockquote p {
+	margin: 0.25rem 0;
+}
+
+.markdown-body blockquote p:first-child {
+	margin-top: 0;
+}
+
+.markdown-body blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+/* 6. Уведомления GitHub Alerts ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]) */
+.markdown-body .doc-alert {
+	margin: 0.9rem 0;
+	padding: 0.7rem 1rem;
+	border-left: 3.5px solid var(--alert-color, var(--accent));
+	background: var(--alert-bg, rgba(59, 130, 246, 0.09));
+	border-radius: 8px;
+	color: #e4e4e7;
+}
+
+.markdown-body .doc-alert-title {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-weight: 600;
+	font-size: 0.88rem;
+	line-height: 1.3;
+	color: var(--alert-color, var(--accent));
+	margin-bottom: 0.35rem;
+}
+
+.markdown-body .doc-alert-title svg {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+.markdown-body .doc-alert-body p {
+	margin: 0.25rem 0;
+}
+
+.markdown-body .doc-alert-body p:first-child {
+	margin-top: 0;
+}
+
+.markdown-body .doc-alert-body p:last-child {
+	margin-bottom: 0;
+}
+
+.markdown-body .doc-alert-note {
+	--alert-color: #3b82f6;
+	--alert-bg: rgba(59, 130, 246, 0.09);
+}
+
+.markdown-body .doc-alert-tip {
+	--alert-color: #10b981;
+	--alert-bg: rgba(16, 185, 129, 0.09);
+}
+
+.markdown-body .doc-alert-important {
+	--alert-color: #a855f7;
+	--alert-bg: rgba(168, 85, 247, 0.1);
+}
+
+.markdown-body .doc-alert-warning {
+	--alert-color: #f59e0b;
+	--alert-bg: rgba(245, 158, 11, 0.1);
+}
+
+.markdown-body .doc-alert-caution {
+	--alert-color: #ef4444;
+	--alert-bg: rgba(239, 68, 68, 0.1);
+}
+
+/* 7. Спойлеры (<details> / <summary>) */
+.markdown-body details {
+	margin: 0.9rem 0;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 8px;
+}
+
+.markdown-body summary {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.65rem 1rem;
+	background: #39393e;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+	color: #f4f4f5;
+	list-style: none;
+	user-select: none;
+	transition: background 0.15s;
+}
+
+.markdown-body summary:hover {
+	background: #404046;
+}
+
+.markdown-body summary::-webkit-details-marker {
+	display: none;
+}
+
+.markdown-body summary::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-right: 1.75px solid var(--muted);
+	border-bottom: 1.75px solid var(--muted);
+	transform: rotate(-45deg);
+	transition: transform 0.2s ease, border-color 0.15s ease;
+	flex-shrink: 0;
+	margin-left: 2px;
+}
+
+.markdown-body summary:hover::before {
+	border-color: #f4f4f5;
+}
+
+.markdown-body details[open] summary::before {
+	transform: rotate(45deg) translateY(-1px);
+	border-color: #7ab8ff;
+}
+
+.markdown-body details > *:not(summary) {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	padding: 0.55rem 1rem;
+	background: rgba(0, 0, 0, 0.11);
+}
+
+.markdown-body details > summary + * {
+	margin-top: -8px;
+	padding-top: calc(0.65rem + 8px);
+}
+
+.markdown-body details > *:last-child {
+	padding-bottom: 0.75rem;
+	border-radius: 0 0 8px 8px;
+}
+
+/* 8. Встроенный код (inline code), многострочные блоки (<pre>) и клавиши (<kbd>) */
+.markdown-body code {
+	font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	padding: 0.14rem 0.4rem;
+	border-radius: 5px;
+	background: #3a3a40;
+	border: 1px solid #48484f;
+	color: #e6d5b8;
+}
+
+.markdown-body pre {
+	position: relative;
+	margin: 0.9rem 0;
+	padding: 0.85rem 1.05rem;
+	border-radius: 8px;
+	background: #18181b;
+	border: none;
+	border-top: 4.5px solid #222226;
+	overflow-x: auto;
+}
+
+.markdown-body pre code {
+	font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	padding: 0;
+	background: transparent;
+	border: none;
+	color: #e4e4e7;
+	font-size: 0.83rem;
+}
+
+.markdown-body kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.2rem;
+	min-width: 1.2rem;
+	height: 1.2rem;
+	padding: 0 0.32rem;
+	background: none;
+	border: none;
+	box-shadow: inset 0 0 0 1.6px var(--muted);
+	border-radius: 4.5px;
+	font-family: inherit;
+	font-size: 0.68rem;
+	font-weight: 600;
+	color: var(--text);
+	line-height: 1;
+	vertical-align: text-bottom;
+	box-sizing: border-box;
+	user-select: none;
+}
+
+.markdown-body kbd svg {
+	width: 10px;
+	height: 10px;
+	display: block;
+	flex-shrink: 0;
+}
+
+/* 9. Таблицы (многослойная карточка с автошириной столбцов) */
+.markdown-body table {
+	width: 100%;
+	margin: 1rem 0;
+	font-size: 0.9rem;
+	border: none;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.markdown-body thead {
+	position: relative;
+	z-index: 1;
+}
+
+.markdown-body thead tr {
+	background: #39393e;
+}
+
+.markdown-body th {
+	padding: 0.62rem 0.85rem calc(0.62rem + 8px);
+	border: none;
+	font-weight: 600;
+	color: #f4f4f5;
+}
+
+.markdown-body th:first-child {
+	border-top-left-radius: 8px;
+}
+
+.markdown-body th:last-child {
+	border-top-right-radius: 8px;
+}
+
+.markdown-body tbody {
+	position: relative;
+	z-index: 2;
+	display: table-row-group;
+	transform: translateY(-8px);
+}
+
+.markdown-body tbody tr {
+	background: #28282c;
+	transition: background 0.15s;
+}
+
+.markdown-body tbody tr:nth-child(even) {
+	background: #232327;
+}
+
+.markdown-body tbody tr:hover {
+	background: #313136;
+}
+
+.markdown-body td {
+	padding: 0.55rem 0.85rem;
+	border: none;
+	border-right: 1px solid var(--modal);
+}
+
+.markdown-body td:last-child {
+	border-right: none;
+}
+
+.markdown-body tbody tr:first-child td:first-child {
+	border-top-left-radius: 8px;
+}
+
+.markdown-body tbody tr:first-child td:last-child {
+	border-top-right-radius: 8px;
+}
+
+.markdown-body tbody tr:last-child td:first-child {
+	border-bottom-left-radius: 8px;
+}
+
+.markdown-body tbody tr:last-child td:last-child {
+	border-bottom-right-radius: 8px;
+}
+
+/* 10. Изображения, бейджи и выравнивание блоков */
+.markdown-body img {
+	max-width: 100%;
+	height: auto;
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0.25rem 0.2rem;
+	border-radius: 4px;
+}
+
+.markdown-body p > img:first-child,
+.markdown-body p > a:has(img):first-child {
+	margin-left: 0;
+}
+
+.markdown-body p > a:has(img) > img {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.markdown-body p > img:only-child,
+.markdown-body div > img:only-child,
+.markdown-body center > img:only-child {
+	display: block;
+	margin: 0.85rem 0;
+	border-radius: 8px;
+}
+
+.markdown-body img[align="left"] {
+	float: left;
+	margin: 0.25rem 1.15rem 0.7rem 0;
+	border-radius: 8px;
+}
+
+.markdown-body img[align="right"] {
+	float: right;
+	margin: 0.25rem 0 0.7rem 1.15rem;
+	border-radius: 8px;
+}
+
+.markdown-body [align="center"],
+.markdown-body center {
+	text-align: center;
+}
+
+.markdown-body [align="center"] > img:only-child,
+.markdown-body center > img:only-child {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.markdown-body [data-icon] {
+	display: inline-block;
+	line-height: 0;
+	vertical-align: -3px;
+	margin: 0 0.1rem;
+}
+
+.markdown-body [data-icon] svg {
+	width: 16px;
+	height: 16px;
+	display: block;
+	color: #a1a1aa;
+}
+
+
+/* 11. Векторные диаграммы дерева каталогов (SVG) и статусы загрузки */
+.markdown-body .doc-tree-diagram {
+	margin: 1rem 0;
+	padding: 0.35rem 0;
+	background: transparent;
+	overflow-x: auto;
+}
+
+.markdown-body .doc-tree-diagram svg {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.markdown-body .doc-tree-diagram text {
+	font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13.5px;
+	user-select: text;
+}
+
+.markdown-body .doc-tree-diagram .tree-folder {
+	fill: #f4f4f5;
+	font-weight: 600;
+}
+
+.markdown-body .doc-tree-diagram .tree-file {
+	fill: #e4e4e7;
+}
+
+.markdown-body .doc-tree-diagram .tree-comment {
+	fill: #a1a1aa;
+}
+
+.markdown-body .doc-tree-diagram .tree-line {
+	fill: none;
+	stroke: #71717a;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.markdown-body .doc-loading,
+.markdown-body .doc-error {
+	padding: 1.5rem 0;
+	text-align: center;
+	color: var(--muted);
+}
+
+.markdown-body .doc-error {
+	color: #f87171;
+}
