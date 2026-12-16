@@ -100,7 +100,7 @@ export default {
 	itemError: 'Lỗi: {msg}',
 	itemSkipped: 'Đã bỏ qua ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Đã là {fmt} {src}³',
-	errUnsupported: 'Định dạng tệp không được hỗ trợ',
+	errUnsupported: 'Không phải LUT',
 	errNotSquare: 'Ảnh không phải hình vuông ({w}×{h})',
 	errBadSize: 'Độ phân giải không hợp lệ ({w}×{h})',
 	statusIdle: 'Thêm tệp để bắt đầu.',

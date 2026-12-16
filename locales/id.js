@@ -100,7 +100,7 @@ export default {
 	itemError: 'Kesalahan: {msg}',
 	itemSkipped: 'Dilewati ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Sudah {fmt} {src}³',
-	errUnsupported: 'Format file tidak didukung',
+	errUnsupported: 'Bukan LUT',
 	errNotSquare: 'Gambar tidak berbentuk persegi ({w}×{h})',
 	errBadSize: 'Resolusi tidak valid ({w}×{h})',
 	statusIdle: 'Tambahkan file untuk memulai.',

@@ -100,7 +100,7 @@ export default {
 	itemError: '错误：{msg}',
 	itemSkipped: '已跳过（{src}³ ≠ {dst}³）',
 	itemSameFormat: '已是 {fmt} {src}³',
-	errUnsupported: '不支持的文件格式',
+	errUnsupported: '非 LUT 文件',
 	errNotSquare: '图像不是正方形（{w}×{h}）',
 	errBadSize: '分辨率无效（{w}×{h}）',
 	statusIdle: '请添加文件以开始使用。',

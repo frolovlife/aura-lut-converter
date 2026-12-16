@@ -100,7 +100,7 @@ export default {
 	itemError: 'Greška: {msg}',
 	itemSkipped: 'Preskočeno ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Već je {fmt} {src}³',
-	errUnsupported: 'Nepodržan format fajla',
+	errUnsupported: 'Nije LUT',
 	errNotSquare: 'Slika nije kvadratna ({w}×{h})',
 	errBadSize: 'Neispravna rezolucija ({w}×{h})',
 	statusIdle: 'Dodajte fajlove da biste počeli.',

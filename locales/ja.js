@@ -100,7 +100,7 @@ export default {
 	itemError: 'エラー: {msg}',
 	itemSkipped: 'スキップ（{src}³ ≠ {dst}³）',
 	itemSameFormat: 'すでに {fmt} {src}³ です',
-	errUnsupported: '未対応のファイル形式です',
+	errUnsupported: 'LUTではありません',
 	errNotSquare: '画像が正方形ではありません（{w}×{h}）',
 	errBadSize: '無効な解像度です（{w}×{h}）',
 	statusIdle: '開始するにはファイルを追加してください。',

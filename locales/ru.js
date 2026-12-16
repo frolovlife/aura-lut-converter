@@ -100,7 +100,7 @@ export default {
 	itemError: 'Ошибка: {msg}',
 	itemSkipped: 'Пропущен ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Уже {fmt} {src}³',
-	errUnsupported: 'Неподдерживаемый формат файла',
+	errUnsupported: 'Не LUT',
 	errNotSquare: 'Изображение не квадратное ({w}×{h})',
 	errBadSize: 'Некорректное разрешение ({w}×{h})',
 	statusIdle: 'Добавьте файлы для начала работы.',

@@ -100,7 +100,7 @@ export default {
 	itemError: 'Erro: {msg}',
 	itemSkipped: 'Ignorado ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Já está em {fmt} {src}³',
-	errUnsupported: 'Formato de arquivo não suportado',
+	errUnsupported: 'Não é um LUT',
 	errNotSquare: 'A imagem não é quadrada ({w}×{h})',
 	errBadSize: 'Resolução inválida ({w}×{h})',
 	statusIdle: 'Adicione arquivos para começar.',

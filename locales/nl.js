@@ -100,7 +100,7 @@ export default {
 	itemError: 'Fout: {msg}',
 	itemSkipped: 'Overgeslagen ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Al {fmt} {src}³',
-	errUnsupported: 'Niet-ondersteund bestandsformaat',
+	errUnsupported: 'Geen LUT',
 	errNotSquare: 'Afbeelding is niet vierkant ({w}×{h})',
 	errBadSize: 'Ongeldige resolutie ({w}×{h})',
 	statusIdle: 'Voeg bestanden toe om te beginnen.',

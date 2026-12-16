@@ -100,7 +100,7 @@ export default {
 	itemError: 'Hata: {msg}',
 	itemSkipped: 'Atlandı ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Zaten {fmt} {src}³',
-	errUnsupported: 'Desteklenmeyen dosya formatı',
+	errUnsupported: 'LUT değil',
 	errNotSquare: 'Görüntü kare değil ({w}×{h})',
 	errBadSize: 'Geçersiz çözünürlük ({w}×{h})',
 	statusIdle: 'Başlamak için dosya ekleyin.',

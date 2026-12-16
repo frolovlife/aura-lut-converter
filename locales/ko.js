@@ -100,7 +100,7 @@ export default {
 	itemError: '오류: {msg}',
 	itemSkipped: '건너뜀 ({src}³ ≠ {dst}³)',
 	itemSameFormat: '이미 {fmt} {src}³임',
-	errUnsupported: '지원되지 않는 파일 형식',
+	errUnsupported: 'LUT가 아님',
 	errNotSquare: '이미지가 정사각형이 아닙니다 ({w}×{h})',
 	errBadSize: '잘못된 해상도 ({w}×{h})',
 	statusIdle: '시작하려면 파일을 추가하세요.',

@@ -100,7 +100,7 @@ export default {
 	itemError: 'Eroare: {msg}',
 	itemSkipped: 'Omis ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Deja {fmt} {src}³',
-	errUnsupported: 'Format de fișier neacceptat',
+	errUnsupported: 'Nu este LUT',
 	errNotSquare: 'Imaginea nu este pătrată ({w}×{h})',
 	errBadSize: 'Rezoluție invalidă ({w}×{h})',
 	statusIdle: 'Adaugă fișiere pentru a începe.',

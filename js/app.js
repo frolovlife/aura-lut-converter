@@ -555,8 +555,10 @@ async function handleFiles(files) {
 		showStatus(t('statusDecoding', { count: arr.length }), 'info', 'statusDecoding', { count: arr.length }, pct);
 		if (arr.length > 1) await new Promise(r => setTimeout(r, 10));
 	}
-	const first = parsedFiles.find(x => !x.errorKey && !x.errorRaw);
-	if (first) { activeName = first.name; setLut(first); }
+	const firstValid = parsedFiles.find(x => !x.errorKey && !x.errorRaw);
+	const current = parsedFiles.find(x => x.name === activeName);
+	const target = firstValid || current || parsedFiles.at(0) || null;
+	if (target) { activeName = target.name; setLut(target); }
 	lastStatus = null;
 	renderList();
 }
@@ -566,17 +568,9 @@ const removeFileAt = idx => {
 	const wasActive = (parsedFiles.at(idx).name === activeName);
 	parsedFiles.splice(idx, 1);
 	if (wasActive) {
-		let next = parsedFiles.slice(idx).find(x => !x.errorKey && !x.errorRaw);
-		if (!next) {
-			for (let i = idx - 1; i >= 0; i--) {
-				if (!parsedFiles.at(i).errorKey && !parsedFiles.at(i).errorRaw) {
-					next = parsedFiles.at(i);
-					break;
-				}
-			}
-		}
+		const next = parsedFiles.at(idx) || parsedFiles.at(idx - 1) || null;
 		activeName = next ? next.name : null;
-		setLut(next || null);
+		setLut(next);
 	}
 	renderList();
 	if (!parsedFiles.length) {
@@ -627,15 +621,13 @@ function renderList() {
 	parsedFiles.forEach((item, idx) => {
 		const hasErr = Boolean(item.errorKey || item.errorRaw);
 		const li = document.createElement('li');
-		li.className = 'file-item' + (!hasErr ? ' selectable' : '') + (item.name === activeName ? ' active' : '');
-		if (!hasErr) {
-			li.addEventListener('click', e => {
-				if (e.target.closest('.file-item-warn')) return;
-				activeName = item.name;
-				setLut(item);
-				renderList();
-			});
-		}
+		li.className = 'file-item selectable' + (item.name === activeName ? ' active' : '');
+		li.addEventListener('click', e => {
+			if (e.target.closest('.file-item-warn')) return;
+			activeName = item.name;
+			setLut(item);
+			renderList();
+		});
 
 		const ext = item.name.split('.').pop().toLowerCase();
 		const isLutIcon = item.isLutFile || TEXT_LUT_EXTS.includes(ext);
@@ -850,19 +842,18 @@ document.addEventListener('keydown', e => {
 	if (document.querySelector('.custom-select.open, .multi-select.open')) return;
 
 	if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-		const selectable = parsedFiles.filter(x => !x.errorKey && !x.errorRaw);
-		if (!selectable.length) return;
+		if (!parsedFiles.length) return;
 		e.preventDefault();
 
-		const len = selectable.length;
-		const curIdx = selectable.findIndex(x => x.name === activeName);
+		const len = parsedFiles.length;
+		const curIdx = parsedFiles.findIndex(x => x.name === activeName);
 		const nextIdx = curIdx < 0
 			? 0
 			: e.key === 'ArrowDown'
 				? (curIdx + 1) % len
 				: (curIdx - 1 + len) % len;
 
-		const nextItem = selectable[nextIdx];
+		const nextItem = parsedFiles[nextIdx];
 		activeName = nextItem.name;
 		setLut(nextItem);
 		renderList();

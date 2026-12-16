@@ -100,7 +100,7 @@ export default {
 	itemError: 'Chyba: {msg}',
 	itemSkipped: 'Přeskočeno ({src}³ ≠ {dst}³)',
 	itemSameFormat: 'Již ve formátu {fmt} {src}³',
-	errUnsupported: 'Nepodporovaný formát souboru',
+	errUnsupported: 'Není LUT',
 	errNotSquare: 'Obrázek není čtvercový ({w}×{h})',
 	errBadSize: 'Neplatné rozlišení ({w}×{h})',
 	statusIdle: 'Pro zahájení přidejte soubory.',
