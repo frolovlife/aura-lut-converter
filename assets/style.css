@@ -565,6 +565,7 @@ button.secondary:hover:not(:disabled) { background: #3f3f46; }
 }
 
 .file-list {
+	position: relative;
 	list-style: none;
 	margin: 0.45rem 0 0;
 	padding: 0 0.25rem 0 0;

@@ -576,8 +576,22 @@ const removeFileAt = idx => {
 	if (!parsedFiles.length) {
 		resetStatus();
 	} else {
-		const activeEl = fileListEl.querySelector('.file-item.active');
-		if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+		scrollActiveIntoView();
+	}
+};
+
+const scrollActiveIntoView = (instant = false) => {
+	const activeEl = fileListEl.querySelector('.file-item.active');
+	if (!activeEl || !fileListEl) return;
+	const itemTop = activeEl.offsetTop;
+	const itemBottom = itemTop + activeEl.offsetHeight;
+	const viewTop = fileListEl.scrollTop;
+	const viewBottom = viewTop + fileListEl.clientHeight;
+	const behavior = instant ? 'auto' : 'smooth';
+	if (itemTop < viewTop) {
+		fileListEl.scrollTo({ top: itemTop, behavior: behavior });
+	} else if (itemBottom > viewBottom) {
+		fileListEl.scrollTo({ top: itemBottom - fileListEl.clientHeight, behavior: behavior });
 	}
 };
 
@@ -857,8 +871,7 @@ document.addEventListener('keydown', e => {
 		activeName = nextItem.name;
 		setLut(nextItem);
 		renderList();
-		const activeEl = fileListEl.querySelector('.file-item.active');
-		if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+		scrollActiveIntoView(e.repeat);
 	} else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
 		const total = chartSel.options.length;
 		if (!total) return;
