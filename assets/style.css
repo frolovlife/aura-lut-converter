@@ -14,6 +14,7 @@
 	--success: #10b981;
 	--warn: #f59e0b;
 	--error: #ef4444;
+	--mark: #a855f7;
 	--modal: #2e2e32;
 	--modal-border: #3e3e42;
 }
@@ -558,6 +559,42 @@ button.secondary:hover:not(:disabled) { background: #3f3f46; }
 	flex-shrink: 0;
 }
 
+.list-header-info {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+button.selected-count-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.12rem 0.5rem;
+	background: color-mix(in srgb, var(--mark) 16%, transparent);
+	border: 1px solid color-mix(in srgb, var(--mark) 48%, transparent);
+	border-radius: 999px;
+	font-size: 0.74rem;
+	font-weight: 500;
+	line-height: 1.2;
+	color: color-mix(in srgb, var(--mark) 72%, #fff);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s;
+}
+
+button.selected-count-badge:hover {
+	background: color-mix(in srgb, var(--mark) 26%, transparent);
+	border-color: color-mix(in srgb, var(--mark) 72%, #fff);
+}
+
+.selected-badge-close {
+	font-size: 1.05rem;
+	font-weight: 500;
+	line-height: 0.85;
+	transform: translateY(-0.5px);
+}
+
 .list-header-actions {
 	display: flex;
 	align-items: center;
@@ -617,11 +654,24 @@ button.secondary:hover:not(:disabled) { background: #3f3f46; }
 	border: 1px solid transparent;
 	border-radius: 6px;
 	flex-shrink: 0;
+	user-select: none;
 }
 
-.file-item.selectable { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.file-item.selectable { cursor: pointer; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; }
 .file-item.selectable:hover { background: #242429; }
+.file-item.marked {
+	background: color-mix(in srgb, var(--mark) 13%, transparent);
+	box-shadow: inset 3px 0 0 var(--mark);
+}
+.file-item.marked:hover {
+	background: color-mix(in srgb, var(--mark) 19%, transparent);
+}
 .file-item.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.12); }
+.file-item.marked.active {
+	border-color: var(--accent);
+	background: color-mix(in srgb, var(--mark) 18%, transparent);
+	box-shadow: inset 3px 0 0 var(--mark);
+}
 
 .file-item-left {
 	display: flex;
@@ -1473,4 +1523,74 @@ button.header-lang-option.active {
 	.header-nav {
 		margin-left: auto;
 	}
+}
+
+/* 12. Модальное окно подтверждения удаления */
+.confirm-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 250;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+}
+
+.confirm-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(9, 9, 11, 0.45);
+	backdrop-filter: blur(1.5px);
+}
+
+.confirm-modal-window {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 380px;
+	background: #1c1c1f;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 1.35rem 1.5rem;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+	display: flex;
+	flex-direction: column;
+	gap: 1.15rem;
+	text-align: center;
+}
+
+.confirm-modal-text {
+	margin: 0;
+	font-size: 0.96rem;
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--text);
+}
+
+.confirm-modal-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.65rem;
+}
+
+.confirm-modal-actions button {
+	outline: none;
+}
+
+.confirm-modal-actions button:not(.is-focused) {
+	background: #27272a;
+	color: var(--text);
+}
+
+.confirm-modal-actions button:not(.is-focused):hover:not(:disabled) {
+	background: #3f3f46;
+}
+
+.confirm-modal-actions button.is-focused {
+	background: var(--accent);
+	color: #fff;
+}
+
+.confirm-modal-actions button.is-focused:hover:not(:disabled) {
+	background: var(--accent-hover);
 }

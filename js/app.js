@@ -33,7 +33,7 @@ const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut'];
 const $ = id => document.getElementById(id);
 
 const fileInput = $('fileInput'), listWrap = $('fileListContainer');
-const fileListEl = $('fileList'), emptyListHint = $('emptyListHint'), countLabel = $('fileCountLabel'), btnAddMore = $('btnAddMore'), btnClear = $('btnClear');
+const fileListEl = $('fileList'), emptyListHint = $('emptyListHint'), countLabel = $('fileCountLabel'), selectedBadge = $('selectedCountBadge'), btnAddMore = $('btnAddMore'), btnClear = $('btnClear');
 const btnConvert = $('btnConvert'), btnGenerate = $('btnGenerate');
 const statusBox = $('statusBox'), statusText = $('statusText');
 const statusProgressWrap = $('statusProgressWrap'), statusProgressBar = $('statusProgressBar');
@@ -44,7 +44,7 @@ const sizeFilter = $('inputSizeFilter'), targetSize = $('targetCubeSize');
 const btnPhoto = $('btnUploadPhoto'), btnRemovePhoto = $('btnRemovePhoto'), btnRemoveAllPhotos = $('btnRemoveAllPhotos');
 const chartSel = $('testChartSelect'), photoInput = $('photoInput');
 
-let parsedFiles = [], activeName = null, lastStatus = null, savedTargetSize = null;
+let parsedFiles = [], activeName = null, selectedNames = new Set(), lastStatus = null, savedTargetSize = null;
 
 const getSelectedFormats = () => outFmtChecks.filter(cb => cb.checked).map(cb => cb.value);
 const formatLabel = f => f === 'obs' ? 'OBS CLUT' : '.' + f.toUpperCase();
@@ -453,9 +453,17 @@ btnAddMore.addEventListener('click', () => fileInput.click());
 emptyListHint.addEventListener('click', () => fileInput.click());
 
 btnClear.addEventListener('click', () => {
-	parsedFiles = []; activeName = null;
+	parsedFiles = []; activeName = null; selectedNames.clear();
 	setLut(null); renderList(); resetStatus();
 });
+
+if (selectedBadge) {
+	selectedBadge.addEventListener('click', () => {
+		selectedNames.clear();
+		renderList();
+	});
+}
+
 sizeFilter.addEventListener('change', renderList);
 targetSize.addEventListener('change', renderList);
 
@@ -565,7 +573,9 @@ async function handleFiles(files) {
 
 const removeFileAt = idx => {
 	if (0 > idx || idx >= parsedFiles.length) return;
-	const wasActive = (parsedFiles.at(idx).name === activeName);
+	const targetName = parsedFiles.at(idx).name;
+	const wasActive = (targetName === activeName);
+	selectedNames.delete(targetName);
 	parsedFiles.splice(idx, 1);
 	if (wasActive) {
 		const next = parsedFiles.at(idx) || parsedFiles.at(idx - 1) || null;
@@ -576,9 +586,85 @@ const removeFileAt = idx => {
 	if (!parsedFiles.length) {
 		resetStatus();
 	} else {
-		scrollActiveIntoView();
+		scrollActiveIntoView(true);
 	}
 };
+
+const removeSelectedFiles = () => {
+	if (!selectedNames.size) return;
+	const firstRemovedIdx = parsedFiles.findIndex(x => selectedNames.has(x.name));
+	const wasActiveRemoved = activeName && selectedNames.has(activeName);
+	parsedFiles = parsedFiles.filter(x => !selectedNames.has(x.name));
+	selectedNames.clear();
+
+	if (!parsedFiles.length) {
+		activeName = null;
+		setLut(null);
+		renderList();
+		resetStatus();
+		return;
+	}
+
+	if (wasActiveRemoved) {
+		const nextIdx = Math.min(Math.max(0, firstRemovedIdx), parsedFiles.length - 1);
+		const next = parsedFiles[nextIdx];
+		activeName = next.name;
+		setLut(next);
+	}
+	renderList();
+	scrollActiveIntoView(true);
+};
+
+const confirmModal = $('confirmModal');
+const confirmModalText = $('confirmModalText');
+const confirmBtnYes = $('confirmBtnYes');
+const confirmBtnNo = $('confirmBtnNo');
+let confirmResolve = null;
+let confirmChoice = true;
+
+const isConfirmOpen = () => Boolean(confirmModal && !confirmModal.classList.contains('hidden'));
+
+const setConfirmChoice = isYes => {
+	confirmChoice = Boolean(isYes);
+	if (confirmBtnYes) confirmBtnYes.classList.toggle('is-focused', confirmChoice);
+	if (confirmBtnNo) confirmBtnNo.classList.toggle('is-focused', !confirmChoice);
+	const targetBtn = confirmChoice ? confirmBtnYes : confirmBtnNo;
+	if (targetBtn) targetBtn.focus();
+};
+
+const closeConfirm = result => {
+	if (!confirmModal || confirmModal.classList.contains('hidden')) return;
+	confirmModal.classList.add('hidden');
+	if (confirmResolve) {
+		const fn = confirmResolve;
+		confirmResolve = null;
+		fn(result);
+	}
+};
+
+const askConfirm = msg => {
+	if (!confirmModal || !confirmModalText) return Promise.resolve(false);
+	confirmModalText.textContent = msg;
+	confirmModal.classList.remove('hidden');
+	setConfirmChoice(true);
+	return new Promise(resolve => {
+		confirmResolve = resolve;
+	});
+};
+
+if (confirmModal) {
+	confirmModal.querySelectorAll('[data-confirm-close]').forEach(el => {
+		el.addEventListener('click', () => closeConfirm(false));
+	});
+	if (confirmBtnYes) {
+		confirmBtnYes.addEventListener('click', () => closeConfirm(true));
+		confirmBtnYes.addEventListener('mouseenter', () => setConfirmChoice(true));
+	}
+	if (confirmBtnNo) {
+		confirmBtnNo.addEventListener('click', () => closeConfirm(false));
+		confirmBtnNo.addEventListener('mouseenter', () => setConfirmChoice(false));
+	}
+}
 
 const scrollActiveIntoView = (instant = false) => {
 	const activeEl = fileListEl.querySelector('.file-item.active');
@@ -621,6 +707,7 @@ function renderList() {
 		fileListEl.innerHTML = '';
 		emptyListHint.classList.remove('hidden');
 		countLabel.textContent = t('listReady', { valid: 0, total: 0 });
+		if (selectedBadge) selectedBadge.classList.add('hidden');
 		btnClear.disabled = true;
 		btnConvert.disabled = true;
 		btnConvert.textContent = t('btnConvertDefault');
@@ -634,10 +721,27 @@ function renderList() {
 
 	parsedFiles.forEach((item, idx) => {
 		const hasErr = Boolean(item.errorKey || item.errorRaw);
+		const isMarked = selectedNames.has(item.name);
 		const li = document.createElement('li');
-		li.className = 'file-item selectable' + (item.name === activeName ? ' active' : '');
+		li.className = 'file-item selectable' + (isMarked ? ' marked' : '') + (item.name === activeName ? ' active' : '');
 		li.addEventListener('click', e => {
 			if (e.target.closest('.file-item-warn')) return;
+			if (e.shiftKey && activeName) {
+				e.preventDefault();
+				const anchorIdx = parsedFiles.findIndex(x => x.name === activeName);
+				if (anchorIdx >= 0) {
+					const from = Math.min(anchorIdx, idx);
+					const to = Math.max(anchorIdx, idx);
+					for (let i = from; to >= i; i++) {
+						selectedNames.add(parsedFiles[i].name);
+					}
+				} else {
+					selectedNames.add(item.name);
+				}
+			} else if (e.ctrlKey || e.metaKey) {
+				if (selectedNames.has(item.name)) selectedNames.delete(item.name);
+				else selectedNames.add(item.name);
+			}
 			activeName = item.name;
 			setLut(item);
 			renderList();
@@ -732,6 +836,14 @@ function renderList() {
 	});
 
 	countLabel.textContent = t('listReady', { valid: valid, total: parsedFiles.length });
+	if (selectedBadge) {
+		if (selectedNames.size > 0) {
+			selectedBadge.innerHTML = `${t('listSelected', { count: selectedNames.size })} <span class="selected-badge-close" aria-hidden="true">×</span>`;
+			selectedBadge.classList.remove('hidden');
+		} else {
+			selectedBadge.classList.add('hidden');
+		}
+	}
 	btnConvert.disabled = valid === 0;
 	btnConvert.textContent = (valid === 1 && totalTasks === 1) ? t('btnConvertSingle', { fmt: lbl }) : t('btnConvertBatch', { count: valid, fmt: lbl });
 	syncReadyStatus();
@@ -848,7 +960,26 @@ btnConvert.addEventListener('click', async () => {
 	}
 });
 
-document.addEventListener('keydown', e => {
+document.addEventListener('keydown', async e => {
+	if (isConfirmOpen()) {
+		if (e.key === 'ArrowLeft') {
+			e.preventDefault();
+			setConfirmChoice(true);
+		} else if (e.key === 'ArrowRight') {
+			e.preventDefault();
+			setConfirmChoice(false);
+		} else if (e.key === 'Tab') {
+			e.preventDefault();
+			setConfirmChoice(!confirmChoice);
+		} else if (e.key === 'Enter') {
+			e.preventDefault();
+			closeConfirm(confirmChoice);
+		} else if (e.key === 'Escape') {
+			e.preventDefault();
+			closeConfirm(false);
+		}
+		return;
+	}
 	if (isDocsOpen()) return;
 	if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
 	const tag = document.activeElement && document.activeElement.tagName;
@@ -907,7 +1038,27 @@ document.addEventListener('keydown', e => {
 		if (!toggleBtn) return;
 		e.preventDefault();
 		toggleBtn.click();
+	} else if (e.key === 'Insert') {
+		if (!parsedFiles.length || !activeName) return;
+		e.preventDefault();
+		if (selectedNames.has(activeName)) selectedNames.delete(activeName);
+		else selectedNames.add(activeName);
+
+		const curIdx = parsedFiles.findIndex(x => x.name === activeName);
+		if (curIdx >= 0 && curIdx + 1 < parsedFiles.length) {
+			const nextItem = parsedFiles[curIdx + 1];
+			activeName = nextItem.name;
+			setLut(nextItem);
+		}
+		renderList();
+		scrollActiveIntoView(e.repeat);
 	} else if (e.key === 'Delete' || e.key === 'Backspace') {
+		if (selectedNames.size > 0) {
+			e.preventDefault();
+			const ok = await askConfirm(t('confirmDeleteSelected', { count: selectedNames.size }));
+			if (ok) removeSelectedFiles();
+			return;
+		}
 		if (!activeName) return;
 		const idx = parsedFiles.findIndex(x => x.name === activeName);
 		if (0 > idx) return;

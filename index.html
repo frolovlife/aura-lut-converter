@@ -127,6 +127,10 @@
 							<span data-i18n="keyNavEnd">Jump to end</span>
 						</div>
 						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide">Ins</kbd></span>
+							<span data-i18n="keySelectLut">Select / deselect file</span>
+						</div>
+						<div class="keys-row">
 							<span class="keys-combo">
 								<kbd class="kbd-wide" data-mac-kbd="Fn&nbsp;{macDel}">Del</kbd>
 								<kbd class="kbd-wide" data-mac-kbd="{macDel}">Backspace</kbd>
@@ -342,7 +346,10 @@
 					<input type="file" id="fileInput" accept=".cube,.3dl,.vlt,.1dlut,.1dl,.ilut,.lut,.png,.tif,.tiff" multiple hidden>
 					<div class="file-list-wrapper" id="fileListContainer">
 						<div class="list-header">
-							<span id="fileCountLabel">Ready to convert: 0 of 0</span>
+							<div class="list-header-info">
+								<span id="fileCountLabel">Ready to convert: 0 of 0</span>
+								<button type="button" id="selectedCountBadge" class="selected-count-badge hidden"></button>
+							</div>
 							<div class="list-header-actions">
 								<button type="button" class="text-btn" id="btnAddMore" data-i18n="btnAddMore">Add files</button>
 								<button type="button" class="text-btn" id="btnClear" data-i18n="btnClear">Clear list</button>
@@ -435,6 +442,18 @@
 			<button type="button" id="docModalBack" class="doc-modal-back hidden" aria-label="Back" data-icon="back"></button>
 			<button type="button" id="docModalClose" class="doc-modal-close" aria-label="Close" data-icon="close"></button>
 			<div id="docModalBody" class="doc-modal-body markdown-body"></div>
+		</div>
+	</div>
+
+	<!-- Диалог подтверждения удаления выделенных файлов -->
+	<div id="confirmModal" class="confirm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalText">
+		<div class="confirm-modal-backdrop" data-confirm-close="1"></div>
+		<div class="confirm-modal-window">
+			<p id="confirmModalText" class="confirm-modal-text"></p>
+			<div class="confirm-modal-actions">
+				<button type="button" id="confirmBtnYes" class="confirm-btn-yes is-focused" data-i18n="btnYes">Yes</button>
+				<button type="button" id="confirmBtnNo" class="secondary confirm-btn-no" data-i18n="btnNo">No</button>
+			</div>
 		</div>
 	</div>
 
