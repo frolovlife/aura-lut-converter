@@ -3,7 +3,7 @@ import { renderChart } from './charts.js';
 
 const MAX_PHOTOS = 10;
 const CS_STORAGE_KEY = 'aura_preview_cs';
-let canvas, ctx, splitLine, stage, noneOverlay = null, notLutBadge = null, toggleBtn = null, toastEl = null, toastTimer = null, lastToast = null;
+let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, toastEl = null, toastTimer = null, lastToast = null;
 let srcData = null, gradedData = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false;
 let userPhotos = [], nextPhotoId = 1;
 let colorSpace = 'srgb';
@@ -76,10 +76,15 @@ function syncPreviewLabels() {
 	lblWithoutLut.classList.toggle('hidden', !isOrigOnly);
 }
 
-function syncNotLutBadge() {
-	if (!notLutBadge) return;
-	const isNotLut = Boolean(!isNoneMode && currentLut && (currentLut.errorKey || currentLut.errorRaw));
-	notLutBadge.classList.toggle('hidden', !isNotLut);
+function syncLutErrorBadge() {
+	if (!lutErrorBadge) return;
+	const hasLutError = Boolean(!isNoneMode && currentLut && (currentLut.errorKey || currentLut.errorRaw));
+	if (hasLutError && lutErrorText) {
+		lutErrorText.textContent = currentLut.errorKey
+			? t(currentLut.errorKey, currentLut.errorVars)
+			: currentLut.errorRaw;
+	}
+	lutErrorBadge.classList.toggle('hidden', !hasLutError);
 }
 
 function setNoneMode(active) {
@@ -92,7 +97,7 @@ function setNoneMode(active) {
 		stage.style.cursor = isNoneMode ? 'default' : '';
 	}
 	syncPreviewLabels();
-	syncNotLutBadge();
+	syncLutErrorBadge();
 }
 
 function renderPhotoCanvas(img, w, h) {
@@ -115,7 +120,7 @@ function draw() {
 }
 
 function applyLut() {
-	syncNotLutBadge();
+	syncLutErrorBadge();
 	if (!srcData || isNoneMode) return;
 	if (!currentLut || currentLut.errorKey || currentLut.errorRaw || !currentLut.floatRGB) { gradedData = srcData; draw(); return; }
 
@@ -318,7 +323,8 @@ export function initPreview() {
 	splitLine = document.getElementById('splitLine');
 	stage = document.getElementById('previewStage');
 	noneOverlay = document.getElementById('previewNoneOverlay');
-	notLutBadge = document.getElementById('previewNotLutBadge');
+	lutErrorBadge = document.getElementById('previewLutErrorBadge');
+	lutErrorText = document.getElementById('previewLutErrorText');
 	toggleBtn = document.getElementById('btnTogglePreview');
 
 	if (toggleBtn) {

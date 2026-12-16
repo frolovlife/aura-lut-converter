@@ -850,49 +850,49 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 	transform: translateX(-50%);
 }
 
-.preview-not-lut-badge {
+.preview-lut-error-badge {
 	position: absolute;
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
 	display: inline-flex;
 	align-items: center;
-	gap: 0.85rem;
-	padding: 0.75rem 1.4rem;
-	background: rgba(0, 0, 0, 0.74);
+	gap: 0.65rem;
+	max-width: min(82%, 440px);
+	padding: 0.55rem 1rem;
+	background: rgba(0, 0, 0, 0.76);
 	backdrop-filter: blur(4px);
-	border: 4px solid rgba(239, 68, 68, 1);
-	border-radius: 10px;
+	border: 2.5px solid rgba(239, 68, 68, 1);
+	border-radius: 8px;
 	color: var(--error);
-	font-size: 2.25rem;
+	font-size: 1.15rem;
 	font-weight: 700;
 	letter-spacing: 0.04em;
-	line-height: 1;
+	line-height: 1.25;
+	text-align: center;
 	text-transform: uppercase;
-	white-space: nowrap;
+	white-space: normal;
 	pointer-events: none;
 	user-select: none;
 	z-index: 15;
 }
 
-#previewNotLutText {
-	display: inline-flex;
-	align-items: center;
-	transform: translateY(-0.06em);
-}
-
-.preview-not-lut-badge [data-icon] {
+.preview-lut-error-badge [data-icon] {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
-	transform: translateY(0.04em);
 }
 
-.preview-not-lut-badge svg {
-	width: 2.25rem;
-	height: 2.25rem;
+.preview-lut-error-badge svg {
+	width: 1.35rem;
+	height: 1.35rem;
 	display: block;
+}
+
+#previewLutErrorText {
+	display: block;
+	transform: translateY(-0.04em);
 }
 
 .preview-toast {
