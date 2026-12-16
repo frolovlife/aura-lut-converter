@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Tasteri',
 	keyNavLuts: 'Promena LUT-ova u listi',
+	keyNavPageUp: 'Stranica gore',
+	keyNavPageDown: 'Stranica dole',
+	keyNavHome: 'Početak liste',
+	keyNavEnd: 'Kraj liste',
 	keyNavCharts: 'Promena test tabli i fotografija',
 	keySpace: 'Razmak',
 	keyModeLut: 'Režim «Sa LUT-om»',

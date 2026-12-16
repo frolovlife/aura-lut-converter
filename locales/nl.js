@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Sneltoetsen',
 	keyNavLuts: 'Wisselen tussen LUT’s in wachtrij',
+	keyNavPageUp: 'Pagina omhoog',
+	keyNavPageDown: 'Pagina omlaag',
+	keyNavHome: 'Begin van lijst',
+	keyNavEnd: 'Einde van lijst',
 	keyNavCharts: 'Testkaarten en foto’s wisselen',
 	keySpace: 'Spatie',
 	keyModeLut: 'Modus «Met LUT»',

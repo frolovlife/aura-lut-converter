@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Hotkeys',
 	keyNavLuts: 'Switch LUTs in queue',
+	keyNavPageUp: 'Page up',
+	keyNavPageDown: 'Page down',
+	keyNavHome: 'Jump to start',
+	keyNavEnd: 'Jump to end',
 	keyNavCharts: 'Switch test charts & photos',
 	keySpace: 'Space',
 	keyModeLut: 'With LUT mode',

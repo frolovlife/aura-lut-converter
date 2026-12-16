@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Taste',
 	keyNavLuts: 'Comutare LUT-uri în listă',
+	keyNavPageUp: 'Pagina anterioară',
+	keyNavPageDown: 'Pagina următoare',
+	keyNavHome: 'Începutul listei',
+	keyNavEnd: 'Sfârșitul listei',
 	keyNavCharts: 'Comutare tabele de test și fotografii',
 	keySpace: 'Spațiu',
 	keyModeLut: 'Mod «Cu LUT»',

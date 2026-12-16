@@ -1,6 +1,10 @@
 export default {
 	navKeys: '단축키',
 	keyNavLuts: '목록의 LUT 전환',
+	keyNavPageUp: '한 페이지 위로',
+	keyNavPageDown: '한 페이지 아래로',
+	keyNavHome: '목록 맨 위로',
+	keyNavEnd: '목록 맨 아래로',
 	keyNavCharts: '테스트 차트 및 사진 전환',
 	keySpace: '스페이스바',
 	keyModeLut: '«LUT 적용» 모드',

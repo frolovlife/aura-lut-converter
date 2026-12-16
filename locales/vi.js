@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Phím tắt',
 	keyNavLuts: 'Chuyển đổi LUT trong danh sách',
+	keyNavPageUp: 'Lên một trang',
+	keyNavPageDown: 'Xuống một trang',
+	keyNavHome: 'Đầu danh sách',
+	keyNavEnd: 'Cuối danh sách',
 	keyNavCharts: 'Chuyển đổi bảng thử và ảnh',
 	keySpace: 'Dấu cách',
 	keyModeLut: 'Chế độ «Có LUT»',

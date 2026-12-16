@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Teclas',
 	keyNavLuts: 'Alternar LUTs na fila',
+	keyNavPageUp: 'Página acima',
+	keyNavPageDown: 'Página abaixo',
+	keyNavHome: 'Início da lista',
+	keyNavEnd: 'Fim da lista',
 	keyNavCharts: 'Alternar tabelas de teste e fotos',
 	keySpace: 'Espaço',
 	keyModeLut: 'Modo «Com LUT»',

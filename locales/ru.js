@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Клавиши',
 	keyNavLuts: 'Перебор LUT в списке',
+	keyNavPageUp: 'На страницу вверх',
+	keyNavPageDown: 'На страницу вниз',
+	keyNavHome: 'В начало списка',
+	keyNavEnd: 'В конец списка',
 	keyNavCharts: 'Переключение таблиц и фото',
 	keySpace: 'Пробел',
 	keyModeLut: 'Режим «С LUT»',

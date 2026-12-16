@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Pintasan',
 	keyNavLuts: 'Pindah LUT dalam daftar',
+	keyNavPageUp: 'Halaman atas',
+	keyNavPageDown: 'Halaman bawah',
+	keyNavHome: 'Awal daftar',
+	keyNavEnd: 'Akhir daftar',
 	keyNavCharts: 'Ganti bagan uji & foto',
 	keySpace: 'Spasi',
 	keyModeLut: 'Mode «Dengan LUT»',

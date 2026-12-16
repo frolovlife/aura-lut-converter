@@ -111,6 +111,22 @@
 							<span data-i18n="keyNavLuts">Switch LUTs in queue</span>
 						</div>
 						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowUp}">PgUp</kbd></span>
+							<span data-i18n="keyNavPageUp">Page up</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowDown}">PgDn</kbd></span>
+							<span data-i18n="keyNavPageDown">Page down</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowLeft}">Home</kbd></span>
+							<span data-i18n="keyNavHome">Jump to start</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowRight}">End</kbd></span>
+							<span data-i18n="keyNavEnd">Jump to end</span>
+						</div>
+						<div class="keys-row">
 							<span class="keys-combo">
 								<kbd class="kbd-wide" data-mac-kbd="Fn&nbsp;{macDel}">Del</kbd>
 								<kbd class="kbd-wide" data-mac-kbd="{macDel}">Backspace</kbd>
@@ -135,16 +151,16 @@
 							<span data-i18n="keyTogglePreview">Toggle LUT preview on / off</span>
 						</div>
 						<div class="keys-row">
-							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowUp}">PgUp</kbd></span>
+							<span class="keys-combo"><kbd data-icon="kbdSlash"></kbd></span>
+							<span data-i18n="keyModeSplit">Split view</span>
+						</div>
+						<div class="keys-row">
+							<span class="keys-combo"><kbd data-icon="kbdPlus"></kbd></span>
 							<span data-i18n="keyModeLut">LUT only</span>
 						</div>
 						<div class="keys-row">
-							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowDown}">PgDn</kbd></span>
+							<span class="keys-combo"><kbd data-icon="kbdMinus"></kbd></span>
 							<span data-i18n="keyModeOrig">Original only</span>
-						</div>
-						<div class="keys-row">
-							<span class="keys-combo"><kbd class="kbd-wide" data-mac-kbd="Fn {arrowLeft}">Home</kbd></span>
-							<span data-i18n="keyModeSplit">Split view</span>
 						</div>
 
 						<div class="keys-section-title" data-i18n="panelDocsTitle">Help &amp; Info</div>
@@ -376,6 +392,17 @@
 								<span data-icon="eyeClosed"></span>
 								<span class="tooltip-box tooltip-left-compact" data-i18n="tipTogglePreview">Toggle preview</span>
 							</button>
+							<div class="view-mode-group" role="group">
+								<button type="button" id="btnModeSplit" class="view-mode-btn help-tip active" data-view-mode="split" data-i18n-aria="keyModeSplit" data-icon="viewSplit">
+									<span class="tooltip-box tooltip-compact" data-i18n="keyModeSplit">Split view</span>
+								</button>
+								<button type="button" id="btnModeLut" class="view-mode-btn help-tip" data-view-mode="lut" data-i18n-aria="keyModeLut" data-icon="viewLut">
+									<span class="tooltip-box tooltip-compact" data-i18n="keyModeLut">LUT only</span>
+								</button>
+								<button type="button" id="btnModeOrig" class="view-mode-btn help-tip" data-view-mode="orig" data-i18n-aria="keyModeOrig" data-icon="viewOrig">
+									<span class="tooltip-box tooltip-compact" data-i18n="keyModeOrig">Original only</span>
+								</button>
+							</div>
 							<select id="testChartSelect">
 								<option value="cine" data-i18n="chartCine" data-tip="tipChartCine">Cine Mix</option>
 								<option value="checker" data-i18n="chartChecker" data-tip="tipChartChecker">ColorChecker Classic</option>

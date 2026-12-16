@@ -74,6 +74,11 @@ function syncPreviewLabels() {
 	lblAfter.classList.toggle('hidden', !isSplit);
 	lblWithLut.classList.toggle('hidden', !isLutOnly);
 	lblWithoutLut.classList.toggle('hidden', !isOrigOnly);
+
+	const activeMode = isNoneMode ? null : isLutOnly ? 'lut' : isOrigOnly ? 'orig' : 'split';
+	document.querySelectorAll('[data-view-mode]').forEach(btn => {
+		btn.classList.toggle('active', btn.dataset.viewMode === activeMode);
+	});
 }
 
 function syncLutErrorBadge() {
@@ -344,6 +349,17 @@ export function initPreview() {
 			toggleBtn.classList.remove('tip-dismissed');
 		});
 	}
+
+	document.querySelectorAll('[data-view-mode]').forEach(btn => {
+		btn.addEventListener('click', () => {
+			setSplitViewMode(btn.dataset.viewMode);
+			btn.classList.add('tip-dismissed');
+			btn.blur();
+		});
+		btn.addEventListener('mouseleave', () => {
+			btn.classList.remove('tip-dismissed');
+		});
+	});
 
 	const move = e => {
 		if (isNoneMode) return;

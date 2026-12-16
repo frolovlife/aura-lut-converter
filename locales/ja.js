@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'ショートカット',
 	keyNavLuts: 'リスト内のLUTを切り替え',
+	keyNavPageUp: '1ページ上へ',
+	keyNavPageDown: '1ページ下へ',
+	keyNavHome: 'リストの先頭へ',
+	keyNavEnd: 'リストの末尾へ',
 	keyNavCharts: 'テストチャートと写真を切り替え',
 	keySpace: 'スペース',
 	keyModeLut: '「LUT適用」モード',

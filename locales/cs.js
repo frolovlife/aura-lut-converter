@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Klávesy',
 	keyNavLuts: 'Přepínání LUT ve frontě',
+	keyNavPageUp: 'O stránku nahoru',
+	keyNavPageDown: 'O stránku dolů',
+	keyNavHome: 'Na začátek seznamu',
+	keyNavEnd: 'Na konec seznamu',
 	keyNavCharts: 'Přepínání testovacích tabulek a fotek',
 	keySpace: 'Mezerník',
 	keyModeLut: 'Režim «S LUT»',

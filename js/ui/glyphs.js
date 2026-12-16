@@ -66,6 +66,18 @@ export const ICONS = {
 		<path d="M3 8h10M9 4l4 4-4 4"/>
 	</svg>`,
 
+	kbdSlash: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M10.5 3L5.5 13"/>
+	</svg>`,
+
+	kbdPlus: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M8 3.5v9M3.5 8h9"/>
+	</svg>`,
+
+	kbdMinus: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M3.5 8h9"/>
+	</svg>`,
+
 	back: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<line x1="13" y1="8" x2="3" y2="8"></line>
 		<polyline points="7.5 3.5 3 8 7.5 12.5"></polyline>
@@ -162,6 +174,21 @@ export const ICONS = {
 	macDel: `<svg class="kbd-icon-del" width="14" height="14" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<path d="M6.5 3h8.5a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 15 13H6.5L1.8 8l4.7-5z"/>
 		<path d="M9.2 6.2l3.6 3.6M12.8 6.2l-3.6 3.6"/>
+	</svg>`,
+
+	viewSplit: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
+		<line x1="8" y1="1.5" x2="8" y2="14.5"></line>
+		<path d="M10.0 7.1l2.2-2.2M10.0 11.1l2.2-2.2"></path>
+	</svg>`,
+
+	viewLut: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
+		<path d="M4.5 7.7l3.2-3.2M4.7 11.3l6.6-6.6M8.3 11.5l3.2-3.2"></path>
+	</svg>`,
+
+	viewOrig: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
 	</svg>`,
 
 };

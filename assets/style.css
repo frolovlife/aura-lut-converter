@@ -1004,6 +1004,54 @@ button.remove-photo-btn:hover {
 	color: var(--error);
 }
 
+.view-mode-group {
+	display: inline-flex;
+	align-items: center;
+	height: 100%;
+	background: #121214;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 2px;
+	gap: 2px;
+	box-sizing: border-box;
+	flex-shrink: 0;
+}
+
+button.view-mode-btn {
+	background: transparent;
+	color: var(--muted);
+	border: none;
+	padding: 0 0.45rem;
+	height: 100%;
+	border-radius: 6px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+}
+
+button.view-mode-btn svg {
+	width: 16px;
+	height: 16px;
+	display: block;
+}
+
+button.view-mode-btn:hover {
+	background: #27272a;
+	color: var(--text);
+}
+
+button.view-mode-btn.active {
+	background: rgba(59, 130, 246, 0.2);
+	color: #93c5fd;
+}
+
+button.view-mode-btn:hover .tooltip-box,
+button.view-mode-btn:focus .tooltip-box {
+	transition-delay: 0.7s;
+}
+
 #btnTogglePreview .icon-eye-closed {
 	display: none;
 }

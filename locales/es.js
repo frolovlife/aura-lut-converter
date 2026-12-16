@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Atajos',
 	keyNavLuts: 'Cambiar LUT en la cola',
+	keyNavPageUp: 'Página arriba',
+	keyNavPageDown: 'Página abajo',
+	keyNavHome: 'Inicio de la lista',
+	keyNavEnd: 'Fin de la lista',
 	keyNavCharts: 'Cambiar cartas de prueba y fotos',
 	keySpace: 'Espacio',
 	keyModeLut: 'Modo «Con LUT»',

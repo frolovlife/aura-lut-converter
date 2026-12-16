@@ -1,6 +1,10 @@
 export default {
 	navKeys: '快捷键',
 	keyNavLuts: '切换队列中的 LUT',
+	keyNavPageUp: '向上翻页',
+	keyNavPageDown: '向下翻页',
+	keyNavHome: '跳至列表开头',
+	keyNavEnd: '跳至列表末尾',
 	keyNavCharts: '切换测试图与照片',
 	keySpace: '空格键',
 	keyModeLut: '“应用 LUT”模式',

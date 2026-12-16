@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Tasten',
 	keyNavLuts: 'LUTs in der Warteschlange wechseln',
+	keyNavPageUp: 'Seite nach oben',
+	keyNavPageDown: 'Seite nach unten',
+	keyNavHome: 'Zum Listenanfang',
+	keyNavEnd: 'Zum Listenende',
 	keyNavCharts: 'Testtafeln & Fotos wechseln',
 	keySpace: 'Leertaste',
 	keyModeLut: 'Modus «Mit LUT»',

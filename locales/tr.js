@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Tuşlar',
 	keyNavLuts: 'Listedeki LUT’lar arasında geçiş',
+	keyNavPageUp: 'Bir sayfa yukarı',
+	keyNavPageDown: 'Bir sayfa aşağı',
+	keyNavHome: 'Listenin başına',
+	keyNavEnd: 'Listenin sonuna',
 	keyNavCharts: 'Test tabloları ve fotoğraflar arasında geçiş',
 	keySpace: 'Boşluk',
 	keyModeLut: '«LUT ile» modu',

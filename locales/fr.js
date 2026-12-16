@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Raccourcis',
 	keyNavLuts: 'Parcourir les LUT dans la file',
+	keyNavPageUp: 'Page précédente',
+	keyNavPageDown: 'Page suivante',
+	keyNavHome: 'Début de la liste',
+	keyNavEnd: 'Fin de la liste',
 	keyNavCharts: 'Changer de mire ou de photo',
 	keySpace: 'Espace',
 	keyModeLut: 'Mode « Avec LUT »',

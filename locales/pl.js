@@ -1,6 +1,10 @@
 export default {
 	navKeys: 'Skróty',
 	keyNavLuts: 'Przełączanie LUT na liście',
+	keyNavPageUp: 'Strona w górę',
+	keyNavPageDown: 'Strona w dół',
+	keyNavHome: 'Początek listy',
+	keyNavEnd: 'Koniec listy',
 	keyNavCharts: 'Przełączanie tablic testowych i zdjęć',
 	keySpace: 'Spacja',
 	keyModeLut: 'Tryb «Z LUT»',

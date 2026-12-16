@@ -855,23 +855,35 @@ document.addEventListener('keydown', e => {
 	if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 	if (document.querySelector('.custom-select.open, .multi-select.open')) return;
 
-	if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+	if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' || e.key === 'PageDown' || e.key === 'Home' || e.key === 'End') {
 		if (!parsedFiles.length) return;
 		e.preventDefault();
 
 		const len = parsedFiles.length;
 		const curIdx = parsedFiles.findIndex(x => x.name === activeName);
-		const nextIdx = curIdx < 0
-			? 0
-			: e.key === 'ArrowDown'
+		const firstItem = fileListEl.querySelector('.file-item');
+		const rowStep = firstItem ? Math.max(1, Math.floor(fileListEl.clientHeight / (firstItem.offsetHeight + 6))) : 8;
+		let nextIdx = 0;
+
+		if (e.key === 'Home') {
+			nextIdx = 0;
+		} else if (e.key === 'End') {
+			nextIdx = len - 1;
+		} else if (e.key === 'PageDown') {
+			nextIdx = curIdx < 0 ? 0 : Math.min(len - 1, curIdx + rowStep);
+		} else if (e.key === 'PageUp') {
+			nextIdx = curIdx < 0 ? 0 : Math.max(0, curIdx - rowStep);
+		} else if (curIdx >= 0) {
+			nextIdx = e.key === 'ArrowDown'
 				? (curIdx + 1) % len
 				: (curIdx - 1 + len) % len;
+		}
 
 		const nextItem = parsedFiles[nextIdx];
 		activeName = nextItem.name;
 		setLut(nextItem);
 		renderList();
-		scrollActiveIntoView(e.repeat);
+		scrollActiveIntoView(e.repeat || e.key === 'PageUp' || e.key === 'PageDown' || e.key === 'Home' || e.key === 'End');
 	} else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
 		const total = chartSel.options.length;
 		if (!total) return;
@@ -906,13 +918,13 @@ document.addEventListener('keydown', e => {
 		if (!btnConvert || btnConvert.disabled) return;
 		e.preventDefault();
 		btnConvert.click();
-	} else if (e.key === 'PageUp') {
+	} else if (e.code === 'NumpadAdd' || e.key === '+') {
 		e.preventDefault();
 		setSplitViewMode('lut');
-	} else if (e.key === 'PageDown') {
+	} else if (e.code === 'NumpadSubtract' || e.key === '-') {
 		e.preventDefault();
 		setSplitViewMode('orig');
-	} else if (e.key === 'Home') {
+	} else if (e.code === 'NumpadDivide' || e.key === '/') {
 		e.preventDefault();
 		setSplitViewMode('split');
 	}
