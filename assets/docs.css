@@ -4,25 +4,16 @@
 
 /* Локальные CJK-шрифты для заголовков (со сдвигом веса 400/500 под оптическую плотность Onest 300/400) */
 @font-face {
-	font-family: 'Aura JP';
-	src: url('fonts/MPLUSRounded1c-Regular.ttf') format('truetype');
-	font-weight: 300;
+	font-family: 'Noto Sans JP';
+	src: url('fonts/NotoSansJP-VariableFont_wght.ttf') format('truetype');
+	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 	unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
 }
 
 @font-face {
-	font-family: 'Aura JP';
-	src: url('fonts/MPLUSRounded1c-Medium.ttf') format('truetype');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
-}
-
-@font-face {
-	font-family: 'Aura SC';
+	font-family: 'Noto Sans SC';
 	src: url('fonts/NotoSansSC-VariableFont_wght.ttf') format('truetype');
 	font-weight: 100 900;
 	font-style: normal;
@@ -31,7 +22,7 @@
 }
 
 @font-face {
-	font-family: 'Aura TC';
+	font-family: 'Noto Sans TC';
 	src: url('fonts/NotoSansTC-VariableFont_wght.ttf') format('truetype');
 	font-weight: 100 900;
 	font-style: normal;
@@ -40,7 +31,7 @@
 }
 
 @font-face {
-	font-family: 'Aura KR';
+	font-family: 'Noto Sans KR';
 	src: url('fonts/NotoSansKR-VariableFont_wght.ttf') format('truetype');
 	font-weight: 100 900;
 	font-style: normal;
@@ -262,33 +253,36 @@
 :lang(ja) .markdown-body h1,
 :lang(ja) .markdown-body h2,
 :lang(ja) .markdown-body h3 {
-	font-family: 'Onest', 'Aura JP', sans-serif;
+	font-family: 'Onest', 'Noto Sans JP', sans-serif;
 }
 
 :lang(zh) .markdown-body h1,
 :lang(zh) .markdown-body h2,
 :lang(zh) .markdown-body h3 {
-	font-family: 'Onest', 'Aura SC', sans-serif;
+	font-family: 'Onest', 'Noto Sans SC', sans-serif;
 }
 
 :lang(zh-HK) .markdown-body h1,
 :lang(zh-HK) .markdown-body h2,
 :lang(zh-HK) .markdown-body h3 {
-	font-family: 'Onest', 'Aura TC', sans-serif;
+	font-family: 'Onest', 'Noto Sans TC', sans-serif;
 }
 
 :lang(ko) .markdown-body h1,
 :lang(ko) .markdown-body h2,
 :lang(ko) .markdown-body h3 {
-	font-family: 'Onest', 'Aura KR', sans-serif;
+	font-family: 'Onest', 'Noto Sans KR', sans-serif;
 }
 
+:lang(ja) .markdown-body h1,
 :lang(zh) .markdown-body h1,
 :lang(zh-HK) .markdown-body h1,
 :lang(ko) .markdown-body h1 {
 	font-variation-settings: 'wght' 400;
 }
 
+:lang(ja) .markdown-body h2,
+:lang(ja) .markdown-body h3,
 :lang(zh) .markdown-body h2,
 :lang(zh) .markdown-body h3,
 :lang(zh-HK) .markdown-body h2,
@@ -543,6 +537,15 @@
 	margin: 0;
 	padding: 0.55rem 1rem;
 	background: rgba(0, 0, 0, 0.11);
+}
+
+.markdown-body details > ul,
+.markdown-body details > ol {
+	padding-left: calc(1rem + 1.45rem);
+}
+
+.markdown-body details > ul > li:has(> input[type="checkbox"]) {
+	margin-left: -0.65rem;
 }
 
 .markdown-body details > summary + * {
