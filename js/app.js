@@ -34,6 +34,8 @@ import {
 	getActiveItem,
 	getSelectedCount,
 	clearSelection,
+	selectAllFiles,
+	invertSelection,
 	clearQueue,
 	upsertDecodedFile,
 	finalizeBatchImport,
@@ -709,10 +711,36 @@ btnConvert.addEventListener('click', async () => {
 document.addEventListener('keydown', async e => {
 	if (handleConfirmKeydown(e)) return;
 	if (isDocsOpen()) return;
-	if (e.altKey || e.ctrlKey || e.metaKey) return;
+
 	const tag = document.activeElement && document.activeElement.tagName;
-	if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-	if (document.querySelector('.custom-select.open, .multi-select.open')) return;
+	const isFormEl = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+	const hasOpenMenu = Boolean(document.querySelector('.custom-select.open, .multi-select.open'));
+
+	if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+		if (isFormEl || hasOpenMenu) return;
+		if (!e.shiftKey && e.code === 'KeyA') {
+			if (!getFiles().length) return;
+			e.preventDefault();
+			selectAllFiles();
+			return;
+		}
+		if (!e.shiftKey && e.code === 'KeyD') {
+			if (!getSelectedCount()) return;
+			e.preventDefault();
+			clearSelection();
+			return;
+		}
+		if (e.shiftKey && e.code === 'KeyI') {
+			if (!getFiles().length) return;
+			e.preventDefault();
+			invertSelection();
+			return;
+		}
+		return;
+	}
+
+	if (e.altKey || e.ctrlKey || e.metaKey) return;
+	if (isFormEl || hasOpenMenu) return;
 
 	if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' || e.key === 'PageDown' || e.key === 'Home' || e.key === 'End') {
 		if (!getFiles().length) return;

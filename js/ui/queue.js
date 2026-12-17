@@ -49,6 +49,15 @@ export function selectAllFiles() {
 	syncSelectionUI();
 }
 
+export function invertSelection() {
+	if (!parsedFiles.length) return;
+	parsedFiles.forEach(item => {
+		if (selectedIds.has(item.id)) selectedIds.delete(item.id);
+		else selectedIds.add(item.id);
+	});
+	syncSelectionUI();
+}
+
 export function clearQueue() {
 	parsedFiles = [];
 	activeId = null;
