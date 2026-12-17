@@ -67,7 +67,7 @@ export default {
 	emptyListHint: 'Drag & drop files here or click «Add files»',
 	btnAddMore: 'Add files',
 	btnClear: 'Clear list',
-	btnRemoveInvalid: 'Remove invalid',
+	btnRemoveInvalid: 'Remove flawed',
 	btnConvertDefault: 'Convert & Save',
 	btnConvertSingle: 'Convert & Save {fmt}',
 	btnConvertBatch: 'Convert ({count}) to {fmt} & Save .ZIP',

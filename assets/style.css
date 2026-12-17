@@ -238,7 +238,10 @@ button.secondary { background: var(--surface); color: var(--text); }
 button.secondary:hover:not(:disabled) { background: var(--surface-hover); }
 .text-btn { background: transparent; color: var(--muted); padding: 0.2rem 0.5rem; font-size: 0.8rem; }
 button.text-btn:hover:not(:disabled) { color: var(--text); background: var(--accent-hover); }
-button.text-btn-warn:hover:not(:disabled) { color: var(--text); background: var(--error); }
+button.text-btn-warn:hover:not(:disabled) {
+	color: #fff;
+	background: linear-gradient(135deg, var(--warn) 0% 49.75%, var(--error) 50.25% 100%);
+}
 
 /* 5. Выпадающий мультиселект выходных форматов */
 .multi-select {

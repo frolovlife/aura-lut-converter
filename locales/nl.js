@@ -67,7 +67,7 @@ export default {
 	emptyListHint: 'Sleep bestanden hierheen of klik op «Bestanden toevoegen»',
 	btnAddMore: 'Bestanden toevoegen',
 	btnClear: 'Lijst wissen',
-	btnRemoveInvalid: 'Ongeldige verwijderen',
+	btnRemoveInvalid: 'Defecte verwijderen',
 	btnConvertDefault: 'Converteren & opslaan',
 	btnConvertSingle: '{fmt} converteren & opslaan',
 	btnConvertBatch: '{count} bestand(en) naar {fmt} converteren & .ZIP opslaan',

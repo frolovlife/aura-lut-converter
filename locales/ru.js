@@ -67,7 +67,7 @@ export default {
 	emptyListHint: 'Перетащите файлы сюда или нажмите «Добавить файлы»',
 	btnAddMore: 'Добавить файлы',
 	btnClear: 'Очистить список',
-	btnRemoveInvalid: 'Убрать невалидные',
+	btnRemoveInvalid: 'Убрать брак',
 	btnConvertDefault: 'Конвертировать и сохранить',
 	btnConvertSingle: 'Конвертировать и сохранить {fmt}',
 	btnConvertBatch: 'Конвертировать ({count} шт.) в {fmt} и сохранить .ZIP',

@@ -67,7 +67,7 @@ export default {
 	emptyListHint: '여기로 파일을 끌어다 놓거나 «파일 추가»를 클릭하세요',
 	btnAddMore: '파일 추가',
 	btnClear: '목록 지우기',
-	btnRemoveInvalid: '잘못된 파일 제거',
+	btnRemoveInvalid: '결함 파일 제거',
 	btnConvertDefault: '변환 및 저장',
 	btnConvertSingle: '{fmt}로 변환 및 저장',
 	btnConvertBatch: '{count}개 파일을 {fmt}로 변환 및 .ZIP 저장',

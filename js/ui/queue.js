@@ -184,15 +184,16 @@ export function removeSelectedFiles() {
 export function removeInvalidFiles() {
 	if (!parsedFiles.length) return;
 	const { exts, ch, isMatchFilter, hasAnyValidTask } = hooks.getRenderState();
-	const isItemValid = f => !f.errorKey && !f.errorRaw && isMatchFilter(f) && hasAnyValidTask(f, exts, ch);
+	const hasWarn = f => Boolean(f.warnings && f.warnings.length);
+	const isItemClean = f => !f.errorKey && !f.errorRaw && isMatchFilter(f) && hasAnyValidTask(f, exts, ch) && !hasWarn(f);
 
-	const firstRemovedIdx = parsedFiles.findIndex(f => !isItemValid(f));
+	const firstRemovedIdx = parsedFiles.findIndex(f => !isItemClean(f));
 	if (0 > firstRemovedIdx) return;
 
 	const validFiles = [];
 	const removedIds = new Set();
 	for (const f of parsedFiles) {
-		if (isItemValid(f)) validFiles.push(f);
+		if (isItemClean(f)) validFiles.push(f);
 		else removedIds.add(f.id);
 	}
 
@@ -289,7 +290,7 @@ export function renderQueue() {
 	els.emptyListHint?.classList.add('hidden');
 	if (els.btnClear) els.btnClear.disabled = false;
 	els.fileListEl.innerHTML = '';
-	let valid = 0, totalTasks = 0;
+	let valid = 0, clean = 0, totalTasks = 0;
 
 	parsedFiles.forEach((item, idx) => {
 		const hasErr = Boolean(item.errorKey || item.errorRaw);
@@ -378,6 +379,7 @@ export function renderQueue() {
 			const hasWarn = Boolean(item.warnings && item.warnings.length);
 			mt.classList.add(hasWarn ? 'warn' : 'ok');
 			valid++;
+			if (!hasWarn) clean++;
 			totalTasks += exts.filter(f => !isNoOpConversion(item, f, ch)).length;
 
 			if (hasWarn) {
@@ -420,7 +422,7 @@ export function renderQueue() {
 
 	if (els.countLabel) els.countLabel.textContent = t('listReady', { valid: valid, total: parsedFiles.length });
 	if (els.btnRemoveInvalid) {
-		els.btnRemoveInvalid.classList.toggle('hidden', valid === parsedFiles.length);
+		els.btnRemoveInvalid.classList.toggle('hidden', clean === parsedFiles.length);
 	}
 	syncSelectionUI();
 	if (els.btnConvert) {

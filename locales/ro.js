@@ -67,7 +67,7 @@ export default {
 	emptyListHint: 'Trage fișierele aici sau fă clic pe «Adaugă fișiere»',
 	btnAddMore: 'Adaugă fișiere',
 	btnClear: 'Golește lista',
-	btnRemoveInvalid: 'Elimină invalide',
+	btnRemoveInvalid: 'Elimină defecte',
 	btnConvertDefault: 'Convertește și salvează',
 	btnConvertSingle: 'Convertește și salvează {fmt}',
 	btnConvertBatch: 'Convertește ({count}) în {fmt} și salvează .ZIP',
