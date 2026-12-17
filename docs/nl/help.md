@@ -3,6 +3,7 @@
 Welkom in&nbsp;de&nbsp;gebruikershandleiding! Hier vind je&nbsp;alles om&nbsp;je&nbsp;favoriete kleurcorrectie om&nbsp;te&nbsp;zetten in&nbsp;universele LUT’s, ze&nbsp;te&nbsp;controleren op&nbsp;testkaarten en&nbsp;ze&nbsp;zonder gedoe in&nbsp;elke editor te&nbsp;gebruiken.
 
 ## Basisprincipes
+* [Overzicht van interface en modules (in één minuut)](help-interface.md)
 * [Je&nbsp;eigen LUT vanaf nul maken](help-create.md)
 * [Batchconversie van&nbsp;bestaande LUT’s](help-convert.md)
 * [Visuele controle &amp;&nbsp;selectie van&nbsp;LUT’s](help-preview.md)

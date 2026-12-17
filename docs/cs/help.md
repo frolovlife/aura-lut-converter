@@ -3,6 +3,7 @@
 Vítejte v&nbsp;uživatelské příručce! Najdete zde vše, co vám pomůže proměnit vaši oblíbenou barevnou korekci v&nbsp;univerzální tabulky LUT, ověřit je&nbsp;na&nbsp;testovacích obrazcích a&nbsp;bez starostí je&nbsp;použít v&nbsp;jakémkoli editoru.
 
 ## Základy práce
+* [Přehled rozhraní a modulů programu (za minutu)](help-interface.md)
 * [Tvorba vlastní LUT od&nbsp;nuly](help-create.md)
 * [Dávkový převod hotových LUT](help-convert.md)
 * [Vizuální kontrola a&nbsp;výběr LUT](help-preview.md)

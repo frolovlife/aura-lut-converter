@@ -3,6 +3,7 @@
 Welcome to&nbsp;the user guide! Here you will find everything you need to&nbsp;turn your favorite color grading into universal LUTs, inspect them on&nbsp;test charts, and&nbsp;apply them in&nbsp;any editor without unnecessary headaches.
 
 ## Getting Started
+* [Interface and Module Overview (in a minute)](help-interface.md)
 * [Creating Your Own LUT from&nbsp;Scratch](help-create.md)
 * [Batch Converting Ready-Made LUTs](help-convert.md)
 * [Visual Inspection &amp;&nbsp;Selection in&nbsp;LUT Preview](help-preview.md)

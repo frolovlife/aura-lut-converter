@@ -3,6 +3,7 @@
 ¡Bienvenido a&nbsp;la&nbsp;guía del&nbsp;usuario! Aquí encontrarás todo lo&nbsp;necesario para&nbsp;convertir tu gradación de&nbsp;color favorita en&nbsp;LUT universales, comprobarlas en&nbsp;cartas de&nbsp;prueba e&nbsp;integrarlas en&nbsp;cualquier editor sin complicaciones.
 
 ## Conceptos básicos
+* [Vista general de la interfaz y los módulos (en un minuto)](help-interface.md)
 * [Crear tu propia LUT desde cero](help-create.md)
 * [Conversión por&nbsp;lotes de&nbsp;LUT listas para&nbsp;usar](help-convert.md)
 * [Inspección visual y&nbsp;selección de&nbsp;LUT](help-preview.md)

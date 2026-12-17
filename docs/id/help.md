@@ -3,6 +3,7 @@
 Selamat datang di&nbsp;panduan pengguna! Di&nbsp;sini Anda akan menemukan semua hal yang dibutuhkan untuk mengubah gradasi warna favorit Anda menjadi LUT universal, memeriksanya pada bagan uji, dan menerapkannya di&nbsp;editor mana pun tanpa repot.
 
 ## Dasar-dasar penggunaan
+* [Ringkasan Antarmuka dan Modul Program (dalam semenit)](help-interface.md)
 * [Membuat LUT Anda sendiri dari awal](help-create.md)
 * [Konversi massal LUT yang sudah jadi](help-convert.md)
 * [Inspeksi visual dan pemilihan LUT](help-preview.md)

@@ -3,6 +3,7 @@
 Chào mừng bạn đến với hướng dẫn sử dụng! Tại đây bạn sẽ tìm thấy mọi thứ cần thiết để&nbsp;biến quy trình chỉnh màu yêu thích thành các LUT phổ quát, kiểm tra chúng trên biểu đồ thử nghiệm và&nbsp;áp dụng vào bất kỳ trình chỉnh sửa nào một cách dễ dàng.
 
 ## Kiến thức cơ bản
+* [Tổng quan giao diện và các mô-đun (trong một phút)](help-interface.md)
 * [Tự tạo LUT của riêng bạn từ&nbsp;đầu](help-create.md)
 * [Chuyển đổi hàng loạt các LUT có&nbsp;sẵn](help-convert.md)
 * [Kiểm tra trực quan và&nbsp;lựa chọn LUT](help-preview.md)
