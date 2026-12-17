@@ -6,6 +6,8 @@
 :root {
 	--bg: #121214;
 	--card: #1c1c1f;
+	--surface: #27272a;
+	--surface-hover: #3f3f46;
 	--border: #2e2e32;
 	--text: #e4e4e7;
 	--muted: #a1a1aa;
@@ -17,6 +19,7 @@
 	--mark: #a855f7;
 	--modal: #2e2e32;
 	--modal-border: #3e3e42;
+}
 }
 
 @font-face {
@@ -232,10 +235,10 @@ button {
 
 button:hover:not(:disabled) { background: var(--accent-hover); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
-button.secondary { background: #27272a; color: var(--text); }
-button.secondary:hover:not(:disabled) { background: #3f3f46; }
+button.secondary { background: var(--surface); color: var(--text); }
+button.secondary:hover:not(:disabled) { background: var(--surface-hover); }
 .text-btn { background: transparent; color: var(--muted); padding: 0.2rem 0.5rem; font-size: 0.8rem; }
-.text-btn:hover { color: var(--text); background: #27272a; }
+.text-btn:hover { color: var(--text); background: var(--surface); }
 
 /* 5. Выпадающий мультиселект выходных форматов */
 .multi-select {
@@ -644,13 +647,14 @@ button.selected-count-badge:hover {
 }
 
 .file-item {
+	--row-bg: var(--card);
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	gap: 0.75rem;
 	font-size: 0.84rem;
 	padding: 0.35rem 0.6rem;
-	background: #1c1c1f;
+	background: var(--row-bg);
 	border: 1px solid transparent;
 	border-radius: 6px;
 	flex-shrink: 0;
@@ -659,19 +663,14 @@ button.selected-count-badge:hover {
 }
 
 .file-item.selectable { cursor: pointer; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; }
-.file-item.selectable:hover { background: #242429; }
+.file-item.selectable:hover { --row-bg: #242429; }
+.file-item.active { border-color: var(--accent); --row-bg: rgba(59, 130, 246, 0.12); }
 .file-item.marked {
-	background: color-mix(in srgb, var(--mark) 13%, transparent);
+	--row-bg: color-mix(in srgb, var(--mark) 14%, transparent);
 	box-shadow: inset 3px 0 0 var(--mark);
 }
 .file-item.marked:hover {
-	background: color-mix(in srgb, var(--mark) 19%, transparent);
-}
-.file-item.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.12); }
-.file-item.marked.active {
-	border-color: var(--accent);
-	background: color-mix(in srgb, var(--mark) 18%, transparent);
-	box-shadow: inset 3px 0 0 var(--mark);
+	--row-bg: color-mix(in srgb, var(--mark) 20%, transparent);
 }
 
 .file-item-left {
@@ -1579,12 +1578,12 @@ button.header-lang-option.active {
 }
 
 .confirm-modal-actions button:not(.is-focused) {
-	background: #27272a;
+	background: var(--surface);
 	color: var(--text);
 }
 
 .confirm-modal-actions button:not(.is-focused):hover:not(:disabled) {
-	background: #3f3f46;
+	background: var(--surface-hover);
 }
 
 .confirm-modal-actions button.is-focused {

@@ -124,16 +124,13 @@ function draw() {
 	splitLine.style.left = (sr.width > 0 && cr.width > 0) ? ((cr.left - sr.left) + (splitPct / 100) * cr.width) + 'px' : splitPct + '%';
 }
 
-function applyLut() {
-	syncLutErrorBadge();
-	if (!srcData || isNoneMode) return;
-	if (!currentLut || currentLut.errorKey || currentLut.errorRaw || !currentLut.floatRGB) { gradedData = srcData; draw(); return; }
-
-	const src = srcData.data;
-	const csOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
-	const dst = csOpts ? ctx.createImageData(srcData.width, srcData.height, csOpts) : ctx.createImageData(srcData.width, srcData.height);
+function applyLutToImageData(srcImgData, lutItem, csOpts) {
+	const src = srcImgData.data;
+	const dst = csOpts
+		? ctx.createImageData(srcImgData.width, srcImgData.height, csOpts)
+		: ctx.createImageData(srcImgData.width, srcImgData.height);
 	const out = dst.data;
-	const lut = currentLut.floatRGB, sz = currentLut.autoLutSize, max = sz - 1, sG = sz, sB = sz * sz;
+	const lut = lutItem.floatRGB, sz = lutItem.autoLutSize, max = sz - 1, sG = sz, sB = sz * sz;
 
 	for (let i = 0; src.length > i; i += 4) {
 		const fr = (src[i] / 255) * max, fg = (src[i + 1] / 255) * max, fb = (src[i + 2] / 255) * max;
@@ -158,7 +155,20 @@ function applyLut() {
 		out[i + 2] = Math.min(255, Math.max(0, ((w0 * lut[i000 + 2] + w1 * lut[cA + 2] + w2 * lut[cB + 2] + w3 * lut[i111 + 2]) * 255 + 0.5) | 0));
 		out[i + 3] = 255;
 	}
-	gradedData = dst; draw();
+	return dst;
+}
+
+function applyLut() {
+	syncLutErrorBadge();
+	if (!srcData || isNoneMode) return;
+	if (!currentLut || currentLut.errorKey || currentLut.errorRaw || !currentLut.floatRGB) {
+		gradedData = srcData;
+		draw();
+		return;
+	}
+	const csOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
+	gradedData = applyLutToImageData(srcData, currentLut, csOpts);
+	draw();
 }
 
 function setSource(off) {
@@ -288,13 +298,15 @@ export function isP3Supported() {
 	return p3Supported;
 }
 
+function restoreCurrentSource() {
+	const chartSelect = document.getElementById('testChartSelect');
+	const val = chartSelect ? chartSelect.value : 'cine';
+	if (val.startsWith('photo_')) showUserPhoto(val);
+	else loadTestChart(val);
+}
+
 export function setSplitViewMode(mode) {
-	if (isNoneMode) {
-		const chartSelect = document.getElementById('testChartSelect');
-		const val = chartSelect ? chartSelect.value : 'cine';
-		if (val.startsWith('photo_')) showUserPhoto(val);
-		else loadTestChart(val);
-	}
+	if (isNoneMode) restoreCurrentSource();
 	if (mode === 'lut') {
 		if (!splitHidden) savedSplitPct = splitPct;
 		splitHidden = true;
@@ -317,6 +329,16 @@ export function setLut(lutItem) {
 	applyLut();
 }
 
+window.addEventListener('resize', () => {
+	if (canvas && !isNoneMode) draw();
+});
+
+window.addEventListener('lang-change', () => {
+	if (toastEl && toastEl.classList.contains('visible') && lastToast) {
+		toastEl.textContent = t(lastToast.key, lastToast.vars);
+	}
+});
+
 export function initPreview() {
 	try {
 		const saved = localStorage.getItem(CS_STORAGE_KEY);
@@ -334,14 +356,8 @@ export function initPreview() {
 
 	if (toggleBtn) {
 		toggleBtn.addEventListener('click', () => {
-			if (isNoneMode) {
-				const chartSelect = document.getElementById('testChartSelect');
-				const val = chartSelect ? chartSelect.value : 'cine';
-				if (val.startsWith('photo_')) showUserPhoto(val);
-				else loadTestChart(val);
-			} else {
-				setNoneMode(true);
-			}
+			if (isNoneMode) restoreCurrentSource();
+			else setNoneMode(true);
 			toggleBtn.classList.add('tip-dismissed');
 			toggleBtn.blur();
 		});
@@ -395,11 +411,5 @@ export function initPreview() {
 		if (e.dataTransfer.files.length) loadUserPhotos(e.dataTransfer.files);
 	});
 
-	window.addEventListener('resize', draw);
-	window.addEventListener('lang-change', () => {
-		if (toastEl && toastEl.classList.contains('visible') && lastToast) {
-			toastEl.textContent = t(lastToast.key, lastToast.vars);
-		}
-	});
 	setNoneMode(true);
 }
