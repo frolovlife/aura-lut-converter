@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Rimuovi foto attuale',
 	tipRemoveAllPhotos: 'Rimuovi tutte le foto',
 	btnUploadPhoto: 'Carica foto personali',
+	lblLutIntensity: 'Intensità LUT',
 	previewHint: 'Seleziona una delle tabelle di test integrate (in basso) oppure carica / trascina le tue foto (fino a 10) nell’area di anteprima.',
 	errPhotoLimit: 'Puoi caricare al massimo 10 foto.\nRimuovi una foto esistente per aggiungerne una nuova.',
 	errPhotoLimitPartial: 'Raggiunto il limite di {max} foto.\nSono state aggiunte solo {added} foto.',

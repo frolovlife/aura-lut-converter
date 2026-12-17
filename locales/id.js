@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Hapus foto saat ini',
 	tipRemoveAllPhotos: 'Hapus semua foto',
 	btnUploadPhoto: 'Unggah Foto Sendiri',
+	lblLutIntensity: 'Intensitas LUT',
 	previewHint: 'Pilih salah satu bagan uji bawaan (di bawah) atau unggah / seret foto Anda sendiri (maksimal 10) ke area pratinjau.',
 	errPhotoLimit: 'Anda hanya dapat mengunggah maksimal 10 foto.\nHapus salah satu foto yang ada untuk menambahkan yang baru.',
 	errPhotoLimitPartial: 'Batas {max} foto telah tercapai.\nHanya {added} foto yang ditambahkan.',

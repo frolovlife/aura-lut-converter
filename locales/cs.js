@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Odebrat aktuální fotku',
 	tipRemoveAllPhotos: 'Odebrat všechny fotky',
 	btnUploadPhoto: 'Nahrát vlastní fotky',
+	lblLutIntensity: 'Intenzita LUT',
 	previewHint: 'Vyberte jednu z vestavěných testovacích tabulek (níže) nebo nahrajte / přetáhněte vlastní fotky (až 10) do oblasti náhledu.',
 	errPhotoLimit: 'Můžete nahrát maximálně 10 fotek.\nOdeberte některou ze stávajících fotek a přidejte novou.',
 	errPhotoLimitPartial: 'Byl dosažen limit {max} fotek.\nPřidáno bylo pouze {added} fotek.',

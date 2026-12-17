@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Xóa ảnh hiện tại',
 	tipRemoveAllPhotos: 'Xóa tất cả ảnh',
 	btnUploadPhoto: 'Tải ảnh của bạn lên',
+	lblLutIntensity: 'Cường độ LUT',
 	previewHint: 'Chọn một trong các bảng thử có sẵn (bên dưới) hoặc tải lên / kéo thả ảnh của bạn (tối đa 10 ảnh) vào vùng xem trước.',
 	errPhotoLimit: 'Bạn chỉ có thể tải lên tối đa 10 ảnh.\nHãy xóa bớt một ảnh hiện có để thêm ảnh mới.',
 	errPhotoLimitPartial: 'Đã đạt giới hạn {max} ảnh.\nChỉ thêm được {added} ảnh.',

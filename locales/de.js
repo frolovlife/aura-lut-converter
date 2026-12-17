@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Aktuelles Foto entfernen',
 	tipRemoveAllPhotos: 'Alle Fotos entfernen',
 	btnUploadPhoto: 'Eigene Fotos hochladen',
+	lblLutIntensity: 'LUT-Intensität',
 	previewHint: 'Wählen Sie unten eine der integrierten Testtafeln aus oder laden Sie eigene Fotos (bis zu 10) per Drag & Drop in den Vorschaubereich.',
 	errPhotoLimit: 'Sie können maximal 10 Fotos hochladen.\nEntfernen Sie ein vorhandenes Foto, um ein neues hinzuzufügen.',
 	errPhotoLimitPartial: 'Das Limit von {max} Fotos wurde erreicht.\nEs wurden nur {added} Foto(s) hinzugefügt.',

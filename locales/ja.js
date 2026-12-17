@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: '現在の写真を削除',
 	tipRemoveAllPhotos: 'すべての写真を削除',
 	btnUploadPhoto: '自分の写真をアップロード',
+	lblLutIntensity: 'LUTの適用度',
 	previewHint: '下の内蔵テストチャートを選択するか、ご自身の写真（最大10枚）をプレビュー領域にアップロード／ドラッグ＆ドロップしてください。',
 	errPhotoLimit: 'アップロードできる写真は最大10枚です。\n新しい写真を追加するには、既存の写真を削除してください。',
 	errPhotoLimitPartial: '写真の上限（{max}枚）に達しました。\n{added}枚のみ追加されました。',

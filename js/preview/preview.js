@@ -3,8 +3,8 @@ import { renderChart } from './charts.js';
 
 const MAX_PHOTOS = 10;
 const CS_STORAGE_KEY = 'aura_preview_cs';
-let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, toastEl = null, toastTimer = null, lastToast = null;
-let srcData = null, gradedData = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false;
+let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
+let srcData = null, srcCanvas = null, gradedCanvas = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false, lutIntensity = 1;
 let userPhotos = [], nextPhotoId = 1;
 let colorSpace = 'srgb';
 
@@ -79,6 +79,10 @@ function syncPreviewLabels() {
 	document.querySelectorAll('[data-view-mode]').forEach(btn => {
 		btn.classList.toggle('active', btn.dataset.viewMode === activeMode);
 	});
+
+	const sliderDisabled = isNoneMode || isOrigOnly;
+	if (intensitySlider) intensitySlider.disabled = sliderDisabled;
+	if (intensityRow) intensityRow.classList.toggle('is-disabled', sliderDisabled);
 }
 
 function syncLutErrorBadge() {
@@ -115,11 +119,28 @@ function renderPhotoCanvas(img, w, h) {
 	return off;
 }
 
+function makeLayerCanvas(imgData, csOpts) {
+	const off = document.createElement('canvas');
+	off.width = imgData.width;
+	off.height = imgData.height;
+	off.getContext('2d', csOpts).putImageData(imgData, 0, 0);
+	return off;
+}
+
 function draw() {
-	if (!srcData || !gradedData) return;
+	if (!srcCanvas) return;
 	const w = canvas.width, h = canvas.height, sx = Math.round((splitPct / 100) * w);
-	ctx.putImageData(gradedData, 0, 0);
-	if (sx > 0) ctx.putImageData(srcData, 0, 0, 0, 0, sx, h);
+	ctx.globalAlpha = 1;
+	ctx.drawImage(srcCanvas, 0, 0);
+	if (gradedCanvas && gradedCanvas !== srcCanvas && lutIntensity > 0 && w > sx) {
+		ctx.save();
+		ctx.beginPath();
+		ctx.rect(sx, 0, w - sx, h);
+		ctx.clip();
+		ctx.globalAlpha = lutIntensity;
+		ctx.drawImage(gradedCanvas, 0, 0);
+		ctx.restore();
+	}
 	const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect();
 	splitLine.style.left = (sr.width > 0 && cr.width > 0) ? ((cr.left - sr.left) + (splitPct / 100) * cr.width) + 'px' : splitPct + '%';
 }
@@ -162,12 +183,13 @@ function applyLut() {
 	syncLutErrorBadge();
 	if (!srcData || isNoneMode) return;
 	if (!currentLut || currentLut.errorKey || currentLut.errorRaw || !currentLut.floatRGB) {
-		gradedData = srcData;
+		gradedCanvas = srcCanvas;
 		draw();
 		return;
 	}
 	const csOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
-	gradedData = applyLutToImageData(srcData, currentLut, csOpts);
+	const gradedImgData = applyLutToImageData(srcData, currentLut, csOpts);
+	gradedCanvas = makeLayerCanvas(gradedImgData, csOpts);
 	draw();
 }
 
@@ -180,6 +202,7 @@ function setSource(off) {
 	const readOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
 	if (readOpts) ctxOpts.colorSpace = 'display-p3';
 	srcData = off.getContext('2d', ctxOpts).getImageData(0, 0, canvas.width, canvas.height, readOpts);
+	srcCanvas = off;
 	applyLut();
 }
 
@@ -353,6 +376,36 @@ export function initPreview() {
 	lutErrorBadge = document.getElementById('previewLutErrorBadge');
 	lutErrorText = document.getElementById('previewLutErrorText');
 	toggleBtn = document.getElementById('btnTogglePreview');
+	intensityRow = document.getElementById('lutIntensityRow');
+	intensityLabel = document.getElementById('lutIntensityLabel');
+	intensitySlider = document.getElementById('lutIntensitySlider');
+	intensityValueEl = document.getElementById('lutIntensityValue');
+
+	const setIntensityPct = pct => {
+		const clamped = Math.min(100, Math.max(0, Math.round(pct)));
+		lutIntensity = clamped / 100;
+		if (intensitySlider) {
+			intensitySlider.value = String(clamped);
+			intensitySlider.style.setProperty('--fill', `${clamped}%`);
+		}
+		if (intensityValueEl) intensityValueEl.textContent = `${clamped}%`;
+		draw();
+	};
+
+	if (intensitySlider) {
+		intensitySlider.style.setProperty('--fill', '100%');
+		intensitySlider.addEventListener('input', () => {
+			setIntensityPct(Number(intensitySlider.value));
+		});
+		intensitySlider.addEventListener('pointerup', () => intensitySlider.blur());
+		intensitySlider.addEventListener('change', () => intensitySlider.blur());
+	}
+
+	const resetIntensity = () => {
+		if (!intensitySlider || !intensitySlider.disabled) setIntensityPct(100);
+	};
+	if (intensityLabel) intensityLabel.addEventListener('dblclick', resetIntensity);
+	if (intensityValueEl) intensityValueEl.addEventListener('dblclick', resetIntensity);
 
 	if (toggleBtn) {
 		toggleBtn.addEventListener('click', () => {

@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Usuń bieżące zdjęcie',
 	tipRemoveAllPhotos: 'Usuń wszystkie zdjęcia',
 	btnUploadPhoto: 'Wgraj własne zdjęcia',
+	lblLutIntensity: 'Intensywność LUT',
 	previewHint: 'Wybierz jedną z wbudowanych tablic testowych (poniżej) lub wgraj / przeciągnij własne zdjęcia (maks. 10) w obszar podglądu.',
 	errPhotoLimit: 'Możesz wgrać maksymalnie 10 zdjęć.\nUsuń jedno z istniejących zdjęć, aby dodać nowe.',
 	errPhotoLimitPartial: 'Osiągnięto limit {max} zdjęć.\nDodano tylko {added} zdjęć.',

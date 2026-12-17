@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Remove current photo',
 	tipRemoveAllPhotos: 'Remove all photos',
 	btnUploadPhoto: 'Upload Photos',
+	lblLutIntensity: 'LUT intensity',
 	previewHint: 'Select one of the built-in test charts (below) or&nbsp;upload / drag & drop your own photos (up to 10) into the preview area.',
 	errPhotoLimit: 'You can upload up to 10 photos.\nRemove an existing photo to add a new one.',
 	errPhotoLimitPartial: 'Reached the limit of {max} photos.\nOnly {added} photo(s) were added.',

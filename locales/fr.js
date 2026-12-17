@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Supprimer la photo actuelle',
 	tipRemoveAllPhotos: 'Supprimer toutes les photos',
 	btnUploadPhoto: 'Importer des photos',
+	lblLutIntensity: 'Intensité de la LUT',
 	previewHint: 'Sélectionnez une mire intégrée (ci-dessous) ou importez / glissez-déposez vos propres photos (jusqu’à 10) dans la zone d’aperçu.',
 	errPhotoLimit: 'Vous pouvez importer jusqu’à 10 photos.\nSupprimez une photo existante pour en ajouter une nouvelle.',
 	errPhotoLimitPartial: 'Limite de {max} photos atteinte.\nSeule(s) {added} photo(s) ont été ajoutée(s).',

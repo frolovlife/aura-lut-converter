@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Huidige foto verwijderen',
 	tipRemoveAllPhotos: 'Alle foto’s verwijderen',
 	btnUploadPhoto: 'Eigen foto’s uploaden',
+	lblLutIntensity: 'LUT-intensiteit',
 	previewHint: 'Selecteer hieronder een van de ingebouwde testkaarten of upload / sleep je eigen foto’s (maximaal 10) naar het voorvertoningsgebied.',
 	errPhotoLimit: 'Je kunt maximaal 10 foto’s uploaden.\nVerwijder een bestaande foto om een nieuwe toe te voegen.',
 	errPhotoLimitPartial: 'Limiet van {max} foto’s bereikt.\nEr zijn slechts {added} foto(’s) toegevoegd.',

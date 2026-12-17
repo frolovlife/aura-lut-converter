@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: '현재 사진 제거',
 	tipRemoveAllPhotos: '모든 사진 제거',
 	btnUploadPhoto: '내 사진 업로드',
+	lblLutIntensity: 'LUT 강도',
 	previewHint: '아래의 기본 테스트 차트 중 하나를 선택하거나 내 사진(최대 10장)을 미리보기 영역에 업로드 / 드래그 앤 드롭하세요.',
 	errPhotoLimit: '사진은 최대 10장까지 업로드할 수 있습니다.\n새 사진을 추가하려면 기존 사진을 삭제하세요.',
 	errPhotoLimitPartial: '사진 제한({max}장)에 도달했습니다.\n{added}장만 추가되었습니다.',

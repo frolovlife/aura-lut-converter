@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: '移除当前照片',
 	tipRemoveAllPhotos: '移除所有照片',
 	btnUploadPhoto: '上传自定义照片',
+	lblLutIntensity: 'LUT 强度',
 	previewHint: '请选择下方内置测试图，或上传 / 拖放您自己的照片（最多 10 张）至预览区域。',
 	errPhotoLimit: '最多只能上传 10 张照片。\n请先移除一张现有照片后再添加新照片。',
 	errPhotoLimitPartial: '已达到 {max} 张照片上限。\n仅添加了 {added} 张照片。',

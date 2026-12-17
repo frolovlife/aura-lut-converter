@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Ukloni trenutnu fotografiju',
 	tipRemoveAllPhotos: 'Ukloni sve fotografije',
 	btnUploadPhoto: 'Otpremi svoje fotografije',
+	lblLutIntensity: 'Intenzitet LUT-a',
 	previewHint: 'Izaberite jednu od ugrađenih test tabli (ispod) ili otpremite / prevucite svoje fotografije (do 10) u oblast pregleda.',
 	errPhotoLimit: 'Možete otpremiti najviše 10 fotografija.\nUklonite neku od postojećih fotografija da biste dodali novu.',
 	errPhotoLimitPartial: 'Dostignuto je ograničenje od {max} fotografija.\nDodato je samo {added} fotografija.',

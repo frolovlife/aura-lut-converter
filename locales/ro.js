@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Elimină fotografia curentă',
 	tipRemoveAllPhotos: 'Elimină toate fotografiile',
 	btnUploadPhoto: 'Încarcă fotografii proprii',
+	lblLutIntensity: 'Intensitate LUT',
 	previewHint: 'Selectează una dintre tabelele de test integrate (mai jos) sau încarcă / trage propriile fotografii (până la 10) în zona de previzualizare.',
 	errPhotoLimit: 'Poți încărca cel mult 10 fotografii.\nElimină o fotografie existentă pentru a adăuga una nouă.',
 	errPhotoLimitPartial: 'S-a atins limita de {max} fotografii.\nAu fost adăugate doar {added} fotografii.',

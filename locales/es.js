@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Eliminar foto actual',
 	tipRemoveAllPhotos: 'Eliminar todas las fotos',
 	btnUploadPhoto: 'Subir fotos propias',
+	lblLutIntensity: 'Intensidad de LUT',
 	previewHint: 'Selecciona una de las cartas de prueba integradas (abajo) o sube / arrastra tus propias fotos (hasta 10) al área de vista previa.',
 	errPhotoLimit: 'Puedes subir un máximo de 10 fotos.\nElimina una foto existente para añadir una nueva.',
 	errPhotoLimitPartial: 'Se alcanzó el límite de {max} fotos.\nSolo se añadieron {added} foto(s).',

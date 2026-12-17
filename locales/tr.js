@@ -87,6 +87,7 @@ export default {
 	tipRemovePhoto: 'Mevcut fotoğrafı kaldır',
 	tipRemoveAllPhotos: 'Tüm fotoğrafları kaldır',
 	btnUploadPhoto: 'Kendi Fotoğraflarını Yükle',
+	lblLutIntensity: 'LUT yoğunluğu',
 	previewHint: 'Yerleşik test tablolarından birini seçin (aşağıda) veya kendi fotoğraflarınızı (en fazla 10) önizleme alanına yükleyin / sürükleyin.',
 	errPhotoLimit: 'En fazla 10 fotoğraf yükleyebilirsiniz.\nYeni bir fotoğraf eklemek için mevcut fotoğraflardan birini kaldırın.',
 	errPhotoLimitPartial: '{max} fotoğraf sınırına ulaşıldı.\nYalnızca {added} fotoğraf eklendi.',
