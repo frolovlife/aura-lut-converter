@@ -179,12 +179,12 @@ export const ICONS = {
 	viewSplit: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
 		<line x1="8" y1="1.5" x2="8" y2="14.5"></line>
-		<path d="M10.0 7.1l2.2-2.2M10.0 11.1l2.2-2.2"></path>
+		<path d="M8 6.5l4-4M8 10.5l6-6M9 13.5l5-5"></path>
 	</svg>`,
 
 	viewLut: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
-		<path d="M4.5 7.7l3.2-3.2M4.7 11.3l6.6-6.6M8.3 11.5l3.2-3.2"></path>
+		<path d="M2 7.5l5-5M2 11.5l9-9M4 13.5l10-10M8 13.5l6-6"></path>
 	</svg>`,
 
 	viewOrig: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
