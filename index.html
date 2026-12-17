@@ -454,7 +454,10 @@
 	<div id="confirmModal" class="confirm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalText">
 		<div class="confirm-modal-backdrop" data-confirm-close="1"></div>
 		<div class="confirm-modal-window">
-			<p id="confirmModalText" class="confirm-modal-text"></p>
+			<div class="confirm-modal-body">
+				<span class="confirm-modal-icon" data-icon="help" aria-hidden="true"></span>
+				<p id="confirmModalText" class="confirm-modal-text"></p>
+			</div>
 			<div class="confirm-modal-actions">
 				<button type="button" id="confirmBtnYes" class="confirm-btn-yes is-focused" data-i18n="btnYes">Yes</button>
 				<button type="button" id="confirmBtnNo" class="secondary confirm-btn-no" data-i18n="btnNo">No</button>
