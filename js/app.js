@@ -668,17 +668,7 @@ if (confirmModal) {
 
 const scrollActiveIntoView = (instant = false) => {
 	const activeEl = fileListEl.querySelector('.file-item.active');
-	if (!activeEl || !fileListEl) return;
-	const itemTop = activeEl.offsetTop;
-	const itemBottom = itemTop + activeEl.offsetHeight;
-	const viewTop = fileListEl.scrollTop;
-	const viewBottom = viewTop + fileListEl.clientHeight;
-	const behavior = instant ? 'auto' : 'smooth';
-	if (itemTop < viewTop) {
-		fileListEl.scrollTo({ top: itemTop, behavior: behavior });
-	} else if (itemBottom > viewBottom) {
-		fileListEl.scrollTo({ top: itemBottom - fileListEl.clientHeight, behavior: behavior });
-	}
+	if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: instant ? 'auto' : 'smooth' });
 };
 
 function renderList() {
