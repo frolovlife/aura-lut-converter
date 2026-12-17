@@ -28,6 +28,7 @@ import {
 import { ICONS, hydrateIcons } from './ui/glyphs.js';
 import { hydrateFlags } from './ui/flags.js';
 import { askConfirm, handleConfirmKeydown } from './ui/confirm.js';
+import { renderHotkeysTooltip } from './ui/hotkeys.js';
 import {
 	initQueue,
 	getFiles,
@@ -275,11 +276,7 @@ hydrateIcons();
 hydrateFlags();
 
 const isMac = /Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent);
-if (isMac) {
-	document.querySelectorAll('kbd[data-mac-kbd]').forEach(kbd => {
-		kbd.innerHTML = kbd.dataset.macKbd.replace(/\{(\w+)\}/g, (_, key) => ICONS[key] || '');
-	});
-}
+renderHotkeysTooltip(isMac);
 
 initAllSelects();
 syncLangIndicator();
@@ -343,6 +340,7 @@ const syncReadyStatus = () => {
 
 window.addEventListener('lang-change', () => {
 	syncLangIndicator();
+	renderHotkeysTooltip(isMac);
 	updateFormatDropdown();
 	syncPhotoOptions();
 	renderList();

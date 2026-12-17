@@ -191,6 +191,13 @@ export const ICONS = {
 		<rect x="2" y="2.5" width="12" height="11" rx="1.8"></rect>
 	</svg>`,
 
+	mouseLeft: `<svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path class="mouse-btn-fill" d="M8 1.15C4.22 1.15 1.15 4.22 1.15 8v2H8V1.15z" fill="currentColor" stroke="none"/>
+		<path d="M14.85 16c0 3.78-3.07 6.85-6.85 6.85S1.15 19.78 1.15 16V8c0-3.78 3.07-6.85 6.85-6.85s6.85 3.07 6.85 6.85v8z"/>
+		<line x1="1.5" y1="10" x2="14.5" y2="10"/>
+		<line x1="8" y1="1.5" x2="8" y2="9.6"/>
+	</svg>`,
+
 };
 
 export function hydrateIcons(root = document) {

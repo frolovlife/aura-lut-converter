@@ -1393,17 +1393,32 @@ button.header-item:focus-visible {
 
 .keys-tooltip {
 	width: max-content;
-	min-width: 240px;
-	padding: 0.6rem 0.75rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.45rem;
+	max-width: min(740px, calc(100vw - 2rem));
+	padding: 0.75rem 0.9rem;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(265px, 1fr));
+	gap: 1.5rem;
+	align-items: start;
 	cursor: default;
 	pointer-events: none;
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(-4px);
 	transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+@media (max-width: 680px) {
+	.keys-tooltip {
+		grid-template-columns: 1fr;
+		gap: 0.85rem;
+	}
+}
+
+.keys-col {
+	display: flex;
+	flex-direction: column;
+	gap: 0.42rem;
+	min-width: 0;
 }
 
 .header-keys.is-open .keys-tooltip {
@@ -1428,6 +1443,32 @@ button.header-item:focus-visible {
 	align-items: center;
 	gap: 0.25rem;
 	flex-shrink: 0;
+}
+
+.keys-plus {
+	color: var(--text);
+	font-size: 0.74rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.keys-mouse {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 1.4rem;
+	color: var(--muted);
+	flex-shrink: 0;
+}
+
+.keys-mouse .mouse-btn-fill {
+	color: var(--text);
+}
+
+.header-keys .keys-tooltip .keys-mouse svg {
+	width: 0.933rem;
+	height: 1.4rem;
+	display: block;
 }
 
 .keys-combo kbd {
