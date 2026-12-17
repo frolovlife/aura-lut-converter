@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'ここにファイルをドラッグ＆ドロップするか、「ファイルを追加」をクリック',
 	btnAddMore: 'ファイルを追加',
 	btnClear: 'リストをクリア',
+	btnRemoveInvalid: '無効なファイルを除外',
 	btnConvertDefault: '変換して保存',
 	btnConvertSingle: '{fmt} に変換して保存',
 	btnConvertBatch: '{count} 件を {fmt} に変換して .ZIP を保存',

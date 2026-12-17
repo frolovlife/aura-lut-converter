@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Prevucite fajlove ovde ili kliknite na «Dodaj fajlove»',
 	btnAddMore: 'Dodaj fajlove',
 	btnClear: 'Očisti listu',
+	btnRemoveInvalid: 'Ukloni neispravne',
 	btnConvertDefault: 'Konvertuj i sačuvaj',
 	btnConvertSingle: 'Konvertuj i sačuvaj {fmt}',
 	btnConvertBatch: 'Konvertuj ({count} kom.) u {fmt} i sačuvaj .ZIP',

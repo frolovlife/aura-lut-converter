@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Dosyaları buraya sürükleyin veya «Dosya ekle» düğmesine tıklayın',
 	btnAddMore: 'Dosya ekle',
 	btnClear: 'Listeyi temizle',
+	btnRemoveInvalid: 'Geçersizleri kaldır',
 	btnConvertDefault: 'Dönüştür ve Kaydet',
 	btnConvertSingle: '{fmt} Olarak Dönüştür ve Kaydet',
 	btnConvertBatch: '{count} Dosyayı {fmt} Formatına Dönüştür ve .ZIP Kaydet',

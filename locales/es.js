@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Arrastra archivos aquí o haz clic en «Añadir archivos»',
 	btnAddMore: 'Añadir archivos',
 	btnClear: 'Vaciar lista',
+	btnRemoveInvalid: 'Quitar no válidos',
 	btnConvertDefault: 'Convertir y guardar',
 	btnConvertSingle: 'Convertir y guardar {fmt}',
 	btnConvertBatch: 'Convertir ({count}) a {fmt} y guardar .ZIP',

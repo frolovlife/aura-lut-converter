@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Seret & lepas file ke sini atau klik «Tambah file»',
 	btnAddMore: 'Tambah file',
 	btnClear: 'Kosongkan daftar',
+	btnRemoveInvalid: 'Hapus yang tidak valid',
 	btnConvertDefault: 'Konversi & Simpan',
 	btnConvertSingle: 'Konversi & Simpan {fmt}',
 	btnConvertBatch: 'Konversi ({count} file) ke {fmt} & Simpan .ZIP',

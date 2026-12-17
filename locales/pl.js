@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Przeciągnij pliki tutaj lub kliknij «Dodaj pliki»',
 	btnAddMore: 'Dodaj pliki',
 	btnClear: 'Wyczyść listę',
+	btnRemoveInvalid: 'Usuń nieprawidłowe',
 	btnConvertDefault: 'Konwertuj i zapisz',
 	btnConvertSingle: 'Konwertuj i zapisz {fmt}',
 	btnConvertBatch: 'Konwertuj ({count} szt.) do {fmt} i zapisz .ZIP',

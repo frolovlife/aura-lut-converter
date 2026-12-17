@@ -57,6 +57,7 @@ export default {
 	emptyListHint: '將檔案拖放到此處，或點擊「新增檔案」',
 	btnAddMore: '新增檔案',
 	btnClear: '清空清單',
+	btnRemoveInvalid: '移除無效檔案',
 	btnConvertDefault: '轉換並儲存',
 	btnConvertSingle: '轉換並儲存為 {fmt}',
 	btnConvertBatch: '將 {count} 個檔案轉換為 {fmt} 並儲存 .ZIP',

@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Přetáhněte soubory sem nebo klikněte na «Přidat soubory»',
 	btnAddMore: 'Přidat soubory',
 	btnClear: 'Vymazat seznam',
+	btnRemoveInvalid: 'Odebrat neplatné',
 	btnConvertDefault: 'Převést a uložit',
 	btnConvertSingle: 'Převést a uložit {fmt}',
 	btnConvertBatch: 'Převést ({count} ks) do {fmt} a uložit .ZIP',

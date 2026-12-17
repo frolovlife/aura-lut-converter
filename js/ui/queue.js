@@ -181,6 +181,46 @@ export function removeSelectedFiles() {
 	scrollActiveIntoView(true);
 }
 
+export function removeInvalidFiles() {
+	if (!parsedFiles.length) return;
+	const { exts, ch, isMatchFilter, hasAnyValidTask } = hooks.getRenderState();
+	const isItemValid = f => !f.errorKey && !f.errorRaw && isMatchFilter(f) && hasAnyValidTask(f, exts, ch);
+
+	const firstRemovedIdx = parsedFiles.findIndex(f => !isItemValid(f));
+	if (0 > firstRemovedIdx) return;
+
+	const validFiles = [];
+	const removedIds = new Set();
+	for (const f of parsedFiles) {
+		if (isItemValid(f)) validFiles.push(f);
+		else removedIds.add(f.id);
+	}
+
+	const wasActiveRemoved = activeId !== null && removedIds.has(activeId);
+	if (anchorId !== null && removedIds.has(anchorId)) anchorId = null;
+	removedIds.forEach(id => selectedIds.delete(id));
+	parsedFiles = validFiles;
+
+	if (!parsedFiles.length) {
+		activeId = null;
+		anchorId = null;
+		hooks.onActiveChange?.(null);
+		renderQueue();
+		hooks.onEmpty?.();
+		return;
+	}
+
+	if (wasActiveRemoved) {
+		const nextIdx = Math.min(Math.max(0, firstRemovedIdx), parsedFiles.length - 1);
+		const next = parsedFiles[nextIdx];
+		activeId = next.id;
+		if (!anchorId) anchorId = activeId;
+		hooks.onActiveChange?.(next);
+	}
+	renderQueue();
+	scrollActiveIntoView(true);
+}
+
 export function navigateQueue(key, repeat = false) {
 	if (!parsedFiles.length) return;
 	const len = parsedFiles.length;
@@ -237,6 +277,7 @@ export function renderQueue() {
 		els.emptyListHint?.classList.remove('hidden');
 		if (els.countLabel) els.countLabel.textContent = t('listReady', { valid: 0, total: 0 });
 		if (els.selectedBadge) els.selectedBadge.classList.add('hidden');
+		if (els.btnRemoveInvalid) els.btnRemoveInvalid.classList.add('hidden');
 		if (els.btnClear) els.btnClear.disabled = true;
 		if (els.btnConvert) {
 			els.btnConvert.disabled = true;
@@ -378,6 +419,9 @@ export function renderQueue() {
 	});
 
 	if (els.countLabel) els.countLabel.textContent = t('listReady', { valid: valid, total: parsedFiles.length });
+	if (els.btnRemoveInvalid) {
+		els.btnRemoveInvalid.classList.toggle('hidden', valid === parsedFiles.length);
+	}
 	syncSelectionUI();
 	if (els.btnConvert) {
 		els.btnConvert.disabled = valid === 0;

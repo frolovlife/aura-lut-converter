@@ -57,6 +57,7 @@ export default {
 	emptyListHint: 'Kéo thả tệp vào đây hoặc nhấp «Thêm tệp»',
 	btnAddMore: 'Thêm tệp',
 	btnClear: 'Xóa danh sách',
+	btnRemoveInvalid: 'Xóa tệp lỗi',
 	btnConvertDefault: 'Chuyển đổi & Lưu',
 	btnConvertSingle: 'Chuyển đổi & Lưu {fmt}',
 	btnConvertBatch: 'Chuyển đổi ({count} tệp) sang {fmt} & Lưu .ZIP',

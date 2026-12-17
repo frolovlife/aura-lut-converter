@@ -20,7 +20,6 @@
 	--modal: #2e2e32;
 	--modal-border: #3e3e42;
 }
-}
 
 @font-face {
 	font-family: 'Onest';
@@ -238,7 +237,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 button.secondary { background: var(--surface); color: var(--text); }
 button.secondary:hover:not(:disabled) { background: var(--surface-hover); }
 .text-btn { background: transparent; color: var(--muted); padding: 0.2rem 0.5rem; font-size: 0.8rem; }
-.text-btn:hover { color: var(--text); background: var(--surface); }
+button.text-btn:hover:not(:disabled) { color: var(--text); background: var(--accent-hover); }
+button.text-btn-warn:hover:not(:disabled) { color: var(--text); background: var(--error); }
 
 /* 5. Выпадающий мультиселект выходных форматов */
 .multi-select {
@@ -1686,12 +1686,6 @@ button.header-lang-option.active {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.75rem;
-}
-
-.confirm-modal-actions {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.65rem;
 }
 
 .confirm-modal-actions button {

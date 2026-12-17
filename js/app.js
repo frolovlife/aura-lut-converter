@@ -42,6 +42,7 @@ import {
 	resolveUniqueDisplayName,
 	removeFileById,
 	removeSelectedFiles,
+	removeInvalidFiles,
 	navigateQueue,
 	toggleInsertSelection,
 	renderQueue
@@ -52,7 +53,7 @@ const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut'];
 const $ = id => document.getElementById(id);
 
 const fileInput = $('fileInput'), listWrap = $('fileListContainer');
-const fileListEl = $('fileList'), emptyListHint = $('emptyListHint'), countLabel = $('fileCountLabel'), selectedBadge = $('selectedCountBadge'), btnAddMore = $('btnAddMore'), btnClear = $('btnClear');
+const fileListEl = $('fileList'), emptyListHint = $('emptyListHint'), countLabel = $('fileCountLabel'), selectedBadge = $('selectedCountBadge'), btnRemoveInvalid = $('btnRemoveInvalid'), btnAddMore = $('btnAddMore'), btnClear = $('btnClear');
 const btnConvert = $('btnConvert'), btnGenerate = $('btnGenerate');
 const statusBox = $('statusBox'), statusText = $('statusText');
 const statusProgressWrap = $('statusProgressWrap'), statusProgressBar = $('statusProgressBar');
@@ -470,6 +471,10 @@ fileInput.addEventListener('change', e => { if (e.target.files.length) handleFil
 btnAddMore.addEventListener('click', () => fileInput.click());
 emptyListHint.addEventListener('click', () => fileInput.click());
 
+btnRemoveInvalid.addEventListener('click', () => {
+	removeInvalidFiles();
+	btnRemoveInvalid.blur();
+});
 btnClear.addEventListener('click', () => clearQueue());
 sizeFilter.addEventListener('change', renderList);
 targetSize.addEventListener('change', renderList);
@@ -551,7 +556,7 @@ function renderList() {
 }
 
 initQueue(
-	{ fileListEl, emptyListHint, countLabel, selectedBadge, btnClear, btnConvert },
+	{ fileListEl, emptyListHint, countLabel, selectedBadge, btnRemoveInvalid, btnClear, btnConvert },
 	{
 		onActiveChange: item => setLut(item),
 		onEmpty: () => resetStatus(),
