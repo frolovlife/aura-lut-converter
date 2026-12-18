@@ -47,6 +47,7 @@ import {
 	removeInvalidFiles,
 	navigateQueue,
 	toggleInsertSelection,
+	selectRangeByArrow,
 	renderQueue
 } from './ui/queue.js';
 
@@ -751,7 +752,11 @@ document.addEventListener('keydown', async e => {
 	if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' || e.key === 'PageDown' || e.key === 'Home' || e.key === 'End') {
 		if (!getFiles().length) return;
 		e.preventDefault();
-		navigateQueue(e.key, e.repeat);
+		if (e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+			selectRangeByArrow(e.key, e.repeat);
+		} else {
+			navigateQueue(e.key, e.repeat);
+		}
 	} else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
 		const total = chartSel.options.length;
 		if (!total) return;

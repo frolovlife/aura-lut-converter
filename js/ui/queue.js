@@ -252,20 +252,29 @@ export function navigateQueue(key, repeat = false) {
 	scrollActiveIntoView(repeat || key === 'PageUp' || key === 'PageDown' || key === 'Home' || key === 'End');
 }
 
-export function toggleInsertSelection(repeat = false) {
+export function selectRangeByArrow(key, repeat = false) {
 	if (!parsedFiles.length || activeId === null) return;
 	if (selectedIds.has(activeId)) selectedIds.delete(activeId);
 	else selectedIds.add(activeId);
 
 	const curIdx = parsedFiles.findIndex(x => x.id === activeId);
-	if (curIdx >= 0 && curIdx + 1 < parsedFiles.length) {
-		const nextItem = parsedFiles[curIdx + 1];
-		activeId = nextItem.id;
-		anchorId = nextItem.id;
-		hooks.onActiveChange?.(nextItem);
+	if (curIdx >= 0) {
+		const nextIdx = key === 'ArrowDown'
+			? Math.min(parsedFiles.length - 1, curIdx + 1)
+			: Math.max(0, curIdx - 1);
+		if (nextIdx !== curIdx) {
+			const nextItem = parsedFiles[nextIdx];
+			activeId = nextItem.id;
+			anchorId = nextItem.id;
+			hooks.onActiveChange?.(nextItem);
+		}
 	}
 	syncSelectionUI();
 	scrollActiveIntoView(repeat);
+}
+
+export function toggleInsertSelection(repeat = false) {
+	selectRangeByArrow('ArrowDown', repeat);
 }
 
 export function renderQueue() {
