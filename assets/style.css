@@ -823,7 +823,7 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 	background: var(--error);
 }
 
-/* 9. Правая колонка: область предпросмотра LUT и панель управления */
+/* 9. Правая колонка: область просмотра LUT и панель управления */
 .preview-panel {
 	height: 100%;
 	max-height: 100%;
@@ -1088,6 +1088,23 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 
 .preview-btns { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 0.65rem; }
 
+.preview-upload-group {
+	display: flex;
+	align-items: stretch;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.preview-upload-group > button:first-child {
+	flex: 1;
+	min-width: 0;
+}
+
+.tooltip-box.tooltip-right.tooltip-left-compact {
+	left: auto;
+	right: 0;
+}
+
 .chart-select-wrap {
 	display: flex;
 	align-items: center;
@@ -1135,7 +1152,7 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 	margin-right: 0;
 }
 
-.remove-photo-btn.help-tip {
+button.preview-icon-btn {
 	background: #27272a;
 	color: var(--muted);
 	border: 1px solid var(--border);
@@ -1150,16 +1167,40 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 	transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-button.remove-photo-btn svg {
+button.preview-icon-btn svg {
 	width: 16px;
 	height: 16px;
 	display: block;
 }
 
-button.remove-photo-btn:hover {
+button.preview-icon-btn:not(:disabled):hover,
+button.preview-icon-btn:not(:disabled):focus {
 	background: #3f3f46;
 	border-color: #3f3f46;
+	color: var(--text);
+}
+
+button.preview-icon-btn.preview-icon-btn-danger:not(:disabled):hover,
+button.preview-icon-btn.preview-icon-btn-danger:not(:disabled):focus {
 	color: var(--error);
+}
+
+button.preview-icon-btn:disabled {
+	opacity: 0.5;
+	color: var(--muted);
+	cursor: not-allowed;
+}
+
+button.preview-icon-btn:disabled:hover,
+button.preview-icon-btn:disabled:focus {
+	background: #27272a;
+	border-color: var(--border);
+	color: var(--muted);
+}
+
+button.preview-icon-btn:disabled .tooltip-box {
+	opacity: 0 !important;
+	visibility: hidden !important;
 }
 
 .view-mode-group {

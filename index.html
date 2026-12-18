@@ -262,7 +262,7 @@
 							</select>
 						</div>
 					</div>
-					<input type="file" id="fileInput" accept=".cube,.3dl,.vlt,.1dlut,.1dl,.ilut,.lut,.png,.tif,.tiff" multiple hidden>
+					<input type="file" id="fileInput" accept=".cube,.3dl,.vlt,.1dlut,.1dl,.ilut,.lut,.txt,.dat,.alut,.png,.tif,.tiff" multiple hidden>
 					<div class="file-list-wrapper" id="fileListContainer">
 						<div class="list-header">
 							<div class="list-header-info">
@@ -319,7 +319,7 @@
 					</div>
 					<div class="preview-btns">
 						<div class="chart-select-wrap">
-							<button type="button" id="btnTogglePreview" class="remove-photo-btn help-tip" aria-label="Toggle preview">
+							<button type="button" id="btnTogglePreview" class="preview-icon-btn help-tip" aria-label="Toggle preview">
 								<span data-icon="eyeOpen"></span>
 								<span data-icon="eyeClosed"></span>
 								<span class="tooltip-box tooltip-left-compact" data-i18n="tipTogglePreview">Toggle preview</span>
@@ -345,14 +345,19 @@
 								<option value="clipping" data-i18n="chartClipping" data-tip="tipChartClipping">Shadows &amp; Highlights Clipping</option>
 								<option value="banding" data-i18n="chartBanding" data-tip="tipChartBanding">Gradient Smoothness (Banding)</option>
 							</select>
-							<button type="button" class="remove-photo-btn help-tip hidden" id="btnRemovePhoto" data-i18n-aria="tipRemovePhoto" data-icon="trash">
+							<button type="button" class="preview-icon-btn preview-icon-btn-danger help-tip hidden" id="btnRemovePhoto" data-i18n-aria="tipRemovePhoto" data-icon="trash">
 								<span class="tooltip-box tooltip-compact" data-i18n="tipRemovePhoto">Remove current photo</span>
 							</button>
-							<button type="button" class="remove-photo-btn help-tip hidden" id="btnRemoveAllPhotos" data-i18n-aria="tipRemoveAllPhotos" data-icon="reset">
+							<button type="button" class="preview-icon-btn preview-icon-btn-danger help-tip hidden" id="btnRemoveAllPhotos" data-i18n-aria="tipRemoveAllPhotos" data-icon="reset">
 								<span class="tooltip-box tooltip-compact" data-i18n="tipRemoveAllPhotos">Remove all photos</span>
 							</button>
 						</div>
-						<button type="button" class="secondary" id="btnUploadPhoto" data-i18n="btnUploadPhoto">Upload Photos</button>
+						<div class="preview-upload-group">
+							<button type="button" class="secondary" id="btnUploadPhoto" data-i18n="btnUploadPhoto">Upload Photos</button>
+							<button type="button" id="btnSnapshot" class="preview-icon-btn help-tip" data-i18n-aria="tipSnapshot" data-icon="snapshot" disabled>
+								<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n="tipSnapshot">Save preview snapshot (JPEG, Shift+Click: PNG)</span>
+							</button>
+						</div>
 						<input type="file" id="photoInput" accept="image/*" multiple hidden>
 					</div>
 				</div>

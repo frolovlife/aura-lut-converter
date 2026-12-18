@@ -54,6 +54,15 @@ export const ICONS = {
 		<path d="M8 2.1l1.72 3.48 3.84.56-2.78 2.71.66 3.82L8 10.86l-3.44 1.81.66-3.82-2.78-2.71 3.84-.56L8 2.1z"></path>
 	</svg>`,
 
+	snapshot: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M1.75 6.25a1.5 1.5 0 0 1 1.5-1.5h1.35l1.05-1.5h3.2l.65.95"></path>
+		<path d="M14.25 7.25v5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5v-6"></path>
+		<circle cx="8" cy="9.25" r="2.35"></circle>
+		<line x1="12.5" y1="1.5" x2="12.5" y2="3"></line>
+		<line x1="14.5" y1="3.5" x2="13" y2="3.5"></line>
+		<line x1="14.1" y1="1.9" x2="13.1" y2="2.9"></line>
+	</svg>`,
+
 	arrowUp: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<path d="M8 13V3M4 7l4-4 4 4"/>
 	</svg>`,

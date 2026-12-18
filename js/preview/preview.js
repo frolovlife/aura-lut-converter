@@ -3,7 +3,7 @@ import { renderChart } from './charts.js';
 
 const MAX_PHOTOS = 10;
 const CS_STORAGE_KEY = 'aura_preview_cs';
-let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
+let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, snapshotBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
 let srcData = null, srcCanvas = null, gradedCanvas = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false, lutIntensity = 1;
 let userPhotos = [], nextPhotoId = 1;
 let colorSpace = 'srgb';
@@ -83,6 +83,7 @@ function syncPreviewLabels() {
 	const sliderDisabled = isNoneMode || isOrigOnly;
 	if (intensitySlider) intensitySlider.disabled = sliderDisabled;
 	if (intensityRow) intensityRow.classList.toggle('is-disabled', sliderDisabled);
+	if (snapshotBtn) snapshotBtn.disabled = sliderDisabled;
 }
 
 function syncLutErrorBadge() {
@@ -376,7 +377,45 @@ export function initPreview() {
 	lutErrorBadge = document.getElementById('previewLutErrorBadge');
 	lutErrorText = document.getElementById('previewLutErrorText');
 	toggleBtn = document.getElementById('btnTogglePreview');
+	snapshotBtn = document.getElementById('btnSnapshot');
 	intensityRow = document.getElementById('lutIntensityRow');
+
+	if (snapshotBtn) {
+		snapshotBtn.addEventListener('click', e => {
+			if (isNoneMode || !canvas || !srcCanvas) return;
+			const isPng = Boolean(e.shiftKey);
+			const chartSelect = document.getElementById('testChartSelect');
+			const chartVal = chartSelect ? chartSelect.value : 'cine';
+			const photoItem = chartVal.startsWith('photo_') ? userPhotos.find(p => p.id === chartVal) : null;
+			const srcTag = photoItem
+				? photoItem.name.replace(/\.[^/.]+$/, '')
+				: chartVal;
+			const lutTag = currentLut && currentLut.baseName && !currentLut.errorKey && !currentLut.errorRaw
+				? `${currentLut.baseName}_`
+				: '';
+			const filename = `${lutTag}${srcTag}_preview.${isPng ? 'png' : 'jpg'}`;
+
+			const jpegQuality = 0.92; // Степень сжатия JPEG (0.0–1.0)
+			canvas.toBlob(blob => {
+				if (!blob) return;
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement('a');
+				a.href = url;
+				a.download = filename;
+				document.body.appendChild(a);
+				a.click();
+				document.body.removeChild(a);
+				URL.revokeObjectURL(url);
+			}, isPng ? 'image/png' : 'image/jpeg', isPng ? undefined : jpegQuality);
+
+			snapshotBtn.classList.add('tip-dismissed');
+			snapshotBtn.blur();
+		});
+		snapshotBtn.addEventListener('mouseleave', () => {
+			snapshotBtn.classList.remove('tip-dismissed');
+		});
+	}
+
 	intensityLabel = document.getElementById('lutIntensityLabel');
 	intensitySlider = document.getElementById('lutIntensitySlider');
 	intensityValueEl = document.getElementById('lutIntensityValue');

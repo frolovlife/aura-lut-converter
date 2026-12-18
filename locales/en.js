@@ -81,6 +81,7 @@ export default {
 	lblWithLut: 'WITH LUT',
 	lblWithoutLut: 'WITHOUT LUT',
 	tipTogglePreview: 'Toggle preview',
+	tipSnapshot: 'Save snapshot (JPEG, Shift+Click: PNG)',
 	chartCine: 'Cine Mix',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Skin Tone Palette',
