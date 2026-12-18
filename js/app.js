@@ -807,7 +807,7 @@ document.addEventListener('keydown', async e => {
 	} else if (e.code === 'NumpadSubtract' || e.code === 'Minus' || e.key === '-') {
 		e.preventDefault();
 		setSplitViewMode('orig');
-	} else if (e.code === 'NumpadDivide' || e.code === 'Slash' || e.key === '/') {
+	} else if (e.code === 'NumpadDivide' || e.code === 'Slash' || e.code === 'Backslash' || e.key === '/' || e.key === '\\') {
 		e.preventDefault();
 		setSplitViewMode('split');
 	}
