@@ -12,6 +12,7 @@ const HOTKEY_COLUMNS = [
 				{ keys: [{ text: 'Home', mac: 'Fn {arrowLeft}', wide: true }], labelKey: 'keyNavHome' },
 				{ keys: [{ text: 'End', mac: 'Fn {arrowRight}', wide: true }], labelKey: 'keyNavEnd' },
 				{ keys: [{ text: 'Ins', wide: true }], labelKey: 'keySelectLut' },
+				{ keys: [{ text: 'Shift', mac: '⇧', wide: true }, { icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: ['+', '/'], labelKey: 'keySelectArrow' },
 				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'A' }], joiner: '+', labelKey: 'keySelectAll' },
 				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'D' }], joiner: '+', labelKey: 'keyDeselectAll' },
 				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'Shift', mac: '⇧', wide: true }, { text: 'I' }], joiner: '+', labelKey: 'keyInvertSelection' },
@@ -92,10 +93,11 @@ export function renderHotkeysTooltip(isMac = false) {
 				combo.className = 'keys-combo';
 
 				row.keys.forEach((token, idx) => {
-					if (idx > 0 && row.joiner) {
+					const sepText = Array.isArray(row.joiner) ? row.joiner[idx - 1] : row.joiner;
+					if (idx > 0 && sepText) {
 						const sep = document.createElement('span');
 						sep.className = 'keys-plus';
-						sep.textContent = row.joiner;
+						sep.textContent = sepText;
 						combo.appendChild(sep);
 					}
 					combo.appendChild(renderKbdToken(token, isMac));
