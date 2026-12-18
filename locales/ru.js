@@ -24,7 +24,7 @@ export default {
 	keyInvertSelection: 'Инвертировать выделение',
 	keyClickToggle: 'Выделить / снять выделение',
 	keyClickRange: 'Выделить диапазон файлов',
-	confirmDeleteSelected: 'Удалить выделенные файлы ({count} шт.)?',
+	confirmDeleteSelected: 'Убрать выделенные файлы ({count} шт.)?',
 	btnYes: 'Да',
 	btnNo: 'Нет',
 	keyConvert: 'Запустить конвертацию',
