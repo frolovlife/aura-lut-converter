@@ -50,6 +50,10 @@
 * **输入测试卡与查找表：** **Hald CLUT Level&nbsp;4–16**（16³–256³）、任意立方尺寸的文本型 **3D&nbsp;LUT** 以及 **1D&nbsp;LUT**（256–4,096+ 个采样点，自动扩展至 65³）。
 * **输出查找表：** **17³**、**25³**、**32³**、**33³**、**64³**、**65³** 以及 **与源文件一致（1:1）**。详细规格和选择建议请参阅 [LUT 格式与网格尺寸参考指南](help-formats.md)。
 
+## 版本历史
+
+您可以在 [版本历史](changelog.md) 页面查看完整的更新日志。
+
 ## 关于作者
 
 **Aura LUT Converter** 由俄罗斯摄影师、修图师及内容创作者 **Alexey Frolov** 创建。该项目的诞生源于即便在商业软件中，也缺乏一款同时兼顾轻量、高速且可靠的 LUT 查找表转换与检测工具。
@@ -61,4 +65,4 @@
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

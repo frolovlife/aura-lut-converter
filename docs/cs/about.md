@@ -50,6 +50,10 @@ Tato samostatná webová aplikace dokáže generovat referenční obrazce Identi
 * **Vstupní obrazce a&nbsp;tabulky:** **Hald CLUT Level&nbsp;4–16** (16³–256³), textové **3D&nbsp;LUT** libovolné kubické velikosti a&nbsp;**1D&nbsp;LUT** (256–4&nbsp;096+ bodů automaticky rozvinutých na&nbsp;65³).
 * **Výstupní tabulky:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** a&nbsp;**Jako zdroj (1:1)**. Podrobné specifikace a&nbsp;doporučení pro&nbsp;výběr mřížky najdete v&nbsp;[Příručce formátů a&nbsp;velikostí mřížky LUT](help-formats.md).
 
+## Historie verzí
+
+Úplný seznam změn si můžete přečíst na stránce [Historie verzí](changelog.md).
+
 ## O autorovi
 
 **Aura LUT Converter** vytvořil **Alexey Frolov**, ruský fotograf, retušér a&nbsp;tvůrce obsahu. Projekt vznikl z&nbsp;nedostatku nástroje, který by byl zároveň lehký, rychlý a&nbsp;spolehlivý při převodu a&nbsp;kontrole tabulek LUT&nbsp;— a&nbsp;to i&nbsp;mezi komerčním softwarem.
@@ -61,4 +65,4 @@ Repozitář projektu je&nbsp;dostupný na&nbsp;[GitHubu](https://github.com/frol
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

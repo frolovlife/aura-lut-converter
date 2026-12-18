@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Basculer la sélection',
 	keyClickRange: 'Sélectionner une plage de fichiers',
 	confirmDeleteSelected: 'Supprimer les fichiers sélectionnés ({count}) ?',
+	updateNewVersionTitle: 'Nouvelle version (v{version}) !',
+	updateNewVersionBody: 'Voulez-vous voir ce qui a changé ?',
 	btnYes: 'Oui',
 	btnNo: 'Non',
 	keyConvert: 'Lancer la conversion',

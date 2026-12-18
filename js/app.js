@@ -1,7 +1,7 @@
 import { t, applyDOM, setLang, getLang } from './core/i18n.js';
 import { APP_VERSION } from './core/version.js';
 import { initAllSelects, syncAllSelects } from './core/select.js';
-import { initDocs, isDocsOpen } from './core/docs.js';
+import { initDocs, isDocsOpen, openDocs } from './core/docs.js';
 import { analyzeHald } from './core/diag.js';
 import { createZipBlob } from './core/zip.js';
 import { encodePng16Bit, encodeObsGradedPng, decodePng } from './codecs/png.js';
@@ -289,6 +289,35 @@ layoutLangMenu();
 initPreview();
 syncColorSpaceUI();
 initDocs();
+
+const DEBUG_FORCE_UPDATE_MODAL = true;
+const LAST_VER_KEY = 'aura_last_seen_version';
+
+const checkNewVersionNotice = async () => {
+	let prevVer = null;
+	try {
+		prevVer = localStorage.getItem(LAST_VER_KEY);
+	} catch {}
+
+	if (!DEBUG_FORCE_UPDATE_MODAL) {
+		if (!prevVer) {
+			try { localStorage.setItem(LAST_VER_KEY, APP_VERSION); } catch {}
+			return;
+		}
+		if (prevVer === APP_VERSION) return;
+		try { localStorage.setItem(LAST_VER_KEY, APP_VERSION); } catch {}
+	}
+
+	const showChangelog = await askConfirm(t('updateNewVersionBody'), {
+		title: t('updateNewVersionTitle', { version: APP_VERSION }),
+		icon: 'star'
+	});
+	if (showChangelog) {
+		setTimeout(() => openDocs('changelog', false), 160);
+	}
+};
+
+checkNewVersionNotice();
 
 document.querySelectorAll('.help-tip').forEach(tip => {
 	tip.addEventListener('click', e => {

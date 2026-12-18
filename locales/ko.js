@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: '파일 선택 전환',
 	keyClickRange: '파일 범위 선택',
 	confirmDeleteSelected: '선택한 파일({count}개)을 삭제하시겠습니까?',
+	updateNewVersionTitle: '새 버전(v{version})!',
+	updateNewVersionBody: '변경된 내용을 확인하시겠습니까?',
 	btnYes: '예',
 	btnNo: '아니오',
 	keyConvert: '변환 실행',

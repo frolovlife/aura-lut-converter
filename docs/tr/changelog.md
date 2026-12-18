@@ -1,0 +1,55 @@
+# Sürüm Geçmişi
+
+## v1.2
+
+### Yeni
+* Önizleme paneline donanım hızlandırmalı ve etikete veya yüzde değerine çift tıklandığında %100'e sıfırlanan akıcı bir LUT yoğunluğu kaydırıcısı (%0–%100) eklendi.
+* Kuyruk başlığına hatalı, atlanan ve tanılama uyarısı içeren dosyaları tek tıkla temizlemeyi sağlayan **Hatalıları kaldır** düğmesi eklendi.
+* Dosya listesinde seçim için yeni klavye kısayolları eklendi: tümünü seç, seçimi kaldır, seçimi tersine çevir, geçerli satırın seçimini değiştir ve yukarı/aşağı kaydırarak seçimi değiştir (tüm kısayollar kısayol kılavuzunda yer alır).
+* Tüm 20 dilde **Yardım** bölümüne kısa **Arayüz ve Program Modülleri Genel Bakışı** kılavuzu eklendi.
+* Yeni sürüm çıktığında sürüm geçmişine hızlı erişim sunan otomatik bildirim eklendi.
+
+### Değiştirildi
+* Geçerli sürüm numarası artık program başlığının yanında görüntüleniyor.
+* Dışa aktarılan .CUBE ve .3DL dosyalarının üst bilgi yorumlarına bu dosyaların oluşturulduğu sürüm numarası ekleniyor. Bu, dönüştürme hataları tespit edilirse daha hızlı tanı konulmasına yardımcı olur.
+* **Kısayollar** bilgi kartı fare eylemi simgeleri ve macOS tuş sembolleriyle iki sütunlu modüler bir düzende yeniden tasarlandı.
+* Önizlemeyi açma/kapatma <kbd>0</kbd> tuşuna taşındı ve bölünmüş görünüm modu için alternatif kısayol olarak <kbd>\</kbd> tuşu eklendi.
+* Silme onay iletişim kutusunun düzeni ve arka planı iyileştirildi.
+* Dosya kuyruğu yönetimi, onay penceresi ve önizleme oluşturma işlemleri anında seçim güncellemesiyle temiz, bağımsız modüllere ayrıldı.
+
+### Düzeltildi
+* Önizleme görünüm modu kısayolları (<kbd>/</kbd>, <kbd>\</kbd>, <kbd>+</kbd>, <kbd>-</kbd>) artık herhangi bir klavye düzeninde ana klavyede kararlı şekilde çalışıyor.
+* Kuyrukta <kbd>Shift</kbd> + Tıklama ile aralık seçimi yapılırken başlangıç noktasının sabitlenmesi düzeltildi.
+* Arayüz ve belgelerdeki bilgi ve yardım simgelerinin boyutları eşitlendi.
+
+## v1.1
+
+### Yeni
+* Geçersiz ve desteklenmeyen dosyaların kuyrukta (tıklayarak veya klavyeyle) seçilip <kbd>Delete</kbd> / <kbd>Backspace</kbd> tuşlarıyla hızlıca kaldırılabilmesi eklendi.
+* Seçilen dosya sayacı ve silme onay iletişim kutusuyla birlikte <kbd>Ins</kbd>, fare ve değiştirici tuşlar kullanılarak kuyrukta çoklu dosya seçimi eklendi (tüm kısayollar kısayol kılavuzunda yer alır).
+* Geçersiz bir dosya seçildiğinde önizleme alanının ortasında hata simgesi görüntülenmesi eklendi.
+* Test tabloları listesinin yanına hızlı görünüm modu değiştirme düğmeleri (Bölünmüş görünüm, LUT ile, LUT olmadan) eklendi.
+
+### Değiştirildi
+* MPLUSRounded1c yazı tipi değişken Noto Sans JP ile değiştirildi ve belge stillerinde CJK yazı tipi adlandırması standartlaştırıldı.
+* Tüm 20 dilde dosya doğrulama ve biçim hata mesajları kısaltıldı.
+* <kbd>PgUp</kbd>, <kbd>PgDn</kbd>, <kbd>Home</kbd> ve <kbd>End</kbd> tuşları dosya kuyruğunda gezinmeye atandı; önizleme modu geçişleri <kbd>/</kbd>, <kbd>+</kbd> ve <kbd>-</kbd> tuşlarına taşındı.
+* Önizleme alanındaki maskot çizimleri yeniden çizildi.
+* README dosyalarının üst bilgisindeki rozetlerin sırası değiştirildi.
+
+### Düzeltildi
+* Uzun hata mesajlarının iki satıra taşması ve dosya kuyruğundaki simgelerin üzerine binmesi giderildi.
+* Belgelerdeki açılır bölümlerin içindeki numaralı, madde işaretli ve görev listelerinin sol girintileri hizalandı.
+* Klavyeyle gezinirken etkin öğenin kenarlığı kesilmeden dosya kuyruğunun akıcı şekilde kaydırılması sağlandı.
+
+## v1.0
+
+**Aura LUT Converter**'ın ilk genel sürümü — 3D ve 1D LUT'ları tarayıcıda yerel olarak oluşturmak, dönüştürmek, tanılamak ve önizlemek için harici bağımlılığı olmayan bağımsız bir web uygulaması.
+
+### Temel özellikler
+* **Referans oluşturucu:** kayıpsız 16 bit PNG şablonları Hald CLUT (seviye 4–16) ve OBS CLUT (8×8 döşeme düzeni).
+* **Çoklu biçim içe ve dışa aktarma:** .CUBE, .3DL (10 bit shaper tablosuyla), .VLT (otomatik 8.3 dosya adlarıyla Panasonic VariCam / Lumix), 1D LUT (.1DLUT, .1DL, .ILUT, .LUT) ve 8/16 bit PNG / TIFF Hald ve OBS CLUT görüntüleri için tam destek.
+* **Yüksek hassasiyetli 3D enterpolasyon:** özel ızgara boyutları için tetrahedral enterpolasyon (17³, 25³, 32³, 33³, 64³, 65³ veya 1:1).
+* **Akıllı LUT tanılaması:** boş tabloların (identity), film greni ve gürültünün, keskinleştirme halelerinin ve uzamsal dengesizliklerin (vinyet ve gradyanlar) otomatik algılanması.
+* **Gerçek zamanlı Önce / Sonra önizleyici:** etkileşimli perde, sRGB ve Display P3 renk uzayı desteği, 8 prosedürel test tablosu ve kendi fotoğraflarınızı yükleme imkânı.
+* **20 dil ve çevrimdışı belgeler:** arayüzün, yerleşik belgelerin ve README dosyalarının tam yerelleştirmesi.

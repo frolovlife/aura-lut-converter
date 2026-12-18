@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Přepnout výběr souboru',
 	keyClickRange: 'Vybrat rozsah souborů',
 	confirmDeleteSelected: 'Smazat vybrané soubory ({count})?',
+	updateNewVersionTitle: 'Nová verze (v{version})!',
+	updateNewVersionBody: 'Chcete se podívat, co se změnilo?',
 	btnYes: 'Ano',
 	btnNo: 'Ne',
 	keyConvert: 'Spustit převod',

@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Toggle file selection',
 	keyClickRange: 'Select file range',
 	confirmDeleteSelected: 'Delete selected files ({count})?',
+	updateNewVersionTitle: 'New version (v{version})!',
+	updateNewVersionBody: 'Want to see what’s changed?',
 	btnYes: 'Yes',
 	btnNo: 'No',
 	keyConvert: 'Run conversion',

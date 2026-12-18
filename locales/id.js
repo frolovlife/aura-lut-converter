@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Alihkan pilihan file',
 	keyClickRange: 'Pilih rentang file',
 	confirmDeleteSelected: 'Hapus file yang dipilih ({count})?',
+	updateNewVersionTitle: 'Versi baru (v{version})!',
+	updateNewVersionBody: 'Ingin melihat apa saja yang berubah?',
 	btnYes: 'Ya',
 	btnNo: 'Tidak',
 	keyConvert: 'Mulai konversi',

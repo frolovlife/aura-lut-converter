@@ -50,6 +50,10 @@ Ova samostalna veb-aplikacija može da&nbsp;generiše referentne karte Identity 
 * **Ulazne karte i&nbsp;tabele:** **Hald CLUT Level&nbsp;4–16** (16³–256³), tekstualni **3D&nbsp;LUT-ovi** bilo koje kubne veličine i&nbsp;**1D&nbsp;LUT-ovi** (256–4.096+ tačaka automatski razvijenih u&nbsp;65³).
 * **Izlazne tabele:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** i&nbsp;**Kao izvor (1:1)**. Detaljne specifikacije i&nbsp;savete za&nbsp;izbor mreže potražite u&nbsp;[Vodiču kroz formate i&nbsp;veličine LUT mreža](help-formats.md).
 
+## Istorija verzija
+
+Kompletnu listu izmena možete pročitati na stranici [Istorija verzija](changelog.md).
+
 ## O autoru
 
 **Aura LUT Converter** je&nbsp;napravio **Alexey Frolov**, ruski fotograf, retušer i&nbsp;kreator sadržaja. Projekat je&nbsp;nastao zbog nedostatka alata koji bi&nbsp;istovremeno bio lagan, brz i&nbsp;pouzdan za&nbsp;konverziju i&nbsp;proveru LUT tabela&nbsp;— čak i&nbsp;među komercijalnim softverom.
@@ -61,4 +65,4 @@ Repozitorijum projekta je&nbsp;dostupan na&nbsp;[GitHub-u](https://github.com/fr
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: '切换文件选中状态',
 	keyClickRange: '选择文件范围',
 	confirmDeleteSelected: '确定要删除选中的文件（{count} 个）吗？',
+	updateNewVersionTitle: '新版本（v{version}）！',
+	updateNewVersionBody: '想看看有哪些更新吗？',
 	btnYes: '是',
 	btnNo: '否',
 	keyConvert: '开始转换',

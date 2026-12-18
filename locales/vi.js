@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Bật/tắt chọn tệp',
 	keyClickRange: 'Chọn dải tệp',
 	confirmDeleteSelected: 'Xóa các tệp đã chọn ({count})?',
+	updateNewVersionTitle: 'Phiên bản mới (v{version})!',
+	updateNewVersionBody: 'Bạn có muốn xem những gì đã thay đổi không?',
 	btnYes: 'Có',
 	btnNo: 'Không',
 	keyConvert: 'Bắt đầu chuyển đổi',

@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Dateiauswahl umschalten',
 	keyClickRange: 'Dateibereich auswählen',
 	confirmDeleteSelected: 'Markierte Dateien löschen ({count})?',
+	updateNewVersionTitle: 'Neue Version (v{version})!',
+	updateNewVersionBody: 'Möchten Sie sehen, was sich geändert hat?',
 	btnYes: 'Ja',
 	btnNo: 'Nein',
 	keyConvert: 'Konvertierung starten',

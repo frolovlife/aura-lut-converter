@@ -1,4 +1,7 @@
+import { ICONS } from './glyphs.js';
+
 const confirmModal = document.getElementById('confirmModal');
+const confirmModalIcon = confirmModal ? confirmModal.querySelector('.confirm-modal-icon') : null;
 const confirmModalText = document.getElementById('confirmModalText');
 const confirmBtnYes = document.getElementById('confirmBtnYes');
 const confirmBtnNo = document.getElementById('confirmBtnNo');
@@ -28,11 +31,29 @@ export function closeConfirm(result) {
 	}
 }
 
-export function askConfirm(msg) {
+export function askConfirm(msg, options = {}) {
 	if (!confirmModal || !confirmModalText) return Promise.resolve(false);
-	confirmModalText.textContent = msg;
-	confirmModal.classList.remove('hidden');
-	setConfirmChoice(true);
+
+	const isStar = options.icon === 'star';
+	confirmModal.classList.toggle('is-update', isStar);
+	if (confirmModalIcon) {
+		confirmModalIcon.classList.toggle('is-gold', isStar);
+		confirmModalIcon.innerHTML = (isStar ? ICONS.star : ICONS.help) || '';
+	}
+
+	confirmModalText.innerHTML = '';
+	if (options.title) {
+		const strong = document.createElement('strong');
+		strong.textContent = options.title;
+		confirmModalText.append(strong, document.createElement('br'), document.createTextNode(msg));
+	} else {
+		confirmModalText.textContent = msg;
+	}
+
+	requestAnimationFrame(() => {
+		confirmModal.classList.remove('hidden');
+		setConfirmChoice(true);
+	});
 	return new Promise(resolve => {
 		confirmResolve = resolve;
 	});

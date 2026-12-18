@@ -50,6 +50,10 @@
 * Входные таблицы: **Hald CLUT Level&nbsp;4–16** (16³–256³), текстовые **3D&nbsp;LUT** любого кубического размера и&nbsp;**1D&nbsp;LUT** (256–4096+ точек с&nbsp;развёрткой в&nbsp;65³).
 * Выходные таблицы: **17³**, **25³**, **32³**, **33³**, **64³**, **65³** и&nbsp;**1:1&nbsp;(Как&nbsp;у&nbsp;источника)**. Подробное описание форматов и&nbsp;выбор плотности куба см.&nbsp;в&nbsp;[Справочнике форматов и&nbsp;размеров сеток LUT](help-formats.md).
 
+## История версий
+
+Полную историю изменений вы можете прочитать на&nbsp;странице [История версий](changelog.md).
+
 ## Об&nbsp;авторе
 
 **Aura LUT Converter** разработал **Алексей Фролов**&nbsp;— российский фотограф, ретушёр и&nbsp;контент-мейкер. Причиной создания программы стало отсутствие даже среди коммерческого софта одновременно лёгкого, быстрого и&nbsp;надёжного инструмента для&nbsp;конвертации и&nbsp;проверки LUT.
@@ -61,4 +65,4 @@
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

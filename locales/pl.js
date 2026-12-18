@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Przełącz zaznaczenie',
 	keyClickRange: 'Zaznacz zakres plików',
 	confirmDeleteSelected: 'Usunąć zaznaczone pliki ({count})?',
+	updateNewVersionTitle: 'Nowa wersja (v{version})!',
+	updateNewVersionBody: 'Chcesz zobaczyć, co się zmieniło?',
 	btnYes: 'Tak',
 	btnNo: 'Nie',
 	keyConvert: 'Uruchom konwersję',

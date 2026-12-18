@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Alternar selección',
 	keyClickRange: 'Seleccionar rango de archivos',
 	confirmDeleteSelected: '¿Eliminar los archivos seleccionados ({count})?',
+	updateNewVersionTitle: '¡Nueva versión (v{version})!',
+	updateNewVersionBody: '¿Quieres ver qué ha cambiado?',
 	btnYes: 'Sí',
 	btnNo: 'No',
 	keyConvert: 'Iniciar conversión',

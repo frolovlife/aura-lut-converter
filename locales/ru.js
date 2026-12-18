@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Выделить / снять выделение',
 	keyClickRange: 'Выделить диапазон файлов',
 	confirmDeleteSelected: 'Убрать выделенные файлы ({count} шт.)?',
+	updateNewVersionTitle: 'Новая версия (v{version})!',
+	updateNewVersionBody: 'Хотите узнать, что поменялось?',
 	btnYes: 'Да',
 	btnNo: 'Нет',
 	keyConvert: 'Запустить конвертацию',

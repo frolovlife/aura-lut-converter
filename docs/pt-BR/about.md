@@ -50,6 +50,10 @@ Este aplicativo web independente permite gerar cartas Identity Hald CLUT para&nb
 * **Cartas e&nbsp;tabelas de&nbsp;entrada:** **Hald CLUT Level&nbsp;4–16** (16³–256³), **3D&nbsp;LUTs** de&nbsp;texto de&nbsp;qualquer tamanho cúbico e&nbsp;**1D&nbsp;LUTs** (256–4.096+ pontos expandidos automaticamente para&nbsp;65³).
 * **Tabelas de&nbsp;saída:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** e&nbsp;**Igual à&nbsp;origem (1:1)**. Consulte a&nbsp;[Referência de&nbsp;formatos e&nbsp;tamanhos de&nbsp;grade LUT](help-formats.md) para&nbsp;especificações detalhadas e&nbsp;recomendações de&nbsp;escolha.
 
+## Histórico de versões
+
+Você pode ler o registro completo de alterações na página [Histórico de versões](changelog.md).
+
 ## Sobre o&nbsp;autor
 
 **Aura LUT Converter** foi criado por&nbsp;**Alexey Frolov**, fotógrafo, retocador e&nbsp;criador de&nbsp;conteúdo russo. O&nbsp;projeto nasceu da&nbsp;falta de&nbsp;uma ferramenta leve, rápida e&nbsp;confiável para&nbsp;converter e&nbsp;inspecionar LUTs&nbsp;— mesmo entre softwares comerciais.
@@ -61,4 +65,4 @@ O&nbsp;repositório do&nbsp;projeto está disponível no&nbsp;[GitHub](https://g
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

@@ -50,6 +50,10 @@ Această aplicație web autonomă poate genera mire Identity Hald CLUT pentru&nb
 * **Mire și&nbsp;tabele de&nbsp;intrare:** **Hald CLUT Level&nbsp;4–16** (16³–256³), **3D&nbsp;LUT** text de&nbsp;orice dimensiune cubică și&nbsp;**1D&nbsp;LUT** (256–4.096+ puncte extinse automat la&nbsp;65³).
 * **Tabele de&nbsp;ieșire:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** și&nbsp;**Ca sursa (1:1)**. Consultă [Ghidul formatelor și&nbsp;dimensiunilor de&nbsp;grilă LUT](help-formats.md) pentru&nbsp;specificații detaliate și&nbsp;recomandări de&nbsp;alegere.
 
+## Istoricul versiunilor
+
+Puteți citi jurnalul complet al modificărilor pe pagina [Istoricul versiunilor](changelog.md).
+
 ## Despre autor
 
 **Aura LUT Converter** a&nbsp;fost creat de&nbsp;**Alexey Frolov**, fotograf, retușor și&nbsp;creator de&nbsp;conținut rus. Proiectul s-a născut din lipsa unui instrument care să&nbsp;fie în&nbsp;același timp ușor, rapid și&nbsp;fiabil pentru&nbsp;conversia și&nbsp;verificarea LUT-urilor&nbsp;— chiar și&nbsp;printre programele comerciale.
@@ -61,4 +65,4 @@ Depozitul proiectului este disponibil pe&nbsp;[GitHub](https://github.com/frolov
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

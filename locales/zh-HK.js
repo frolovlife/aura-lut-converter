@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: '切換檔案選取狀態',
 	keyClickRange: '選取檔案範圍',
 	confirmDeleteSelected: '確定要刪除選取的檔案（{count} 個）嗎？',
+	updateNewVersionTitle: '新版本（v{version}）！',
+	updateNewVersionBody: '想看看有哪些更新嗎？',
 	btnYes: '是',
 	btnNo: '否',
 	keyConvert: '開始轉換',

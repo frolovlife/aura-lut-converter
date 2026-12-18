@@ -50,6 +50,10 @@
 * **入力チャートとテーブル：** **Hald CLUT Level&nbsp;4–16**（16³–256³）、任意の立方体サイズのテキストベース **3D&nbsp;LUT**、**1D&nbsp;LUT**（65³へ自動展開される256–4,096+ポイント）。
 * **出力テーブル：** **17³**、**25³**、**32³**、**33³**、**64³**、**65³**、および **ソースと同じ（1:1）**。詳細な仕様と選択の目安については、[LUT形式とグリッドサイズのリファレンスガイド](help-formats.md)をご覧ください。
 
+## 更新履歴
+
+すべての変更履歴は [更新履歴](changelog.md) ページでご覧いただけます。
+
 ## 作者について
 
 **Aura LUT Converter**は、ロシアのフォトグラファー、レタッチャー、コンテンツクリエイターである **Alexey Frolov** によって制作されました。商用ソフトウェアを含めても、LUTテーブルの変換と検証を軽量・高速かつ確実に行えるツールが不足していたことからこのプロジェクトが生まれました。
@@ -61,4 +65,4 @@
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

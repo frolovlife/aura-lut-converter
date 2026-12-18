@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Alternar seleção',
 	keyClickRange: 'Selecionar intervalo de ficheiros',
 	confirmDeleteSelected: 'Eliminar os ficheiros selecionados ({count})?',
+	updateNewVersionTitle: 'Nova versão (v{version})!',
+	updateNewVersionBody: 'Quer ver o que mudou?',
 	btnYes: 'Sim',
 	btnNo: 'Não',
 	keyConvert: 'Iniciar conversão',

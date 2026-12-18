@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Selectie wisselen',
 	keyClickRange: 'Bestandsbereik selecteren',
 	confirmDeleteSelected: 'Geselecteerde bestanden verwijderen ({count})?',
+	updateNewVersionTitle: 'Nieuwe versie (v{version})!',
+	updateNewVersionBody: 'Wil je zien wat er is veranderd?',
 	btnYes: 'Ja',
 	btnNo: 'Nee',
 	keyConvert: 'Conversie starten',

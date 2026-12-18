@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Dosya seçimini değiştir',
 	keyClickRange: 'Dosya aralığı seç',
 	confirmDeleteSelected: 'Seçili dosyalar silinsin mi ({count})?',
+	updateNewVersionTitle: 'Yeni sürüm (v{version})!',
+	updateNewVersionBody: 'Nelerin değiştiğini görmek ister misiniz?',
 	btnYes: 'Evet',
 	btnNo: 'Hayır',
 	keyConvert: 'Dönüştürmeyi başlat',

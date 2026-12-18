@@ -50,6 +50,10 @@ Questa web app autonoma può generare carte Identity Hald CLUT per&nbsp;creare l
 * **Carte e&nbsp;tabelle di&nbsp;ingresso:** **Hald CLUT Level&nbsp;4–16** (16³–256³), **3D&nbsp;LUT** testuali di&nbsp;qualsiasi dimensione cubica e&nbsp;**1D&nbsp;LUT** (256–4.096+ punti espansi automaticamente in&nbsp;65³).
 * **Tabelle di&nbsp;uscita:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** e&nbsp;**Come l’origine (1:1)**. Consulta la&nbsp;[Guida ai&nbsp;formati e&nbsp;alle dimensioni delle griglie LUT](help-formats.md) per&nbsp;le&nbsp;specifiche dettagliate e&nbsp;i&nbsp;consigli sulla scelta della griglia.
 
+## Cronologia delle versioni
+
+Puoi leggere il registro completo delle modifiche nella pagina [Cronologia delle versioni](changelog.md).
+
 ## Informazioni sull’autore
 
 **Aura LUT Converter** è&nbsp;stato creato da&nbsp;**Alexey Frolov**, fotografo, ritoccatore e&nbsp;content creator russo. Il&nbsp;progetto è&nbsp;nato dalla mancanza di&nbsp;uno strumento allo stesso tempo leggero, veloce e&nbsp;affidabile per&nbsp;convertire e&nbsp;controllare le&nbsp;LUT&nbsp;— persino tra i&nbsp;software commerciali.
@@ -61,4 +65,4 @@ Il repository del&nbsp;progetto è&nbsp;disponibile su&nbsp;[GitHub](https://git
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

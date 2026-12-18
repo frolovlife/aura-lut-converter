@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Preklopi izbor datoteke',
 	keyClickRange: 'Izaberi opseg datoteka',
 	confirmDeleteSelected: 'Obrisati označene datoteke ({count})?',
+	updateNewVersionTitle: 'Nova verzija (v{version})!',
+	updateNewVersionBody: 'Želite li da vidite šta se promenilo?',
 	btnYes: 'Da',
 	btnNo: 'Ne',
 	keyConvert: 'Pokreni konverziju',

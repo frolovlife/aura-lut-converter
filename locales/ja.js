@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'ファイルの選択を切り替え',
 	keyClickRange: 'ファイル範囲を選択',
 	confirmDeleteSelected: '選択したファイル（{count}件）を削除しますか？',
+	updateNewVersionTitle: '新バージョン（v{version}）！',
+	updateNewVersionBody: '変更内容を確認しますか？',
 	btnYes: 'はい',
 	btnNo: 'いいえ',
 	keyConvert: '変換を実行',

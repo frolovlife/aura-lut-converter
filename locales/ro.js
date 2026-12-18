@@ -25,6 +25,8 @@ export default {
 	keyClickToggle: 'Comută selecția',
 	keyClickRange: 'Selectează interval de fișiere',
 	confirmDeleteSelected: 'Ștergi fișierele selectate ({count})?',
+	updateNewVersionTitle: 'Versiune nouă (v{version})!',
+	updateNewVersionBody: 'Vrei să vezi ce s-a schimbat?',
 	btnYes: 'Da',
 	btnNo: 'Nu',
 	keyConvert: 'Pornește conversia',

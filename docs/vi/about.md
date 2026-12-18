@@ -50,6 +50,10 @@
 * **Biểu đồ và&nbsp;bảng đầu vào:** **Hald CLUT Level&nbsp;4–16** (16³–256³), **3D&nbsp;LUT** văn bản ở&nbsp;mọi kích thước lập phương và&nbsp;**1D&nbsp;LUT** (256–4.096+ điểm tự động mở rộng lên 65³).
 * **Bảng đầu ra:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** và&nbsp;**Như tệp gốc (1:1)**. Xem [Tài liệu tham khảo định dạng và&nbsp;kích thước lưới LUT](help-formats.md) để&nbsp;biết thông số chi tiết và&nbsp;khuyến nghị lựa chọn.
 
+## Lịch sử phiên bản
+
+Bạn có thể đọc toàn bộ nhật ký thay đổi trên trang [Lịch sử phiên bản](changelog.md).
+
 ## Về tác giả
 
 **Aura LUT Converter** được tạo ra bởi **Alexey Frolov**, nhiếp ảnh gia, chuyên viên retouch và&nbsp;nhà sáng tạo nội dung người Nga. Dự án ra đời từ&nbsp;sự thiếu vắng một công cụ vừa gọn nhẹ, nhanh chóng lại đáng tin cậy để&nbsp;chuyển đổi và&nbsp;kiểm tra bảng LUT&nbsp;— ngay cả giữa các phần mềm thương mại.
@@ -61,4 +65,4 @@ Kho mã&nbsp;nguồn của dự án có&nbsp;sẵn trên [GitHub](https://github
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)

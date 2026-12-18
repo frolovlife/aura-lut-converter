@@ -50,6 +50,10 @@ export const ICONS = {
 		<circle cx="8" cy="11.7" r="0.9" fill="currentColor" stroke="none"></circle>
 	</svg>`,
 
+	star: `<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+		<path d="M8 2.1l1.72 3.48 3.84.56-2.78 2.71.66 3.82L8 10.86l-3.44 1.81.66-3.82-2.78-2.71 3.84-.56L8 2.1z"></path>
+	</svg>`,
+
 	arrowUp: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<path d="M8 13V3M4 7l4-4 4 4"/>
 	</svg>`,

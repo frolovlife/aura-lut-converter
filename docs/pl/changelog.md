@@ -1,0 +1,55 @@
+# Historia wersji
+
+## v1.2
+
+### Nowości
+* Dodano płynny suwak intensywności LUT (0%–100%) w panelu podglądu z akceleracją sprzętową i resetowaniem do 100% po dwukrotnym kliknięciu etykiety lub wartości procentowej.
+* Dodano przycisk **Usuń wadliwe** w nagłówku kolejki, umożliwiający jednym kliknięciem oczyszczenie listy z plików z błędami, pominiętych elementów oraz ostrzeżeń diagnostycznych.
+* Dodano nowe skróty klawiaturowe do zaznaczania w kolejce plików: zaznacz wszystko, odznacz wszystko, odwróć zaznaczenie, przełącz zaznaczenie bieżącego wiersza oraz przełączaj zaznaczenie z przesunięciem w górę/w dół (wszystkie skróty znajdują się w ściągawce).
+* Dodano zwięzły przewodnik **Przegląd interfejsu i modułów programu** w sekcji **Pomoc** we wszystkich 20 językach.
+* Dodano automatyczne powiadomienie o nowej wersji programu z szybkim przejściem do historii wersji.
+
+### Zmiany
+* Numer bieżącej wersji jest teraz wyświetlany obok głównego tytułu w nagłówku programu.
+* Numer wersji użytej do utworzenia plików jest zapisywany w komentarzach nagłówka eksportowanych plików .CUBE i .3DL. Pomoże to szybciej diagnozować błędy konwersji, jeśli takie zostaną wykryte.
+* Przeprojektowano ściągawkę **Skróty** na modułowy układ dwukolumnowy z ikonami akcji myszy oraz symbolami klawiszy macOS.
+* Przełączanie podglądu (wł./wył.) przeniesiono na klawisz <kbd>0</kbd>, a klawisz <kbd>\</kbd> dodano jako skrót zastępczy dla trybu widoku podzielonego.
+* Ulepszono układ i tło okna dialogowego potwierdzenia usunięcia.
+* Przeprowadzono refaktoryzację zarządzania kolejką plików, okna potwierdzenia oraz renderowania podglądu na czyste, niezależne moduły z natychmiastową aktualizacją zaznaczenia.
+
+### Poprawki
+* Skróty trybów podglądu (<kbd>/</kbd>, <kbd>\</kbd>, <kbd>+</kbd>, <kbd>-</kbd>) działają teraz niezawodnie na głównej klawiaturze niezależnie od układu klawiatury.
+* Naprawiono kotwiczenie zaznaczenia zakresu przy użyciu <kbd>Shift</kbd> + Kliknięcie w kolejce plików.
+* Ujednolicono rozmiary ikon informacji i pomocy w interfejsie oraz dokumentacji.
+
+## v1.1
+
+### Nowości
+* Umożliwiono zaznaczanie nieprawidłowych plików lub plików niebędących LUT w kolejce (kliknięciem lub klawiaturą) w celu szybkiego usunięcia klawiszami <kbd>Delete</kbd> / <kbd>Backspace</kbd>.
+* Dodano wielokrotne zaznaczanie plików w kolejce za pomocą <kbd>Ins</kbd>, myszy i klawiszy modyfikujących z licznikiem zaznaczonych plików oraz oknem potwierdzenia usunięcia (wszystkie skróty znajdują się w ściągawce).
+* Dodano wyświetlanie wyśrodkowanej ikony błędu na obszarze podglądu po wybraniu nieprawidłowego pliku.
+* Dodano przyciski szybkiej zmiany trybu widoku (Widok podzielony, Z LUT, Bez LUT) obok listy tablic testowych.
+
+### Zmiany
+* Zastąpiono czcionkę MPLUSRounded1c zmienną czcionką Noto Sans JP i ujednolicono nazewnictwo czcionek CJK w stylach dokumentacji.
+* Skrócono komunikaty o błędach walidacji plików i formatów we wszystkich 20 językach.
+* Przypisano klawisze <kbd>PgUp</kbd>, <kbd>PgDn</kbd>, <kbd>Home</kbd> i <kbd>End</kbd> do nawigacji w kolejce plików, a przełączanie trybów podglądu przeniesiono na <kbd>/</kbd>, <kbd>+</kbd> i <kbd>-</kbd>.
+* Przerysowano ilustracje maskotek w obszarze podglądu.
+* Zmieniono kolejność odznak w nagłówku plików README.
+
+### Poprawki
+* Zapobieżono zawijaniu długich komunikatów o błędach na dwie linie i ich nakładaniu się na ikony w kolejce plików.
+* Wyrównano lewe wcięcia list numerowanych, punktowanych i list zadań wewnątrz rozwijanych sekcji w dokumentacji.
+* Zapewniono płynne przewijanie kolejki plików bez przycinania ramki aktywnego elementu podczas nawigacji klawiaturą.
+
+## v1.0
+
+Pierwsze publiczne wydanie **Aura LUT Converter** — samodzielnej aplikacji webowej bez zewnętrznych zależności do lokalnego generowania, konwertowania, sprawdzania i podglądu tablic LUT 3D i 1D bezpośrednio w przeglądarce.
+
+### Najważniejsze funkcje
+* **Generator wzorców:** bezstratne 16-bitowe szablony PNG Hald CLUT (poziomy 4–16) oraz OBS CLUT (układ kafelkowy 8×8).
+* **Wieloformatowy import i eksport:** pełna obsługa .CUBE, .3DL (z 10-bitową tablicą shaper), .VLT (Panasonic VariCam / Lumix z automatycznymi nazwami plików 8.3), 1D LUT (.1DLUT, .1DL, .ILUT, .LUT) oraz 8/16-bitowych obrazów PNG / TIFF Hald i OBS CLUT.
+* **Precyzyjna interpolacja 3D:** interpolacja tetraedryczna dla dowolnych rozmiarów siatek (17³, 25³, 32³, 33³, 64³, 65³ lub 1:1).
+* **Inteligentna diagnostyka LUT:** automatyczne wykrywanie pustych tablic (identity), ziarna/szumu filmowego, obwódek wyostrzania oraz nierównomierności przestrzennej (winietowania i gradientów).
+* **Podgląd Przed / Po w czasie rzeczywistym:** interaktywna kurtyna, obsługa przestrzeni barw sRGB i Display P3, 8 proceduralnych tablic testowych oraz wczytywanie własnych zdjęć.
+* **20 języków i dokumentacja offline:** pełna lokalizacja interfejsu, wbudowanej dokumentacji oraz plików README.

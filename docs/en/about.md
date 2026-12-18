@@ -50,6 +50,10 @@ This standalone web app can generate identity Hald CLUTs for&nbsp;creating your 
 * **Input charts &amp;&nbsp;tables:** **Hald CLUT Level&nbsp;4–16** (16³–256³), text **3D&nbsp;LUTs** of&nbsp;any cubic grid size, and&nbsp;**1D&nbsp;LUTs** (256–4,096+ points automatically expanded to&nbsp;65³).
 * **Output tables:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³**, and&nbsp;**Match Source (1:1)**. See the [LUT Formats &amp;&nbsp;Grid Sizes Reference](help-formats.md) for&nbsp;detailed format specs and&nbsp;grid selection advice.
 
+## Version History
+
+You can read the full changelog on the [Version History](changelog.md) page.
+
 ## About the Author
 
 **Aura LUT Converter** was created by&nbsp;**Alexey Frolov**, a&nbsp;Russian photographer, retoucher, and&nbsp;content creator. The project was born out of&nbsp;the lack of&nbsp;a&nbsp;lightweight, fast, and&nbsp;reliable tool for&nbsp;converting and&nbsp;inspecting LUTs&nbsp;— even among commercial software.
@@ -61,4 +65,4 @@ The project repository is&nbsp;available on&nbsp;[GitHub](https://github.com/fro
 
 ---
 
-![Version](https://img.shields.io/badge/version-{{VERSION}}-blue) ![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
+![Zero Dependencies](https://shields.io/badge/dependencies-zero-brightgreen) ![Vanilla JS](https://shields.io/badge/JavaScript-Vanilla-yellow) ![License: MPL 2.0](https://shields.io/badge/license-MPL_2.0-orange) [![GitHub stars](https://img.shields.io/github/stars/frolovlife/aura-lut-converter?style=flat&logo=github&label=GitHub%20Stars&color=d4af37)](https://github.com/frolovlife/aura-lut-converter)
