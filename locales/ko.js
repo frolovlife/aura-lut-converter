@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'LUT 적용',
 	lblWithoutLut: 'LUT 미적용',
 	tipTogglePreview: '미리보기 켜기 / 끄기',
-	tipSnapshot: '스냅샷 저장 (JPEG, Shift+클릭: PNG)',
+	tipSnapshot: '스냅샷 저장 (JPEG, Alt+클릭: PNG)',
 	chartCine: '시네마 믹스',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: '피부 톤 팔레트',

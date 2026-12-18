@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'CU LUT',
 	lblWithoutLut: 'FĂRĂ LUT',
 	tipTogglePreview: 'Activează / dezactivează previzualizarea',
-	tipSnapshot: 'Salvează captura (JPEG, Shift+Clic: PNG)',
+	tipSnapshot: 'Salvează captura (JPEG, Alt+Clic: PNG)',
 	chartCine: 'Mix Cinema',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Paletă tonuri de piele',

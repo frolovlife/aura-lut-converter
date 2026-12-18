@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'С LUT',
 	lblWithoutLut: 'БЕЗ LUT',
 	tipTogglePreview: 'Включить / отключить область просмотра',
-	tipSnapshot: 'Сохранить снимок (JPEG, с Shift — PNG)',
+	tipSnapshot: 'Сохранить снимок (JPEG, с Alt — PNG)',
 	chartCine: 'Кино-микс',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Палитра скинтонов',

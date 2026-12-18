@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'AVEC LUT',
 	lblWithoutLut: 'SANS LUT',
 	tipTogglePreview: 'Activer / désactiver l’aperçu',
-	tipSnapshot: 'Enregistrer la capture (JPEG, Maj+Clic : PNG)',
+	tipSnapshot: 'Enregistrer la capture (JPEG, Alt+Clic : PNG)',
 	chartCine: 'Mix Cinéma',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Palette teints de peau',

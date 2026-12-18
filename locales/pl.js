@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'Z LUT',
 	lblWithoutLut: 'BEZ LUT',
 	tipTogglePreview: 'Włącz / wyłącz podgląd',
-	tipSnapshot: 'Zapisz zrzut (JPEG, Shift+klik: PNG)',
+	tipSnapshot: 'Zapisz zrzut (JPEG, Alt+kliknięcie: PNG)',
 	chartCine: 'Miks kinowy',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Paleta odcieni skóry',

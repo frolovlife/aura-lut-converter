@@ -1086,7 +1086,7 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 	cursor: not-allowed;
 }
 
-.preview-btns { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 0.65rem; }
+.preview-btns { display: grid; grid-template-columns: 1.30fr 0.70fr; gap: 0.65rem; }
 
 .preview-upload-group {
 	display: flex;
@@ -1098,6 +1098,22 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 .preview-upload-group > button:first-child {
 	flex: 1;
 	min-width: 0;
+}
+
+button.preview-snapshot-btn {
+	gap: 0.35rem;
+	padding: 0 0.65rem;
+}
+
+.snapshot-ext-label {
+	display: inline-block;
+	width: 27px;
+	text-align: center;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1;
+	flex-shrink: 0;
 }
 
 .tooltip-box.tooltip-right.tooltip-left-compact {

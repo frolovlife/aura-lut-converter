@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'CÓ LUT',
 	lblWithoutLut: 'KHÔNG LUT',
 	tipTogglePreview: 'Bật / tắt vùng xem trước',
-	tipSnapshot: 'Lưu ảnh chụp (JPEG, Shift+Nhấp: PNG)',
+	tipSnapshot: 'Lưu ảnh chụp (JPEG, Alt+Nhấp: PNG)',
 	chartCine: 'Tổng hợp Điện ảnh',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Bảng tông màu da',

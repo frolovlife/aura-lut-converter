@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'LUT適用',
 	lblWithoutLut: 'LUTなし',
 	tipTogglePreview: 'プレビューのオン / オフ',
-	tipSnapshot: 'スナップショットを保存 (JPEG、Shift+クリック: PNG)',
+	tipSnapshot: 'スナップショットを保存 (JPEG、Alt+クリック: PNG)',
 	chartCine: 'シネマミックス',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'スキントーンパレット',

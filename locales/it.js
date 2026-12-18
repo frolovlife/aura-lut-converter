@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'CON LUT',
 	lblWithoutLut: 'SENZA LUT',
 	tipTogglePreview: 'Attiva / disattiva anteprima',
-	tipSnapshot: 'Salva istantanea (JPEG, Maiusc+Clic: PNG)',
+	tipSnapshot: 'Salva istantanea (JPEG, Alt+Clic: PNG)',
 	chartCine: 'Mix Cinema',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Palette incarnati',

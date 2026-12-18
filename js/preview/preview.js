@@ -380,13 +380,31 @@ export function initPreview() {
 	lutErrorText = document.getElementById('previewLutErrorText');
 	toggleBtn = document.getElementById('btnTogglePreview');
 	snapshotBtn = document.getElementById('btnSnapshot');
+	const snapshotLabelEl = document.getElementById('snapshotFormatLabel');
 	intensityRow = document.getElementById('lutIntensityRow');
+
+	const syncSnapshotAlt = isAlt => {
+		if (!snapshotBtn || !snapshotLabelEl) return;
+		snapshotLabelEl.textContent = isAlt ? 'PNG' : 'JPG';
+	};
+
+	window.addEventListener('keydown', e => {
+		if (e.key === 'Alt') {
+			e.preventDefault();
+			syncSnapshotAlt(true);
+		}
+	});
+	window.addEventListener('keyup', e => {
+		if (e.key === 'Alt') syncSnapshotAlt(false);
+	});
+	window.addEventListener('blur', () => syncSnapshotAlt(false));
 
 	if (snapshotBtn) {
 		snapshotBtn.addEventListener('click', e => {
 			const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
 			if (isNoneMode || !hasValidLut || !canvas || !srcCanvas) return;
-			const isPng = Boolean(e.shiftKey);
+			const isPng = Boolean(e.altKey);
+			syncSnapshotAlt(false);
 			const chartSelect = document.getElementById('testChartSelect');
 			const chartVal = chartSelect ? chartSelect.value : 'cine';
 			const photoItem = chartVal.startsWith('photo_') ? userPhotos.find(p => p.id === chartVal) : null;

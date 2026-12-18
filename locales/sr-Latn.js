@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'SA LUT-om',
 	lblWithoutLut: 'BEZ LUT-a',
 	tipTogglePreview: 'Uključi / isključi oblast pregleda',
-	tipSnapshot: 'Sačuvaj snimak (JPEG, Shift+klik: PNG)',
+	tipSnapshot: 'Sačuvaj snimak (JPEG, Alt+klik: PNG)',
 	chartCine: 'Filmski miks',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Paleta tonova kože',

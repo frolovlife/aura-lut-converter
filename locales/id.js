@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'DENGAN LUT',
 	lblWithoutLut: 'TANPA LUT',
 	tipTogglePreview: 'Aktifkan / nonaktifkan pratinjau',
-	tipSnapshot: 'Simpan cuplikan (JPEG, Shift+Klik: PNG)',
+	tipSnapshot: 'Simpan cuplikan (JPEG, Alt+Klik: PNG)',
 	chartCine: 'Campuran Sinema',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Palet Warna Kulit',

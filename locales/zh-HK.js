@@ -81,7 +81,7 @@ export default {
 	lblWithLut: '套用 LUT',
 	lblWithoutLut: '無 LUT',
 	tipTogglePreview: '開啟 / 關閉預覽',
-	tipSnapshot: '儲存快照 (JPEG，Shift+點擊：PNG)',
+	tipSnapshot: '儲存快照 (JPEG，Alt+點擊：PNG)',
 	chartCine: '電影綜合圖',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: '膚色色卡',

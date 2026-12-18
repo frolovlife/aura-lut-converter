@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'S LUT',
 	lblWithoutLut: 'BEZ LUT',
 	tipTogglePreview: 'Zapnout / vypnout náhled',
-	tipSnapshot: 'Uložit snímek (JPEG, Shift+klik: PNG)',
+	tipSnapshot: 'Uložit snímek (JPEG, Alt+kliknutí: PNG)',
 	chartCine: 'Filmový mix',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Paleta pleťových tónů',

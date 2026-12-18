@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'MET LUT',
 	lblWithoutLut: 'ZONDER LUT',
 	tipTogglePreview: 'Voorvertoning in-/uitschakelen',
-	tipSnapshot: 'Opname opslaan (JPEG, Shift+klik: PNG)',
+	tipSnapshot: 'Opname opslaan (JPEG, Alt+klik: PNG)',
 	chartCine: 'Cine-mix',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Huidtintenpalet',

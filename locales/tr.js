@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'LUT İLE',
 	lblWithoutLut: 'LUT OLMADAN',
 	tipTogglePreview: 'Önizlemeyi aç / kapat',
-	tipSnapshot: 'Anlık görüntüyü kaydet (JPEG, Shift+Tık: PNG)',
+	tipSnapshot: 'Anlık görüntüyü kaydet (JPEG, Alt+Tık: PNG)',
 	chartCine: 'Sinema Karışımı',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Cilt Tonu Paleti',

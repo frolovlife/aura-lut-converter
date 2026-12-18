@@ -354,8 +354,10 @@
 						</div>
 						<div class="preview-upload-group">
 							<button type="button" class="secondary" id="btnUploadPhoto" data-i18n="btnUploadPhoto">Upload Photos</button>
-							<button type="button" id="btnSnapshot" class="preview-icon-btn help-tip" data-i18n-aria="tipSnapshot" data-icon="snapshot" disabled>
-								<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n="tipSnapshot">Save preview snapshot (JPEG, Shift+Click: PNG)</span>
+							<button type="button" id="btnSnapshot" class="preview-icon-btn preview-snapshot-btn help-tip" data-i18n-aria="tipSnapshot" disabled>
+								<span data-icon="snapshot"></span>
+								<span id="snapshotFormatLabel" class="snapshot-ext-label">JPG</span>
+								<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n="tipSnapshot">Save snapshot (JPEG, Alt+Click: PNG)</span>
 							</button>
 						</div>
 						<input type="file" id="photoInput" accept="image/*" multiple hidden>

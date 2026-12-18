@@ -81,7 +81,7 @@ export default {
 	lblWithLut: 'MIT LUT',
 	lblWithoutLut: 'OHNE LUT',
 	tipTogglePreview: 'Vorschau umschalten',
-	tipSnapshot: 'Schnappschuss speichern (JPEG, Shift+Klick: PNG)',
+	tipSnapshot: 'Schnappschuss speichern (JPEG, Alt+Klick: PNG)',
 	chartCine: 'Cine-Mix',
 	chartChecker: 'ColorChecker Classic',
 	chartSkins: 'Hautton-Palette',
