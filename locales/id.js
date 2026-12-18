@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Peringatan!</strong> Derau (noise) atau butiran film terdeteksi.',
 	warnSharpening: '<strong>Peringatan!</strong> Penajaman atau peningkatan mikrokontras (Texture / Clarity / Sharpening) terdeteksi.',
 	warnVignette: '<strong>Peringatan!</strong> Vinyet, gradasi, atau masker spasial terdeteksi (kecerahan tidak merata di seluruh bingkai).',
+	warnDiscontinuity: 'Lonjakan kurva mendadak atau pemotongan terdeteksi pada 1D LUT (file mungkin rusak atau tidak lengkap)',
 	navHelp: 'Bantuan',
 	navAbout: 'Tentang',
 	tipHelp: 'Cara menggunakan aplikasi',

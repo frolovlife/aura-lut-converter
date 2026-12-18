@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Uwaga!</strong> Wykryto szum lub ziarno filmowe.',
 	warnSharpening: '<strong>Uwaga!</strong> Wykryto wyostrzenie lub wzmocnienie mikrokontrastu (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Uwaga!</strong> Wykryto winietowanie, gradient lub maskę przestrzenną (nierównomierna jasność kadru).',
+	warnDiscontinuity: 'Wykryto gwałtowny skok lub ucięcie krzywej w 1D LUT (plik może być uszkodzony lub niekompletny)',
 	navHelp: 'Pomoc',
 	navAbout: 'O programie',
 	tipHelp: 'Jak korzystać z aplikacji',

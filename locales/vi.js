@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Cảnh báo!</strong> Phát hiện nhiễu hạt hoặc hạt phim.',
 	warnSharpening: '<strong>Cảnh báo!</strong> Phát hiện tăng độ nét hoặc vi tương phản (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Cảnh báo!</strong> Phát hiện tối góc, dải chuyển hoặc mặt nạ không gian (độ sáng không đồng đều trên khung hình).',
+	warnDiscontinuity: 'Phát hiện bước nhảy đột ngột hoặc đứt đoạn đường cong trong 1D LUT (tệp có thể bị hỏng hoặc thiếu dữ liệu)',
 	navHelp: 'Trợ giúp',
 	navAbout: 'Giới thiệu',
 	tipHelp: 'Cách sử dụng ứng dụng',

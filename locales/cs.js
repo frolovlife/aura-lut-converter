@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Upozornění!</strong> Detekován šum nebo filmové zrno.',
 	warnSharpening: '<strong>Upozornění!</strong> Detekováno doostření nebo zvýšení mikrokontrastu (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Upozornění!</strong> Detekována vinětace, přechod nebo prostorová maska (nerovnoměrný jas v záběru).',
+	warnDiscontinuity: 'V 1D LUT byl zjištěn prudký skok nebo oříznutí křivky (soubor může být poškozený nebo neúplný)',
 	navHelp: 'Nápověda',
 	navAbout: 'O aplikaci',
 	tipHelp: 'Jak aplikaci používat',

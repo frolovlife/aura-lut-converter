@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Внимание!</strong> Обнаружен шум или зерно.',
 	warnSharpening: '<strong>Внимание!</strong> Обнаружено повышение резкости или микроконтраста (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Внимание!</strong> Обнаружено виньетирование, градиент или&nbsp;пространственная маска (неравномерность по&nbsp;кадру).',
+	warnDiscontinuity: 'Обнаружен резкий разрыв или обрыв кривой 1D LUT (файл может быть повреждён или обрезан)',
 	navHelp: 'Справка',
 	navAbout: 'О программе',
 	tipHelp: 'Как пользоваться программой',

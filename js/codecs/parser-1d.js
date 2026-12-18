@@ -34,7 +34,6 @@ export function parse1dLut(text, ext = '1dlut') {
 		const raw = rawLines[i].trim();
 		if (!raw) continue;
 
-		// Комментарии Truelight содержат метаданные (# lutLength 4096)
 		if (raw.startsWith('#')) {
 			const mTruelight = raw.match(/^#\s*lutLength\s+(\d+)/i);
 			if (mTruelight && !expectedLen) {
@@ -100,7 +99,6 @@ export function parse1dLut(text, ext = '1dlut') {
 		const parts = line.split(/\s+/);
 		if (!parts.every(tok => NUM_RE.test(tok))) continue;
 
-		// В Sony F5LT сразу после заголовка идёт одиночная строка с разрядностью (например, "16")
 		if (formatFlavor === 'f5lt' && parts.length === 1 && rows.length === 0) {
 			const bits = parseInt(parts[0], 10);
 			if (bits > 0 && bits <= 32) {
@@ -121,11 +119,18 @@ export function parse1dLut(text, ext = '1dlut') {
 
 	// Вариант 1: Sony F5LT — 6 столбцов: inR outR inG outG inB outB
 	if (formatFlavor === 'f5lt' && rows[0].length >= 6) {
-		len1d = rows.length;
+		len1d = expectedLen > 0 ? expectedLen : rows.length;
+		if (expectedLen > 0 && rows.length !== expectedLen) {
+			throw {
+				key: 'errCubeIncomplete',
+				vars: { got: rows.length, expected: expectedLen },
+				message: `Invalid F5LT 1D LUT length (${rows.length} vs ${expectedLen})`
+			};
+		}
 		rawTriples = new Float64Array(len1d * 3);
 		for (let i = 0; len1d > i; i++) {
 			const r = rows[i];
-			if (r.length < 6) throw { key: 'errCubeIncomplete', vars: { got: i, expected: expectedLen || len1d } };
+			if (r.length < 6) throw { key: 'errCubeIncomplete', vars: { got: i, expected: len1d } };
 			rawTriples[i * 3]     = r[1];
 			rawTriples[i * 3 + 1] = r[3];
 			rawTriples[i * 3 + 2] = r[5];
@@ -133,11 +138,18 @@ export function parse1dLut(text, ext = '1dlut') {
 	}
 	// Вариант 2: LUT16 — 4 столбца: index R G B
 	else if (formatFlavor === 'lut16' && rows[0].length >= 4) {
-		len1d = rows.length;
+		len1d = expectedLen > 0 ? expectedLen : rows.length;
+		if (expectedLen > 0 && rows.length !== expectedLen) {
+			throw {
+				key: 'errCubeIncomplete',
+				vars: { got: rows.length, expected: expectedLen },
+				message: `Invalid LUT16 1D LUT length (${rows.length} vs ${expectedLen})`
+			};
+		}
 		rawTriples = new Float64Array(len1d * 3);
 		for (let i = 0; len1d > i; i++) {
 			const r = rows[i];
-			if (r.length < 4) throw { key: 'errCubeIncomplete', vars: { got: i, expected: expectedLen || len1d } };
+			if (r.length < 4) throw { key: 'errCubeIncomplete', vars: { got: i, expected: len1d } };
 			rawTriples[i * 3]     = r[1];
 			rawTriples[i * 3 + 1] = r[2];
 			rawTriples[i * 3 + 2] = r[3];
@@ -145,11 +157,11 @@ export function parse1dLut(text, ext = '1dlut') {
 	}
 	// Вариант 3: Планарный Lustre (LUT: 3 N, за которым идут N строк R, N строк G, N строк B)
 	else if (formatFlavor === 'lustre' && lutChannels === 3 && expectedLen > 0 && rows[0].length === 1) {
-		if (expectedLen * 3 > rows.length) {
+		if (rows.length !== expectedLen * 3) {
 			throw {
 				key: 'errCubeIncomplete',
 				vars: { got: Math.floor(rows.length / 3), expected: expectedLen },
-				message: `Incomplete planar 1D LUT (${rows.length} of ${expectedLen * 3})`
+				message: `Invalid planar 1D LUT length (${rows.length} vs ${expectedLen * 3})`
 			};
 		}
 		len1d = expectedLen;
@@ -163,11 +175,11 @@ export function parse1dLut(text, ext = '1dlut') {
 	// Вариант 4: Стандартные 3 столбца R G B (с заголовком или без)
 	else if (rows[0].length >= 3) {
 		len1d = expectedLen > 0 ? expectedLen : rows.length;
-		if (len1d > rows.length) {
+		if (expectedLen > 0 && rows.length !== expectedLen) {
 			throw {
 				key: 'errCubeIncomplete',
-				vars: { got: rows.length, expected: len1d },
-				message: `Incomplete 1D LUT (${rows.length} of ${len1d})`
+				vars: { got: rows.length, expected: expectedLen },
+				message: `Invalid 1D LUT length (${rows.length} vs ${expectedLen})`
 			};
 		}
 		rawTriples = new Float64Array(len1d * 3);
@@ -182,11 +194,11 @@ export function parse1dLut(text, ext = '1dlut') {
 	// Вариант 5: Одноканальная кривая (1 столбец, R = G = B)
 	else if (rows[0].length === 1) {
 		len1d = expectedLen > 0 ? expectedLen : rows.length;
-		if (len1d > rows.length) {
+		if (expectedLen > 0 && rows.length !== expectedLen) {
 			throw {
 				key: 'errCubeIncomplete',
-				vars: { got: rows.length, expected: len1d },
-				message: `Incomplete 1D LUT (${rows.length} of ${len1d})`
+				vars: { got: rows.length, expected: expectedLen },
+				message: `Invalid 1D LUT length (${rows.length} vs ${expectedLen})`
 			};
 		}
 		rawTriples = new Float64Array(len1d * 3);
@@ -202,18 +214,27 @@ export function parse1dLut(text, ext = '1dlut') {
 		throw { key: 'errLut3dSize', message: 'Invalid 1D LUT length' };
 	}
 
+	if (!Number.isFinite(domMin[0]) || !Number.isFinite(domMin[1]) || !Number.isFinite(domMin[2]) ||
+		!Number.isFinite(domMax[0]) || !Number.isFinite(domMax[1]) || !Number.isFinite(domMax[2]) ||
+		domMax[0] <= domMin[0] || domMax[1] <= domMin[1] || domMax[2] <= domMin[2]) {
+		throw { key: 'errUnsupported', message: 'Invalid domain range in 1D LUT' };
+	}
+
 	const norm = detectScale(rawTriples, domMin, domMax);
 	const curve1d = new Float32Array(len1d * 3);
 
 	if (norm.mode === 'int') {
 		const inv = 1 / norm.scale;
 		for (let i = 0; curve1d.length > i; i++) {
+			if (0 > rawTriples[i]) {
+				throw { key: 'errUnsupported', message: 'Negative integer values in 1D LUT' };
+			}
 			curve1d[i] = Math.min(1, Math.max(0, rawTriples[i] * inv));
 		}
 	} else {
-		const spanR = (domMax[0] - domMin[0]) || 1;
-		const spanG = (domMax[1] - domMin[1]) || 1;
-		const spanB = (domMax[2] - domMin[2]) || 1;
+		const spanR = domMax[0] - domMin[0];
+		const spanG = domMax[1] - domMin[1];
+		const spanB = domMax[2] - domMin[2];
 		for (let i = 0; curve1d.length > i; i += 3) {
 			curve1d[i]     = Math.min(1, Math.max(0, (rawTriples[i]     - domMin[0]) / spanR));
 			curve1d[i + 1] = Math.min(1, Math.max(0, (rawTriples[i + 1] - domMin[1]) / spanG));
@@ -221,10 +242,41 @@ export function parse1dLut(text, ext = '1dlut') {
 		}
 	}
 
+	const initialWarnings = [];
+	if (!expectedLen) {
+		const isPow2 = (len1d & (len1d - 1)) === 0;
+		const isPow2Plus1 = ((len1d - 1) & (len1d - 2)) === 0;
+		let hasAnomaly = !isPow2 && !isPow2Plus1;
+
+		if (!hasAnomaly && len1d >= 64) {
+			let maxStep = 0;
+			let sumStep = 0;
+			let stepCount = 0;
+			for (let i = 3; curve1d.length > i; i += 3) {
+				const dR = Math.abs(curve1d[i]     - curve1d[i - 3]);
+				const dG = Math.abs(curve1d[i + 1] - curve1d[i - 2]);
+				const dB = Math.abs(curve1d[i + 2] - curve1d[i - 1]);
+				const step = Math.max(dR, dG, dB);
+				if (step > maxStep) maxStep = step;
+				sumStep += step;
+				stepCount++;
+			}
+			const avgStep = stepCount > 0 ? (sumStep / stepCount) : 0;
+			if (maxStep > Math.max(0.05, avgStep * 10)) {
+				hasAnomaly = true;
+			}
+		}
+
+		if (hasAnomaly) {
+			initialWarnings.push('warnDiscontinuity');
+		}
+	}
+
 	const dstSize = 65;
 	const cleanExt = String(ext || '1dlut').toLowerCase();
 	return {
 		is1dLut: true,
+		initialWarnings: initialWarnings,
 		autoLutSize: dstSize,
 		bitDepthInfo: `.${cleanExt} ${norm.bitLabel} 1D→3D (${len1d})`,
 		floatRGB: expand1dTo3d(curve1d, len1d, dstSize)

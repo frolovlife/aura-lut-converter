@@ -87,7 +87,13 @@ export function parseCube(text) {
 
 		const parts = line.split(/\s+/);
 		if (parts.length >= 3 && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(parts[0])) {
-			values.push(parseFloat(parts[0]), parseFloat(parts[1]), parseFloat(parts[2]));
+			const r = parseFloat(parts[0]);
+			const g = parseFloat(parts[1]);
+			const b = parseFloat(parts[2]);
+			if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) {
+				throw { key: 'errUnsupported', message: 'Corrupted numeric values in .CUBE' };
+			}
+			values.push(r, g, b);
 		}
 	}
 
@@ -95,17 +101,23 @@ export function parseCube(text) {
 		return parse1dLut(text, 'cube');
 	}
 
-	const spanR = (domMax[0] - domMin[0]) || 1;
-	const spanG = (domMax[1] - domMin[1]) || 1;
-	const spanB = (domMax[2] - domMin[2]) || 1;
+	if (!Number.isFinite(domMin[0]) || !Number.isFinite(domMin[1]) || !Number.isFinite(domMin[2]) ||
+		!Number.isFinite(domMax[0]) || !Number.isFinite(domMax[1]) || !Number.isFinite(domMax[2]) ||
+		domMax[0] <= domMin[0] || domMax[1] <= domMin[1] || domMax[2] <= domMin[2]) {
+		throw { key: 'errUnsupported', message: 'Invalid DOMAIN_MIN / DOMAIN_MAX in .CUBE' };
+	}
+
+	const spanR = domMax[0] - domMin[0];
+	const spanG = domMax[1] - domMin[1];
+	const spanB = domMax[2] - domMin[2];
 
 	if (!size3d || 2 > size3d || size3d > 256) throw { key: 'errLut3dSize', message: 'Invalid or missing LUT_3D_SIZE' };
 	const expected = size3d * size3d * size3d * 3;
-	if (expected > values.length) {
+	if (values.length !== expected) {
 		throw {
 			key: 'errCubeIncomplete',
-			vars: { got: values.length / 3, expected: size3d * size3d * size3d },
-			message: `Incomplete .CUBE data (${values.length / 3} of ${size3d * size3d * size3d})`
+			vars: { got: Math.floor(values.length / 3), expected: size3d * size3d * size3d },
+			message: `Invalid .CUBE node count (${values.length / 3} vs ${size3d * size3d * size3d})`
 		};
 	}
 
@@ -143,7 +155,13 @@ export function parse3dl(text) {
 		}
 
 		if (parts.length >= 3) {
-			triples.push(Number(parts[0]), Number(parts[1]), Number(parts[2]));
+			const r = Number(parts[0]);
+			const g = Number(parts[1]);
+			const b = Number(parts[2]);
+			if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) {
+				throw { key: 'err3dlInvalid', message: 'Corrupted numeric values in .3DL' };
+			}
+			triples.push(r, g, b);
 		}
 	}
 
@@ -154,7 +172,14 @@ export function parse3dl(text) {
 	}
 
 	let maxVal = 0;
-	for (let i = 0; triples.length > i; i++) if (triples[i] > maxVal) maxVal = triples[i];
+	let minVal = Infinity;
+	for (let i = 0; triples.length > i; i++) {
+		if (triples[i] > maxVal) maxVal = triples[i];
+		if (minVal > triples[i]) minVal = triples[i];
+	}
+	if (0 > minVal) {
+		throw { key: 'err3dlInvalid', message: 'Negative values in .3DL table' };
+	}
 
 	let bitDepth = 12, scale = 4095;
 	if (maxVal > 4095) { bitDepth = 16; scale = 65535; }

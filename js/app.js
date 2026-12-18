@@ -521,7 +521,10 @@ async function decodeFile(file) {
 				: ext === 'vlt'
 					? parseVlt(text)
 					: parse1dLut(text, ext);
-		const warnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize, Boolean(parsed.is1dLut));
+		const diagWarnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize, Boolean(parsed.is1dLut));
+		const warnings = parsed.initialWarnings && parsed.initialWarnings.length
+			? [...parsed.initialWarnings, ...diagWarnings]
+			: diagWarnings;
 		return {
 			name: file.name, baseName: baseName, srcExt: ext, isLutFile: true,
 			width: null, height: null,

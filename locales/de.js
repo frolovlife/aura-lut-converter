@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Warnung!</strong> Rauschen oder Filmkorn erkannt.',
 	warnSharpening: '<strong>Warnung!</strong> Schärfung oder Mikrokontrast-Verstärkung (Texture / Clarity / Sharpening) erkannt.',
 	warnVignette: '<strong>Warnung!</strong> Vignettierung, Verlauf oder räumliche Maske erkannt (ungleichmäßige Helligkeit im Bild).',
+	warnDiscontinuity: 'Abrupter Kurvensprung oder Abschneiden in der 1D-LUT erkannt (Datei ist möglicherweise beschädigt oder unvollständig)',
 	navHelp: 'Hilfe',
 	navAbout: 'Über',
 	tipHelp: 'Bedienung der Anwendung',

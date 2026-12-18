@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Atenție!</strong> S-a detectat zgomot sau granulație de film.',
 	warnSharpening: '<strong>Atenție!</strong> S-a detectat accentuare a clarității sau microcontrastului (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Atenție!</strong> S-a detectat vignetare, gradient sau mască spațială (luminozitate neuniformă în cadru).',
+	warnDiscontinuity: 'S-a detectat un salt brusc sau o trunchiere a curbei în LUT 1D (fișierul poate fi deteriorat sau incomplet)',
 	navHelp: 'Ajutor',
 	navAbout: 'Despre',
 	tipHelp: 'Cum se utilizează aplicația',

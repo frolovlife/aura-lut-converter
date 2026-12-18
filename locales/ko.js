@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>주의!</strong> 노이즈 또는 필름 그레인이 감지되었습니다.',
 	warnSharpening: '<strong>주의!</strong> 선명도 또는 마이크로 대비 향상(Texture / Clarity / Sharpening)이 감지되었습니다.',
 	warnVignette: '<strong>주의!</strong> 비네팅, 그라데이션 또는 공간 마스크(프레임 전체의 불균일한 밝기)가 감지되었습니다.',
+	warnDiscontinuity: '1D LUT 곡선에서 급격한 단절 또는 잘림이 감지되었습니다(파일이 손상되었거나 불완전할 수 있음)',
 	navHelp: '도움말',
 	navAbout: '정보',
 	tipHelp: '프로그램 사용 방법',

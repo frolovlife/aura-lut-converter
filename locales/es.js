@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>¡Atención!</strong> Se detectó ruido o grano de película.',
 	warnSharpening: '<strong>¡Atención!</strong> Se detectó enfoque o aumento de microcontraste (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>¡Atención!</strong> Se detectó viñeteado, degradado o máscara espacial (brillo desigual en el encuadre).',
+	warnDiscontinuity: 'Salto brusco o truncamiento de curva detectado en la LUT 1D (el archivo puede estar dañado o incompleto)',
 	navHelp: 'Ayuda',
 	navAbout: 'Acerca de',
 	tipHelp: 'Cómo usar la aplicación',

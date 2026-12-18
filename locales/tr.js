@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Uyarı!</strong> Gürültü veya film greni algılandı.',
 	warnSharpening: '<strong>Uyarı!</strong> Keskinleştirme veya mikrokontrast artışı (Texture / Clarity / Sharpening) algılandı.',
 	warnVignette: '<strong>Uyarı!</strong> Vinyet, gradyan veya mekansal maske algılandı (kare genelinde düzensiz parlaklık).',
+	warnDiscontinuity: '1D LUT eğrisinde ani sıçrama veya kesilme algılandı (dosya bozuk veya eksik olabilir)',
 	navHelp: 'Yardım',
 	navAbout: 'Hakkında',
 	tipHelp: 'Uygulama nasıl kullanılır',

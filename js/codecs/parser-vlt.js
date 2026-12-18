@@ -56,8 +56,20 @@ export function parseVlt(text) {
 
 		const parts = line.split(/\s+/);
 		if (parts.length >= 3 && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(parts[0])) {
-			values.push(parseFloat(parts[0]), parseFloat(parts[1]), parseFloat(parts[2]));
+			const r = parseFloat(parts[0]);
+			const g = parseFloat(parts[1]);
+			const b = parseFloat(parts[2]);
+			if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) {
+				throw { key: 'errUnsupported', message: 'Corrupted numeric values in .VLT' };
+			}
+			values.push(r, g, b);
 		}
+	}
+
+	if (!Number.isFinite(domMin[0]) || !Number.isFinite(domMin[1]) || !Number.isFinite(domMin[2]) ||
+		!Number.isFinite(domMax[0]) || !Number.isFinite(domMax[1]) || !Number.isFinite(domMax[2]) ||
+		domMax[0] <= domMin[0] || domMax[1] <= domMin[1] || domMax[2] <= domMin[2]) {
+		throw { key: 'errUnsupported', message: 'Invalid domain range in .VLT' };
 	}
 
 	const normalizeValues = (expectedCount) => {
@@ -77,12 +89,15 @@ export function parseVlt(text) {
 
 			bitLabel = ` ${bitDepth}-bit`;
 			for (let i = 0; expectedCount > i; i++) {
+				if (0 > values[i]) {
+					throw { key: 'errUnsupported', message: 'Negative integer values in .VLT' };
+				}
 				out[i] = Math.min(1, Math.max(0, values[i] / scale));
 			}
 		} else {
-			const spanR = (domMax[0] - domMin[0]) || 1;
-			const spanG = (domMax[1] - domMin[1]) || 1;
-			const spanB = (domMax[2] - domMin[2]) || 1;
+			const spanR = domMax[0] - domMin[0];
+			const spanG = domMax[1] - domMin[1];
+			const spanB = domMax[2] - domMin[2];
 
 			for (let i = 0; expectedCount > i; i += 3) {
 				out[i]     = Math.min(1, Math.max(0, (values[i]     - domMin[0]) / spanR));
@@ -97,17 +112,18 @@ export function parseVlt(text) {
 	if (size1d > 0 && !size3d) {
 		if (2 > size1d || size1d > 65536) throw { key: 'errLut3dSize', message: 'Invalid LUT_1D_SIZE' };
 		const expected1d = size1d * 3;
-		if (expected1d > values.length) {
+		if (values.length !== expected1d) {
 			throw {
 				key: 'errVltIncomplete',
-				vars: { got: values.length / 3, expected: size1d },
-				message: `Incomplete .VLT data (${values.length / 3} of ${size1d})`
+				vars: { got: Math.floor(values.length / 3), expected: size1d },
+				message: `Invalid .VLT 1D node count (${values.length / 3} vs ${size1d})`
 			};
 		}
 
 		const norm = normalizeValues(expected1d);
 		const dstSize = 65;
 		return {
+			is1dLut: true,
 			autoLutSize: dstSize,
 			bitDepthInfo: `.vlt${norm.bitLabel} 1D→3D (${size1d})`,
 			floatRGB: expand1dTo3d(norm.data, size1d, dstSize)
@@ -116,11 +132,11 @@ export function parseVlt(text) {
 
 	if (!size3d || 2 > size3d || size3d > 256) throw { key: 'errLut3dSize', message: 'Invalid or missing LUT_3D_SIZE' };
 	const expected = size3d * size3d * size3d * 3;
-	if (expected > values.length) {
+	if (values.length !== expected) {
 		throw {
 			key: 'errVltIncomplete',
-			vars: { got: values.length / 3, expected: size3d * size3d * size3d },
-			message: `Incomplete .VLT data (${values.length / 3} of ${size3d * size3d * size3d})`
+			vars: { got: Math.floor(values.length / 3), expected: size3d * size3d * size3d },
+			message: `Invalid .VLT 3D node count (${values.length / 3} vs ${size3d * size3d * size3d})`
 		};
 	}
 

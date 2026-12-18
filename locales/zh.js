@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>注意！</strong> 检测到噪点或胶片颗粒。',
 	warnSharpening: '<strong>注意！</strong> 检测到锐化或微对比度增强（Texture / Clarity / Sharpening）。',
 	warnVignette: '<strong>注意！</strong> 检测到暗角、渐变或空间遮罩（画面亮度分布不均）。',
+	warnDiscontinuity: '检测到 1D LUT 曲线存在突变或截断（文件可能已损坏或不完整）',
 	navHelp: '帮助',
 	navAbout: '关于',
 	tipHelp: '如何使用本程序',

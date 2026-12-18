@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Attention !</strong> Bruit ou grain numérique détecté.',
 	warnSharpening: '<strong>Attention !</strong> Accentuation ou microcontraste (Texture / Clarity / Sharpening) détecté.',
 	warnVignette: '<strong>Attention !</strong> Vignettage, dégradé ou masque spatial détecté (luminosité non uniforme sur l’image).',
+	warnDiscontinuity: 'Saut brusque ou troncature de courbe détecté dans la LUT 1D (le fichier est peut-être endommagé ou incomplet)',
 	navHelp: 'Aide',
 	navAbout: 'À propos',
 	tipHelp: 'Mode d’emploi de l’application',

@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Warning!</strong> Noise or film grain detected.',
 	warnSharpening: '<strong>Warning!</strong> Sharpening or microcontrast enhancement (Texture / Clarity / Sharpening) detected.',
 	warnVignette: '<strong>Warning!</strong> Vignetting, gradient, or spatial mask detected (uneven brightness across the frame).',
+	warnDiscontinuity: 'Abrupt curve jump or truncation detected in 1D LUT (file may be damaged or incomplete)',
 	navHelp: 'Help',
 	navAbout: 'About',
 	tipHelp: 'How to use the app',

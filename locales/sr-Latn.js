@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Upozorenje!</strong> Detektovan je šum ili filmsko zrno.',
 	warnSharpening: '<strong>Upozorenje!</strong> Detektovano je izoštravanje ili pojačanje mikrokontrasta (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Upozorenje!</strong> Detektovano je vinjetiranje, gradijent ili prostorna maska (neravnomerna osvetljenost kadra).',
+	warnDiscontinuity: 'Otkriven je nagli skok ili prekid krive u 1D LUT-u (datoteka je možda oštećena ili nepotpuna)',
 	navHelp: 'Pomoć',
 	navAbout: 'O programu',
 	tipHelp: 'Kako se koristi aplikacija',

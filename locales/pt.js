@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Atenção!</strong> Detetado ruído ou grão de película.',
 	warnSharpening: '<strong>Atenção!</strong> Detetado aumento de nitidez ou microcontraste (Texture / Clarity / Sharpening).',
 	warnVignette: '<strong>Atenção!</strong> Detetada vinhetagem, gradiente ou máscara espacial (luminosidade irregular no enquadramento).',
+	warnDiscontinuity: 'Salto abrupto ou truncamento da curva detetado na LUT 1D (o ficheiro pode estar danificado ou incompleto)',
 	navHelp: 'Ajuda',
 	navAbout: 'Sobre',
 	tipHelp: 'Como utilizar a aplicação',

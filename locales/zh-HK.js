@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>注意！</strong> 偵測到雜訊或底片顆粒。',
 	warnSharpening: '<strong>注意！</strong> 偵測到銳化或微對比度增強（Texture / Clarity / Sharpening）。',
 	warnVignette: '<strong>注意！</strong> 偵測到暗角、漸層或空間遮罩（畫面亮度分佈不均）。',
+	warnDiscontinuity: '偵測到 1D LUT 曲線出現突變或截斷（檔案可能已損毀或不完整）',
 	navHelp: '說明',
 	navAbout: '關於',
 	tipHelp: '如何使用本程式',

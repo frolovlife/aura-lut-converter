@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>注意！</strong> ノイズまたはフィルムグレインが検出されました。',
 	warnSharpening: '<strong>注意！</strong> シャープネスまたはマイクロコントラスト強調（Texture / Clarity / Sharpening）が検出されました。',
 	warnVignette: '<strong>注意！</strong> 周辺減光（ビネット）、グラデーション、または空間マスク（画面内の明るさの偏り）が検出されました。',
+	warnDiscontinuity: '1D LUT のカーブに急激な段差または欠損が検出されました（ファイルが破損または不完全な可能性があります）',
 	navHelp: 'ヘルプ',
 	navAbout: 'このアプリについて',
 	tipHelp: 'アプリの使い方',

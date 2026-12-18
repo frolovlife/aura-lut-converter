@@ -143,6 +143,7 @@ export default {
 	warnNoise: '<strong>Waarschuwing!</strong> Ruis of filmkorrel gedetecteerd.',
 	warnSharpening: '<strong>Waarschuwing!</strong> Verscherping of microcontrastversterking (Texture / Clarity / Sharpening) gedetecteerd.',
 	warnVignette: '<strong>Waarschuwing!</strong> Vignettering, verloop of ruimtelijk masker gedetecteerd (ongelijkmatige helderheid in het beeld).',
+	warnDiscontinuity: 'Plotselinge curvesprong of afkapping gedetecteerd in 1D-LUT (bestand is mogelijk beschadigd of onvolledig)',
 	navHelp: 'Hulp',
 	navAbout: 'Over',
 	tipHelp: 'Hoe de app te gebruiken',
