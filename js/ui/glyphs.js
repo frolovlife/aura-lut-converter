@@ -39,9 +39,9 @@ export const ICONS = {
 	</svg>`,
 
 	info: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-		<circle cx="8" cy="8" r="6.25"></circle>
-		<line x1="8" y1="7.6" x2="8" y2="11.2"></line>
-		<circle cx="8" cy="5.0" r="0.9" fill="currentColor" stroke="none"></circle>
+		<circle cx="8" cy="8" r="6.75"></circle>
+		<line x1="8" y1="7.4" x2="8" y2="11.5"></line>
+		<circle cx="8" cy="4.6" r="0.95" fill="currentColor" stroke="none"></circle>
 	</svg>`,
 
 	help: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

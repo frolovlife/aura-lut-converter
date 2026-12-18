@@ -1262,7 +1262,7 @@ button.view-mode-btn:focus .tooltip-box {
 .label-with-help { display: inline-flex; align-items: center; gap: 0.35rem; line-height: 1.2; }
 .help-tip { position: relative; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); cursor: help; transition: color 0.15s; }
 .help-tip:hover, .help-tip:focus { color: var(--text); outline: none; }
-.help-tip svg { height: 1.17em; width: 1.17em; display: block; }
+.help-tip svg { width: 16px; height: 16px; display: block; }
 
 .tooltip-box {
 	position: absolute;
@@ -1618,11 +1618,6 @@ button.header-item:focus-visible {
 	font-weight: 400;
 	color: var(--muted);
 	white-space: nowrap;
-}
-
-.header-menu-caption .help-tip svg {
-	width: 16px;
-	height: 16px;
 }
 
 button.header-lang-option {
