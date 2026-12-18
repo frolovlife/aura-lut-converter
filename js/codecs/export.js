@@ -1,4 +1,5 @@
 import { sampleTetrahedral } from '../core/math.js';
+import { APP_VERSION } from '../core/version.js';
 
 function formatSourceInfo(src) {
 	if (!src) return '';
@@ -21,13 +22,21 @@ function formatSourceInfo(src) {
 	return `${src.name} (${details})`;
 }
 
-export function buildCubeTetrahedral(floatRGB, srcSize, dstSize, title, sourceMeta) {
-	const sourceStr = formatSourceInfo(sourceMeta) || title;
-	const lines = [
-		`TITLE "${title.replace(/"/g, '')}"`,
-		`# Created with Aura LUT Converter`,
+function buildHeaderMeta(dstSize, fallbackTitle, sourceMeta, extraInfo = '') {
+	const SITE_URL = 'https://frolovlife.github.io/aura-lut-converter';
+	const sourceStr = formatSourceInfo(sourceMeta) || fallbackTitle;
+	return [
+		`# Created with Aura LUT Converter v${APP_VERSION} (${SITE_URL})`,
 		`# Source: ${sourceStr}`,
-		`# Grid Size ${dstSize}x${dstSize}x${dstSize}, tetrahedral 3D-interpolation`,
+		`# Grid Size ${dstSize}x${dstSize}x${dstSize}${extraInfo}, tetrahedral 3D-interpolation`
+	];
+}
+
+export function buildCubeTetrahedral(floatRGB, srcSize, dstSize, title, sourceMeta) {
+	const cleanTitle = (title || '').replace(/"/g, '');
+	const lines = [
+		`TITLE "${cleanTitle}"`,
+		...buildHeaderMeta(dstSize, cleanTitle, sourceMeta),
 		``,
 		`LUT_3D_SIZE ${dstSize}`,
 		`DOMAIN_MIN 0.0 0.0 0.0`,
@@ -50,15 +59,12 @@ export function buildCubeTetrahedral(floatRGB, srcSize, dstSize, title, sourceMe
 
 export function build3dlTetrahedral(floatRGB, srcSize, dstSize, title, sourceMeta) {
 	const cleanTitle = (title || '').replace(/"/g, '');
-	const sourceStr = formatSourceInfo(sourceMeta) || cleanTitle;
 	const shaper = [];
 	for (let i = 0; dstSize > i; i++) shaper.push(Math.round((i / (dstSize - 1)) * 1023));
 
 	const lines = [
 		`# Title: ${cleanTitle}`,
-		`# Created with Aura LUT Converter`,
-		`# Source: ${sourceStr}`,
-		`# Grid Size ${dstSize}x${dstSize}x${dstSize}, 12-bit, tetrahedral 3D-interpolation`,
+		...buildHeaderMeta(dstSize, cleanTitle, sourceMeta, ', 12-bit'),
 		`#`,
 		shaper.join(' ')
 	];
