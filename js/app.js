@@ -10,7 +10,7 @@ import { detectAndUnpackObs } from './codecs/obs.js';
 import { parseCube, parse3dl } from './codecs/parser-3d.js';
 import { parseVlt } from './codecs/parser-vlt.js';
 import { parse1dLut } from './codecs/parser-1d.js';
-import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export.js';
+import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import {
 	initPreview,
