@@ -80,10 +80,11 @@ function syncPreviewLabels() {
 		btn.classList.toggle('active', btn.dataset.viewMode === activeMode);
 	});
 
+	const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
 	const sliderDisabled = isNoneMode || isOrigOnly;
 	if (intensitySlider) intensitySlider.disabled = sliderDisabled;
 	if (intensityRow) intensityRow.classList.toggle('is-disabled', sliderDisabled);
-	if (snapshotBtn) snapshotBtn.disabled = sliderDisabled;
+	if (snapshotBtn) snapshotBtn.disabled = sliderDisabled || !hasValidLut;
 }
 
 function syncLutErrorBadge() {
@@ -182,6 +183,7 @@ function applyLutToImageData(srcImgData, lutItem, csOpts) {
 
 function applyLut() {
 	syncLutErrorBadge();
+	syncPreviewLabels();
 	if (!srcData || isNoneMode) return;
 	if (!currentLut || currentLut.errorKey || currentLut.errorRaw || !currentLut.floatRGB) {
 		gradedCanvas = srcCanvas;
@@ -382,7 +384,8 @@ export function initPreview() {
 
 	if (snapshotBtn) {
 		snapshotBtn.addEventListener('click', e => {
-			if (isNoneMode || !canvas || !srcCanvas) return;
+			const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
+			if (isNoneMode || !hasValidLut || !canvas || !srcCanvas) return;
 			const isPng = Boolean(e.shiftKey);
 			const chartSelect = document.getElementById('testChartSelect');
 			const chartVal = chartSelect ? chartSelect.value : 'cine';
