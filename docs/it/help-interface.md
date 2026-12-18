@@ -34,3 +34,8 @@ Modulo interattivo nella colonna di destra per verificare istantaneamente la LUT
 * **Intensità LUT (0%–100%)** — regola in modo fluido l’intensità della LUT applicata. Un doppio clic sull’etichetta o sulla percentuale riporta il cursore al 100%.
 * **Controlli di visualizzazione** — pulsante per attivare e disattivare l’anteprima e selettore delle modalità.
 * **Tabelle di test e foto** — tabelle di calibrazione integrate e le tue foto caricate.
+
+<br>
+
+> [!NOTE]
+> Passa il cursore sulle icone <span data-icon="info"></span> e <span data-icon="help"></span> accanto ai controlli dell’interfaccia per visualizzare suggerimenti dettagliati sul loro funzionamento.

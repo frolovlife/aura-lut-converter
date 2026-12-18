@@ -34,3 +34,8 @@ Modul interactiv din coloana dreaptă pentru verificarea instantanee a fișierul
 * **Intensitate LUT (0%–100%)** — reglează lin intensitatea LUT-ului aplicat. Dublu-clic pe etichetă sau pe procent readuce glisorul la 100%.
 * **Controlul vizualizării** — buton pentru activarea și dezactivarea previzualizării și comutator de moduri.
 * **Tabele de test și fotografii** — tabele de calibrare integrate și fotografiile încărcate de dvs.
+
+<br>
+
+> [!NOTE]
+> Plasați cursorul peste pictogramele <span data-icon="info"></span> și <span data-icon="help"></span> de lângă elementele interfeței pentru a vedea sfaturi detaliate despre funcționarea acestora.

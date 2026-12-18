@@ -34,3 +34,8 @@ Mô-đun tương tác ở cột bên phải giúp kiểm tra ngay LUT đang ch�
 * **Cường độ LUT (0%–100%)** — điều chỉnh mượt mà mức độ áp dụng LUT. Nhấp đúp vào nhãn hoặc giá trị phần trăm sẽ đặt lại thanh trượt về 100%.
 * **Điều khiển hiển thị** — nút bật/tắt xem trước và bộ chuyển chế độ.
 * **Bảng kiểm tra và ảnh** — các bảng hiệu chuẩn tích hợp sẵn và ảnh do bạn tải lên.
+
+<br>
+
+> [!NOTE]
+> Di chuột qua các biểu tượng <span data-icon="info"></span> và <span data-icon="help"></span> bên cạnh các mục giao diện để xem gợi ý chi tiết về cách hoạt động của chúng.

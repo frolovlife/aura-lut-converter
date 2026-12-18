@@ -34,3 +34,8 @@ Module interactif dans la colonne de droite pour inspecter instantanément la LU
 * **Intensité de la LUT (0%–100%)** — ajuste progressivement la force de la LUT appliquée. Un double-clic sur le libellé ou le pourcentage réinitialise le curseur à 100%.
 * **Contrôles d’affichage** — bouton d’activation/désactivation de l’aperçu et sélecteur de modes.
 * **Mires de test et photos** — mires d’étalonnage intégrées et vos photos importées.
+
+<br>
+
+> [!NOTE]
+> Survolez les icônes <span data-icon="info"></span> et <span data-icon="help"></span> à côté des éléments de l’interface pour afficher des info-bulles détaillées sur leur fonctionnement.

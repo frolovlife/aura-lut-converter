@@ -34,3 +34,8 @@ An interactive module in the right column for instant inspection of the LUT sele
 * **LUT intensity (0%–100%)** — smoothly adjusts the strength of the applied LUT. Double-clicking the label or percentage value resets the slider to 100%.
 * **View controls** — button to toggle the preview on and off and a mode switcher.
 * **Test charts and photos** — built-in calibration charts and your uploaded photos.
+
+<br>
+
+> [!NOTE]
+> Hover over the <span data-icon="info"></span> and <span data-icon="help"></span> icons next to interface controls to see detailed tips on how they work.

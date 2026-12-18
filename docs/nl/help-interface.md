@@ -34,3 +34,8 @@ Interactieve module in de rechterkolom voor directe controle van de geselecteerd
 * **LUT-intensiteit (0%–100%)** — regelt vloeiend de sterkte van de toegepaste LUT. Dubbelklikken op het label of percentage zet de schuifregelaar terug naar 100%.
 * **Weergavebediening** — knop voor het in- en uitschakelen van de voorvertoning en een modusschakelaar.
 * **Testkaarten en foto’s** — ingebouwde kalibratiekaarten en uw geüploade foto’s.
+
+<br>
+
+> [!NOTE]
+> Beweeg de muisaanwijzer over de pictogrammen <span data-icon="info"></span> en <span data-icon="help"></span> naast bedieningselementen om gedetailleerde tips over hun werking te bekijken.

@@ -34,3 +34,8 @@ Modul interaktif di kolom kanan untuk memeriksa LUT yang dipilih di antrean seca
 * **Intensitas LUT (0%–100%)** — mengatur kekuatan LUT yang diterapkan secara halus. Klik dua kali pada label atau nilai persentase akan mengatur ulang penggeser ke 100%.
 * **Kontrol tampilan** — tombol untuk mengaktifkan dan menonaktifkan pratinjau serta pengalih mode.
 * **Bagan uji dan foto** — bagan kalibrasi bawaan dan foto yang Anda unggah.
+
+<br>
+
+> [!NOTE]
+> Arahkan kursor ke ikon <span data-icon="info"></span> dan <span data-icon="help"></span> di samping kontrol antarmuka untuk melihat tips terperinci tentang cara kerjanya.

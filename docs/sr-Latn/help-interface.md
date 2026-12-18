@@ -34,3 +34,8 @@ Interaktivni modul u desnoj koloni za trenutnu proveru LUT-a izabranog u redu č
 * **Intenzitet LUT-a (0%–100%)** — glatko podešava jačinu primenjenog LUT-a. Dvoklik na natpis ili procenat vraća klizač na 100%.
 * **Kontrole prikaza** — dugme za uključivanje i isključivanje pregleda i prekidač režima.
 * **Test tabele i fotografije** — ugrađene kalibracione tabele i vaše otpremljene fotografije.
+
+<br>
+
+> [!NOTE]
+> Pređite kursorom preko ikona <span data-icon="info"></span> i <span data-icon="help"></span> pored kontrola interfejsa da biste videli detaljne savete o njihovom radu.

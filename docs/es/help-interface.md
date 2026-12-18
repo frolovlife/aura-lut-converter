@@ -34,3 +34,8 @@ Módulo interactivo en la columna derecha para revisar al instante la LUT selecc
 * **Intensidad de LUT (0%–100%)** — ajusta suavemente la fuerza de la LUT aplicada. Hacer doble clic en la etiqueta o el porcentaje restablece el control al 100%.
 * **Controles de vista** — botón para activar y desactivar la vista previa y selector de modos.
 * **Cartas de prueba y fotos** — cartas de calibración integradas y tus fotos cargadas.
+
+<br>
+
+> [!NOTE]
+> Pase el cursor sobre los iconos <span data-icon="info"></span> y <span data-icon="help"></span> junto a los controles de la interfaz para ver sugerencias detalladas sobre su funcionamiento.

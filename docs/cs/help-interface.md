@@ -34,3 +34,8 @@ Interaktivní modul v pravém sloupci pro okamžitou kontrolu vybrané LUT z fro
 * **Intenzita LUT (0%–100%)** — plynule upravuje sílu použité LUT. Dvojklik na popisek nebo procenta vrátí posuvník na 100 %.
 * **Ovládání zobrazení** — tlačítko pro zapnutí a vypnutí náhledu a přepínač režimů.
 * **Testovací tabulky a fotografie** — vestavěné kalibrační tabulky a vámi nahrané fotografie.
+
+<br>
+
+> [!NOTE]
+> Najeďte kurzorem na ikony <span data-icon="info"></span> a <span data-icon="help"></span> vedle ovládacích prvků rozhraní a zobrazí se podrobné tipy k jejich funkci.

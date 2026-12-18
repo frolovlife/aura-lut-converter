@@ -34,3 +34,8 @@ Interaktywny moduł w prawej kolumnie do natychmiastowego sprawdzenia wybranej z
 * **Intensywność LUT (0%–100%)** — płynnie reguluje siłę działania LUT. Dwukrotne kliknięcie etykiety lub wartości procentowej resetuje suwak do 100%.
 * **Sterowanie widokiem** — przycisk włączania i wyłączania podglądu oraz przełącznik trybów.
 * **Tablice testowe i zdjęcia** — wbudowane tablice kalibracyjne oraz wczytane przez Ciebie zdjęcia.
+
+<br>
+
+> [!NOTE]
+> Najedź kursorem na ikony <span data-icon="info"></span> oraz <span data-icon="help"></span> obok elementów interfejsu, aby zobaczyć szczegółowe wskazówki dotyczące ich działania.

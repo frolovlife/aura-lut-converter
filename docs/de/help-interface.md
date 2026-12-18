@@ -34,3 +34,8 @@ Interaktives Modul in der rechten Spalte zur sofortigen Prüfung der ausgewählt
 * **LUT-Intensität (0%–100%)** — regelt stufenlos die Stärke der angewendeten LUT. Ein Doppelklick auf die Beschriftung oder Prozentangabe setzt den Regler auf 100% zurück.
 * **Ansichtssteuerung** — Schaltfläche zum Ein- und Ausschalten der Vorschau sowie Modusumschalter.
 * **Testtafeln und Fotos** — integrierte Kalibrierungstafeln und Ihre hochgeladenen Fotos.
+
+<br>
+
+> [!NOTE]
+> Bewegen Sie den Mauszeiger über die Symbole <span data-icon="info"></span> und <span data-icon="help"></span> neben den Bedienelementen, um detaillierte Hinweise zu ihrer Funktion anzuzeigen.

@@ -34,3 +34,8 @@ Kuyrukta seçilen LUT’u anında incelemek için sağ sütundaki etkileşimli m
 * **LUT yoğunluğu (%0–%100)** — uygulanan LUT’un gücünü akıcı biçimde ayarlar. Etikete veya yüzde değerine çift tıklamak kaydırıcıyı %100 değerine sıfırlar.
 * **Görünüm kontrolleri** — önizlemeyi açıp kapatma düğmesi ve mod seçici.
 * **Test tabloları ve fotoğraflar** — yerleşik kalibrasyon tabloları ve yüklediğiniz fotoğraflar.
+
+<br>
+
+> [!NOTE]
+> Nasıl çalıştıklarına dair ayrıntılı ipuçlarını görmek için arayüz öğelerinin yanındaki <span data-icon="info"></span> ve <span data-icon="help"></span> simgelerinin üzerine gelin.
