@@ -7,8 +7,9 @@ import { createZipBlob } from './core/zip.js';
 import { encodePng16Bit, encodeObsGradedPng, decodePng } from './codecs/png.js';
 import { decodeTiff } from './codecs/tiff.js';
 import { detectAndUnpackObs } from './codecs/obs.js';
-import { parseCube, parse3dl } from './codecs/parser.js';
+import { parseCube, parse3dl } from './codecs/parser-3d.js';
 import { parseVlt } from './codecs/parser-vlt.js';
+import { parse1dLut } from './codecs/parser-1d.js';
 import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import {
@@ -53,7 +54,7 @@ import {
 } from './ui/queue.js';
 
 const ALLOWED = new Array(16, 25, 36, 64, 144, 256);
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
 const $ = id => document.getElementById(id);
 
 const fileInput = $('fileInput'), listWrap = $('fileListContainer');
@@ -513,12 +514,14 @@ async function decodeFile(file) {
 	const baseName = file.name.replace(/\.[^/.]+$/, "");
 	if (TEXT_LUT_EXTS.includes(ext)) {
 		const text = await file.text();
-		const parsed = ext === '3dl'
-			? parse3dl(text)
-			: ext === 'vlt'
-				? parseVlt(text)
-				: parseCube(text);
-		const warnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize);
+		const parsed = ext === 'cube'
+			? parseCube(text)
+			: ext === '3dl'
+				? parse3dl(text)
+				: ext === 'vlt'
+					? parseVlt(text)
+					: parse1dLut(text, ext);
+		const warnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize, Boolean(parsed.is1dLut));
 		return {
 			name: file.name, baseName: baseName, srcExt: ext, isLutFile: true,
 			width: null, height: null,

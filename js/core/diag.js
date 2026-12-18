@@ -22,7 +22,7 @@ function buildReferenceCube(floatRGB, size) {
 	return ref;
 }
 
-export function analyzeHald(floatRGB, size) {
+export function analyzeHald(floatRGB, size, is1d = false) {
 	const warnings = [];
 	const max = size - 1;
 	const sG = size, sB = size * size;
@@ -122,6 +122,7 @@ export function analyzeHald(floatRGB, size) {
 	}
 
 	// 3. Детектор виньетки, градиентов и масок (построчное сравнение краёв и центра в 2D)
+	if (is1d) return warnings;
 	let rowAnomalySum = 0, rowAnomalyCount = 0;
 	for (let vb = 0; vSize > vb; vb++) {
 		const yNorm = (vb * 8) / vImg;

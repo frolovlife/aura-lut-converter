@@ -1,3 +1,5 @@
+import { parse1dLut } from './parser-1d.js';
+
 export function cleanLine(raw) {
 	const hashIdx = raw.indexOf('#');
 	const noComment = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
@@ -89,35 +91,13 @@ export function parseCube(text) {
 		}
 	}
 
+	if (size1d > 0 && !size3d) {
+		return parse1dLut(text, 'cube');
+	}
+
 	const spanR = (domMax[0] - domMin[0]) || 1;
 	const spanG = (domMax[1] - domMin[1]) || 1;
 	const spanB = (domMax[2] - domMin[2]) || 1;
-
-	if (size1d > 0 && !size3d) {
-		if (2 > size1d || size1d > 65536) throw { key: 'errLut3dSize', message: 'Invalid LUT_1D_SIZE' };
-		const expected1d = size1d * 3;
-		if (expected1d > values.length) {
-			throw {
-				key: 'errCubeIncomplete',
-				vars: { got: values.length / 3, expected: size1d },
-				message: `Incomplete .CUBE data (${values.length / 3} of ${size1d})`
-			};
-		}
-
-		const curve1d = new Float32Array(expected1d);
-		for (let i = 0; expected1d > i; i += 3) {
-			curve1d[i]     = Math.min(1, Math.max(0, (values[i]     - domMin[0]) / spanR));
-			curve1d[i + 1] = Math.min(1, Math.max(0, (values[i + 1] - domMin[1]) / spanG));
-			curve1d[i + 2] = Math.min(1, Math.max(0, (values[i + 2] - domMin[2]) / spanB));
-		}
-
-		const dstSize = 65;
-		return {
-			autoLutSize: dstSize,
-			bitDepthInfo: `.cube 1D→3D (${size1d})`,
-			floatRGB: expand1dTo3d(curve1d, size1d, dstSize)
-		};
-	}
 
 	if (!size3d || 2 > size3d || size3d > 256) throw { key: 'errLut3dSize', message: 'Invalid or missing LUT_3D_SIZE' };
 	const expected = size3d * size3d * size3d * 3;
@@ -181,7 +161,6 @@ export function parse3dl(text) {
 	else if (1023 >= maxVal && maxVal > 255) { bitDepth = 10; scale = 1023; }
 	else if (255 >= maxVal) { bitDepth = 8; scale = 255; }
 
-	// В .3DL порядок обхода R -> G -> B, приводим к внутреннему B -> G -> R
 	const floatRGB = new Float32Array(size * size * size * 3);
 	const sG = size, sB = size * size;
 	let srcIdx = 0;
