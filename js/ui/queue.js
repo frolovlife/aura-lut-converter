@@ -277,6 +277,13 @@ export function toggleInsertSelection(repeat = false) {
 	selectRangeByArrow('ArrowDown', repeat);
 }
 
+export function toggleActiveSelection() {
+	if (!parsedFiles.length || activeId === null) return;
+	if (selectedIds.has(activeId)) selectedIds.delete(activeId);
+	else selectedIds.add(activeId);
+	syncSelectionUI();
+}
+
 export function renderQueue() {
 	if (!els.fileListEl) return;
 	const state = hooks.getRenderState();

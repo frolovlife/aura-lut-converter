@@ -47,6 +47,7 @@ import {
 	removeInvalidFiles,
 	navigateQueue,
 	toggleInsertSelection,
+	toggleActiveSelection,
 	selectRangeByArrow,
 	renderQueue
 } from './ui/queue.js';
@@ -776,6 +777,10 @@ document.addEventListener('keydown', async e => {
 		chartSel.dispatchEvent(new Event('change', { bubbles: true }));
 	} else if (e.code === 'Space') {
 		if (tag === 'BUTTON' || tag === 'A') return;
+		if (!getFiles().length) return;
+		e.preventDefault();
+		if (!e.repeat) toggleActiveSelection();
+	} else if (e.code === 'Digit0' || e.code === 'Numpad0' || e.key === '0') {
 		const toggleBtn = $('btnTogglePreview');
 		if (!toggleBtn) return;
 		e.preventDefault();

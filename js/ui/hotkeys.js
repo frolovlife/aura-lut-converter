@@ -11,6 +11,7 @@ const HOTKEY_COLUMNS = [
 				{ keys: [{ text: 'PgDn', mac: 'Fn {arrowDown}', wide: true }], labelKey: 'keyNavPageDown' },
 				{ keys: [{ text: 'Home', mac: 'Fn {arrowLeft}', wide: true }], labelKey: 'keyNavHome' },
 				{ keys: [{ text: 'End', mac: 'Fn {arrowRight}', wide: true }], labelKey: 'keyNavEnd' },
+				{ keys: [{ textKey: 'keySpace', wide: true, cls: 'kbd-space' }], labelKey: 'keyClickToggle' },
 				{ keys: [{ text: 'Ins', wide: true }], labelKey: 'keySelectLut' },
 				{ keys: [{ text: 'Shift', mac: '⇧', wide: true }, { icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: ['+', '/'], labelKey: 'keySelectArrow' },
 				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'A' }], joiner: '+', labelKey: 'keySelectAll' },
@@ -28,7 +29,7 @@ const HOTKEY_COLUMNS = [
 			titleKey: 'panelPreviewTitle',
 			rows: [
 				{ keys: [{ icon: 'arrowLeft' }, { icon: 'arrowRight' }], joiner: '/', labelKey: 'keyNavCharts' },
-				{ keys: [{ textKey: 'keySpace', wide: true, cls: 'kbd-space' }], labelKey: 'keyTogglePreview' },
+				{ keys: [{ text: '0' }], labelKey: 'keyTogglePreview' },
 				{ keys: [{ icon: 'kbdSlash' }], labelKey: 'keyModeSplit' },
 				{ keys: [{ icon: 'kbdPlus' }], labelKey: 'keyModeLut' },
 				{ keys: [{ icon: 'kbdMinus' }], labelKey: 'keyModeOrig' },
