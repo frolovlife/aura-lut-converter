@@ -23,6 +23,9 @@ function setConfirmChoice(isYes) {
 
 export function closeConfirm(result) {
 	if (!confirmModal || confirmModal.classList.contains('hidden')) return;
+	if (document.activeElement && confirmModal.contains(document.activeElement)) {
+		document.activeElement.blur();
+	}
 	confirmModal.classList.add('hidden');
 	if (confirmResolve) {
 		const fn = confirmResolve;

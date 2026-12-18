@@ -290,7 +290,6 @@ initPreview();
 syncColorSpaceUI();
 initDocs();
 
-const DEBUG_FORCE_UPDATE_MODAL = true;
 const LAST_VER_KEY = 'aura_last_seen_version';
 
 const checkNewVersionNotice = async () => {
@@ -299,14 +298,12 @@ const checkNewVersionNotice = async () => {
 		prevVer = localStorage.getItem(LAST_VER_KEY);
 	} catch {}
 
-	if (!DEBUG_FORCE_UPDATE_MODAL) {
-		if (!prevVer) {
-			try { localStorage.setItem(LAST_VER_KEY, APP_VERSION); } catch {}
-			return;
-		}
-		if (prevVer === APP_VERSION) return;
+	if (!prevVer) {
 		try { localStorage.setItem(LAST_VER_KEY, APP_VERSION); } catch {}
+		return;
 	}
+	if (prevVer === APP_VERSION) return;
+	try { localStorage.setItem(LAST_VER_KEY, APP_VERSION); } catch {}
 
 	const showChangelog = await askConfirm(t('updateNewVersionBody'), {
 		title: t('updateNewVersionTitle', { version: APP_VERSION }),
