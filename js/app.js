@@ -1,4 +1,5 @@
 import { t, applyDOM, setLang, getLang } from './core/i18n.js';
+import { APP_VERSION } from './core/version.js';
 import { initAllSelects, syncAllSelects } from './core/select.js';
 import { initDocs, isDocsOpen } from './core/docs.js';
 import { analyzeHald } from './core/diag.js';
@@ -274,6 +275,8 @@ const syncColorSpaceUI = () => {
 applyDOM();
 hydrateIcons();
 hydrateFlags();
+const versionBadge = $('appVersionBadge');
+if (versionBadge) versionBadge.textContent = `v${APP_VERSION}`;
 
 const isMac = /Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent);
 renderHotkeysTooltip(isMac);
