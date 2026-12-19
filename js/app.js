@@ -18,6 +18,7 @@ import { parseCube, parse3dl } from './codecs/parser-3d.js';
 import { parseVlt } from './codecs/parser-vlt.js';
 import { parse1dLut } from './codecs/parser-1d.js';
 import { parseIcc } from './codecs/parser-icc.js';
+import { parseLook } from './codecs/parser-look.js';
 import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import { buildIccProfile, buildCostylePackBlob } from './codecs/export-icc.js';
@@ -73,7 +74,7 @@ import {
 } from './ui/queue.js';
 
 const ALLOWED = new Array(16, 25, 36, 64, 144, 256);
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', 'look', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
 const SUPPORTED_IMPORT_EXTS = new Set([
 	...TEXT_LUT_EXTS,
 	'icc', 'icm', 'costylepack', 'png', 'tif', 'tiff'
@@ -654,7 +655,9 @@ async function decodeFile(file) {
 				? parse3dl(text)
 				: ext === 'vlt'
 					? parseVlt(text)
-					: parse1dLut(text, ext);
+					: ext === 'look'
+						? parseLook(text)
+						: parse1dLut(text, ext);
 		const diagWarnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize, Boolean(parsed.is1dLut));
 		const warnings = parsed.initialWarnings && parsed.initialWarnings.length
 			? [...parsed.initialWarnings, ...diagWarnings]
