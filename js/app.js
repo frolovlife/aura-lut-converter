@@ -100,14 +100,9 @@ const formatLabel = f => f === 'obs' ? 'OBS CLUT' : '.' + f.toUpperCase();
 
 const updateFormatDropdown = () => {
 	const selected = getSelectedFormats();
-	const joined = selected.map(formatLabel).join(' + ');
-	if (selected.length >= 4) {
-		outFmtLabel.textContent = `${t('fmtMultiple')} (${selected.length})`;
-	} else {
-		outFmtLabel.textContent = joined;
-		if (selected.length > 1 && outFmtLabel.scrollWidth > outFmtLabel.clientWidth) {
-			outFmtLabel.textContent = `${t('fmtMultiple')} (${selected.length})`;
-		}
+	outFmtLabel.textContent = selected.map(formatLabel).join(' + ');
+	if (selected.length > 1 && outFmtLabel.scrollWidth > outFmtLabel.clientWidth) {
+		outFmtLabel.textContent = t('fmtMultiple');
 	}
 	outFmtChecks.forEach(cb => {
 		cb.closest('.multi-select-option').classList.toggle('is-locked', selected.length === 1 && cb.checked);
