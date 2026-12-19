@@ -4,6 +4,10 @@ import { getSavedValue, saveSettingValue } from '../core/settings.js';
 import { getUserPhotos, renderChartThumbUrl } from '../preview/preview.js';
 
 const disabledIds = new Set();
+const savedGroupEnabled = {
+	charts: null,
+	photos: null
+};
 let pickerWrap = null;
 let pickerBtn = null;
 let pickerMenu = null;
@@ -131,6 +135,7 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 	chk.checked = !isDisabled;
 	chk.disabled = isLastEnabled;
 	chk.addEventListener('change', () => {
+		savedGroupEnabled[isPhoto ? 'photos' : 'charts'] = null;
 		if (!chk.checked) {
 			const curTotal = selectElRef ? selectElRef.options.length : 8;
 			if (curTotal - disabledIds.size <= 1) {
@@ -221,15 +226,73 @@ export function syncChartPicker() {
 		}
 	}
 
+	const buildSectionHeader = (titleText, groupKey, groupIds, otherGroupEnabledCount) => {
+		const enabledInGroup = groupIds.filter(id => !disabledIds.has(id));
+		const isGroupOn = enabledInGroup.length > 0;
+		const isLocked = isGroupOn && otherGroupEnabledCount === 0;
+
+		const headerRow = document.createElement('div');
+		headerRow.className = 'keys-section-title chart-section-header';
+
+		const titleSpan = document.createElement('span');
+		titleSpan.textContent = titleText;
+
+		const toggleLabel = document.createElement('label');
+		toggleLabel.className = 'chart-section-toggle' + (isLocked ? ' is-locked' : '');
+		toggleLabel.addEventListener('click', e => e.stopPropagation());
+
+		const chk = document.createElement('input');
+		chk.type = 'checkbox';
+		chk.checked = isGroupOn;
+		chk.disabled = isLocked;
+		chk.addEventListener('change', () => {
+			if (!chk.checked) {
+				if (otherGroupEnabledCount === 0) {
+					chk.checked = true;
+					return;
+				}
+				savedGroupEnabled[groupKey] = enabledInGroup.slice();
+				groupIds.forEach(id => disabledIds.add(id));
+				if (groupKey === 'charts') persistDisabledCharts();
+
+				if (selectElRef && disabledIds.has(selectElRef.value)) {
+					const nextIdx = getNextEnabledChartIndex(selectElRef, 1);
+					if (nextIdx >= 0 && nextIdx !== selectElRef.selectedIndex) {
+						selectElRef.selectedIndex = nextIdx;
+						selectElRef.dispatchEvent(new Event('change', { bubbles: true }));
+						return;
+					}
+				}
+			} else {
+				const prev = savedGroupEnabled[groupKey];
+				const validPrev = Array.isArray(prev) ? prev.filter(id => groupIds.includes(id)) : [];
+				const toEnable = validPrev.length > 0 ? validPrev : groupIds;
+				toEnable.forEach(id => disabledIds.delete(id));
+				savedGroupEnabled[groupKey] = null;
+				if (groupKey === 'charts') persistDisabledCharts();
+			}
+			syncChartPicker();
+		});
+
+		const slider = document.createElement('span');
+		slider.className = 'toggle-switch toggle-switch-mini';
+		toggleLabel.append(chk, slider);
+
+		headerRow.append(titleSpan, toggleLabel);
+		return headerRow;
+	};
+
 	pickerMenu.innerHTML = '';
+
+	const photos = getUserPhotos();
+	const chartIds = getBuiltInIds();
+	const photoIds = photos.map(p => p.id);
+	const enabledChartsCount = chartIds.filter(id => !disabledIds.has(id)).length;
+	const enabledPhotosCount = photoIds.filter(id => !disabledIds.has(id)).length;
 
 	const chartsSec = document.createElement('div');
 	chartsSec.className = 'chart-picker-section';
-
-	const chartsTitle = document.createElement('div');
-	chartsTitle.className = 'keys-section-title';
-	chartsTitle.textContent = t('chartsSectionTitle');
-	chartsSec.appendChild(chartsTitle);
+	chartsSec.appendChild(buildSectionHeader(t('chartsSectionTitle'), 'charts', chartIds, enabledPhotosCount));
 
 	const chartsGrid = document.createElement('div');
 	chartsGrid.className = 'chart-picker-grid';
@@ -249,15 +312,10 @@ export function syncChartPicker() {
 	chartsSec.appendChild(chartsGrid);
 	pickerMenu.appendChild(chartsSec);
 
-	const photos = getUserPhotos();
 	if (photos.length > 0) {
 		const photosSec = document.createElement('div');
 		photosSec.className = 'chart-picker-section';
-
-		const photosTitle = document.createElement('div');
-		photosTitle.className = 'keys-section-title';
-		photosTitle.textContent = t('photosSectionTitle');
-		photosSec.appendChild(photosTitle);
+		photosSec.appendChild(buildSectionHeader(t('photosSectionTitle'), 'photos', photoIds, enabledChartsCount));
 
 		const photosGrid = document.createElement('div');
 		photosGrid.className = 'chart-picker-grid';

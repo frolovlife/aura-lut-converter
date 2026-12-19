@@ -575,6 +575,44 @@ button.text-btn-warn:hover:not(:disabled) {
 	gap: 0.5rem;
 }
 
+.chart-section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.chart-section-toggle {
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.chart-section-toggle input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.chart-section-toggle input[type="checkbox"]:checked + .toggle-switch.toggle-switch-mini {
+	background: var(--accent);
+}
+
+.chart-section-toggle input[type="checkbox"]:checked + .toggle-switch.toggle-switch-mini::after {
+	transform: translateX(10px);
+	background: #ffffff;
+}
+
+.chart-section-toggle.is-locked,
+.chart-section-toggle.is-locked .toggle-switch {
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
 .chart-picker-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
