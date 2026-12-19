@@ -548,6 +548,203 @@ button.text-btn-warn:hover:not(:disabled) {
 	color: var(--success);
 }
 
+/* Галерея миниатюр тестовых таблиц и загруженных фото */
+.chart-picker-menu {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	top: auto;
+	left: 0;
+	width: 576px;
+	max-width: calc(100vw - 2rem);
+	box-sizing: border-box;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 0.75rem 0.9rem;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+	z-index: 65;
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	cursor: default;
+}
+
+.chart-picker-section {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.chart-picker-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.55rem;
+}
+
+@media (max-width: 620px) {
+	.chart-picker-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.chart-thumb-card {
+	position: relative;
+	aspect-ratio: 3 / 2;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #121214;
+	border: 1.5px solid rgba(255, 255, 255, 0.1);
+	cursor: pointer;
+	user-select: none;
+	transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.chart-thumb-card:not(.is-excluded):hover {
+	border-color: #71717a;
+}
+
+.chart-thumb-card.is-excluded {
+	cursor: default;
+}
+
+.chart-thumb-card.is-selected {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 1px var(--accent);
+}
+
+.chart-thumb-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.chart-thumb-shade {
+	position: absolute;
+	inset: 0;
+	background: rgba(24, 24, 27, 0.75);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease;
+	z-index: 2;
+}
+
+.chart-thumb-card.is-excluded .chart-thumb-shade {
+	opacity: 1;
+}
+
+.chart-thumb-title {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	padding: 0.25rem 0.4rem 0.55rem;
+	background: linear-gradient(to bottom, rgba(9, 9, 11, 0.82) 0%, rgba(9, 9, 11, 0.45) 65%, transparent 100%);
+	color: var(--text);
+	font-size: 0.7rem;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.chart-card-toggle {
+	position: absolute;
+	left: 4px;
+	bottom: 4px;
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	cursor: pointer;
+	z-index: 3;
+	filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+}
+
+.chart-card-toggle.is-locked,
+.chart-card-toggle.is-locked .toggle-switch {
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+.chart-card-toggle input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.toggle-switch.toggle-switch-mini {
+	width: 24px;
+	height: 14px;
+	background: rgba(24, 24, 27, 0.9);
+}
+
+.toggle-switch.toggle-switch-mini::after {
+	top: 2px;
+	left: 2px;
+	width: 10px;
+	height: 10px;
+}
+
+.chart-card-toggle input[type="checkbox"]:checked + .toggle-switch.toggle-switch-mini {
+	background: var(--accent);
+}
+
+.chart-card-toggle input[type="checkbox"]:checked + .toggle-switch.toggle-switch-mini::after {
+	transform: translateX(10px);
+	background: #ffffff;
+}
+
+.chart-card-corner-btn,
+.help-tip.chart-card-corner-btn,
+button.chart-card-corner-btn {
+	appearance: none;
+	-webkit-appearance: none;
+	position: absolute;
+	right: 2px;
+	bottom: 2px;
+	width: 20px;
+	height: 20px;
+	min-width: 20px;
+	min-height: 20px;
+	padding: 0;
+	margin: 0;
+	border: none;
+	border-radius: 5px;
+	background: rgba(18, 18, 20, 0.82);
+	color: var(--muted);
+	font-size: 0;
+	line-height: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 3;
+	transition: background 0.15s, color 0.15s;
+}
+
+.chart-card-corner-btn svg,
+.help-tip.chart-card-corner-btn svg,
+button.chart-card-corner-btn svg {
+	width: 16px;
+	height: 16px;
+	display: block;
+	flex-shrink: 0;
+}
+
+.chart-card-corner-btn:hover {
+	background: rgba(39, 39, 42, 0.95);
+	color: var(--text);
+}
+
+button.chart-card-recycle:hover:not(:disabled) {
+	background: rgba(39, 39, 42, 0.95);
+	color: var(--error);
+}
+
 /* 7. Очередь файлов и элементы списка */
 .file-list-wrapper {
 	background: #121214;

@@ -123,6 +123,11 @@ export const ICONS = {
 		<path d="M10 11v6M14 11v6"></path>
 	</svg>`,
 
+	recyclePhoto: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M3.4 5.6h17.2M8.8 5.6V3.6c0-.72.58-1.3 1.3-1.3h3.8c.72 0 1.3.58 1.3 1.3v2M5.5 5.6l1 13.2c.07.9.82 1.6 1.72 1.6h7.56c.9 0 1.65-.7 1.72-1.6l1-13.2"></path>
+		<path d="M10 9.6v6.6M14 9.6v6.6"></path>
+	</svg>`,
+
 	reset: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
 		<path d="M3 3v5h5"></path>

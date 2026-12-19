@@ -34,7 +34,7 @@ function createInfoTip(tipKey, extraClass) {
 }
 
 function enhance(selectEl) {
-	if (!selectEl || selectEl.dataset.enhanced === '1') return;
+	if (!selectEl || selectEl.id === 'testChartSelect' || selectEl.dataset.enhanced === '1') return;
 	selectEl.dataset.enhanced = '1';
 
 	const wrap = document.createElement('div');

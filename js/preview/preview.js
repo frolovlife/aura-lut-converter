@@ -2,7 +2,7 @@ import { t } from '../core/i18n.js';
 import { getSavedValue, saveSettingValue } from '../core/settings.js';
 import { renderChart } from './charts.js';
 
-const MAX_PHOTOS = 10;
+const MAX_PHOTOS = 12;
 let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, snapshotBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
 let srcData = null, srcCanvas = null, gradedCanvas = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false, lutIntensity = 1;
 let userPhotos = [], nextPhotoId = 1;
@@ -222,6 +222,16 @@ function setSource(off) {
 	applyLut();
 }
 
+const chartThumbCache = new Map();
+
+export function renderChartThumbUrl(type) {
+	if (chartThumbCache.has(type)) return chartThumbCache.get(type);
+	const chartCanvas = renderChart(type, 240, 160, 'srgb');
+	const url = chartCanvas.toDataURL('image/png');
+	chartThumbCache.set(type, url);
+	return url;
+}
+
 export function loadTestChart(type) {
 	const cs = (colorSpace === 'display-p3' && p3Supported) ? 'display-p3' : 'srgb';
 	setSource(renderChart(type, 1280, 880, cs));
@@ -287,8 +297,20 @@ export function loadUserPhotos(fileList) {
 				if (w > 1280 || h > 1280) { const k = 1280 / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
 				const off = renderPhotoCanvas(img, w, h);
 
+				const thumbCanvas = document.createElement('canvas');
+				thumbCanvas.width = 240;
+				thumbCanvas.height = 160;
+				const tCtx = thumbCanvas.getContext('2d');
+				tCtx.fillStyle = '#09090b';
+				tCtx.fillRect(0, 0, 240, 160);
+				const scale = Math.min(240 / w, 160 / h);
+				const tw = Math.round(w * scale);
+				const th = Math.round(h * scale);
+				tCtx.drawImage(off, Math.round((240 - tw) / 2), Math.round((160 - th) / 2), tw, th);
+				const thumbUrl = thumbCanvas.toDataURL('image/jpeg', 0.82);
+
 				const id = 'photo_' + (nextPhotoId++);
-				userPhotos.push({ id: id, name: file.name, sig: sig, img: img, w: w, h: h, canvas: off, cs: colorSpace });
+				userPhotos.push({ id: id, name: file.name, sig: sig, img: img, w: w, h: h, canvas: off, thumbUrl: thumbUrl, cs: colorSpace });
 				setSource(off);
 				window.dispatchEvent(new CustomEvent('photo-loaded', { detail: id }));
 			};

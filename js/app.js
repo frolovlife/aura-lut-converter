@@ -42,6 +42,12 @@ import { hydrateFlags } from './ui/flags.js';
 import { askConfirm, handleConfirmKeydown } from './ui/confirm.js';
 import { renderHotkeysTooltip } from './ui/hotkeys.js';
 import {
+	initChartPicker,
+	syncChartPicker,
+	getNextEnabledChartIndex,
+	syncDisabledChartsFromSettings
+} from './ui/chart-picker.js';
+import {
 	initQueue,
 	getFiles,
 	getActiveItem,
@@ -348,10 +354,12 @@ initSettingsUI((key, enabled) => {
 	else if (key === 'outFmt') saveSettingValue('outFmt', getSelectedFormats());
 	else if (key === 'outSize' && targetSize) saveSettingValue('outSize', savedTargetSize !== null ? savedTargetSize : targetSize.value);
 	else if (key === 'previewState') saveSettingValue('previewState', getPreviewStateSnapshot());
+	else if (key === 'activeCharts') syncDisabledChartsFromSettings(true);
 	else if (key === 'testChart' && chartSel && !chartSel.value.startsWith('photo_')) saveSettingValue('testChart', chartSel.value);
 });
 
 initAllSelects();
+initChartPicker(chartSel);
 syncLangIndicator();
 layoutLangMenu();
 initPreview();
@@ -993,15 +1001,15 @@ document.addEventListener('keydown', async e => {
 		if (!total) return;
 		e.preventDefault();
 
-		const cur = chartSel.selectedIndex >= 0 ? chartSel.selectedIndex : 0;
-		const next = e.key === 'ArrowRight'
-			? (cur + 1) % total
-			: (cur - 1 + total) % total;
+		const dir = e.key === 'ArrowRight' ? 1 : -1;
+		const next = getNextEnabledChartIndex(chartSel, dir);
+		if (0 > next) return;
 
 		chartSel.selectedIndex = next;
 		if (isPreviewDisabled()) {
 			btnRemovePhoto.classList.toggle('hidden', !chartSel.value.startsWith('photo_'));
 			syncAllSelects();
+			syncChartPicker();
 			return;
 		}
 		chartSel.dispatchEvent(new Event('change', { bubbles: true }));
