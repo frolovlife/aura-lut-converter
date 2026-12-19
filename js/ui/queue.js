@@ -1,7 +1,7 @@
 import { t } from '../core/i18n.js';
 import { ICONS } from './glyphs.js';
 
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut', 'icc', 'icm'];
 
 let parsedFiles = [];
 let nextFileId = 1;

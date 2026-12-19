@@ -10,6 +10,7 @@ import { detectAndUnpackObs } from './codecs/obs.js';
 import { parseCube, parse3dl } from './codecs/parser-3d.js';
 import { parseVlt } from './codecs/parser-vlt.js';
 import { parse1dLut } from './codecs/parser-1d.js';
+import { parseIcc } from './codecs/parser-icc.js';
 import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import {
@@ -533,6 +534,22 @@ async function decodeFile(file) {
 		};
 	}
 	const buf = await file.arrayBuffer();
+
+	if (ext === 'icc' || ext === 'icm') {
+		const parsed = parseIcc(buf, ext, file.name);
+		const diagWarnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize);
+		const warnings = parsed.initialWarnings && parsed.initialWarnings.length
+			? [...parsed.initialWarnings, ...diagWarnings]
+			: diagWarnings;
+		return {
+			name: file.name, baseName: baseName, srcExt: ext, isLutFile: true,
+			autoLutSize: parsed.autoLutSize,
+			bitDepthInfo: parsed.bitDepthInfo,
+			floatRGB: parsed.floatRGB,
+			warnings: warnings
+		};
+	}
+
 	const res = ext === 'png' ? await decodePng(buf) : (ext === 'tif' || ext === 'tiff') ? await decodeTiff(buf) : null;
 	if (!res) throw { key: 'errUnsupported' };
 	if (res.width !== res.height) throw { key: 'errNotSquare', vars: { w: res.width, h: res.height } };

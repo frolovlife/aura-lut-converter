@@ -57,10 +57,10 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 	const refRGB = buildReferenceCube(floatRGB, size);
 	const innerMargin = 5;
 
-	// Адаптивный порог для сглаженных при ресэмплинге мелких сеток (16³..33³)
-	const densityFactor = Math.min(1, size / 64);
-	const stepScale = Math.max(0.0018, 0.0045 * densityFactor);
-	const edgeThreshold = Math.max(0.0014, 0.0022 * Math.sqrt(densityFactor));
+	// Адаптивный порог с учётом шага исходной сетки (защита от ложных срабатываний на стыках тетраэдров при 17³..33³)
+	const coarseScale = Math.max(1, 64 / Math.max(16, size));
+	const stepScale = 0.0045 * Math.sqrt(coarseScale);
+	const edgeThreshold = 0.0022 * Math.sqrt(coarseScale);
 
 	let zigzagCount = 0, zigzagTotal = 0;
 	let edgeStepSum = 0, edgeStepCount = 0;
