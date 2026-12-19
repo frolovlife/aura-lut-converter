@@ -61,7 +61,7 @@ export default {
 	tipFilter: '在批量处理混合文件时筛选队列：转换所有有效图像，或仅转换指定 Hald 级别的测试图。不影响现成的 .CUBE、.3DL 和 .VLT 文件。',
 	optFilterAuto: '任意尺寸（自动）',
 	lblFormat: '输出 LUT 格式',
-	tipFormat: '<strong>.CUBE</strong> — 通用浮点型行业标准（支持 DaVinci Resolve、Premiere Pro、Photoshop、Final Cut 等）。<br><br><strong>.3DL</strong> — 适用于传统调色系统与部分硬件 LUT 盒的经典格式。<br><br><strong>.VLT</strong> — 适用于松下 VariCam 与 Lumix 相机的固定 17³ 网格 12 位 3D LUT 格式。<br><br><strong>OBS CLUT</strong> — 适用于 OBS Studio 与 XSplit 的平铺式 Hald CLUT 格式（512×512 px，64³）。',
+	tipFormat: '<strong>.CUBE</strong> — 通用浮点型行业标准（支持 DaVinci Resolve、Premiere Pro、Photoshop、Final Cut 等）。<br><br><strong>.3DL</strong> — 适用于传统调色系统与部分硬件 LUT 盒的经典格式。<br><br><strong>.VLT</strong> — 适用于松下 VariCam 与 Lumix 相机的固定 17³ 网格 12 位 3D LUT 格式。<br><br><strong>OBS CLUT</strong> — 适用于 OBS Studio 与 XSplit 的平铺式 Hald CLUT 格式（512×512 px，64³）。<br><br><strong>.ICC</strong> — 适用于 Capture One、Photoshop 及色彩管理软件的 3D LUT 色彩配置文件。<br><br><strong>.COSTYLEPACK</strong> — 可直接安装的 Capture One 样式包（成对的 .ICC 和 .COSTYLE 文件）。',
 	fmtMultiple: '多种格式',
 	lblGrid: '输出网格尺寸',
 	tipGrid: '定义输出 3D 立方体的分辨率：<br>• <strong>17×17×17</strong> — 适用于机顶监视器与部分相机的轻量 LUT。<br>• <strong>33×33×33</strong> — 照片、视频剪辑与直播推流的最佳标准。<br>• <strong>64×64×64 / 65×65×65</strong> — 适用于复杂曲线的高精度规格（电影调色）。<br>• <strong>与源文件相同</strong> — 保留原始网格密度，不进行重采样。<br><br><strong>注意：</strong> 不影响输出 .VLT 和 OBS CLUT 文件。',

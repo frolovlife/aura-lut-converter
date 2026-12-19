@@ -13,6 +13,7 @@ import { parse1dLut } from './codecs/parser-1d.js';
 import { parseIcc } from './codecs/parser-icc.js';
 import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
+import { buildIccProfile, buildCostylePackBlob } from './codecs/export-icc.js';
 import {
 	initPreview,
 	setLut,
@@ -580,6 +581,7 @@ const isNoOpConversion = (item, fmt, ch) => {
 	const dst = getTargetDstForFormat(item, fmt, ch);
 	if (fmt === 'vlt') return item.srcExt === 'vlt' && item.autoLutSize === 17;
 	if (fmt === 'obs') return Boolean(item.isObsClut) && item.autoLutSize === 64;
+	if (fmt === 'costylepack') return false;
 	return item.srcExt === fmt && dst === item.autoLutSize;
 };
 
@@ -733,12 +735,15 @@ const build = async (it, dst, f, customTitle) => {
 	if (f === '3dl') return build3dlTetrahedral(it.floatRGB, it.autoLutSize, dst, it.baseName, it);
 	if (f === 'vlt') return buildVltTetrahedral(it.floatRGB, it.autoLutSize, customTitle || it.baseName, it);
 	if (f === 'obs') return await encodeObsGradedPng(it.floatRGB, it.autoLutSize);
+	if (f === 'icc') return new Blob([buildIccProfile(it.floatRGB, it.autoLutSize, dst, it.baseName)], { type: 'application/vnd.iccprofile' });
+	if (f === 'costylepack') return await buildCostylePackBlob([{ baseName: it.baseName, floatRGB: it.floatRGB, autoLutSize: it.autoLutSize, dstSize: dst }]);
 	return buildCubeTetrahedral(it.floatRGB, it.autoLutSize, dst, it.baseName, it);
 };
 
 const getOutName = (it, dst, f, customTitle) => {
 	if (f === 'vlt') return `${customTitle || formatVltBaseName(it.baseName)}.vlt`;
 	if (f === 'obs') return `${it.baseName}_OBS.png`;
+	if (f === 'costylepack') return `${it.baseName}.costylepack`;
 	return `${it.baseName}_${dst}x${dst}x${dst}.${f}`;
 };
 
@@ -792,6 +797,19 @@ btnConvert.addEventListener('click', async () => {
 			const blob = data instanceof Blob ? data : new Blob([data], { type: 'text/plain;charset=utf-8' });
 			downloadBlob(blob, out);
 			showStatus(t('statusDoneSingle', { out: out }), 'success', 'statusDoneSingle', { out: out }, 100);
+		} else if (exts.length === 1 && exts.at(0) === 'costylepack') {
+			showStatus(t('statusPackingZip'), 'info', 'statusPackingZip', null, 55);
+			await new Promise(r => requestAnimationFrame(r));
+			const packItems = tasks.map(({ it }) => ({
+				baseName: it.baseName,
+				floatRGB: it.floatRGB,
+				autoLutSize: it.autoLutSize,
+				dstSize: getTargetDstForFormat(it, 'costylepack', ch)
+			}));
+			const packBlob = await buildCostylePackBlob(packItems);
+			const outName = `CaptureOne_Styles_${packItems.length}files.costylepack`;
+			downloadBlob(packBlob, outName);
+			showStatus(t('statusDoneSingle', { out: outName }), 'success', 'statusDoneSingle', { out: outName }, 100);
 		} else {
 			const entries = [];
 			const usedVltNames = new Set();

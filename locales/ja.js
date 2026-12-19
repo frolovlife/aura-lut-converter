@@ -61,7 +61,7 @@ export default {
 	tipFilter: '混在ファイルの一括処理時にキューを絞り込みます：有効なすべての画像を変換するか、特定のHaldレベルのチャートのみを変換します。既存の .CUBE、.3DL、.VLT ファイルには影響しません。',
 	optFilterAuto: 'すべてのサイズ（自動）',
 	lblFormat: '出力LUT形式',
-	tipFormat: '<strong>.CUBE</strong> — 汎用的な浮動小数点方式の業界標準（DaVinci Resolve、Premiere Pro、Photoshop、Final Cut などで対応）。<br><br><strong>.3DL</strong> — 旧来のグレーディングシステムや一部のハードウェアLUTボックス向けの従来形式。<br><br><strong>.VLT</strong> — Panasonic VariCam および Lumix カメラ向けの固定 17³ グリッド 12-bit 3D LUT 形式。<br><br><strong>OBS CLUT</strong> — OBS Studio および XSplit 向けのタイル状 Hald CLUT 形式（512×512 px、64³）。',
+	tipFormat: '<strong>.CUBE</strong> — 汎用的な浮動小数点方式の業界標準（DaVinci Resolve、Premiere Pro、Photoshop、Final Cut などで対応）。<br><br><strong>.3DL</strong> — 旧来のグレーディングシステムや一部のハードウェアLUTボックス向けの従来形式。<br><br><strong>.VLT</strong> — Panasonic VariCam および Lumix カメラ向けの固定 17³ グリッド 12-bit 3D LUT 形式。<br><br><strong>OBS CLUT</strong> — OBS Studio および XSplit 向けのタイル状 Hald CLUT 形式（512×512 px、64³）。<br><br><strong>.ICC</strong> — Capture One や Photoshop などのカラーマネジメント対応アプリ向け 3D LUT カラープロファイル。<br><br><strong>.COSTYLEPACK</strong> — Capture One 用スタイルパック（.ICC と .COSTYLE のペア）。',
 	fmtMultiple: '複数形式',
 	lblGrid: '出力グリッドサイズ',
 	tipGrid: '出力3Dキューブの解像度を指定します：<br>• <strong>17×17×17</strong> — カメラモニターや一部のカメラ向けの軽量LUT。<br>• <strong>33×33×33</strong> — 写真・動画編集や配信に最適な標準サイズ。<br>• <strong>64×64×64 / 65×65×65</strong> — 複雑なカーブ向けの高精度サイズ（シネマグレーディング）。<br>• <strong>ソースと同じ</strong> — リサンプリングせずに元のグリッド密度を維持します。<br><br><strong>注意：</strong> 出力形式が .VLT および OBS CLUT の場合は影響しません。',
