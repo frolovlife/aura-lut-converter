@@ -408,10 +408,12 @@ function openChartPicker() {
 	document.dispatchEvent(new Event('select-open'));
 	syncChartPicker();
 	isOpen = true;
-	pickerMenu.classList.remove('hidden');
+	positionChartPickerMenu();
 	pickerWrap.classList.add('open');
 	pickerBtn.setAttribute('aria-expanded', 'true');
-	positionChartPickerMenu();
+	requestAnimationFrame(() => {
+		if (isOpen) pickerMenu.classList.remove('hidden');
+	});
 }
 
 export function getNextEnabledChartIndex(selectEl, dir) {

@@ -558,6 +558,23 @@ button.text-btn-warn:hover:not(:disabled) {
 	flex-direction: column;
 	gap: 0.85rem;
 	cursor: default;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateY(0);
+	transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.chart-picker-menu.hidden {
+	display: flex !important;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(6px);
+}
+
+.chart-picker-wrap.open-up .chart-picker-menu.hidden {
+	transform: translateY(-6px);
 }
 
 .chart-picker-section {
