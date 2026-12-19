@@ -21,24 +21,50 @@ function getBuiltInIds() {
 		.map(o => o.value);
 }
 
+function decodeTokenList(list, photos) {
+	const out = [];
+	if (!Array.isArray(list)) return out;
+	list.forEach(token => {
+		const s = String(token);
+		if (s.startsWith('photo_sig:')) {
+			const sig = s.slice('photo_sig:'.length);
+			const match = photos.find(p => p.sig === sig);
+			if (match) out.push(match.id);
+		} else if (!s.startsWith('photo_')) {
+			out.push(s);
+		}
+	});
+	return out;
+}
+
+function encodeIdList(ids, photos) {
+	const tokens = [];
+	ids.forEach(id => {
+		if (id.startsWith('photo_')) {
+			const p = photos.find(x => x.id === id);
+			if (p && p.sig) tokens.push(`photo_sig:${p.sig}`);
+		} else {
+			tokens.push(id);
+		}
+	});
+	return tokens;
+}
+
 function loadSavedDisabledCharts() {
 	const saved = getSavedValue('activeCharts', null);
+	const photos = getUserPhotos();
 	if (Array.isArray(saved)) {
 		disabledIds.clear();
-		const photos = getUserPhotos();
-		saved.forEach(token => {
-			const s = String(token);
-			if (s.startsWith('photo_sig:')) {
-				const sig = s.slice('photo_sig:'.length);
-				const match = photos.find(p => p.sig === sig);
-				if (match) disabledIds.add(match.id);
-			} else if (!s.startsWith('photo_')) {
-				disabledIds.add(s);
-			}
-		});
+		decodeTokenList(saved, photos).forEach(id => disabledIds.add(id));
+		savedGroupEnabled.charts = null;
+		savedGroupEnabled.photos = null;
+	} else if (saved && typeof saved === 'object') {
+		disabledIds.clear();
+		decodeTokenList(saved.disabled, photos).forEach(id => disabledIds.add(id));
+		savedGroupEnabled.charts = Array.isArray(saved.groupCharts) ? decodeTokenList(saved.groupCharts, photos) : null;
+		savedGroupEnabled.photos = Array.isArray(saved.groupPhotos) ? decodeTokenList(saved.groupPhotos, photos) : null;
 	}
 	const builtIn = getBuiltInIds();
-	const photos = getUserPhotos();
 	const enabledBuiltIn = builtIn.filter(id => !disabledIds.has(id));
 	const enabledPhotos = photos.filter(p => !disabledIds.has(p.id));
 	if (enabledBuiltIn.length === 0 && enabledPhotos.length === 0 && builtIn.length > 0) {
@@ -49,16 +75,11 @@ function loadSavedDisabledCharts() {
 
 function persistDisabledCharts() {
 	const photos = getUserPhotos();
-	const tokens = [];
-	disabledIds.forEach(id => {
-		if (id.startsWith('photo_')) {
-			const p = photos.find(x => x.id === id);
-			if (p && p.sig) tokens.push(`photo_sig:${p.sig}`);
-		} else {
-			tokens.push(id);
-		}
+	saveSettingValue('activeCharts', {
+		disabled: encodeIdList(Array.from(disabledIds), photos),
+		groupCharts: Array.isArray(savedGroupEnabled.charts) ? encodeIdList(savedGroupEnabled.charts, photos) : null,
+		groupPhotos: Array.isArray(savedGroupEnabled.photos) ? encodeIdList(savedGroupEnabled.photos, photos) : null
 	});
-	saveSettingValue('activeCharts', tokens);
 }
 
 export function reapplySavedPhotoStates() {
