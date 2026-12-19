@@ -57,9 +57,9 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 	const refRGB = buildReferenceCube(floatRGB, size);
 	const innerMargin = 5;
 
-	// Адаптивный порог с учётом шага исходной сетки (защита от ложных срабатываний на стыках тетраэдров при 17³..33³)
+	// Адаптивный порог с учётом шага исходной сетки
 	const coarseScale = Math.max(1, 64 / Math.max(16, size));
-	const stepScale = 0.0045 * Math.sqrt(coarseScale);
+	const spikeMinAmp = 0.0145 * Math.sqrt(coarseScale);
 	const edgeThreshold = 0.0022 * Math.sqrt(coarseScale);
 
 	let zigzagCount = 0, zigzagTotal = 0;
@@ -83,9 +83,11 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 					const d1G = outG - refRGB[prev + 1], d2G = refRGB[next + 1] - outG;
 					const d1B = outB - refRGB[prev + 2], d2B = refRGB[next + 2] - outB;
 
-					if ((0 > d1R * d2R && Math.abs(d1R - d2R) > stepScale) ||
-						(0 > d1G * d2G && Math.abs(d1G - d2G) > stepScale) ||
-						(0 > d1B * d2B && Math.abs(d1B - d2B) > stepScale)) {
+					const spikeR = (0 > d1R * d2R && Math.min(Math.abs(d1R), Math.abs(d2R)) > spikeMinAmp) ? 1 : 0;
+					const spikeG = (0 > d1G * d2G && Math.min(Math.abs(d1G), Math.abs(d2G)) > spikeMinAmp) ? 1 : 0;
+					const spikeB = (0 > d1B * d2B && Math.min(Math.abs(d1B), Math.abs(d2B)) > spikeMinAmp) ? 1 : 0;
+
+					if (spikeR + spikeG + spikeB >= 2) {
 						zigzagCount++;
 					}
 					zigzagTotal++;
@@ -114,7 +116,7 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 	const avgEdgeStep = edgeStepCount > 0 ? (edgeStepSum / edgeStepCount) : 0;
 	const avgInnerEdge = innerEdgeCount > 0 ? (innerEdgeSum / innerEdgeCount) : 0;
 
-	if (zigzagRatio > 0.035) {
+	if (zigzagRatio > 0.045) {
 		warnings.push('warnNoise');
 	}
 	if ((avgEdgeStep - avgInnerEdge) > edgeThreshold) {
@@ -122,49 +124,57 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 	}
 
 	// 3. Детектор виньетки, градиентов и масок (построчное сравнение краёв и центра в 2D)
-	if (is1d) return warnings;
-	let rowAnomalySum = 0, rowAnomalyCount = 0;
-	for (let vb = 0; vSize > vb; vb++) {
-		const yNorm = (vb * 8) / vImg;
-		if (0.25 > yNorm || yNorm > 0.75) {
-			let edgeShiftSum = 0, edgeCount = 0;
-			let midShiftSum = 0, midCount = 0;
+	let avgRowAnomaly = 0;
+	if (!is1d) {
+		let rowAnomalySum = 0, rowAnomalyCount = 0;
+		for (let vb = 0; vSize > vb; vb++) {
+			const yNorm = (vb * 8) / vImg;
+			if (0.25 > yNorm || yNorm > 0.75) {
+				let edgeShiftSum = 0, edgeCount = 0;
+				let midShiftSum = 0, midCount = 0;
 
-			for (let vg = 0; vSize > vg; vg++) {
-				const blockX = vg % 8;
-				const isEdge = (blockX === 0 || blockX === 7);
-				const isMid = (blockX === 3 || blockX === 4);
-				if (!isEdge && !isMid) continue;
+				for (let vg = 0; vSize > vg; vg++) {
+					const blockX = vg % 8;
+					const isEdge = (blockX === 0 || blockX === 7);
+					const isMid = (blockX === 3 || blockX === 4);
+					if (!isEdge && !isMid) continue;
 
-				for (let vr = 0; vSize > vr; vr++) {
-					const inLuma = 0.2126 * (vr / vMax) + 0.7152 * (vg / vMax) + 0.0722 * (vb / vMax);
-					if (inLuma > 0.05 && 0.95 > inLuma) {
-						const idx = (vb * vsB + vg * vsG + vr) * 3;
-						const outLuma = 0.2126 * refRGB[idx] + 0.7152 * refRGB[idx + 1] + 0.0722 * refRGB[idx + 2];
-						const shift = outLuma - inLuma;
-						if (isEdge) {
-							edgeShiftSum += shift;
-							edgeCount++;
-						} else {
-							midShiftSum += shift;
-							midCount++;
+					for (let vr = 0; vSize > vr; vr++) {
+						const inLuma = 0.2126 * (vr / vMax) + 0.7152 * (vg / vMax) + 0.0722 * (vb / vMax);
+						if (inLuma > 0.05 && 0.95 > inLuma) {
+							const idx = (vb * vsB + vg * vsG + vr) * 3;
+							const outLuma = 0.2126 * refRGB[idx] + 0.7152 * refRGB[idx + 1] + 0.0722 * refRGB[idx + 2];
+							const shift = outLuma - inLuma;
+							if (isEdge) {
+								edgeShiftSum += shift;
+								edgeCount++;
+							} else {
+								midShiftSum += shift;
+								midCount++;
+							}
 						}
 					}
 				}
-			}
 
-			if (edgeCount > 0 && midCount > 0) {
-				rowAnomalySum += Math.abs((edgeShiftSum / edgeCount) - (midShiftSum / midCount));
-				rowAnomalyCount++;
+				if (edgeCount > 0 && midCount > 0) {
+					rowAnomalySum += Math.abs((edgeShiftSum / edgeCount) - (midShiftSum / midCount));
+					rowAnomalyCount++;
+				}
+			}
+		}
+
+		if (rowAnomalyCount > 0) {
+			avgRowAnomaly = rowAnomalySum / rowAnomalyCount;
+			if (avgRowAnomaly > 0.015) {
+				warnings.push('warnVignette');
 			}
 		}
 	}
 
-	if (rowAnomalyCount > 0) {
-		const avgRowAnomaly = rowAnomalySum / rowAnomalyCount;
-		if (avgRowAnomaly > 0.015) {
-			warnings.push('warnVignette');
-		}
+	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
+		const msg = `[DIAG] size=${size}³ zigzagRatio=${zigzagRatio.toFixed(4)} (thr=0.045, spikeMin=${spikeMinAmp.toFixed(4)}) edgeDiff=${(avgEdgeStep - avgInnerEdge).toFixed(5)} (thr=${edgeThreshold.toFixed(5)}) vignetteDiff=${avgRowAnomaly.toFixed(5)} -> warn=[${warnings.join(',')}]`;
+		console.log(msg);
+		window.__AURA_LOG__?.(msg);
 	}
 
 	return warnings;
