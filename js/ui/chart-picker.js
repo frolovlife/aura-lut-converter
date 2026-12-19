@@ -194,7 +194,7 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 		const delBtn = document.createElement('button');
 		delBtn.type = 'button';
 		delBtn.className = 'chart-card-corner-btn chart-card-recycle';
-		delBtn.innerHTML = ICONS.recyclePhoto;
+		delBtn.innerHTML = ICONS.trash;
 		delBtn.addEventListener('click', e => {
 			e.stopPropagation();
 			disabledIds.delete(id);

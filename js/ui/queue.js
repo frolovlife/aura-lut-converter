@@ -481,7 +481,7 @@ export function renderQueue() {
 
 		const ic = document.createElement('span');
 		ic.className = 'file-item-type';
-		ic.innerHTML = isIccIcon ? ICONS.icc : isXmpIcon ? ICONS.xmp : isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
+		ic.innerHTML = isIccIcon ? ICONS.fileIcc : isXmpIcon ? ICONS.fileXmp : isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
 
 		const ns = document.createElement('span');
 		ns.className = 'file-item-name';
