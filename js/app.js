@@ -35,7 +35,9 @@ import {
 	getColorSpace,
 	isP3Supported,
 	setSplitViewMode,
-	getPreviewStateSnapshot
+	getPreviewStateSnapshot,
+	syncPhotosDb,
+	restoreSavedUserPhotos
 } from './preview/preview.js';
 import { ICONS, hydrateIcons } from './ui/glyphs.js';
 import { hydrateFlags } from './ui/flags.js';
@@ -45,7 +47,8 @@ import {
 	initChartPicker,
 	syncChartPicker,
 	getNextEnabledChartIndex,
-	syncDisabledChartsFromSettings
+	syncDisabledChartsFromSettings,
+	reapplySavedPhotoStates
 } from './ui/chart-picker.js';
 import {
 	initQueue,
@@ -339,14 +342,41 @@ const restoreSavedSettings = () => {
 	}
 
 	const savedChart = getSavedValue('testChart', null);
-	if (savedChart && !String(savedChart).startsWith('photo_') && chartSel && Array.from(chartSel.options).some(o => o.value === savedChart)) {
+	if (typeof savedChart === 'string' && savedChart.startsWith('photo_sig:') && chartSel) {
+		const sig = savedChart.slice('photo_sig:'.length);
+		const match = getUserPhotos().find(p => p.sig === sig);
+		if (match) {
+			chartSel.value = match.id;
+			btnRemovePhoto.classList.remove('hidden');
+		}
+	} else if (savedChart && !String(savedChart).startsWith('photo_') && chartSel && Array.from(chartSel.options).some(o => o.value === savedChart)) {
 		chartSel.value = savedChart;
 	}
 };
 
+const restoredPhotos = await restoreSavedUserPhotos();
+if (restoredPhotos.length && chartSel) {
+	syncPhotoOptions();
+}
 restoreSavedSettings();
 
+const saveCurrentChartOrPhoto = () => {
+	if (!chartSel) return;
+	const val = chartSel.value;
+	if (val.startsWith('photo_')) {
+		const p = getUserPhotos().find(x => x.id === val);
+		if (p && p.sig) saveSettingValue('testChart', `photo_sig:${p.sig}`);
+	} else {
+		saveSettingValue('testChart', val);
+	}
+};
+
 initSettingsUI((key, enabled) => {
+	if (key === 'savedPhotos') {
+		syncPhotosDb();
+		if (enabled) saveCurrentChartOrPhoto();
+		return;
+	}
 	if (!enabled) return;
 	if (key === 'gamut') saveSettingValue('gamut', getColorSpace());
 	else if (key === 'genSize' && $('genSize')) saveSettingValue('genSize', $('genSize').value);
@@ -355,7 +385,7 @@ initSettingsUI((key, enabled) => {
 	else if (key === 'outSize' && targetSize) saveSettingValue('outSize', savedTargetSize !== null ? savedTargetSize : targetSize.value);
 	else if (key === 'previewState') saveSettingValue('previewState', getPreviewStateSnapshot());
 	else if (key === 'activeCharts') syncDisabledChartsFromSettings(true);
-	else if (key === 'testChart' && chartSel && !chartSel.value.startsWith('photo_')) saveSettingValue('testChart', chartSel.value);
+	else if (key === 'testChart') saveCurrentChartOrPhoto();
 });
 
 initAllSelects();
@@ -370,9 +400,14 @@ if (savedGamut === 'display-p3' && isP3Supported()) {
 	setColorSpace('srgb');
 }
 syncColorSpaceUI();
-if (!isPreviewDisabled() && chartSel && !chartSel.value.startsWith('photo_') && chartSel.value !== 'cine') {
-	loadTestChart(chartSel.value);
+if (!isPreviewDisabled() && chartSel) {
+	if (chartSel.value.startsWith('photo_')) {
+		showUserPhoto(chartSel.value);
+	} else if (chartSel.value !== 'cine') {
+		loadTestChart(chartSel.value);
+	}
 }
+
 initDocs();
 
 const LAST_VER_KEY = 'aura_last_seen_version';
@@ -523,10 +558,10 @@ btnRemoveAllPhotos.addEventListener('mouseleave', () => {
 
 chartSel.addEventListener('change', () => {
 	btnRemovePhoto.classList.toggle('hidden', !chartSel.value.startsWith('photo_'));
+	saveCurrentChartOrPhoto();
 	if (chartSel.value.startsWith('photo_')) {
 		showUserPhoto(chartSel.value);
 	} else {
-		saveSettingValue('testChart', chartSel.value);
 		loadTestChart(chartSel.value);
 	}
 });

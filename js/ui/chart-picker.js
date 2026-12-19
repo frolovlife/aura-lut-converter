@@ -25,20 +25,45 @@ function loadSavedDisabledCharts() {
 	const saved = getSavedValue('activeCharts', null);
 	if (Array.isArray(saved)) {
 		disabledIds.clear();
-		saved.forEach(id => disabledIds.add(String(id)));
+		const photos = getUserPhotos();
+		saved.forEach(token => {
+			const s = String(token);
+			if (s.startsWith('photo_sig:')) {
+				const sig = s.slice('photo_sig:'.length);
+				const match = photos.find(p => p.sig === sig);
+				if (match) disabledIds.add(match.id);
+			} else if (!s.startsWith('photo_')) {
+				disabledIds.add(s);
+			}
+		});
 	}
-	// Гарантируем, что в новой сессии всегда остаётся минимум 1 включённая встроенная таблица
 	const builtIn = getBuiltInIds();
+	const photos = getUserPhotos();
 	const enabledBuiltIn = builtIn.filter(id => !disabledIds.has(id));
-	if (enabledBuiltIn.length === 0 && builtIn.length > 0) {
+	const enabledPhotos = photos.filter(p => !disabledIds.has(p.id));
+	if (enabledBuiltIn.length === 0 && enabledPhotos.length === 0 && builtIn.length > 0) {
 		disabledIds.delete(builtIn[0]);
 		persistDisabledCharts();
 	}
 }
 
 function persistDisabledCharts() {
-	const builtInDisabled = Array.from(disabledIds).filter(id => !id.startsWith('photo_'));
-	saveSettingValue('activeCharts', builtInDisabled);
+	const photos = getUserPhotos();
+	const tokens = [];
+	disabledIds.forEach(id => {
+		if (id.startsWith('photo_')) {
+			const p = photos.find(x => x.id === id);
+			if (p && p.sig) tokens.push(`photo_sig:${p.sig}`);
+		} else {
+			tokens.push(id);
+		}
+	});
+	saveSettingValue('activeCharts', tokens);
+}
+
+export function reapplySavedPhotoStates() {
+	loadSavedDisabledCharts();
+	syncChartPicker();
 }
 
 export function syncDisabledChartsFromSettings(enabled) {
@@ -143,9 +168,8 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 				return;
 			}
 			disabledIds.add(id);
-			if (!isPhoto) persistDisabledCharts();
+			persistDisabledCharts();
 
-			// Если выключили текущую активную карточку — сразу переключаемся на следующую включённую
 			if (selectElRef && selectElRef.value === id) {
 				const nextIdx = getNextEnabledChartIndex(selectElRef, 1);
 				if (nextIdx >= 0 && nextIdx !== selectElRef.selectedIndex) {
@@ -156,7 +180,7 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 			}
 		} else {
 			disabledIds.delete(id);
-			if (!isPhoto) persistDisabledCharts();
+			persistDisabledCharts();
 		}
 		syncChartPicker();
 	});
@@ -253,7 +277,7 @@ export function syncChartPicker() {
 				}
 				savedGroupEnabled[groupKey] = enabledInGroup.slice();
 				groupIds.forEach(id => disabledIds.add(id));
-				if (groupKey === 'charts') persistDisabledCharts();
+				persistDisabledCharts();
 
 				if (selectElRef && disabledIds.has(selectElRef.value)) {
 					const nextIdx = getNextEnabledChartIndex(selectElRef, 1);
@@ -269,7 +293,7 @@ export function syncChartPicker() {
 				const toEnable = validPrev.length > 0 ? validPrev : groupIds;
 				toEnable.forEach(id => disabledIds.delete(id));
 				savedGroupEnabled[groupKey] = null;
-				if (groupKey === 'charts') persistDisabledCharts();
+				persistDisabledCharts();
 			}
 			syncChartPicker();
 		});

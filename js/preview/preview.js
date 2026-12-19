@@ -1,5 +1,6 @@
 import { t } from '../core/i18n.js';
-import { getSavedValue, saveSettingValue } from '../core/settings.js';
+import { getSavedValue, saveSettingValue, isSettingEnabled } from '../core/settings.js';
+import { saveAllPhotosToDb, loadAllPhotosFromDb, clearPhotosDb } from '../core/photo-db.js';
 import { renderChart } from './charts.js';
 
 const MAX_PHOTOS = 12;
@@ -309,10 +310,14 @@ export function loadUserPhotos(fileList) {
 				tCtx.drawImage(off, Math.round((240 - tw) / 2), Math.round((160 - th) / 2), tw, th);
 				const thumbUrl = thumbCanvas.toDataURL('image/jpeg', 0.82);
 
-				const id = 'photo_' + (nextPhotoId++);
-				userPhotos.push({ id: id, name: file.name, sig: sig, img: img, w: w, h: h, canvas: off, thumbUrl: thumbUrl, cs: colorSpace });
-				setSource(off);
-				window.dispatchEvent(new CustomEvent('photo-loaded', { detail: id }));
+				file.arrayBuffer().then(rawBuf => {
+					if (userPhotos.length >= MAX_PHOTOS || userPhotos.some(p => p.sig === sig)) return;
+					const id = 'photo_' + (nextPhotoId++);
+					userPhotos.push({ id: id, name: file.name, sig: sig, img: img, w: w, h: h, canvas: off, thumbUrl: thumbUrl, rawBuf: rawBuf, rawType: file.type || 'image/jpeg', cs: colorSpace });
+					setSource(off);
+					syncPhotosDb();
+					window.dispatchEvent(new CustomEvent('photo-loaded', { detail: id }));
+				});
 			};
 			img.src = e.target.result;
 		};
@@ -320,12 +325,72 @@ export function loadUserPhotos(fileList) {
 	});
 }
 
+export async function syncPhotosDb() {
+	if (!isSettingEnabled('savedPhotos')) {
+		await clearPhotosDb();
+		return;
+	}
+	const records = userPhotos
+		.filter(p => p.rawBuf)
+		.map(p => ({
+			sig: p.sig,
+			name: p.name,
+			w: p.w,
+			h: p.h,
+			thumbUrl: p.thumbUrl || '',
+			rawBuf: p.rawBuf,
+			rawType: p.rawType || 'image/jpeg'
+		}));
+	await saveAllPhotosToDb(records);
+}
+
+export async function restoreSavedUserPhotos() {
+	if (!isSettingEnabled('savedPhotos')) return [];
+	const records = await loadAllPhotosFromDb();
+	if (!records.length) return [];
+
+	for (const rec of records) {
+		if (userPhotos.length >= MAX_PHOTOS || userPhotos.some(p => p.sig === rec.sig) || !rec.rawBuf) continue;
+		const blob = new Blob([rec.rawBuf], { type: rec.rawType || 'image/jpeg' });
+		const url = URL.createObjectURL(blob);
+		const img = await new Promise(res => {
+			const im = new Image();
+			im.onload = () => res(im);
+			im.onerror = () => res(null);
+			im.src = url;
+		});
+		URL.revokeObjectURL(url);
+		if (!img) continue;
+
+		const w = rec.w || img.width;
+		const h = rec.h || img.height;
+		const off = renderPhotoCanvas(img, w, h);
+		const id = 'photo_' + (nextPhotoId++);
+		userPhotos.push({
+			id: id,
+			name: rec.name,
+			sig: rec.sig,
+			img: img,
+			w: w,
+			h: h,
+			canvas: off,
+			thumbUrl: rec.thumbUrl || '',
+			rawBuf: rec.rawBuf,
+			rawType: rec.rawType || 'image/jpeg',
+			cs: colorSpace
+		});
+	}
+	return userPhotos;
+}
+
 export function removeUserPhoto(id) {
 	userPhotos = userPhotos.filter(p => p.id !== id);
+	syncPhotosDb();
 }
 
 export function clearUserPhotos() {
 	userPhotos = [];
+	syncPhotosDb();
 }
 
 export function getUserPhotos() {

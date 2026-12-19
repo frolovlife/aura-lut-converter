@@ -10,6 +10,7 @@ const DEFAULT_PREFS = {
 	previewState: false,
 	activeCharts: false,
 	testChart: false,
+	savedPhotos: false,
 	debugParserLogs: false
 };
 
