@@ -1446,6 +1446,7 @@ button.preview-icon-btn:disabled .tooltip-box {
 }
 
 .view-mode-group {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	height: 100%;
@@ -1458,7 +1459,26 @@ button.preview-icon-btn:disabled .tooltip-box {
 	flex-shrink: 0;
 }
 
+.view-mode-pill {
+	position: absolute;
+	top: 2px;
+	bottom: 2px;
+	left: 2px;
+	width: calc((100% - 8px) / 3);
+	background: rgba(59, 130, 246, 0.2);
+	border-radius: 6px;
+	pointer-events: none;
+	z-index: 0;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+}
+
+.view-mode-pill.is-hidden {
+	opacity: 0;
+}
+
 button.view-mode-btn {
+	position: relative;
+	z-index: 1;
 	background: transparent;
 	color: var(--muted);
 	border: none;
@@ -1478,13 +1498,13 @@ button.view-mode-btn svg {
 	display: block;
 }
 
-button.view-mode-btn:hover {
-	background: #27272a;
+button.view-mode-btn:not(.active):hover {
+	background: rgba(39, 39, 42, 0.75);
 	color: var(--text);
 }
 
 button.view-mode-btn.active {
-	background: rgba(59, 130, 246, 0.2);
+	background: transparent;
 	color: #93c5fd;
 }
 

@@ -77,9 +77,22 @@ function syncPreviewLabels() {
 	lblWithoutLut.classList.toggle('hidden', !isOrigOnly);
 
 	const activeMode = isNoneMode ? null : isLutOnly ? 'lut' : isOrigOnly ? 'orig' : 'split';
-	document.querySelectorAll('[data-view-mode]').forEach(btn => {
-		btn.classList.toggle('active', btn.dataset.viewMode === activeMode);
+	const modeBtns = Array.from(document.querySelectorAll('[data-view-mode]'));
+	let activeIdx = -1;
+	modeBtns.forEach((btn, idx) => {
+		const isAct = btn.dataset.viewMode === activeMode;
+		btn.classList.toggle('active', isAct);
+		if (isAct) activeIdx = idx;
 	});
+	const pillEl = document.querySelector('.view-mode-pill');
+	if (pillEl) {
+		if (activeIdx >= 0) {
+			pillEl.classList.remove('is-hidden');
+			pillEl.style.transform = `translateX(calc(${activeIdx * 100}% + ${activeIdx * 2}px))`;
+		} else {
+			pillEl.classList.add('is-hidden');
+		}
+	}
 
 	const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
 	const sliderDisabled = isNoneMode || isOrigOnly;
