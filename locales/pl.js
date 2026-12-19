@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnostyka',
 	setDebugDesc: 'Zbieranie logów do diagnozy problemów',
 	setOptParserLogs: 'Logi parserów (import)',
-	btnDownloadLog: 'Pobierz log (.log)',
+	btnDownloadLog: 'Zapisz log (.log)',
 	keyNavLuts: 'Poruszanie się po liście plików',
 	keyNavPageUp: 'Strona w górę',
 	keyNavPageDown: 'Strona w dół',

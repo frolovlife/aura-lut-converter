@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnostiek',
 	setDebugDesc: 'Logboeken verzamelen voor probleemoplossing',
 	setOptParserLogs: 'Parserlogboeken (import)',
-	btnDownloadLog: 'Logboek downloaden (.log)',
+	btnDownloadLog: 'Logboek opslaan (.log)',
 	keyNavLuts: 'Door bestandslijst navigeren',
 	keyNavPageUp: 'Pagina omhoog',
 	keyNavPageDown: 'Pagina omlaag',

@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnose',
 	setDebugDesc: 'Protokolle zur Fehlerbehebung erfassen',
 	setOptParserLogs: 'Parser-Protokolle (Import)',
-	btnDownloadLog: 'Protokoll herunterladen (.log)',
+	btnDownloadLog: 'Protokoll speichern (.log)',
 	keyNavLuts: 'Durch Dateiliste navigieren',
 	keyNavPageUp: 'Seite nach oben',
 	keyNavPageDown: 'Seite nach unten',

@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Tanılama',
 	setDebugDesc: 'Sorun giderme için günlükleri topla',
 	setOptParserLogs: 'Ayrıştırıcı günlükleri (içe aktarma)',
-	btnDownloadLog: 'Günlüğü indir (.log)',
+	btnDownloadLog: 'Günlüğü kaydet (.log)',
 	keyNavLuts: 'Dosya listesinde gezin',
 	keyNavPageUp: 'Bir sayfa yukarı',
 	keyNavPageDown: 'Bir sayfa aşağı',

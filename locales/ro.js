@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnosticare',
 	setDebugDesc: 'Colectare jurnale pentru depanare',
 	setOptParserLogs: 'Jurnale parsere (import)',
-	btnDownloadLog: 'Descarcă jurnalul (.log)',
+	btnDownloadLog: 'Salvează jurnalul (.log)',
 	keyNavLuts: 'Navigare în lista de fișiere',
 	keyNavPageUp: 'Pagina anterioară',
 	keyNavPageDown: 'Pagina următoare',

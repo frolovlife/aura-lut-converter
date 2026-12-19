@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: '진단',
 	setDebugDesc: '문제 해결을 위해 로그 수집',
 	setOptParserLogs: '파서 로그(가져오기)',
-	btnDownloadLog: '로그 다운로드 (.log)',
+	btnDownloadLog: '로그 저장 (.log)',
 	keyNavLuts: '파일 목록 이동',
 	keyNavPageUp: '한 페이지 위로',
 	keyNavPageDown: '한 페이지 아래로',

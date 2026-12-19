@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnostika',
 	setDebugDesc: 'Sběr protokolů pro řešení potíží',
 	setOptParserLogs: 'Protokoly parserů (import)',
-	btnDownloadLog: 'Stáhnout protokol (.log)',
+	btnDownloadLog: 'Uložit protokol (.log)',
 	keyNavLuts: 'Pohyb v seznamu souborů',
 	keyNavPageUp: 'O stránku nahoru',
 	keyNavPageDown: 'O stránku dolů',

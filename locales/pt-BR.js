@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnóstico',
 	setDebugDesc: 'Coletar logs para solução de problemas',
 	setOptParserLogs: 'Logs de analisadores (importação)',
-	btnDownloadLog: 'Baixar log (.log)',
+	btnDownloadLog: 'Salvar log (.log)',
 	keyNavLuts: 'Navegar na lista de arquivos',
 	keyNavPageUp: 'Página acima',
 	keyNavPageDown: 'Página abaixo',

@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: '診断',
 	setDebugDesc: 'トラブルシューティング用にログを収集',
 	setOptParserLogs: 'パーサーログ（読み込み）',
-	btnDownloadLog: 'ログをダウンロード (.log)',
+	btnDownloadLog: 'ログを保存 (.log)',
 	keyNavLuts: 'ファイル一覧を移動',
 	keyNavPageUp: '1ページ上へ',
 	keyNavPageDown: '1ページ下へ',

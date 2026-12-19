@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: '诊断',
 	setDebugDesc: '收集日志以排查故障',
 	setOptParserLogs: '解析器日志（导入）',
-	btnDownloadLog: '下载日志 (.log)',
+	btnDownloadLog: '保存日志 (.log)',
 	keyNavLuts: '浏览文件列表',
 	keyNavPageUp: '向上翻页',
 	keyNavPageDown: '向下翻页',

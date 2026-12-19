@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Dijagnostika',
 	setDebugDesc: 'Prikupljanje evidencije za rešavanje problema',
 	setOptParserLogs: 'Evidencija parsera (uvoz)',
-	btnDownloadLog: 'Preuzmi evidenciju (.log)',
+	btnDownloadLog: 'Sačuvaj evidenciju (.log)',
 	keyNavLuts: 'Kretanje kroz listu datoteka',
 	keyNavPageUp: 'Stranica gore',
 	keyNavPageDown: 'Stranica dole',

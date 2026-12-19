@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnostik',
 	setDebugDesc: 'Kumpulkan log untuk pemecahan masalah',
 	setOptParserLogs: 'Log parser (impor)',
-	btnDownloadLog: 'Unduh log (.log)',
+	btnDownloadLog: 'Simpan log (.log)',
 	keyNavLuts: 'Navigasi daftar file',
 	keyNavPageUp: 'Halaman atas',
 	keyNavPageDown: 'Halaman bawah',

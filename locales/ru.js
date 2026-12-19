@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Отладка',
 	setDebugDesc: 'Сбор логов для диагностики неполадок',
 	setOptParserLogs: 'Логи парсеров (импорт)',
-	btnDownloadLog: 'Скачать лог (.log)',
+	btnDownloadLog: 'Сохранить лог (.log)',
 	keyNavLuts: 'Перемещение по списку файлов',
 	keyNavPageUp: 'На страницу вверх',
 	keyNavPageDown: 'На страницу вниз',

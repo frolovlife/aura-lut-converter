@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Chẩn đoán',
 	setDebugDesc: 'Thu thập nhật ký để khắc phục sự cố',
 	setOptParserLogs: 'Nhật ký trình phân tích (nhập)',
-	btnDownloadLog: 'Tải nhật ký (.log)',
+	btnDownloadLog: 'Lưu nhật ký (.log)',
 	keyNavLuts: 'Di chuyển trong danh sách tệp',
 	keyNavPageUp: 'Lên một trang',
 	keyNavPageDown: 'Xuống một trang',

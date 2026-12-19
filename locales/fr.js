@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: 'Diagnostic',
 	setDebugDesc: 'Collecter les journaux pour le dépannage',
 	setOptParserLogs: 'Journaux des parseurs (import)',
-	btnDownloadLog: 'Télécharger le journal (.log)',
+	btnDownloadLog: 'Enregistrer le journal (.log)',
 	keyNavLuts: 'Parcourir la liste des fichiers',
 	keyNavPageUp: 'Page précédente',
 	keyNavPageDown: 'Page suivante',

@@ -15,7 +15,7 @@ export default {
 	setDebugTitle: '診斷',
 	setDebugDesc: '收集日誌以排解疑難',
 	setOptParserLogs: '剖析器日誌（匯入）',
-	btnDownloadLog: '下載日誌 (.log)',
+	btnDownloadLog: '儲存日誌 (.log)',
 	keyNavLuts: '瀏覽檔案清單',
 	keyNavPageUp: '向上翻頁',
 	keyNavPageDown: '向下翻頁',
