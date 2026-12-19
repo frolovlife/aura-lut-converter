@@ -100,13 +100,21 @@ const formatLabel = f => f === 'obs' ? 'OBS CLUT' : '.' + f.toUpperCase();
 
 const updateFormatDropdown = () => {
 	const selected = getSelectedFormats();
-	outFmtLabel.textContent = selected.length >= 4
-		? t('fmtMultiple')
-		: selected.map(formatLabel).join(' + ');
+	const joined = selected.map(formatLabel).join(' + ');
+	if (selected.length >= 4) {
+		outFmtLabel.textContent = `${t('fmtMultiple')} (${selected.length})`;
+	} else {
+		outFmtLabel.textContent = joined;
+		if (selected.length > 1 && outFmtLabel.scrollWidth > outFmtLabel.clientWidth) {
+			outFmtLabel.textContent = `${t('fmtMultiple')} (${selected.length})`;
+		}
+	}
 	outFmtChecks.forEach(cb => {
 		cb.closest('.multi-select-option').classList.toggle('is-locked', selected.length === 1 && cb.checked);
 	});
 };
+
+window.addEventListener('resize', updateFormatDropdown);
 
 const closeFormatMenu = () => {
 	if (!outFmtMenu.classList.contains('hidden')) {

@@ -332,8 +332,9 @@ button.text-btn-warn:hover:not(:disabled) {
 .multi-select-option {
 	display: flex;
 	align-items: center;
-	gap: 0.55rem;
-	padding: 0.45rem 0.6rem;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.42rem 0.6rem;
 	margin: 0;
 	border-radius: 6px;
 	font-size: 0.86rem;
@@ -358,43 +359,33 @@ button.text-btn-warn:hover:not(:disabled) {
 }
 
 .multi-select-option.is-locked,
-.multi-select-option.is-locked input[type="checkbox"] {
+.multi-select-option.is-locked .toggle-switch {
 	cursor: not-allowed;
 }
 
+.multi-select-option.is-locked .toggle-switch {
+	opacity: 0.75;
+}
+
 .multi-select-option input[type="checkbox"] {
-	appearance: none;
-	-webkit-appearance: none;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 15px;
-	height: 15px;
-	margin: 0;
-	border: 1.75px solid #71717a;
-	border-radius: 4px;
-	background: transparent;
-	cursor: pointer;
-	flex-shrink: 0;
-	transition: border-color 0.12s;
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
 }
 
-.multi-select-option:hover input[type="checkbox"]:not(:checked) {
-	border-color: #a1a1aa;
+.multi-select-option .toggle-switch {
+	background: var(--bg);
 }
 
-.multi-select-option input[type="checkbox"]:checked {
-	border-color: var(--accent);
-	background: transparent;
+.multi-select-option input[type="checkbox"]:checked + .toggle-switch {
+	background: var(--accent);
 }
 
-.multi-select-option input[type="checkbox"]:checked::after {
-	content: "";
-	width: 7.5px;
-	height: 4px;
-	border-left: 1.85px solid var(--accent);
-	border-bottom: 1.85px solid var(--accent);
-	transform: rotate(-45deg) translate(0.5px, -0.5px);
+.multi-select-option input[type="checkbox"]:checked + .toggle-switch::after {
+	transform: translateX(12px);
+	background: #ffffff;
 }
 
 /* 6. Кастомные одиночные выпадающие списки */
