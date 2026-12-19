@@ -1687,6 +1687,13 @@ button.header-item:focus-visible {
 	margin: -0.05rem 0 0.2rem;
 }
 
+.settings-divider {
+	border: none;
+	border-top: 1px solid rgba(167, 243, 208, 0.2);
+	width: 100%;
+	margin: 0.15rem 0;
+}
+
 .settings-toggle-row {
 	display: flex;
 	align-items: center;
