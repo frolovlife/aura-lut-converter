@@ -1335,6 +1335,8 @@ button.view-mode-btn:focus .tooltip-box {
 	font-size: 0.78rem;
 	font-weight: 400;
 	line-height: 1.4;
+	text-transform: none;
+	letter-spacing: normal;
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 	pointer-events: none;
 	opacity: 0;
@@ -1602,10 +1604,10 @@ button.header-item:focus-visible {
 	font-weight: 600;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	color: var(--muted);
+	color: #a7f3d0;
 	padding-bottom: 0.25rem;
 	margin-top: 0.1rem;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	border-bottom: 1px solid rgba(167, 243, 208, 0.2);
 }
 
 .keys-section-title:not(:first-child) {
@@ -1643,12 +1645,12 @@ button.header-item:focus-visible {
 }
 
 .header-lang-menu {
-	background: #1c1c1f;
+	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: 8px;
-	padding: 0.3rem;
+	padding: 0.45rem;
 	min-width: 120px;
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 	display: grid;
 	grid-auto-flow: column;
 	gap: 2px 4px;
@@ -1668,12 +1670,14 @@ button.header-item:focus-visible {
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0.35rem 0.65rem 0.45rem;
-	margin-bottom: 0.2rem;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-	font-size: 0.84rem;
-	font-weight: 400;
-	color: var(--muted);
+	padding: 0.25rem 0.55rem 0.4rem;
+	margin-bottom: 0.25rem;
+	border-bottom: 1px solid rgba(167, 243, 208, 0.2);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #a7f3d0;
 	white-space: nowrap;
 }
 
@@ -1707,12 +1711,12 @@ button.header-lang-option .lang-flag {
 	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-button.header-lang-option:hover {
-	background: #27272a;
+button.header-lang-option:hover:not(:disabled) {
+	background: var(--surface-hover);
 }
 
 button.header-lang-option.active {
-	background: rgba(59, 130, 246, 0.16);
+	background: rgba(59, 130, 246, 0.2);
 	color: #93c5fd;
 	font-weight: 500;
 }
