@@ -914,6 +914,26 @@ button.selected-count-badge:hover {
 	--row-bg: color-mix(in srgb, var(--mark) 20%, transparent);
 }
 
+.file-list.is-reordering .file-item {
+	transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+	user-select: none;
+}
+
+.file-item.is-drag-lifted {
+	position: relative;
+	z-index: 20;
+	transition: none !important;
+	background: color-mix(in srgb, #a7f3d0 12%, var(--card));
+	border-color: #a7f3d0;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+	cursor: grabbing;
+	pointer-events: none;
+}
+
+.file-item.is-drag-lifted.marked {
+	box-shadow: inset 3px 0 0 #a7f3d0, 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
 .file-item-left {
 	display: flex;
 	align-items: center;

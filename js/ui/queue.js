@@ -9,9 +9,129 @@ let nextFileId = 1;
 let activeId = null;
 let anchorId = null;
 const selectedIds = new Set();
+let suppressNextClick = false;
 
 let els = {};
 let hooks = {};
+
+function startLiveReorder(e, leadItem) {
+	if (!els.fileListEl || parsedFiles.length < 2) return;
+	const listEl = els.fileListEl;
+	const startY = e.clientY;
+	const startScrollTop = listEl.scrollTop;
+	let started = false;
+	let autoScrollRaf = null;
+	let lastClientY = e.clientY;
+
+	const movingSet = selectedIds.has(leadItem.id) ? new Set(selectedIds) : new Set([leadItem.id]);
+	const allLis = Array.from(listEl.querySelectorAll('.file-item'));
+	const movingItems = parsedFiles.filter(x => movingSet.has(x.id));
+	const staticItems = parsedFiles.filter(x => !movingSet.has(x.id));
+	if (!movingItems.length || !staticItems.length) return;
+
+	const rowLayouts = allLis.map(li => {
+		const id = Number(li.dataset.id);
+		return {
+			id,
+			li,
+			top: li.offsetTop,
+			height: li.offsetHeight,
+			isMoving: movingSet.has(id)
+		};
+	});
+
+	const firstRow = rowLayouts[0];
+	const secondRow = rowLayouts[1];
+	const stride = secondRow ? (secondRow.top - firstRow.top) : (firstRow.height + 6);
+	const groupHeight = movingItems.length * stride;
+	const movingRows = rowLayouts.filter(r => r.isMoving);
+	const staticRows = rowLayouts.filter(r => !r.isMoving);
+	const leadRow = movingRows.find(r => r.id === leadItem.id) || movingRows[0];
+	const leadOrigTop = leadRow.top;
+	const leadIdxInMoving = movingRows.indexOf(leadRow);
+
+	let targetSlot = 0;
+	for (let i = 0; i < staticRows.length; i++) {
+		if (staticRows[i].top < leadOrigTop) targetSlot = i + 1;
+	}
+
+	const updatePositions = clientY => {
+		const scrollDelta = listEl.scrollTop - startScrollTop;
+		const dy = (clientY - startY) + scrollDelta;
+
+		movingRows.forEach((row, mIdx) => {
+			const stackTargetTop = leadOrigTop + dy + (mIdx - leadIdxInMoving) * stride;
+			const offset = stackTargetTop - row.top;
+			row.li.style.transform = `translate3d(0, ${offset}px, 0)`;
+		});
+
+		const groupCenterY = leadOrigTop + dy + stride * 0.5;
+		let newSlot = 0;
+		for (let i = 0; i < staticRows.length; i++) {
+			const naturalTop = firstRow.top + i * stride;
+			if (groupCenterY > naturalTop + staticRows[i].height * 0.5) {
+				newSlot = i + 1;
+			}
+		}
+		targetSlot = newSlot;
+
+		staticRows.forEach((row, sIdx) => {
+			const destTop = firstRow.top + sIdx * stride + (sIdx >= targetSlot ? groupHeight : 0);
+			const offset = destTop - row.top;
+			row.li.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
+		});
+	};
+
+	const tickAutoScroll = () => {
+		if (!started) return;
+		const rect = listEl.getBoundingClientRect();
+		const edge = 36;
+		let speed = 0;
+		if (lastClientY < rect.top + edge) {
+			speed = -Math.ceil(((rect.top + edge - lastClientY) / edge) * 10);
+		} else if (lastClientY > rect.bottom - edge) {
+			speed = Math.ceil(((lastClientY - (rect.bottom - edge)) / edge) * 10);
+		}
+		if (speed !== 0) {
+			listEl.scrollTop += speed;
+			updatePositions(lastClientY);
+		}
+		autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+	};
+
+	const onMove = ev => {
+		lastClientY = ev.clientY;
+		if (!started) {
+			if (Math.abs(ev.clientY - startY) < 4) return;
+			started = true;
+			suppressNextClick = true;
+			listEl.classList.add('is-reordering');
+			movingRows.forEach(r => r.li.classList.add('is-drag-lifted'));
+			autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+		}
+		ev.preventDefault();
+		updatePositions(ev.clientY);
+	};
+
+	const onUp = () => {
+		window.removeEventListener('pointermove', onMove);
+		window.removeEventListener('pointerup', onUp);
+		window.removeEventListener('pointercancel', onUp);
+		if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+
+		if (!started) return;
+		setTimeout(() => { suppressNextClick = false; }, 0);
+		listEl.classList.remove('is-reordering');
+		const reordered = staticItems.slice();
+		reordered.splice(targetSlot, 0, ...movingItems);
+		parsedFiles = reordered;
+		renderQueue();
+	};
+
+	window.addEventListener('pointermove', onMove, { passive: false });
+	window.addEventListener('pointerup', onUp);
+	window.addEventListener('pointercancel', onUp);
+}
 
 export function initQueue(domRefs, callbacks) {
 	els = domRefs;
@@ -317,7 +437,17 @@ export function renderQueue() {
 			+ (selectedIds.has(item.id) ? ' marked' : '')
 			+ (item.id === activeId ? ' active' : '');
 
+		li.addEventListener('pointerdown', e => {
+			if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey) return;
+			if (e.target.closest('.remove-btn') || e.target.closest('.file-item-warn')) return;
+			startLiveReorder(e, item);
+		});
+
 		li.addEventListener('click', e => {
+			if (suppressNextClick) {
+				suppressNextClick = false;
+				return;
+			}
 			if (e.target.closest('.file-item-warn')) return;
 			if (e.shiftKey) {
 				e.preventDefault();
