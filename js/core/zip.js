@@ -94,3 +94,78 @@ export async function createZipBlob(files) {
 
 	return new Blob(locals.concat(centrals, [eocd]), { type: 'application/zip' });
 }
+
+async function inflateRaw(data) {
+	const ds = new DecompressionStream('deflate-raw');
+	const writer = ds.writable.getWriter();
+	writer.write(data);
+	writer.close();
+
+	const chunks = [];
+	const reader = ds.readable.getReader();
+	while (true) {
+		const { value, done } = await reader.read();
+		if (done) break;
+		chunks.push(value);
+	}
+
+	const total = chunks.reduce((s, a) => s + a.length, 0);
+	const out = new Uint8Array(total);
+	let off = 0;
+	for (const c of chunks) { out.set(c, off); off += c.length; }
+	return out;
+}
+
+export async function readZipEntries(buffer) {
+	const bytes = new Uint8Array(buffer);
+	const view = new DataView(buffer);
+	const dec = new TextDecoder();
+
+	let eocdPos = -1;
+	const minPos = Math.max(0, bytes.length - 65557);
+	for (let i = bytes.length - 22; i >= minPos; i--) {
+		if (view.getUint32(i, true) === 0x06054b50) {
+			eocdPos = i;
+			break;
+		}
+	}
+	if (0 > eocdPos) throw { key: 'errUnsupported', message: 'Invalid ZIP / costylepack archive' };
+
+	const totalEntries = view.getUint16(eocdPos + 10, true);
+	let cdOffset = view.getUint32(eocdPos + 16, true);
+	const out = [];
+
+	for (let i = 0; totalEntries > i; i++) {
+		if (cdOffset + 46 > bytes.length || view.getUint32(cdOffset, true) !== 0x02014b50) break;
+
+		const method = view.getUint16(cdOffset + 10, true);
+		const compSize = view.getUint32(cdOffset + 20, true);
+		const nameLen = view.getUint16(cdOffset + 28, true);
+		const extraLen = view.getUint16(cdOffset + 30, true);
+		const commentLen = view.getUint16(cdOffset + 32, true);
+		const localOffset = view.getUint32(cdOffset + 42, true);
+
+		const name = dec.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+		cdOffset += 46 + nameLen + extraLen + commentLen;
+
+		if (name.endsWith('/')) continue;
+		if (localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) continue;
+
+		const localNameLen = view.getUint16(localOffset + 26, true);
+		const localExtraLen = view.getUint16(localOffset + 28, true);
+		const dataStart = localOffset + 30 + localNameLen + localExtraLen;
+		const compSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+		let rawData;
+		if (method === 0) {
+			rawData = new Uint8Array(compSlice);
+		} else if (method === 8) {
+			rawData = await inflateRaw(compSlice);
+		} else {
+			continue;
+		}
+		out.push({ name: name, data: rawData });
+	}
+
+	return out;
+}

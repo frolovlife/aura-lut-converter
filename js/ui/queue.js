@@ -1,7 +1,8 @@
 import { t } from '../core/i18n.js';
 import { ICONS } from './glyphs.js';
 
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut', 'icc', 'icm'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const ICC_EXTS = ['icc', 'icm'];
 
 let parsedFiles = [];
 let nextFileId = 1;
@@ -339,16 +340,17 @@ export function renderQueue() {
 			syncSelectionUI();
 		});
 
-		const ext = item.name.split('.').pop().toLowerCase();
-		const isLutIcon = item.isLutFile || TEXT_LUT_EXTS.includes(ext);
-		const isImgIcon = !isLutIcon && (ext === 'png' || ext === 'tif' || ext === 'tiff');
+		const ext = (item.srcExt || item.name.split('.').pop() || '').toLowerCase();
+		const isIccIcon = ICC_EXTS.includes(ext);
+		const isLutIcon = !isIccIcon && (item.isLutFile || TEXT_LUT_EXTS.includes(ext));
+		const isImgIcon = !isIccIcon && !isLutIcon && (ext === 'png' || ext === 'tif' || ext === 'tiff');
 
 		const lf = document.createElement('div');
 		lf.className = 'file-item-left';
 
 		const ic = document.createElement('span');
 		ic.className = 'file-item-type';
-		ic.innerHTML = isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
+		ic.innerHTML = isIccIcon ? ICONS.icc : isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
 
 		const ns = document.createElement('span');
 		ns.className = 'file-item-name';

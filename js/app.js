@@ -3,7 +3,7 @@ import { APP_VERSION } from './core/version.js';
 import { initAllSelects, syncAllSelects } from './core/select.js';
 import { initDocs, isDocsOpen, openDocs } from './core/docs.js';
 import { analyzeHald } from './core/diag.js';
-import { createZipBlob } from './core/zip.js';
+import { createZipBlob, readZipEntries } from './core/zip.js';
 import { encodePng16Bit, encodeObsGradedPng, decodePng } from './codecs/png.js';
 import { decodeTiff } from './codecs/tiff.js';
 import { detectAndUnpackObs } from './codecs/obs.js';
@@ -56,6 +56,10 @@ import {
 
 const ALLOWED = new Array(16, 25, 36, 64, 144, 256);
 const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const SUPPORTED_IMPORT_EXTS = new Set([
+	...TEXT_LUT_EXTS,
+	'icc', 'icm', 'costylepack', 'png', 'tif', 'tiff'
+]);
 const $ = id => document.getElementById(id);
 
 const fileInput = $('fileInput'), listWrap = $('fileListContainer');
@@ -629,11 +633,82 @@ initQueue(
 	}
 );
 
+function parseCostyleMap(entries) {
+	const dec = new TextDecoder();
+	const nameMap = new Map();
+	for (const ent of entries) {
+		if (!ent.name.toLowerCase().endsWith('.costyle')) continue;
+		const xml = dec.decode(ent.data);
+		const iccMatch = xml.match(/K=["']ICCProfile["'][^>]*V=["']([^"']+)["']/i);
+		const nameMatch = xml.match(/K=["']Name["'][^>]*V=["']([^"']+)["']/i);
+		if (iccMatch && nameMatch) {
+			const iccBase = iccMatch[1].split(/[/\\]/).pop().toLowerCase();
+			nameMap.set(iccBase, nameMatch[1].trim());
+		}
+	}
+	return nameMap;
+}
+
+async function expandCostylepack(packFile) {
+	const buf = await packFile.arrayBuffer();
+	const entries = await readZipEntries(buf);
+	const nameMap = parseCostyleMap(entries);
+	const iccFiles = [];
+
+	for (const ent of entries) {
+		const base = ent.name.split(/[/\\]/).pop();
+		const ext = base.split('.').pop().toLowerCase();
+		if (ext !== 'icc' && ext !== 'icm') continue;
+		const styleName = nameMap.get(base.toLowerCase());
+		const finalName = styleName ? `${styleName}.${ext}` : base;
+		iccFiles.push(new File([ent.data], finalName, { lastModified: packFile.lastModified }));
+	}
+	return iccFiles;
+}
+
 async function handleFiles(files) {
-	const arr = Array.from(files);
-	showStatus(t('statusDecoding', { count: arr.length }), 'info', 'statusDecoding', { count: arr.length }, 0);
-	for (let i = 0; arr.length > i; i++) {
-		const f = arr.at(i);
+	const rawArr = Array.from(files);
+	const supportedOnly = rawArr.filter(f => {
+		const ext = f.name.split('.').pop().toLowerCase();
+		return SUPPORTED_IMPORT_EXTS.has(ext);
+	});
+	const prefiltered = supportedOnly.length > 0 ? supportedOnly : rawArr;
+
+	const expanded = [];
+	for (const f of prefiltered) {
+		const ext = f.name.split('.').pop().toLowerCase();
+		if (ext === 'costylepack') {
+			try {
+				const inner = await expandCostylepack(f);
+				if (inner.length > 0) {
+					expanded.push(...inner);
+				} else {
+					expanded.push({ __packError: f, err: { key: 'errUnsupported', message: 'No ICC profiles inside .costylepack' } });
+				}
+			} catch (err) {
+				expanded.push({ __packError: f, err: err });
+			}
+		} else {
+			expanded.push(f);
+		}
+	}
+
+	showStatus(t('statusDecoding', { count: expanded.length }), 'info', 'statusDecoding', { count: expanded.length }, 0);
+	for (let i = 0; expanded.length > i; i++) {
+		const item = expanded.at(i);
+		if (item && item.__packError) {
+			const pf = item.__packError;
+			const sig = `${pf.name}_${pf.size}_${pf.lastModified}`;
+			const displayName = resolveUniqueDisplayName(pf.name, sig);
+			upsertDecodedFile(sig, displayName, {
+				errorKey: item.err.key || null,
+				errorVars: item.err.vars || null,
+				errorRaw: item.err.message || ''
+			});
+			continue;
+		}
+
+		const f = item;
 		const sig = `${f.name}_${f.size}_${f.lastModified}`;
 		const displayName = resolveUniqueDisplayName(f.name, sig);
 		try {
@@ -646,9 +721,9 @@ async function handleFiles(files) {
 				errorRaw: err.message || ''
 			});
 		}
-		const pct = Math.round(((i + 1) / arr.length) * 100);
-		showStatus(t('statusDecoding', { count: arr.length }), 'info', 'statusDecoding', { count: arr.length }, pct);
-		if (arr.length > 1) await new Promise(r => requestAnimationFrame(r));
+		const pct = Math.round(((i + 1) / expanded.length) * 100);
+		showStatus(t('statusDecoding', { count: expanded.length }), 'info', 'statusDecoding', { count: expanded.length }, pct);
+		if (expanded.length > 1) await new Promise(r => requestAnimationFrame(r));
 	}
 	lastStatus = null;
 	finalizeBatchImport();
