@@ -274,6 +274,12 @@ export function parse1dLut(text, ext = '1dlut') {
 
 	const dstSize = 65;
 	const cleanExt = String(ext || '1dlut').toLowerCase();
+	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
+		const msg = `[1D] ext=.${cleanExt} flavor="${formatFlavor || 'generic'}" cols=${rows[0].length} len=${len1d} expected=${expectedLen || 'auto'} scale=${norm.bitLabel} warn=[${initialWarnings.join(',')}]`;
+		console.log(msg);
+		window.__AURA_LOG__?.(msg);
+	}
+
 	return {
 		is1dLut: true,
 		initialWarnings: initialWarnings,

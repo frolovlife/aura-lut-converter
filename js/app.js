@@ -3,6 +3,13 @@ import { APP_VERSION } from './core/version.js';
 import { initAllSelects, syncAllSelects } from './core/select.js';
 import { initDocs, isDocsOpen, openDocs } from './core/docs.js';
 import { analyzeHald } from './core/diag.js';
+import {
+	initSettingsUI,
+	getSavedValue,
+	saveSettingValue,
+	refreshSettingsLabels,
+	appendParserLog
+} from './core/settings.js';
 import { createZipBlob, readZipEntries } from './core/zip.js';
 import { encodePng16Bit, encodeObsGradedPng, decodePng } from './codecs/png.js';
 import { decodeTiff } from './codecs/tiff.js';
@@ -27,7 +34,8 @@ import {
 	setColorSpace,
 	getColorSpace,
 	isP3Supported,
-	setSplitViewMode
+	setSplitViewMode,
+	getPreviewStateSnapshot
 } from './preview/preview.js';
 import { ICONS, hydrateIcons } from './ui/glyphs.js';
 import { hydrateFlags } from './ui/flags.js';
@@ -136,6 +144,7 @@ document.addEventListener('mousemove', e => {
 outFmtChecks.forEach(cb => {
 	cb.addEventListener('change', () => {
 		if (!getSelectedFormats().length) cb.checked = true;
+		saveSettingValue('outFmt', getSelectedFormats());
 		updateFormatDropdown();
 		renderList();
 	});
@@ -161,6 +170,8 @@ const syncPhotoOptions = () => {
 
 const headerKeys = document.querySelector('.header-keys');
 const keysTooltip = headerKeys ? headerKeys.querySelector('.keys-tooltip') : null;
+const headerSettings = document.querySelector('.header-settings');
+const settingsMenu = headerSettings ? headerSettings.querySelector('.header-settings-menu') : null;
 const headerLang = document.querySelector('.header-lang');
 const langMenu = headerLang ? headerLang.querySelector('.header-lang-menu') : null;
 const langCodeEl = $('currentLangCode');
@@ -170,6 +181,7 @@ const csCodeEl = $('currentCsCode');
 
 const closeHeaderPopovers = () => {
 	if (headerKeys) headerKeys.classList.remove('is-open');
+	if (headerSettings) headerSettings.classList.remove('is-open');
 	if (headerLang) headerLang.classList.remove('is-open');
 	if (headerCs) headerCs.classList.remove('is-open');
 	if (document.activeElement && document.activeElement.closest('.header-nav')) {
@@ -194,14 +206,16 @@ const bindHeaderPopover = (triggerEl, panelEl) => {
 };
 
 bindHeaderPopover(headerKeys, keysTooltip);
+bindHeaderPopover(headerSettings, settingsMenu);
 bindHeaderPopover(headerLang, langMenu);
 bindHeaderPopover(headerCs, csMenu);
 if (keysTooltip) keysTooltip.addEventListener('click', e => e.stopPropagation());
+if (settingsMenu) settingsMenu.addEventListener('click', e => e.stopPropagation());
 if (langMenu) langMenu.addEventListener('click', e => e.stopPropagation());
 if (csMenu) csMenu.addEventListener('click', e => e.stopPropagation());
 
 document.querySelectorAll('.header-nav > *').forEach(navItem => {
-	if (navItem === headerKeys || navItem === headerLang || navItem === headerCs) return;
+	if (navItem === headerKeys || navItem === headerSettings || navItem === headerLang || navItem === headerCs) return;
 	navItem.addEventListener('mouseenter', closeHeaderPopovers);
 });
 
@@ -235,6 +249,7 @@ document.addEventListener('mousemove', e => {
 	};
 
 	checkDistance(headerKeys, keysTooltip);
+	checkDistance(headerSettings, settingsMenu);
 	checkDistance(headerLang, langMenu);
 	checkDistance(headerCs, csMenu);
 });
@@ -290,11 +305,66 @@ if (versionBadge) versionBadge.textContent = `v${APP_VERSION}`;
 const isMac = /Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent);
 renderHotkeysTooltip(isMac);
 
+const restoreSavedSettings = () => {
+	const savedGen = getSavedValue('genSize', null);
+	if (savedGen && $('genSize') && Array.from($('genSize').options).some(o => o.value === savedGen)) {
+		$('genSize').value = savedGen;
+	}
+
+	const savedInFilter = getSavedValue('inFilter', null);
+	if (savedInFilter && sizeFilter && Array.from(sizeFilter.options).some(o => o.value === savedInFilter)) {
+		sizeFilter.value = savedInFilter;
+	}
+
+	const savedOutFmt = getSavedValue('outFmt', null);
+	if (Array.isArray(savedOutFmt) && savedOutFmt.length > 0) {
+		const validSet = new Set(savedOutFmt);
+		let anyChecked = false;
+		outFmtChecks.forEach(cb => {
+			cb.checked = validSet.has(cb.value);
+			if (cb.checked) anyChecked = true;
+		});
+		if (!anyChecked && outFmtChecks[0]) outFmtChecks[0].checked = true;
+	}
+
+	const savedOutSize = getSavedValue('outSize', null);
+	if (savedOutSize && targetSize && Array.from(targetSize.options).some(o => o.value === savedOutSize)) {
+		targetSize.value = savedOutSize;
+	}
+
+	const savedChart = getSavedValue('testChart', null);
+	if (savedChart && !String(savedChart).startsWith('photo_') && chartSel && Array.from(chartSel.options).some(o => o.value === savedChart)) {
+		chartSel.value = savedChart;
+	}
+};
+
+restoreSavedSettings();
+
+initSettingsUI((key, enabled) => {
+	if (!enabled) return;
+	if (key === 'gamut') saveSettingValue('gamut', getColorSpace());
+	else if (key === 'genSize' && $('genSize')) saveSettingValue('genSize', $('genSize').value);
+	else if (key === 'inFilter' && sizeFilter) saveSettingValue('inFilter', sizeFilter.value);
+	else if (key === 'outFmt') saveSettingValue('outFmt', getSelectedFormats());
+	else if (key === 'outSize' && targetSize) saveSettingValue('outSize', savedTargetSize !== null ? savedTargetSize : targetSize.value);
+	else if (key === 'previewState') saveSettingValue('previewState', getPreviewStateSnapshot());
+	else if (key === 'testChart' && chartSel && !chartSel.value.startsWith('photo_')) saveSettingValue('testChart', chartSel.value);
+});
+
 initAllSelects();
 syncLangIndicator();
 layoutLangMenu();
 initPreview();
+const savedGamut = getSavedValue('gamut', null);
+if (savedGamut === 'display-p3' && isP3Supported()) {
+	setColorSpace('display-p3');
+} else if (savedGamut === 'srgb') {
+	setColorSpace('srgb');
+}
 syncColorSpaceUI();
+if (!isPreviewDisabled() && chartSel && !chartSel.value.startsWith('photo_') && chartSel.value !== 'cine') {
+	loadTestChart(chartSel.value);
+}
 initDocs();
 
 const LAST_VER_KEY = 'aura_last_seen_version';
@@ -345,6 +415,7 @@ document.querySelectorAll('[data-cs-btn]').forEach(btn => {
 	btn.addEventListener('click', () => {
 		if (btn.disabled) return;
 		setColorSpace(btn.dataset.csBtn);
+		saveSettingValue('gamut', getColorSpace());
 		syncColorSpaceUI();
 		closeHeaderPopovers();
 		btn.blur();
@@ -379,6 +450,7 @@ const syncReadyStatus = () => {
 window.addEventListener('lang-change', () => {
 	syncLangIndicator();
 	renderHotkeysTooltip(isMac);
+	refreshSettingsLabels();
 	updateFormatDropdown();
 	syncPhotoOptions();
 	renderList();
@@ -443,8 +515,12 @@ btnRemoveAllPhotos.addEventListener('mouseleave', () => {
 
 chartSel.addEventListener('change', () => {
 	btnRemovePhoto.classList.toggle('hidden', !chartSel.value.startsWith('photo_'));
-	if (chartSel.value.startsWith('photo_')) showUserPhoto(chartSel.value);
-	else loadTestChart(chartSel.value);
+	if (chartSel.value.startsWith('photo_')) {
+		showUserPhoto(chartSel.value);
+	} else {
+		saveSettingValue('testChart', chartSel.value);
+		loadTestChart(chartSel.value);
+	}
 });
 
 chartSel.addEventListener('select-pick', e => {
@@ -512,8 +588,17 @@ btnRemoveInvalid.addEventListener('click', () => {
 	btnRemoveInvalid.blur();
 });
 btnClear.addEventListener('click', () => clearQueue());
-sizeFilter.addEventListener('change', renderList);
-targetSize.addEventListener('change', renderList);
+if ($('genSize')) {
+	$('genSize').addEventListener('change', () => saveSettingValue('genSize', $('genSize').value));
+}
+sizeFilter.addEventListener('change', () => {
+	saveSettingValue('inFilter', sizeFilter.value);
+	renderList();
+});
+targetSize.addEventListener('change', () => {
+	if (!targetSize.disabled) saveSettingValue('outSize', targetSize.value);
+	renderList();
+});
 
 async function decodeFile(file) {
 	const ext = file.name.split('.').pop().toLowerCase();
@@ -716,7 +801,10 @@ async function handleFiles(files) {
 		try {
 			const dec = await decodeFile(f);
 			upsertDecodedFile(sig, displayName, dec);
+			const warnStr = dec.warnings && dec.warnings.length ? ` warnings=[${dec.warnings.join(',')}]` : '';
+			appendParserLog(`[IMPORT OK] ${displayName} -> ${dec.bitDepthInfo} ${dec.autoLutSize}³${warnStr}`);
 		} catch (err) {
+			appendParserLog(`[IMPORT ERR] ${displayName} -> ${err.key || 'error'} (${err.message || ''})`);
 			upsertDecodedFile(sig, displayName, {
 				errorKey: err.key || null,
 				errorVars: err.vars || null,

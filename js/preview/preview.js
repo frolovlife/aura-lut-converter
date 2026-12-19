@@ -1,8 +1,8 @@
 import { t } from '../core/i18n.js';
+import { getSavedValue, saveSettingValue } from '../core/settings.js';
 import { renderChart } from './charts.js';
 
 const MAX_PHOTOS = 10;
-const CS_STORAGE_KEY = 'aura_preview_cs';
 let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, snapshotBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
 let srcData = null, srcCanvas = null, gradedCanvas = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false, lutIntensity = 1;
 let userPhotos = [], nextPhotoId = 1;
@@ -98,7 +98,19 @@ function syncLutErrorBadge() {
 	lutErrorBadge.classList.toggle('hidden', !hasLutError);
 }
 
-function setNoneMode(active) {
+export function getPreviewStateSnapshot() {
+	const mode = (splitHidden && splitPct === 0) ? 'lut' : (splitHidden && splitPct === 100) ? 'orig' : 'split';
+	return {
+		enabled: !isNoneMode,
+		mode: mode
+	};
+}
+
+function persistPreviewState() {
+	saveSettingValue('previewState', getPreviewStateSnapshot());
+}
+
+function setNoneMode(active, skipSave = false) {
 	isNoneMode = Boolean(active);
 	if (toggleBtn) toggleBtn.classList.toggle('is-off', isNoneMode);
 	if (noneOverlay) noneOverlay.hidden = !isNoneMode;
@@ -109,6 +121,7 @@ function setNoneMode(active) {
 	}
 	syncPreviewLabels();
 	syncLutErrorBadge();
+	if (!skipSave) persistPreviewState();
 }
 
 function renderPhotoCanvas(img, w, h) {
@@ -305,7 +318,6 @@ export function setColorSpace(cs) {
 	const target = (cs === 'display-p3' && p3Supported) ? 'display-p3' : 'srgb';
 	if (target === colorSpace) return colorSpace;
 	colorSpace = target;
-	try { localStorage.setItem(CS_STORAGE_KEY, colorSpace); } catch (e) {}
 
 	if (!isNoneMode) {
 		const chartSelect = document.getElementById('testChartSelect');
@@ -348,6 +360,7 @@ export function setSplitViewMode(mode) {
 	if (splitLine) splitLine.style.display = splitHidden ? 'none' : '';
 	syncPreviewLabels();
 	draw();
+	persistPreviewState();
 }
 
 export function setLut(lutItem) {
@@ -366,11 +379,6 @@ window.addEventListener('lang-change', () => {
 });
 
 export function initPreview() {
-	try {
-		const saved = localStorage.getItem(CS_STORAGE_KEY);
-		if (saved === 'display-p3' && p3Supported) colorSpace = 'display-p3';
-	} catch (e) {}
-
 	canvas = document.getElementById('previewCanvas');
 	recreateContext();
 	splitLine = document.getElementById('splitLine');
@@ -513,7 +521,11 @@ export function initPreview() {
 	});
 	stage.addEventListener('pointermove', e => { if (dragging) move(e); });
 	stage.addEventListener('pointerup', e => {
-		if (dragging) { dragging = false; stage.releasePointerCapture(e.pointerId); }
+		if (dragging) {
+			dragging = false;
+			stage.releasePointerCapture(e.pointerId);
+			persistPreviewState();
+		}
 	});
 
 	stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('dragover'); });
@@ -524,5 +536,25 @@ export function initPreview() {
 		if (e.dataTransfer.files.length) loadUserPhotos(e.dataTransfer.files);
 	});
 
-	setNoneMode(true);
+	const savedPreview = getSavedValue('previewState', null);
+	if (savedPreview && typeof savedPreview === 'object') {
+		if (savedPreview.mode === 'lut') {
+			splitHidden = true;
+			splitPct = 0;
+		} else if (savedPreview.mode === 'orig') {
+			splitHidden = true;
+			splitPct = 100;
+		} else {
+			splitHidden = false;
+			splitPct = 50;
+		}
+		if (savedPreview.enabled) {
+			setNoneMode(false, true);
+			restoreCurrentSource();
+		} else {
+			setNoneMode(true, true);
+		}
+	} else {
+		setNoneMode(true, true);
+	}
 }

@@ -141,6 +141,12 @@ export function parseVlt(text) {
 	}
 
 	const norm = normalizeValues(expected);
+	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
+		const msg = `[VLT] size=${size3d}³ bitDepth="${norm.bitLabel.trim() || 'float'}" explicitRange=${hasExplicitRange}`;
+		console.log(msg);
+		window.__AURA_LOG__?.(msg);
+	}
+
 	return {
 		autoLutSize: size3d,
 		bitDepthInfo: `.vlt${norm.bitLabel}`,

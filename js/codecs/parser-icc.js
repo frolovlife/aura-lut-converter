@@ -435,7 +435,10 @@ export function parseIcc(buffer, ext = 'icc', fileName = '') {
 	const pcs = readTag4(view, 20);
 
 	const debugLog = msg => {
-		if (typeof window !== 'undefined' && window.__AURA_DEBUG__) console.log(msg);
+		if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
+			console.log(msg);
+			if (typeof window.__AURA_LOG__ === 'function') window.__AURA_LOG__(msg);
+		}
 	};
 
 	if (deviceClass === 'spac' || deviceClass === 'nmcl') {

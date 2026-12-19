@@ -128,6 +128,12 @@ export function parseCube(text) {
 		floatRGB[i + 2] = Math.min(1, Math.max(0, (values[i + 2] - domMin[2]) / spanB));
 	}
 
+	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
+		const msg = `[CUBE] size=${size3d}³ nodes=${expected / 3} domMin=[${domMin.join(',')}] domMax=[${domMax.join(',')}]`;
+		console.log(msg);
+		window.__AURA_LOG__?.(msg);
+	}
+
 	return {
 		autoLutSize: size3d,
 		bitDepthInfo: '.cube',
@@ -200,6 +206,12 @@ export function parse3dl(text) {
 				srcIdx += 3;
 			}
 		}
+	}
+
+	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
+		const msg = `[3DL] size=${size}³ bitDepth=${bitDepth}-bit maxVal=${maxVal} shaper=${shaper ? shaper.length : 'none'}`;
+		console.log(msg);
+		window.__AURA_LOG__?.(msg);
 	}
 
 	return {

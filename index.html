@@ -120,6 +120,72 @@
 					<div id="keysTooltip" class="tooltip-box tooltip-bottom tooltip-right keys-tooltip"></div>
 				</div>
 
+				<!-- Настройки (выпадающее меню с тумблерами) -->
+				<div class="header-settings" tabindex="0">
+					<div class="header-item" data-icon="settings">
+						<span data-i18n="navSettings">Settings</span>
+					</div>
+					<div class="header-lang-dropdown">
+						<div class="header-settings-menu" role="menu">
+							<div class="settings-section">
+								<div class="keys-section-title" data-i18n="setSaveTitle">Save parameters</div>
+								<div class="settings-section-desc" data-i18n="setSaveDesc">Remember in browser between sessions</div>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptGamut">Preview gamut</span>
+									<input type="checkbox" data-setting-key="gamut">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptGenSize">Generated grid size</span>
+									<input type="checkbox" data-setting-key="genSize">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptInFilter">Input Hald filter</span>
+									<input type="checkbox" data-setting-key="inFilter">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptOutFmt">Output formats</span>
+									<input type="checkbox" data-setting-key="outFmt">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptOutSize">Output grid size</span>
+									<input type="checkbox" data-setting-key="outSize">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptPreviewState">Preview state</span>
+									<input type="checkbox" data-setting-key="previewState">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptActiveCharts">Active test charts</span>
+									<input type="checkbox" data-setting-key="activeCharts">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptTestChart">Selected test chart</span>
+									<input type="checkbox" data-setting-key="testChart">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+							</div>
+
+							<div class="settings-section">
+								<div class="keys-section-title" data-i18n="setDebugTitle">Diagnostics</div>
+								<div class="settings-section-desc" data-i18n="setDebugDesc">Collect logs for troubleshooting</div>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptParserLogs">Parser logs (import)</span>
+									<input type="checkbox" id="chkDebugParserLogs" data-setting-key="debugParserLogs">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<button type="button" id="btnDownloadDebugLog" class="secondary settings-log-btn hidden" data-i18n="btnDownloadLog">Download log (.txt)</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
 				<!-- Справка -->
 				<button type="button" class="header-item header-doc-btn" data-doc-open="help" data-icon="docs">
 					<span data-i18n="navHelp">Help</span>
