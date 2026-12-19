@@ -1,7 +1,7 @@
 import { t } from '../core/i18n.js';
 import { ICONS } from './glyphs.js';
 
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
 const ICC_EXTS = ['icc', 'icm'];
 
 let parsedFiles = [];
@@ -342,15 +342,16 @@ export function renderQueue() {
 
 		const ext = (item.srcExt || item.name.split('.').pop() || '').toLowerCase();
 		const isIccIcon = ICC_EXTS.includes(ext);
-		const isLutIcon = !isIccIcon && (item.isLutFile || TEXT_LUT_EXTS.includes(ext));
-		const isImgIcon = !isIccIcon && !isLutIcon && (ext === 'png' || ext === 'tif' || ext === 'tiff');
+		const isXmpIcon = ext === 'xmp' || Boolean(item.isXmp);
+		const isLutIcon = !isIccIcon && !isXmpIcon && (item.isLutFile || TEXT_LUT_EXTS.includes(ext));
+		const isImgIcon = !isIccIcon && !isXmpIcon && !isLutIcon && (ext === 'png' || ext === 'tif' || ext === 'tiff');
 
 		const lf = document.createElement('div');
 		lf.className = 'file-item-left';
 
 		const ic = document.createElement('span');
 		ic.className = 'file-item-type';
-		ic.innerHTML = isIccIcon ? ICONS.icc : isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
+		ic.innerHTML = isIccIcon ? ICONS.icc : isXmpIcon ? ICONS.xmp : isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
 
 		const ns = document.createElement('span');
 		ns.className = 'file-item-name';
@@ -385,7 +386,7 @@ export function renderQueue() {
 			rt.appendChild(banIcon);
 		} else {
 			if (item.isLutFile) {
-				const lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|vlt|1dlut|1dl|ilut|lut|txt|dat|alut)/i, (_, ext) => ext.toUpperCase());
+				const lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut)/i, (_, ext) => ext.toUpperCase());
 				mt.textContent = `${lutMeta} ${item.autoLutSize}³`;
 			} else {
 				const parts = (item.bitDepthInfo || '').split(/\s+/);

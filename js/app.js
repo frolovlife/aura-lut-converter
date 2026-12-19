@@ -19,6 +19,7 @@ import { parseVlt } from './codecs/parser-vlt.js';
 import { parse1dLut } from './codecs/parser-1d.js';
 import { parseIcc } from './codecs/parser-icc.js';
 import { parseLook } from './codecs/parser-look.js';
+import { parseXmp } from './codecs/parser-xmp.js';
 import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import { buildIccProfile, buildCostylePackBlob } from './codecs/export-icc.js';
@@ -74,7 +75,7 @@ import {
 } from './ui/queue.js';
 
 const ALLOWED = new Array(16, 25, 36, 64, 144, 256);
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', 'look', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
 const SUPPORTED_IMPORT_EXTS = new Set([
 	...TEXT_LUT_EXTS,
 	'icc', 'icm', 'costylepack', 'png', 'tif', 'tiff'
@@ -94,7 +95,6 @@ const btnPhoto = $('btnUploadPhoto'), btnRemovePhoto = $('btnRemovePhoto'), btnR
 const chartSel = $('testChartSelect'), photoInput = $('photoInput');
 
 let lastStatus = null, savedTargetSize = null;
-
 const getSelectedFormats = () => outFmtChecks.filter(cb => cb.checked).map(cb => cb.value);
 const formatLabel = f => f === 'obs' ? 'OBS CLUT' : '.' + f.toUpperCase();
 
@@ -606,14 +606,14 @@ btnGenerate.addEventListener('click', async () => {
 	btnGenerate.disabled = true; btnGenerate.textContent = t('btnGenerating');
 	try {
 		const val = $('genSize').value;
-		const r = val === 'obs_64'
-			? await encodePng16Bit(64, 'obs')
-			: await encodePng16Bit(parseInt(val, 10));
+		let r;
+		if (val === 'obs_64') {
+			r = await encodePng16Bit(64, 'obs');
+		} else {
+			const lvl = parseInt(val, 10);
+			r = await encodePng16Bit(lvl * lvl);
+		}
 		downloadBlob(r.blob, r.filename);
-	}
-	catch (e) {
-		const msg = e.key ? t(e.key, e.vars) : e.message;
-		alert(t('statusError', { msg: msg }));
 	}
 	finally { btnGenerate.disabled = false; btnGenerate.textContent = t('btnGenerate'); }
 });
@@ -665,17 +665,41 @@ async function decodeFile(file) {
 					? parseVlt(text)
 					: ext === 'look'
 						? parseLook(text)
-						: parse1dLut(text, ext);
-		const diagWarnings = analyzeHald(parsed.floatRGB, parsed.autoLutSize, Boolean(parsed.is1dLut));
-		const warnings = parsed.initialWarnings && parsed.initialWarnings.length
-			? [...parsed.initialWarnings, ...diagWarnings]
-			: diagWarnings;
-		return {
-			name: file.name, baseName: baseName, srcExt: ext, isLutFile: true,
-			width: null, height: null,
-			autoLutSize: parsed.autoLutSize, bitDepthInfo: parsed.bitDepthInfo, floatRGB: parsed.floatRGB,
-			warnings: warnings
+						: ext === 'xmp'
+							? await parseXmp(text, baseName)
+							: parse1dLut(text, ext);
+
+		const is1d = Boolean(parsed.is1dLut);
+		const warnings = Array.isArray(parsed.initialWarnings) ? parsed.initialWarnings.slice() : [];
+		for (const w of analyzeHald(parsed.floatRGB, parsed.autoLutSize, is1d)) {
+			if (!warnings.includes(w)) warnings.push(w);
+		}
+		const result = {
+			name: file.name,
+			baseName: baseName,
+			srcExt: ext,
+			isLutFile: true,
+			autoLutSize: parsed.autoLutSize,
+			bitDepthInfo: parsed.bitDepthInfo,
+			floatRGB: parsed.floatRGB,
+			warnings: warnings,
+			is1dLut: is1d,
+			isXmp: ext === 'xmp'
 		};
+		if (parsed.extraLut) {
+			const exWarnings = analyzeHald(parsed.extraLut.floatRGB, parsed.extraLut.autoLutSize, false);
+			result.extraLut = {
+				srcExt: 'xmp',
+				isLutFile: true,
+				suffix: parsed.extraLut.suffix,
+				autoLutSize: parsed.extraLut.autoLutSize,
+				bitDepthInfo: parsed.extraLut.bitDepthInfo,
+				floatRGB: parsed.extraLut.floatRGB,
+				warnings: exWarnings,
+				isXmp: true
+			};
+		}
+		return result;
 	}
 	const buf = await file.arrayBuffer();
 
@@ -856,7 +880,18 @@ async function handleFiles(files) {
 			const dec = await decodeFile(f);
 			upsertDecodedFile(sig, displayName, dec);
 			const warnStr = dec.warnings && dec.warnings.length ? ` warnings=[${dec.warnings.join(',')}]` : '';
-			appendParserLog(`[IMPORT OK] ${displayName} -> ${dec.bitDepthInfo} ${dec.autoLutSize}³${warnStr}`);
+			const s = dec.autoLutSize, m = s - 1, h = Math.floor(m / 2), fRgb = dec.floatRGB;
+			const pt = (r, g, b) => {
+				const i = (b * s * s + g * s + r) * 3;
+				return `(${fRgb[i].toFixed(3)},${fRgb[i+1].toFixed(3)},${fRgb[i+2].toFixed(3)})`;
+			};
+			appendParserLog(`[IMPORT OK] ${displayName} -> ${dec.bitDepthInfo} ${s}³${warnStr} | K=${pt(0,0,0)} M=${pt(h,h,h)} R=${pt(m,0,0)} G=${pt(0,m,0)} B=${pt(0,0,m)} W=${pt(m,m,m)}`);
+			if (dec.extraLut) {
+				const stem = displayName.replace(/\.[^/.]+$/, '');
+				const profName = `${stem}${dec.extraLut.suffix}.xmp`;
+				upsertDecodedFile(`${sig}_profile`, profName, dec.extraLut);
+				appendParserLog(`[IMPORT OK] ${profName} -> ${dec.extraLut.bitDepthInfo} ${dec.extraLut.autoLutSize}³`);
+			}
 		} catch (err) {
 			appendParserLog(`[IMPORT ERR] ${displayName} -> ${err.key || 'error'} (${err.message || ''})`);
 			upsertDecodedFile(sig, displayName, {
