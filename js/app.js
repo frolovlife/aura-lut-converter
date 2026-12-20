@@ -309,7 +309,18 @@ const syncColorSpaceUI = () => {
 	});
 };
 
+const formatColumnTooltips = () => {
+	document.querySelectorAll('.tooltip-box.tooltip-cols').forEach(box => {
+		if (!box.innerHTML.includes('<br')) return;
+		const parts = box.innerHTML.split(/<br\s*\/?>\s*<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+		if (parts.length > 1) {
+			box.innerHTML = parts.map(p => `<p>${p}</p>`).join('');
+		}
+	});
+};
+
 applyDOM();
+formatColumnTooltips();
 hydrateIcons();
 hydrateFlags();
 const versionBadge = $('appVersionBadge');
@@ -495,6 +506,7 @@ const syncReadyStatus = () => {
 };
 
 window.addEventListener('lang-change', () => {
+	formatColumnTooltips();
 	syncLangIndicator();
 	renderHotkeysTooltip(isMac);
 	refreshSettingsLabels();
@@ -647,10 +659,25 @@ targetSize.addEventListener('change', () => {
 	renderList();
 });
 
+function isBinaryBuffer(buf) {
+	const view = new Uint8Array(buf, 0, Math.min(buf.byteLength, 8192));
+	for (let i = 0; view.length > i; i++) {
+		const b = view[i];
+		if (b === 0 || (32 > b && b !== 9 && b !== 10 && b !== 13)) {
+			return true;
+		}
+	}
+	return false;
+}
+
 async function decodeFile(file) {
 	const ext = file.name.split('.').pop().toLowerCase();
 	const baseName = file.name.replace(/\.[^/.]+$/, "");
 	if (TEXT_LUT_EXTS.includes(ext)) {
+		const headBuf = await file.slice(0, 8192).arrayBuffer();
+		if (isBinaryBuffer(headBuf)) {
+			throw { key: 'errUnsupported', message: 'Binary file with text LUT extension' };
+		}
 		const text = await file.text();
 		const parsed = ext === 'cube'
 			? parseCube(text)

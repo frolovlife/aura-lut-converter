@@ -98,23 +98,50 @@ function createCornerInfoTip(tipKey) {
 	infoWrap.className = 'help-tip chart-card-corner-btn chart-card-info';
 	infoWrap.innerHTML = ICONS.info;
 
-	const tipBox = document.createElement('span');
-	tipBox.className = 'tooltip-box tooltip-fixed';
-	tipBox.innerHTML = t(tipKey);
+	let portalTip = null;
+	let showTimer = null;
 
-	const positionTip = () => {
-		const rect = infoWrap.getBoundingClientRect();
-		const tipW = tipBox.offsetWidth || 310;
-		const tipH = tipBox.offsetHeight || 80;
-		const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, rect.right - tipW));
-		const top = rect.top - tipH - 8 >= 12 ? (rect.top - tipH - 8) : (rect.bottom + 8);
-		tipBox.style.left = left + 'px';
-		tipBox.style.top = top + 'px';
+	const showTip = () => {
+		clearTimeout(showTimer);
+		showTimer = setTimeout(() => {
+			if (!portalTip) {
+				portalTip = document.createElement('span');
+				portalTip.className = 'tooltip-box tooltip-fixed chart-portal-tip';
+				portalTip.innerHTML = t(tipKey);
+				document.body.appendChild(portalTip);
+			}
+			const rect = infoWrap.getBoundingClientRect();
+			const tipW = portalTip.offsetWidth || 310;
+			const tipH = portalTip.offsetHeight || 80;
+			const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, rect.right - tipW));
+			const top = rect.top - tipH - 8 >= 12 ? (rect.top - tipH - 8) : (rect.bottom + 8);
+			portalTip.style.left = left + 'px';
+			portalTip.style.top = top + 'px';
+			requestAnimationFrame(() => {
+				if (portalTip) {
+					portalTip.style.opacity = '1';
+					portalTip.style.visibility = 'visible';
+					portalTip.style.transform = 'translateY(0)';
+				}
+			});
+		}, 100);
 	};
 
-	infoWrap.addEventListener('mouseenter', positionTip);
+	const hideTip = () => {
+		clearTimeout(showTimer);
+		if (portalTip) {
+			const el = portalTip;
+			portalTip = null;
+			el.style.opacity = '0';
+			el.style.visibility = 'hidden';
+			el.style.transform = 'translateY(4px)';
+			setTimeout(() => el.remove(), 160);
+		}
+	};
+
+	infoWrap.addEventListener('mouseenter', showTip);
+	infoWrap.addEventListener('mouseleave', hideTip);
 	infoWrap.addEventListener('click', e => e.stopPropagation());
-	infoWrap.appendChild(tipBox);
 	return infoWrap;
 }
 
@@ -382,6 +409,7 @@ export function syncChartPicker() {
 }
 
 export function closeChartPicker() {
+	document.querySelectorAll('.chart-portal-tip').forEach(el => el.remove());
 	if (!pickerMenu || !pickerWrap || !pickerBtn || !isOpen) return;
 	isOpen = false;
 	pickerMenu.classList.add('hidden');
@@ -411,6 +439,7 @@ function openChartPicker() {
 	positionChartPickerMenu();
 	pickerWrap.classList.add('open');
 	pickerBtn.setAttribute('aria-expanded', 'true');
+	void pickerMenu.offsetWidth;
 	requestAnimationFrame(() => {
 		if (isOpen) pickerMenu.classList.remove('hidden');
 	});

@@ -105,9 +105,7 @@ function syncLutErrorBadge() {
 	if (!lutErrorBadge) return;
 	const hasLutError = Boolean(!isNoneMode && currentLut && (currentLut.errorKey || currentLut.errorRaw));
 	if (hasLutError && lutErrorText) {
-		lutErrorText.textContent = currentLut.errorKey
-			? t(currentLut.errorKey, currentLut.errorVars)
-			: currentLut.errorRaw;
+		lutErrorText.textContent = t('previewLutError');
 	}
 	lutErrorBadge.classList.toggle('hidden', !hasLutError);
 }

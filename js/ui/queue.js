@@ -439,7 +439,7 @@ export function renderQueue() {
 
 		li.addEventListener('pointerdown', e => {
 			if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey) return;
-			if (e.target.closest('.remove-btn') || e.target.closest('.file-item-warn')) return;
+			if (e.target.closest('.remove-btn') || e.target.closest('.help-tip')) return;
 			startLiveReorder(e, item);
 		});
 
@@ -448,7 +448,7 @@ export function renderQueue() {
 				suppressNextClick = false;
 				return;
 			}
-			if (e.target.closest('.file-item-warn')) return;
+			if (e.target.closest('.help-tip')) return;
 			if (e.shiftKey) {
 				e.preventDefault();
 				const startIdx = anchorId !== null ? parsedFiles.findIndex(x => x.id === anchorId) : idx;
@@ -494,26 +494,48 @@ export function renderQueue() {
 		const mt = document.createElement('span');
 		mt.className = 'file-item-meta';
 
+		const attachRowTip = (cls, iconSvg, tipHtml) => {
+			const wrap = document.createElement('span');
+			wrap.className = `help-tip ${cls}`;
+			wrap.tabIndex = 0;
+			wrap.innerHTML = iconSvg;
+
+			const tipBox = document.createElement('span');
+			tipBox.className = 'tooltip-box tooltip-fixed';
+			tipBox.innerHTML = tipHtml;
+
+			const positionTip = () => {
+				tipBox.style.width = '';
+				const range = document.createRange();
+				range.selectNodeContents(tipBox);
+				const textW = range.getBoundingClientRect().width;
+				if (textW > 0) {
+					tipBox.style.width = Math.ceil(textW) + 'px';
+				}
+				const rect = wrap.getBoundingClientRect();
+				tipBox.style.left = Math.max(12, rect.right - tipBox.offsetWidth) + 'px';
+				tipBox.style.top = (rect.top - tipBox.offsetHeight - 8) + 'px';
+			};
+
+			wrap.addEventListener('mouseenter', positionTip);
+			wrap.addEventListener('focus', positionTip);
+			wrap.appendChild(tipBox);
+			rt.appendChild(wrap);
+		};
+
 		if (hasErr) {
 			const errText = item.errorKey ? t(item.errorKey, item.errorVars) : item.errorRaw;
-			mt.textContent = t('itemError', { msg: errText });
+			mt.textContent = t('itemError');
 			mt.classList.add('err');
-
-			const errIcon = document.createElement('span');
-			errIcon.className = 'file-item-err';
-			errIcon.innerHTML = ICONS.errCross;
-			rt.appendChild(errIcon);
+			attachRowTip('file-item-err', ICONS.errCross, errText);
 		} else if (!isMatchFilter(item)) {
-			mt.textContent = t('itemSkipped', { src: item.autoLutSize, dst: fv });
+			mt.textContent = t('itemFiltered');
 			mt.classList.add('err');
+			attachRowTip('file-item-ban', ICONS.caution, t('tipItemFiltered', { src: item.autoLutSize, dst: fv }));
 		} else if (!hasAnyValidTask(item, exts, ch)) {
-			mt.textContent = t('itemSameFormat', { fmt: formatLabel(exts.at(0)), src: item.autoLutSize });
+			mt.textContent = t('itemDuplicate');
 			mt.classList.add('err');
-
-			const banIcon = document.createElement('span');
-			banIcon.className = 'file-item-ban';
-			banIcon.innerHTML = ICONS.caution;
-			rt.appendChild(banIcon);
+			attachRowTip('file-item-ban', ICONS.caution, t('tipItemDuplicate', { fmt: formatLabel(exts.at(0)), src: item.autoLutSize }));
 		} else {
 			if (item.isLutFile) {
 				const lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut)/i, (_, ext) => ext.toUpperCase());
@@ -532,26 +554,7 @@ export function renderQueue() {
 			totalTasks += exts.filter(f => !isNoOpConversion(item, f, ch)).length;
 
 			if (hasWarn) {
-				const warnWrap = document.createElement('span');
-				warnWrap.className = 'help-tip file-item-warn';
-				warnWrap.tabIndex = 0;
-				warnWrap.innerHTML = ICONS.warning;
-
-				const tipBox = document.createElement('span');
-				tipBox.className = 'tooltip-box tooltip-fixed';
-				tipBox.innerHTML = item.warnings.map(k => t(k)).join('<br><br>');
-
-				const positionTip = () => {
-					const rect = warnWrap.getBoundingClientRect();
-					tipBox.style.left = Math.max(12, rect.right - 310) + 'px';
-					tipBox.style.top = (rect.top - tipBox.offsetHeight - 8) + 'px';
-				};
-
-				warnWrap.addEventListener('mouseenter', positionTip);
-				warnWrap.addEventListener('focus', positionTip);
-
-				warnWrap.appendChild(tipBox);
-				rt.appendChild(warnWrap);
+				attachRowTip('file-item-warn', ICONS.warning, item.warnings.map(k => t(k)).join('<br><br>'));
 			}
 		}
 

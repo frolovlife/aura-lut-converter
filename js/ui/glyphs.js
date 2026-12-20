@@ -193,8 +193,7 @@ export const ICONS = {
 
 	caution: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<polygon points="5.6 1.75 10.4 1.75 14.25 5.6 14.25 10.4 10.4 14.25 5.6 14.25 1.75 10.4 1.75 5.6"></polygon>
-		<line x1="8" y1="5" x2="8" y2="8.5"></line>
-		<circle cx="8" cy="10.9" r="0.85" fill="currentColor" stroke="none"></circle>
+		<line x1="5" y1="8" x2="11" y2="8"></line>
 	</svg>`,
 
 	macDel: `<svg class="kbd-icon-del" width="14" height="14" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

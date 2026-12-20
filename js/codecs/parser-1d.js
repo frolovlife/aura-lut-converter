@@ -210,7 +210,7 @@ export function parse1dLut(text, ext = '1dlut') {
 		throw { key: 'errUnsupported', message: 'Unsupported 1D LUT column layout' };
 	}
 
-	if (2 > len1d || len1d > 65536) {
+	if (16 > len1d || len1d > 65536) {
 		throw { key: 'errLut3dSize', message: 'Invalid 1D LUT length' };
 	}
 

@@ -561,8 +561,9 @@ button.text-btn-warn:hover:not(:disabled) {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
-	transform: translateY(0);
-	transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+	transform: scale(1) translateY(0);
+	transform-origin: bottom center;
+	transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
 }
 
 .chart-picker-menu.hidden {
@@ -570,11 +571,7 @@ button.text-btn-warn:hover:not(:disabled) {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	transform: translateY(6px);
-}
-
-.chart-picker-wrap.open-up .chart-picker-menu.hidden {
-	transform: translateY(-6px);
+	transform: scale(0.2) translateY(10px);
 }
 
 .chart-picker-section {
@@ -1009,16 +1006,28 @@ button.selected-count-badge:hover {
 }
 
 .file-item-ban,
-.file-item-err {
+.file-item-err,
+.help-tip.file-item-ban,
+.help-tip.file-item-err {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	color: var(--error);
+	cursor: help;
 	flex-shrink: 0;
 }
 
+.help-tip.file-item-ban:hover,
+.help-tip.file-item-ban:focus,
+.help-tip.file-item-err:hover,
+.help-tip.file-item-err:focus {
+	color: #f87171;
+}
+
 .file-item-ban svg,
-.file-item-err svg {
+.file-item-err svg,
+.help-tip.file-item-ban svg,
+.help-tip.file-item-err svg {
 	width: 16px;
 	height: 16px;
 }
@@ -1416,10 +1425,6 @@ button.preview-snapshot-btn {
 	color: var(--text);
 }
 
-.custom-select-info:hover .tooltip-box {
-	transition-delay: 0.35s;
-}
-
 .custom-select-btn-info {
 	display: inline-flex;
 	align-items: center;
@@ -1545,11 +1550,6 @@ button.view-mode-btn.active {
 	color: #93c5fd;
 }
 
-button.view-mode-btn:hover .tooltip-box,
-button.view-mode-btn:focus .tooltip-box {
-	transition-delay: 0.7s;
-}
-
 #btnTogglePreview .icon-eye-closed {
 	display: none;
 }
@@ -1611,7 +1611,7 @@ button.view-mode-btn:focus .tooltip-box {
 	width: 310px;
 	white-space: normal;
 	padding: 0.65rem 0.75rem;
-	background: #27272a;
+	background: var(--surface);
 	color: var(--text);
 	border: 1px solid var(--border);
 	border-radius: 8px;
@@ -1632,11 +1632,31 @@ button.view-mode-btn:focus .tooltip-box {
 .tooltip-box.tooltip-bottom { bottom: auto; top: calc(100% + 8px); transform: translateY(-4px); }
 .tooltip-box.tooltip-center { left: 50%; transform: translate(-50%, 4px); }
 .tooltip-box.tooltip-right { left: auto; right: 0; }
-.tooltip-box.tooltip-fixed { position: fixed; bottom: auto; right: auto; white-space: normal; text-align: left; z-index: 100; }
+.tooltip-box.tooltip-fixed { position: fixed; bottom: auto; right: auto; width: max-content; max-width: min(310px, calc(100vw - 24px)); white-space: normal; text-align: left; z-index: 100; }
 .tooltip-box.tooltip-compact { left: 50%; width: max-content; max-width: 240px; padding: 0.45rem 0.65rem; transform: translate(-50%, 4px); }
 .tooltip-box.tooltip-left-compact { left: 0; width: max-content; max-width: 320px; padding: 0.45rem 0.65rem; }
+.tooltip-box.tooltip-cols {
+	width: min(560px, calc(100vw - 24px));
+	column-count: 2;
+	column-gap: 1.35rem;
+	column-rule: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tooltip-box.tooltip-cols p {
+	margin: 0 0 0.65rem;
+	break-inside: avoid;
+	page-break-inside: avoid;
+}
+.tooltip-box.tooltip-cols p:last-child {
+	margin-bottom: 0;
+}
+@media (max-width: 640px) {
+	.tooltip-box.tooltip-cols {
+		column-count: 1;
+	}
+}
 
 .help-tip:hover .tooltip-box, .help-tip:focus .tooltip-box { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0.1s; }
+button.help-tip:hover .tooltip-box, button.help-tip:focus .tooltip-box { transition-delay: 0.75s; }
 .help-tip:hover .tooltip-box.tooltip-bottom, .help-tip:focus .tooltip-box.tooltip-bottom { transform: translateY(0); }
 .help-tip:hover .tooltip-box.tooltip-center, .help-tip:focus .tooltip-box.tooltip-center { transform: translate(-50%, 0); }
 .help-tip:hover .tooltip-box.tooltip-compact, .help-tip:focus .tooltip-box.tooltip-compact { transform: translate(-50%, 0); }
@@ -1644,11 +1664,6 @@ button.view-mode-btn:focus .tooltip-box {
 .help-tip.tip-dismissed .tooltip-box {
 	opacity: 0 !important;
 	visibility: hidden !important;
-}
-
-.remove-photo-btn:hover .tooltip-box,
-.remove-photo-btn:focus .tooltip-box {
-	transition-delay: 1s;
 }
 
 /* 11. Навигация в шапке, горячие клавиши и выпадающие меню языка / охвата */
