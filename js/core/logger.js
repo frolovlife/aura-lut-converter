@@ -94,7 +94,7 @@ export function initLogger({ importEnabled = false, exportEnabled = false } = {}
 			const url = URL.createObjectURL(blob);
 			const a = document.createElement('a');
 			a.href = url;
-			a.download = `aura-lut-debug-log-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.log`;
+			a.download = `aura-lut-converter-debug-log-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.log`;
 			document.body.appendChild(a);
 			a.click();
 			a.remove();

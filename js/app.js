@@ -1054,7 +1054,8 @@ btnConvert.addEventListener('click', async () => {
 				const rawPath = folder + getOutName(it, dst, f, vltTitle);
 				const finalPath = resolveUniqueZipPath(rawPath, usedZipPaths);
 				entries.push({ name: finalPath, content: content });
-				appendExportLog(`[EXPORT ITEM] ${it.name} (${it.autoLutSize}³) -> ${finalPath} [${formatLabel(f)} ${dst}³] (${(content.byteLength / 1024).toFixed(1)} KB, ${Math.round(performance.now() - t0)} ms)`);
+				const byteSize = typeof content === 'string' ? new TextEncoder().encode(content).byteLength : content.byteLength;
+				appendExportLog(`[EXPORT ITEM] ${it.name} (${it.autoLutSize}³) -> ${finalPath} [${formatLabel(f)} ${dst}³] (${(byteSize / 1024).toFixed(1)} KB, ${Math.round(performance.now() - t0)} ms)`);
 			}
 			showStatus(t('statusPackingZip'), 'info', 'statusPackingZip', null, 98);
 			await new Promise(r => requestAnimationFrame(r));
