@@ -8,7 +8,8 @@ import {
 	getSavedValue,
 	saveSettingValue,
 	refreshSettingsLabels,
-	appendParserLog
+	appendParserLog,
+	appendExportLog
 } from './core/settings.js';
 import { createZipBlob, readZipEntries } from './core/zip.js';
 import { encodePng16Bit, encodeObsGradedPng, decodePng } from './codecs/png.js';
@@ -616,6 +617,7 @@ chartSel.addEventListener('photo-remove-req', e => {
 
 btnGenerate.addEventListener('click', async () => {
 	btnGenerate.disabled = true; btnGenerate.textContent = t('btnGenerating');
+	const t0 = performance.now();
 	try {
 		const val = $('genSize').value;
 		let r;
@@ -626,6 +628,10 @@ btnGenerate.addEventListener('click', async () => {
 			r = await encodePng16Bit(lvl * lvl);
 		}
 		downloadBlob(r.blob, r.filename);
+		appendExportLog(`[GEN OK] ${r.filename} (${(r.blob.size / 1024).toFixed(1)} KB, ${Math.round(performance.now() - t0)} ms)`);
+	} catch (err) {
+		appendExportLog(`[GEN ERR] ${err.message || err}`);
+		throw err;
 	}
 	finally { btnGenerate.disabled = false; btnGenerate.textContent = t('btnGenerate'); }
 });
@@ -992,6 +998,8 @@ btnConvert.addEventListener('click', async () => {
 	});
 	if (!tasks.length) return;
 	btnConvert.disabled = true;
+	const batchT0 = performance.now();
+	appendExportLog(`[EXPORT START] files=${valid.length}, tasks=${tasks.length}, formats=[${exts.join(',')}], grid=${ch}`);
 
 	try {
 		if (tasks.length === 1) {
@@ -1001,14 +1009,17 @@ btnConvert.addEventListener('click', async () => {
 			const fmtName = formatLabel(f);
 			showStatus(t('statusConvertingSingle', { name: it.name, fmt: fmtName, dst: dst }), 'info', 'statusConvertingSingle', { name: it.name, fmt: fmtName, dst: dst }, 35);
 			await new Promise(r => requestAnimationFrame(r));
+			const t0 = performance.now();
 			const out = getOutName(it, dst, f, vltTitle);
 			const data = await build(it, dst, f, vltTitle);
 			const blob = data instanceof Blob ? data : new Blob([data], { type: 'text/plain;charset=utf-8' });
 			downloadBlob(blob, out);
+			appendExportLog(`[EXPORT OK] ${it.name} (${it.autoLutSize}³) -> ${out} [${fmtName} ${dst}³] (${(blob.size / 1024).toFixed(1)} KB, ${Math.round(performance.now() - t0)} ms)`);
 			showStatus(t('statusDoneSingle', { out: out }), 'success', 'statusDoneSingle', { out: out }, 100);
 		} else if (exts.length === 1 && exts.at(0) === 'costylepack') {
 			showStatus(t('statusPackingZip'), 'info', 'statusPackingZip', null, 55);
 			await new Promise(r => requestAnimationFrame(r));
+			const t0 = performance.now();
 			const packItems = tasks.map(({ it }) => ({
 				baseName: it.baseName,
 				floatRGB: it.floatRGB,
@@ -1018,6 +1029,7 @@ btnConvert.addEventListener('click', async () => {
 			const packBlob = await buildCostylePackBlob(packItems);
 			const outName = `CaptureOne_Styles_${packItems.length}files.costylepack`;
 			downloadBlob(packBlob, outName);
+			appendExportLog(`[EXPORT OK] .COSTYLEPACK (${packItems.length} styles, grid=${ch}) -> ${outName} (${(packBlob.size / 1024).toFixed(1)} KB, ${Math.round(performance.now() - t0)} ms)`);
 			showStatus(t('statusDoneSingle', { out: outName }), 'success', 'statusDoneSingle', { out: outName }, 100);
 		} else {
 			const entries = [];
@@ -1034,19 +1046,24 @@ btnConvert.addEventListener('click', async () => {
 				showStatus(t('statusConvertingBatch', v), 'info', 'statusConvertingBatch', v, pct);
 				await new Promise(r => requestAnimationFrame(r));
 
+				const t0 = performance.now();
 				const vltTitle = f === 'vlt' ? resolveUniqueVltName(it.baseName, usedVltNames) : null;
 				const folder = useFolders ? `${f.toUpperCase()}/` : '';
 				const data = await build(it, dst, f, vltTitle);
 				const content = data instanceof Blob ? new Uint8Array(await data.arrayBuffer()) : data;
 				const rawPath = folder + getOutName(it, dst, f, vltTitle);
-				entries.push({ name: resolveUniqueZipPath(rawPath, usedZipPaths), content: content });
+				const finalPath = resolveUniqueZipPath(rawPath, usedZipPaths);
+				entries.push({ name: finalPath, content: content });
+				appendExportLog(`[EXPORT ITEM] ${it.name} (${it.autoLutSize}³) -> ${finalPath} [${formatLabel(f)} ${dst}³] (${(content.byteLength / 1024).toFixed(1)} KB, ${Math.round(performance.now() - t0)} ms)`);
 			}
 			showStatus(t('statusPackingZip'), 'info', 'statusPackingZip', null, 98);
 			await new Promise(r => requestAnimationFrame(r));
 			const tag = activeExts.map(f => f.toUpperCase()).join('_');
+			const zipName = `LUTs_${tag}_${valid.length}files.zip`;
 			const zipBlob = await createZipBlob(entries);
-			downloadBlob(zipBlob, `LUTs_${tag}_${valid.length}files.zip`);
+			downloadBlob(zipBlob, zipName);
 			const skippedCount = getFiles().length - valid.length;
+			appendExportLog(`[EXPORT ZIP OK] ${zipName} (${entries.length} entries, skipped=${skippedCount}, ${(zipBlob.size / 1024).toFixed(1)} KB, total=${Math.round(performance.now() - batchT0)} ms)`);
 			if (skippedCount > 0) {
 				showStatus(
 					t('statusDoneBatchSkipped', { count: entries.length, skipped: skippedCount }),
@@ -1061,6 +1078,7 @@ btnConvert.addEventListener('click', async () => {
 		}
 	} catch (e) {
 		const msg = e.key ? t(e.key, e.vars) : e.message;
+		appendExportLog(`[EXPORT ERR] ${msg}${e && e.stack ? ' | ' + String(e.stack).split('\n')[0] : ''}`);
 		showStatus(t('statusError', { msg: msg }), 'error', 'statusError', { msg: msg }, null);
 	} finally {
 		btnConvert.disabled = false;

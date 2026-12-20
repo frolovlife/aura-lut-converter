@@ -187,7 +187,7 @@
 									<span class="toggle-switch" aria-hidden="true"></span>
 								</label>
 								<label class="settings-toggle-row">
-									<span data-i18n="setOptTestChart">Selected test chart</span>
+									<span data-i18n="setOptTestChart">Current test chart or photo</span>
 									<input type="checkbox" data-setting-key="testChart">
 									<span class="toggle-switch" aria-hidden="true"></span>
 								</label>
@@ -195,10 +195,15 @@
 
 							<div class="settings-section">
 								<div class="keys-section-title" data-i18n="setDebugTitle">Diagnostics</div>
-								<div class="settings-section-desc" data-i18n="setDebugDesc">Collect logs for troubleshooting</div>
+								<div class="settings-section-desc" data-i18n="setDebugDesc">Collect telemetry for diagnostics</div>
 								<label class="settings-toggle-row">
-									<span data-i18n="setOptParserLogs">Parser logs (import)</span>
+									<span data-i18n="setOptParserLogs">Import parser logging</span>
 									<input type="checkbox" id="chkDebugParserLogs" data-setting-key="debugParserLogs">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span data-i18n="setOptExportLogs">Export and build logging</span>
+									<input type="checkbox" id="chkDebugExportLogs" data-setting-key="debugExportLogs">
 									<span class="toggle-switch" aria-hidden="true"></span>
 								</label>
 								<button type="button" id="btnDownloadDebugLog" class="secondary settings-log-btn hidden" data-i18n="btnDownloadLog">Save log (.log)</button>
