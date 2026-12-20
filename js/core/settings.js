@@ -11,7 +11,6 @@ const PREFS_KEY = 'aura_lut_prefs_v1';
 const VALUES_KEY = 'aura_lut_saved_values_v1';
 
 const DEFAULT_PREFS = {
-	gamut: false,
 	genSize: false,
 	inFilter: false,
 	outFmt: false,

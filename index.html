@@ -109,25 +109,6 @@
 
 			<nav class="header-nav" aria-label="Header navigation">
 
-				<!-- Цветовое пространство просмотра -->
-				<div class="header-cs" tabindex="0">
-					<div class="header-item" data-icon="gamut">
-						<span id="currentCsCode">sRGB</span>
-					</div>
-					<div class="header-lang-dropdown">
-						<div class="header-lang-menu header-cs-menu" role="menu">
-							<div class="header-menu-caption">
-								<span data-i18n="csMenuTitle">Preview gamut</span>
-								<span class="help-tip" tabindex="0" data-icon="info">
-									<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n-html="tipColorSpace">Preview color gamut.<br><br>• <strong>sRGB</strong> — for standard displays, web, and Rec.709.<br><br>• <strong>Display P3</strong> — for wide-gamut displays. Unavailable if&nbsp;your display only supports sRGB.</span>
-								</span>
-							</div>
-							<button type="button" class="header-lang-option active" data-cs-btn="srgb">sRGB</button>
-							<button type="button" class="header-lang-option" data-cs-btn="display-p3">Display P3</button>
-						</div>
-					</div>
-				</div>
-
 				<!-- Клавиатура (с тултипом) -->
 				<div class="header-item header-keys" tabindex="0" data-icon="keyboard">
 					<span data-i18n="navKeys">Hotkeys</span>
@@ -167,11 +148,6 @@
 								</label>
 								<hr class="settings-divider">
 								<label class="settings-toggle-row">
-									<span data-i18n="setOptGamut">Preview gamut</span>
-									<input type="checkbox" data-setting-key="gamut">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
 									<span data-i18n="setOptSavedPhotos">Uploaded photos</span>
 									<input type="checkbox" data-setting-key="savedPhotos">
 									<span class="toggle-switch" aria-hidden="true"></span>
@@ -194,6 +170,38 @@
 							</div>
 
 							<div class="settings-section">
+								<div class="keys-section-title" data-i18n="setOptionsTitle">Options</div>
+								<label class="settings-toggle-row" id="optDisplayP3Row">
+									<span class="settings-label-with-info">
+										<span data-i18n="setOptDisplayP3">Display P3 instead of sRGB</span>
+										<span class="help-tip" tabindex="0" data-icon="info">
+											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipColorSpace">Preview color gamut.<br><br>• <strong>sRGB</strong> — for standard displays, web, and Rec.709.<br><br>• <strong>Display P3</strong> — for wide-gamut displays. Unavailable if&nbsp;your display only supports sRGB.</span>
+										</span>
+									</span>
+									<input type="checkbox" id="chkOptDisplayP3">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span class="settings-label-with-info">
+										<span data-i18n="setOptSnapshotPng">Snapshot in PNG instead of JPG</span>
+										<span class="help-tip" tabindex="0" data-icon="info">
+											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipSnapshotMode">Preview snapshot button mode (in the bottom-right corner).<br><br>Holding <kbd>Alt</kbd> switches to the opposite format.</span>
+										</span>
+									</span>
+									<input type="checkbox" id="chkOptSnapshotPng">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<div class="settings-split-row">
+									<span class="settings-label-with-info">
+										<span id="jpgQualityLabel" data-i18n="setOptJpgQuality">JPG quality</span>
+										<span class="help-tip" tabindex="0" data-icon="info">
+											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipJpgQuality">Preview snapshot quality in JPG mode. Higher values mean better quality.</span>
+										</span>
+									</span>
+									<input type="range" id="jpgQualitySlider" min="50" max="100" step="1" value="92">
+									<span id="jpgQualityValue" class="settings-split-val">92</span>
+								</div>
+
 								<div class="keys-section-title" data-i18n="setDebugTitle">Diagnostics</div>
 								<div class="settings-section-desc" data-i18n="setDebugDesc">Collect telemetry for diagnostics</div>
 								<label class="settings-toggle-row">

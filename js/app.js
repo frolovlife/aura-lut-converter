@@ -190,15 +190,13 @@ const settingsMenu = headerSettings ? headerSettings.querySelector('.header-sett
 const headerLang = document.querySelector('.header-lang');
 const langMenu = headerLang ? headerLang.querySelector('.header-lang-menu') : null;
 const langCodeEl = $('currentLangCode');
-const headerCs = document.querySelector('.header-cs');
-const csMenu = headerCs ? headerCs.querySelector('.header-cs-menu') : null;
-const csCodeEl = $('currentCsCode');
+const optDisplayP3Row = $('optDisplayP3Row');
+const chkOptDisplayP3 = $('chkOptDisplayP3');
 
 const closeHeaderPopovers = () => {
 	if (headerKeys) headerKeys.classList.remove('is-open');
 	if (headerSettings) headerSettings.classList.remove('is-open');
 	if (headerLang) headerLang.classList.remove('is-open');
-	if (headerCs) headerCs.classList.remove('is-open');
 	if (document.activeElement && document.activeElement.closest('.header-nav')) {
 		document.activeElement.blur();
 	}
@@ -223,14 +221,12 @@ const bindHeaderPopover = (triggerEl, panelEl) => {
 bindHeaderPopover(headerKeys, keysTooltip);
 bindHeaderPopover(headerSettings, settingsMenu);
 bindHeaderPopover(headerLang, langMenu);
-bindHeaderPopover(headerCs, csMenu);
 if (keysTooltip) keysTooltip.addEventListener('click', e => e.stopPropagation());
 if (settingsMenu) settingsMenu.addEventListener('click', e => e.stopPropagation());
 if (langMenu) langMenu.addEventListener('click', e => e.stopPropagation());
-if (csMenu) csMenu.addEventListener('click', e => e.stopPropagation());
 
 document.querySelectorAll('.header-nav > *').forEach(navItem => {
-	if (navItem === headerKeys || navItem === headerSettings || navItem === headerLang || navItem === headerCs) return;
+	if (navItem === headerKeys || navItem === headerSettings || navItem === headerLang) return;
 	navItem.addEventListener('mouseenter', closeHeaderPopovers);
 });
 
@@ -266,7 +262,6 @@ document.addEventListener('mousemove', e => {
 	checkDistance(headerKeys, keysTooltip);
 	checkDistance(headerSettings, settingsMenu);
 	checkDistance(headerLang, langMenu);
-	checkDistance(headerCs, csMenu);
 });
 
 const syncLangIndicator = () => {
@@ -300,15 +295,18 @@ const layoutLangMenu = () => {
 	});
 };
 
+const GAMUT_STORAGE_KEY = 'aura_lut_gamut_v1';
+
 const syncColorSpaceUI = () => {
 	const curCs = getColorSpace();
 	const p3Ok = isP3Supported();
-	if (csCodeEl) csCodeEl.textContent = curCs === 'display-p3' ? 'P3' : 'sRGB';
-	document.querySelectorAll('[data-cs-btn]').forEach(btn => {
-		const val = btn.dataset.csBtn;
-		btn.classList.toggle('active', val === curCs);
-		if (val === 'display-p3') btn.disabled = !p3Ok;
-	});
+	if (chkOptDisplayP3) {
+		chkOptDisplayP3.disabled = !p3Ok;
+		chkOptDisplayP3.checked = p3Ok && curCs === 'display-p3';
+	}
+	if (optDisplayP3Row) {
+		optDisplayP3Row.classList.toggle('is-disabled', !p3Ok);
+	}
 };
 
 const formatColumnTooltips = () => {
@@ -395,8 +393,7 @@ initSettingsUI((key, enabled) => {
 		return;
 	}
 	if (!enabled) return;
-	if (key === 'gamut') saveSettingValue('gamut', getColorSpace());
-	else if (key === 'genSize' && $('genSize')) saveSettingValue('genSize', $('genSize').value);
+	if (key === 'genSize' && $('genSize')) saveSettingValue('genSize', $('genSize').value);
 	else if (key === 'inFilter' && sizeFilter) saveSettingValue('inFilter', sizeFilter.value);
 	else if (key === 'outFmt') saveSettingValue('outFmt', getSelectedFormats());
 	else if (key === 'outSize' && targetSize) saveSettingValue('outSize', savedTargetSize !== null ? savedTargetSize : targetSize.value);
@@ -410,10 +407,11 @@ initChartPicker(chartSel);
 syncLangIndicator();
 layoutLangMenu();
 initPreview();
-const savedGamut = getSavedValue('gamut', null);
+let savedGamut = null;
+try { savedGamut = localStorage.getItem(GAMUT_STORAGE_KEY); } catch {}
 if (savedGamut === 'display-p3' && isP3Supported()) {
 	setColorSpace('display-p3');
-} else if (savedGamut === 'srgb') {
+} else {
 	setColorSpace('srgb');
 }
 syncColorSpaceUI();
@@ -471,16 +469,18 @@ document.querySelectorAll('[data-lang-btn]').forEach(btn => {
 	});
 });
 
-document.querySelectorAll('[data-cs-btn]').forEach(btn => {
-	btn.addEventListener('click', () => {
-		if (btn.disabled) return;
-		setColorSpace(btn.dataset.csBtn);
-		saveSettingValue('gamut', getColorSpace());
+if (chkOptDisplayP3) {
+	chkOptDisplayP3.addEventListener('change', () => {
+		if (!isP3Supported()) {
+			chkOptDisplayP3.checked = false;
+			return;
+		}
+		const nextCs = chkOptDisplayP3.checked ? 'display-p3' : 'srgb';
+		setColorSpace(nextCs);
+		try { localStorage.setItem(GAMUT_STORAGE_KEY, getColorSpace()); } catch {}
 		syncColorSpaceUI();
-		closeHeaderPopovers();
-		btn.blur();
 	});
-});
+}
 
 const showStatus = (msg, type = 'info', key = null, vars = null, progress = null) => {
 	lastStatus = key ? { key: key, vars: vars, type: type, progress: progress } : null;
