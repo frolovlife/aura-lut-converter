@@ -571,7 +571,8 @@ button.text-btn-warn:hover:not(:disabled) {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	transform: scale(0.2) translateY(10px);
+	transform: scale(0.1) translateY(10px);
+	transition: opacity 0.18s ease-in, transform 0.2s cubic-bezier(0.64, 0, 0.78, 0), visibility 0.18s ease-in;
 }
 
 .chart-picker-section {
@@ -786,6 +787,24 @@ button.chart-card-corner-btn svg {
 button.chart-card-recycle:hover:not(:disabled) {
 	background: rgba(39, 39, 42, 0.95);
 	color: var(--error);
+}
+
+.chart-picker-grid.is-reordering .chart-thumb-card {
+	transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s, box-shadow 0.15s;
+}
+
+.chart-thumb-card.is-photo-draggable {
+	cursor: grab;
+}
+
+.chart-thumb-card.is-drag-lifted {
+	position: relative;
+	z-index: 25;
+	transition: none !important;
+	border-color: #a7f3d0 !important;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 0 1px #a7f3d0 !important;
+	cursor: grabbing;
+	pointer-events: none;
 }
 
 /* 7. Очередь файлов и элементы списка */
@@ -1103,6 +1122,11 @@ button.remove-btn:hover { background: #3f3f46; color: var(--error); }
 	justify-content: space-between;
 	min-height: 0;
 	overflow: hidden;
+}
+
+.preview-panel.is-dragging-card {
+	overflow: visible;
+	z-index: 70;
 }
 
 .preview-stage {

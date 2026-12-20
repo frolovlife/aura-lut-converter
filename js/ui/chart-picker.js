@@ -1,7 +1,7 @@
 import { t } from '../core/i18n.js';
 import { ICONS } from './glyphs.js';
 import { getSavedValue, saveSettingValue } from '../core/settings.js';
-import { getUserPhotos, renderChartThumbUrl } from '../preview/preview.js';
+import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos } from '../preview/preview.js';
 
 const disabledIds = new Set();
 const savedGroupEnabled = {
@@ -13,6 +13,8 @@ let pickerBtn = null;
 let pickerMenu = null;
 let selectElRef = null;
 let isOpen = false;
+let isDraggingPhoto = false;
+let suppressCardClick = false;
 
 function getBuiltInIds() {
 	if (!selectElRef) return ['cine', 'checker', 'skins', 'wheels', 'vector', 'zones', 'clipping', 'banding'];
@@ -170,6 +172,148 @@ function createBtnInfoTip(tipKey) {
 	return infoWrap;
 }
 
+function attachPhotoCardDrag(card, gridEl, photoIndex) {
+	card.classList.add('is-photo-draggable');
+
+	card.addEventListener('pointerdown', e => {
+		if (e.button !== 0 && e.pointerType === 'mouse') return;
+		if (e.target.closest('.chart-card-toggle, .chart-card-corner-btn')) return;
+
+		const photos = getUserPhotos();
+		if (2 > photos.length) return;
+
+		const startX = e.clientX;
+		const startY = e.clientY;
+		let started = false;
+		let curIndex = photoIndex;
+		let baseLeft = 0;
+		let baseTop = 0;
+		let slotCenters = [];
+
+		const getCards = () => Array.from(gridEl.querySelectorAll('.chart-thumb-card'));
+		const previewPanel = pickerWrap ? pickerWrap.closest('.preview-panel') : null;
+
+		const onMove = ev => {
+			let dx = ev.clientX - startX;
+			let dy = ev.clientY - startY;
+
+			if (!started) {
+				if (6 > Math.hypot(dx, dy)) return;
+				started = true;
+				isDraggingPhoto = true;
+				suppressCardClick = true;
+				const r = card.getBoundingClientRect();
+				baseLeft = r.left;
+				baseTop = r.top;
+				slotCenters = getCards().map(el => {
+					const sr = el.getBoundingClientRect();
+					return { cx: sr.left + sr.width / 2, cy: sr.top + sr.height / 2 };
+				});
+				gridEl.classList.add('is-reordering');
+				card.classList.add('is-drag-lifted');
+				if (previewPanel) previewPanel.classList.add('is-dragging-card');
+			}
+
+			if (pickerMenu) {
+				const mRect = pickerMenu.getBoundingClientRect();
+				const cW = card.offsetWidth || 120;
+				const cH = card.offsetHeight || 80;
+				const minLeft = mRect.left + 6;
+				const maxLeft = mRect.right - cW - 6;
+				const minTop = mRect.top + 6;
+				const maxTop = mRect.bottom - cH - 6;
+				const targetLeft = Math.max(minLeft, Math.min(maxLeft, baseLeft + dx));
+				const targetTop = Math.max(minTop, Math.min(maxTop, baseTop + dy));
+				dx = targetLeft - baseLeft;
+				dy = targetTop - baseTop;
+			}
+
+			const curRect = card.getBoundingClientRect();
+			const shiftX = (baseLeft + dx) - curRect.left;
+			const shiftY = (baseTop + dy) - curRect.top;
+			const prevTx = Number(card.dataset.tx || 0);
+			const prevTy = Number(card.dataset.ty || 0);
+			const nextTx = prevTx + shiftX;
+			const nextTy = prevTy + shiftY;
+			card.dataset.tx = String(nextTx);
+			card.dataset.ty = String(nextTy);
+			card.style.transform = `translate(${nextTx}px, ${nextTy}px)`;
+
+			const cards = getCards();
+			let targetIndex = curIndex;
+			let bestDist = Infinity;
+			slotCenters.forEach((slot, idx) => {
+				const dist = Math.hypot(ev.clientX - slot.cx, ev.clientY - slot.cy);
+				if (bestDist > dist) {
+					bestDist = dist;
+					targetIndex = idx;
+				}
+			});
+
+			if (targetIndex !== curIndex) {
+				const beforeRects = new Map();
+				cards.forEach(c => {
+					if (c !== card) beforeRects.set(c, c.getBoundingClientRect());
+				});
+
+				if (targetIndex > curIndex) {
+					gridEl.insertBefore(card, cards[targetIndex].nextSibling);
+				} else {
+					gridEl.insertBefore(card, cards[targetIndex]);
+				}
+				curIndex = targetIndex;
+
+				const afterRect = card.getBoundingClientRect();
+				const adjTx = (baseLeft + dx) - afterRect.left + Number(card.dataset.tx || 0);
+				const adjTy = (baseTop + dy) - afterRect.top + Number(card.dataset.ty || 0);
+				card.dataset.tx = String(adjTx);
+				card.dataset.ty = String(adjTy);
+				card.style.transform = `translate(${adjTx}px, ${adjTy}px)`;
+
+				beforeRects.forEach((oldR, other) => {
+					const newR = other.getBoundingClientRect();
+					const invX = oldR.left - newR.left;
+					const invY = oldR.top - newR.top;
+					if (invX || invY) {
+						other.style.transition = 'none';
+						other.style.transform = `translate(${invX}px, ${invY}px)`;
+						void other.offsetWidth;
+						other.style.transition = '';
+						other.style.transform = '';
+					}
+				});
+			}
+		};
+
+		const onUp = () => {
+			window.removeEventListener('pointermove', onMove);
+			window.removeEventListener('pointerup', onUp);
+			window.removeEventListener('pointercancel', onUp);
+
+			if (!started) return;
+
+			isDraggingPhoto = false;
+			if (previewPanel) previewPanel.classList.remove('is-dragging-card');
+			gridEl.classList.remove('is-reordering');
+			card.classList.remove('is-drag-lifted');
+			delete card.dataset.tx;
+			delete card.dataset.ty;
+			card.style.transform = '';
+
+			if (curIndex !== photoIndex) {
+				reorderUserPhotos(photoIndex, curIndex);
+			}
+			setTimeout(() => {
+				suppressCardClick = false;
+			}, 40);
+		};
+
+		window.addEventListener('pointermove', onMove);
+		window.addEventListener('pointerup', onUp);
+		window.addEventListener('pointercancel', onUp);
+	});
+}
+
 function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 	const isDisabled = disabledIds.has(id);
 	const card = document.createElement('div');
@@ -257,7 +401,7 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 
 	card.addEventListener('click', e => {
 		e.stopPropagation();
-		if (disabledIds.has(id) || !selectElRef) return;
+		if (suppressCardClick || disabledIds.has(id) || !selectElRef) return;
 		const idx = Array.from(selectElRef.options).findIndex(o => o.value === id);
 		if (0 > idx) return;
 		const changed = (selectElRef.selectedIndex !== idx);
@@ -392,15 +536,17 @@ export function syncChartPicker() {
 		const photosGrid = document.createElement('div');
 		photosGrid.className = 'chart-picker-grid';
 
-		photos.forEach(p => {
-			photosGrid.appendChild(buildThumbCard({
+		photos.forEach((p, idx) => {
+			const card = buildThumbCard({
 				id: p.id,
 				label: p.name,
 				thumbUrl: p.thumbUrl || '',
 				isSelected: selectElRef.value === p.id,
 				isPhoto: true,
 				tipKey: null
-			}));
+			});
+			attachPhotoCardDrag(card, photosGrid, idx);
+			photosGrid.appendChild(card);
 		});
 
 		photosSec.appendChild(photosGrid);
@@ -528,13 +674,19 @@ export function initChartPicker(selectEl) {
 	syncChartPicker();
 }
 
-document.addEventListener('click', closeChartPicker);
+document.addEventListener('click', () => {
+	if (!isDraggingPhoto && !suppressCardClick) closeChartPicker();
+});
 document.addEventListener('select-open', closeChartPicker);
-document.addEventListener('mouseleave', closeChartPicker);
-window.addEventListener('blur', closeChartPicker);
+document.addEventListener('mouseleave', () => {
+	if (!isDraggingPhoto) closeChartPicker();
+});
+window.addEventListener('blur', () => {
+	if (!isDraggingPhoto) closeChartPicker();
+});
 
 document.addEventListener('mousemove', e => {
-	if (!isOpen || !pickerWrap || !pickerMenu) return;
+	if (!isOpen || isDraggingPhoto || !pickerWrap || !pickerMenu) return;
 	if (4 >= e.clientX || 4 >= e.clientY || e.clientX >= window.innerWidth - 4 || e.clientY >= window.innerHeight - 4) {
 		closeChartPicker();
 		return;

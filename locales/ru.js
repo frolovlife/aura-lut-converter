@@ -14,7 +14,7 @@ export default {
 	setOptSavedPhotos: 'Загруженные фото',
 	setDebugTitle: 'Отладка',
 	setDebugDesc: 'Сбор логов для диагностики неполадок',
-	setOptParserLogs: 'Логи парсеров (импорт)',
+	setOptParserLogs: 'Логирование парсеров импорта',
 	btnDownloadLog: 'Сохранить лог (.log)',
 	keyNavLuts: 'Перемещение по списку файлов',
 	keyNavPageUp: 'На страницу вверх',

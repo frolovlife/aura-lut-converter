@@ -537,6 +537,10 @@ window.addEventListener('photo-loaded', e => {
 	btnRemoveAllPhotos.classList.toggle('hidden', 2 > getUserPhotos().length);
 });
 
+window.addEventListener('photos-reordered', () => {
+	syncPhotoOptions();
+});
+
 btnRemovePhoto.addEventListener('click', () => {
 	const id = chartSel.value;
 	if (!id.startsWith('photo_')) return;

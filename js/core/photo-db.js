@@ -26,9 +26,9 @@ export async function saveAllPhotosToDb(photoRecords) {
 		const tx = db.transaction(STORE_NAME, 'readwrite');
 		const store = tx.objectStore(STORE_NAME);
 		store.clear();
-		for (const rec of photoRecords) {
-			store.put(rec);
-		}
+		photoRecords.forEach((rec, idx) => {
+			store.put({ ...rec, order: idx });
+		});
 		await new Promise((res, rej) => {
 			tx.oncomplete = () => res();
 			tx.onerror = () => rej(tx.error);
@@ -48,7 +48,8 @@ export async function loadAllPhotosFromDb() {
 			req.onerror = () => rej(req.error);
 		});
 		db.close();
-		return Array.isArray(items) ? items : [];
+		if (!Array.isArray(items)) return [];
+		return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 	} catch (e) {
 		return [];
 	}

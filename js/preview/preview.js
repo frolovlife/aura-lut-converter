@@ -399,6 +399,21 @@ export function removeUserPhoto(id) {
 	syncPhotosDb();
 }
 
+export function reorderUserPhotos(fromIndex, toIndex) {
+	if (
+		fromIndex === toIndex ||
+		0 > fromIndex || fromIndex >= userPhotos.length ||
+		0 > toIndex || toIndex >= userPhotos.length
+	) {
+		return false;
+	}
+	const [moved] = userPhotos.splice(fromIndex, 1);
+	userPhotos.splice(toIndex, 0, moved);
+	syncPhotosDb();
+	window.dispatchEvent(new CustomEvent('photos-reordered'));
+	return true;
+}
+
 export function clearUserPhotos() {
 	userPhotos = [];
 	syncPhotosDb();
