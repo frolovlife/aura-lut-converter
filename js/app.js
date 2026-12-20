@@ -1162,3 +1162,16 @@ document.addEventListener('keydown', async e => {
 updateFormatDropdown();
 resetStatus();
 renderList();
+
+const hidePreloader = () => {
+	const el = $('appPreloader');
+	if (!el || el.classList.contains('is-hiding')) return;
+	el.classList.add('is-hiding');
+	setTimeout(() => el.remove(), 480);
+};
+const minSplashMs = 900;
+const elapsedMs = performance.now();
+const waitMs = Math.max(0, minSplashMs - elapsedMs);
+setTimeout(() => {
+	requestAnimationFrame(() => requestAnimationFrame(hidePreloader));
+}, waitMs);
