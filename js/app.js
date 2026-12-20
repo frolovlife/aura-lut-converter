@@ -23,6 +23,7 @@ import { parseXmp } from './codecs/parser-xmp.js';
 import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import { buildIccProfile, buildCostylePackBlob } from './codecs/export-icc.js';
+import { buildXmpProfile } from './codecs/export-xmp.js';
 import {
 	initPreview,
 	setLut,
@@ -96,7 +97,7 @@ const chartSel = $('testChartSelect'), photoInput = $('photoInput');
 
 let lastStatus = null, savedTargetSize = null;
 const getSelectedFormats = () => outFmtChecks.filter(cb => cb.checked).map(cb => cb.value);
-const formatLabel = f => f === 'obs' ? 'OBS CLUT' : '.' + f.toUpperCase();
+const formatLabel = f => f === 'obs' ? 'OBS CLUT' : f === 'xmp' ? 'XMP Profile' : '.' + f.toUpperCase();
 
 const updateFormatDropdown = () => {
 	const selected = getSelectedFormats();
@@ -758,6 +759,7 @@ async function decodeFile(file) {
 
 const getTargetDstForFormat = (item, fmt, ch) => {
 	if (fmt === 'vlt') return 17;
+	if (fmt === 'xmp') return 32;
 	if (fmt === 'obs') return 64;
 	return ch === 'auto' ? item.autoLutSize : parseInt(ch, 10);
 };
@@ -765,6 +767,7 @@ const getTargetDstForFormat = (item, fmt, ch) => {
 const isNoOpConversion = (item, fmt, ch) => {
 	const dst = getTargetDstForFormat(item, fmt, ch);
 	if (fmt === 'vlt') return item.srcExt === 'vlt' && item.autoLutSize === 17;
+	if (fmt === 'xmp') return item.srcExt === 'xmp' && item.autoLutSize === 32;
 	if (fmt === 'obs') return Boolean(item.isObsClut) && item.autoLutSize === 64;
 	if (fmt === 'costylepack') return false;
 	return item.srcExt === fmt && dst === item.autoLutSize;
@@ -780,12 +783,13 @@ const getValid = () => {
 function renderList() {
 	const exts = getSelectedFormats();
 	const isOnlyVlt = (exts.length === 1 && exts.at(0) === 'vlt');
+	const isOnlyXmp = (exts.length === 1 && exts.at(0) === 'xmp');
 	const isOnlyObs = (exts.length === 1 && exts.at(0) === 'obs');
-	const isFixedSize = isOnlyVlt || isOnlyObs;
+	const isFixedSize = isOnlyVlt || isOnlyXmp || isOnlyObs;
 
 	if (isFixedSize) {
 		if (!targetSize.disabled) savedTargetSize = targetSize.value;
-		targetSize.value = isOnlyVlt ? '17' : '64';
+		targetSize.value = isOnlyVlt ? '17' : isOnlyXmp ? '32' : '64';
 		targetSize.disabled = true;
 	} else {
 		if (targetSize.disabled && savedTargetSize !== null) {
@@ -933,6 +937,7 @@ async function handleFiles(files) {
 const build = async (it, dst, f, customTitle) => {
 	if (f === '3dl') return build3dlTetrahedral(it.floatRGB, it.autoLutSize, dst, it.baseName, it);
 	if (f === 'vlt') return buildVltTetrahedral(it.floatRGB, it.autoLutSize, customTitle || it.baseName, it);
+	if (f === 'xmp') return await buildXmpProfile(it.floatRGB, it.autoLutSize, it.baseName, it);
 	if (f === 'obs') return await encodeObsGradedPng(it.floatRGB, it.autoLutSize);
 	if (f === 'icc') return new Blob([buildIccProfile(it.floatRGB, it.autoLutSize, dst, it.baseName)], { type: 'application/vnd.iccprofile' });
 	if (f === 'costylepack') return await buildCostylePackBlob([{ baseName: it.baseName, floatRGB: it.floatRGB, autoLutSize: it.autoLutSize, dstSize: dst }]);
@@ -941,6 +946,7 @@ const build = async (it, dst, f, customTitle) => {
 
 const getOutName = (it, dst, f, customTitle) => {
 	if (f === 'vlt') return `${customTitle || formatVltBaseName(it.baseName)}.vlt`;
+	if (f === 'xmp') return `${it.baseName}.xmp`;
 	if (f === 'obs') return `${it.baseName}_OBS.png`;
 	if (f === 'costylepack') return `${it.baseName}.costylepack`;
 	return `${it.baseName}_${dst}x${dst}x${dst}.${f}`;

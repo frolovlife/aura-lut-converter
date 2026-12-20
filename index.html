@@ -316,7 +316,7 @@
 							<label for="outputFormatBtn" class="label-with-help">
 								<span data-i18n="lblFormat">Output LUT Format</span>
 								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-center tooltip-cols" data-i18n-html="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and certain hardware LUT boxes.<br><br><strong>.VLT</strong> — 12-bit 3D LUT format with fixed 17³ grid for Panasonic VariCam and Lumix cameras.<br><br><strong>.ICC</strong> — color profile (3D LUT) for Capture One, Photoshop, and color management systems.<br><br><strong>.COSTYLEPACK</strong> — ready-to-use style pack for Capture One (paired .ICC and .COSTYLE files).<br><br><strong>OBS CLUT</strong> — a legacy yet still used tiled Hald CLUT format (512×512 px, 64³) for OBS Studio and XSplit.</span>
+									<span class="tooltip-box tooltip-center tooltip-cols" data-i18n-html="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and certain hardware LUT boxes.<br><br><strong>.VLT</strong> — 12-bit 3D LUT format with fixed 17³ grid for Panasonic VariCam and Lumix cameras.<br><br><strong>XMP Profile</strong> — creative 3D LUT profile in .XMP format for Adobe Lightroom and Camera Raw.<br><br><strong>.ICC</strong> — color profile (3D LUT) for Capture One, Photoshop, and color management systems.<br><br><strong>.COSTYLEPACK</strong> — ready-to-use style pack for Capture One (paired .ICC and .COSTYLE files).<br><br><strong>OBS CLUT</strong> — a legacy yet still used tiled Hald CLUT format (512×512 px, 64³) for OBS Studio and XSplit.</span>
 								</span>
 							</label>
 							<div class="multi-select" id="outputFormatWrap">
@@ -338,6 +338,11 @@
 									<label class="multi-select-option">
 										<span>.VLT</span>
 										<input type="checkbox" value="vlt">
+										<span class="toggle-switch" aria-hidden="true"></span>
+									</label>
+									<label class="multi-select-option">
+										<span>XMP Profile</span>
+										<input type="checkbox" value="xmp">
 										<span class="toggle-switch" aria-hidden="true"></span>
 									</label>
 									<label class="multi-select-option">
