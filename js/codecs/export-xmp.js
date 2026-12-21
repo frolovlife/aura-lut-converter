@@ -1,5 +1,5 @@
-import { sampleTetrahedral } from '../core/math.js';
-import { APP_VERSION } from '../core/version.js';
+import { sampleTetrahedral } from '@core/math.js';
+import { APP_NAME, APP_VERSION, APP_SIGNATURE, APP_URL } from '@core/app-constants.js';
 
 const Z85_CHARS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-:+=^!/*?`'|()[]{}@%$#";
 
@@ -237,8 +237,8 @@ export async function buildXmpProfile(floatRGB, srcSize, title, sourceMeta) {
 		`   crs:SupportsSceneReferred="True"`,
 		`   crs:SupportsOutputReferred="True"`,
 		`   crs:RequiresRGBTables="False"`,
-		`   crs:Copyright="Created with Aura LUT Converter v${APP_VERSION}"`,
-		`   crs:ContactInfo="${appUrl}"`,
+		`   crs:Copyright="${APP_SIGNATURE}"`,
+		`   crs:ContactInfo="${APP_URL}"`,
 		`   crs:Version="18.3.2"`,
 		`   crs:ProcessVersion="15.4"`,
 		`   crs:ConvertToGrayscale="False"`,
@@ -252,7 +252,7 @@ export async function buildXmpProfile(floatRGB, srcSize, title, sourceMeta) {
 		`   </crs:Name>`,
 		`   <crs:Group>`,
 		`    <rdf:Alt>`,
-		`     <rdf:li xml:lang="x-default">Aura LUT Converter</rdf:li>`,
+		`     <rdf:li xml:lang="x-default">${APP_NAME}</rdf:li>`,
 		`    </rdf:Alt>`,
 		`   </crs:Group>`,
 		`   <crs:Description>`,

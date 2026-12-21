@@ -1,4 +1,6 @@
-import { cleanLine, sampleTetrahedral, expand1dTo3d } from '../core/math.js';
+import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
+import { cleanLine, sampleTetrahedral, expand1dTo3d } from '@core/math.js';
+import { appendParserLog } from '@core/local-settings.js';
 
 function evalPiecewise1d(inPts, outPts, x) {
 	const n = inPts.length;
@@ -118,7 +120,7 @@ export function parseCsp(text) {
 			curve1d[i] = tokens[ptr + i];
 		}
 
-		const dstSize = 65;
+		const dstSize = INTERNAL_GRID_SIZE;
 		let floatRGB = expand1dTo3d(curve1d, size1d, dstSize);
 		if (hasPreLut) {
 			const baked = new Float32Array(floatRGB.length);
@@ -141,11 +143,7 @@ export function parseCsp(text) {
 			floatRGB = baked;
 		}
 
-		if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-			const msg = `[CSP] mode=1D len=${size1d} preLut=${hasPreLut}${rawHasPreLut && skipPreLut ? ' (skipped)' : ''}`;
-			console.log(msg);
-			window.__AURA_LOG__?.(msg);
-		}
+		appendParserLog(`[CSP] mode=1D len=${size1d} preLut=${hasPreLut}${rawHasPreLut && skipPreLut ? ' (skipped)' : ''}`);
 
 		const preLens = preLuts.map(p => p.inPts.length);
 		const preTag = (preLens[0] === preLens[1] && preLens[1] === preLens[2])
@@ -192,11 +190,7 @@ export function parseCsp(text) {
 			floatRGB[i] = tokens[ptr + i];
 		}
 
-		if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-			const msg = `[CSP] mode=3D size=${sizeR}³ preLut=false${rawHasPreLut && skipPreLut ? ' (skipped)' : ''}`;
-			console.log(msg);
-			window.__AURA_LOG__?.(msg);
-		}
+		appendParserLog(`[CSP] mode=3D size=${sizeR}³ preLut=false${rawHasPreLut && skipPreLut ? ' (skipped)' : ''}`);
 
 		return {
 			autoLutSize: sizeR,
@@ -241,7 +235,7 @@ export function parseCsp(text) {
 	};
 
 	const baseMax = Math.max(sizeR, sizeG, sizeB);
-	const outSize = hasPreLut ? Math.max(33, baseMax) : baseMax;
+	const outSize = hasPreLut ? Math.max(INTERNAL_GRID_SIZE, baseMax) : baseMax;
 	const bakedRGB = new Float32Array(outSize * outSize * outSize * 3);
 	const inv = 1 / (outSize - 1);
 	let wPtr = 0;
@@ -263,11 +257,7 @@ export function parseCsp(text) {
 		}
 	}
 
-	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-		const msg = `[CSP] mode=3D src=${sizeR}x${sizeG}x${sizeB} -> ${outSize}³ preLut=${hasPreLut}${rawHasPreLut && skipPreLut ? ' (skipped)' : ''}`;
-		console.log(msg);
-		window.__AURA_LOG__?.(msg);
-	}
+	appendParserLog(`[CSP] mode=3D src=${sizeR}x${sizeG}x${sizeB} -> ${outSize}³ preLut=${hasPreLut}${rawHasPreLut && skipPreLut ? ' (skipped)' : ''}`);
 
 	const srcGridTag = isCubic ? `${sizeR}³` : `${sizeR}×${sizeG}×${sizeB}`;
 	let info3d = '.csp';

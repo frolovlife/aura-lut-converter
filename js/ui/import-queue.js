@@ -1,8 +1,7 @@
-import { t } from '../core/i18n.js';
-import { ICONS } from './glyphs.js';
+import { t } from '@core/i18n.js';
+import { TEXT_LUT_EXTS, ICC_EXTS } from '@core/app-constants.js';
+import { ICONS } from '@ui/gfx-glyphs.js';
 
-const TEXT_LUT_EXTS = ['cube', '3dl', 'csp', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
-const ICC_EXTS = ['icc', 'icm'];
 
 let parsedFiles = [];
 let nextFileId = 1;

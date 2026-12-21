@@ -1,4 +1,6 @@
-import { cleanLine, expand1dTo3d } from '../core/math.js';
+import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
+import { cleanLine, expand1dTo3d } from '@core/math.js';
+import { appendParserLog } from '@core/local-settings.js';
 
 export function parseVlt(text) {
 	const lines = text.split(/\r?\n/);
@@ -121,7 +123,8 @@ export function parseVlt(text) {
 		}
 
 		const norm = normalizeValues(expected1d);
-		const dstSize = 65;
+		const dstSize = INTERNAL_GRID_SIZE;
+		appendParserLog(`[VLT] mode=1D len=${size1d} bitDepth="${norm.bitLabel.trim() || 'float'}" explicitRange=${hasExplicitRange}`);
 		return {
 			is1dLut: true,
 			autoLutSize: dstSize,
@@ -141,11 +144,7 @@ export function parseVlt(text) {
 	}
 
 	const norm = normalizeValues(expected);
-	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-		const msg = `[VLT] size=${size3d}³ bitDepth="${norm.bitLabel.trim() || 'float'}" explicitRange=${hasExplicitRange}`;
-		console.log(msg);
-		window.__AURA_LOG__?.(msg);
-	}
+	appendParserLog(`[VLT] size=${size3d}³ bitDepth="${norm.bitLabel.trim() || 'float'}" explicitRange=${hasExplicitRange}`);
 
 	return {
 		autoLutSize: size3d,

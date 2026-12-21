@@ -1,7 +1,8 @@
-import { t } from '../core/i18n.js';
-import { getSavedValue, saveSettingValue, isSettingEnabled } from '../core/settings.js';
-import { saveAllPhotosToDb, loadAllPhotosFromDb, clearPhotosDb } from '../core/photo-db.js';
-import { renderChart } from './charts.js';
+import { t } from '@core/i18n.js';
+import { getSavedValue, saveSettingValue, isSettingEnabled } from '@core/local-settings.js';
+import { saveAllPhotosToDb, loadAllPhotosFromDb, clearPhotosDb } from '@core/photo-db.js';
+import { getSnapshotOptions } from '@ui/mainmenu-settings.js';
+import { renderChart } from '@core/chart-renderer.js';
 
 const MAX_PHOTOS = 12;
 let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, snapshotBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
@@ -47,7 +48,7 @@ function showToast(key, vars) {
 		});
 		stage.appendChild(toastEl);
 	}
-	toastEl.textContent = t(key, vars);
+	toastEl.innerHTML = t(key, vars);
 	toastEl.classList.add('visible');
 	clearTimeout(toastTimer);
 	toastTimer = setTimeout(() => {
@@ -487,7 +488,7 @@ window.addEventListener('resize', () => {
 
 window.addEventListener('lang-change', () => {
 	if (toastEl && toastEl.classList.contains('visible') && lastToast) {
-		toastEl.textContent = t(lastToast.key, lastToast.vars);
+		toastEl.innerHTML = t(lastToast.key, lastToast.vars);
 	}
 });
 
@@ -501,106 +502,14 @@ export function initPreview() {
 	lutErrorText = document.getElementById('previewLutErrorText');
 	toggleBtn = document.getElementById('btnTogglePreview');
 	snapshotBtn = document.getElementById('btnSnapshot');
-	const snapshotLabelEl = document.getElementById('snapshotFormatLabel');
-	const snapshotTipEl = snapshotBtn ? snapshotBtn.querySelector('.tooltip-box') : null;
 	intensityRow = document.getElementById('lutIntensityRow');
-
-	const SNAP_OPTS_KEY = 'aura_lut_snapshot_opts_v1';
-	let snapshotDefaultPng = false;
-	let jpgQualityPct = 92;
-	try {
-		const rawSnap = localStorage.getItem(SNAP_OPTS_KEY);
-		if (rawSnap) {
-			const parsed = JSON.parse(rawSnap);
-			if (parsed && typeof parsed === 'object') {
-				snapshotDefaultPng = Boolean(parsed.defaultPng);
-				if (typeof parsed.jpgQuality === 'number' && parsed.jpgQuality >= 50 && 100 >= parsed.jpgQuality) {
-					jpgQualityPct = Math.round(parsed.jpgQuality);
-				}
-			}
-		}
-	} catch (e) {}
-
-	const saveSnapshotOpts = () => {
-		try {
-			localStorage.setItem(SNAP_OPTS_KEY, JSON.stringify({
-				defaultPng: snapshotDefaultPng,
-				jpgQuality: jpgQualityPct
-			}));
-		} catch (e) {}
-	};
-
-	const jpgLabelEl = document.getElementById('jpgQualityLabel');
-	const jpgSliderEl = document.getElementById('jpgQualitySlider');
-	const jpgValueEl = document.getElementById('jpgQualityValue');
-
-	const setJpgQuality = (pct, persist = true) => {
-		const clamped = Math.min(100, Math.max(50, Math.round(pct)));
-		jpgQualityPct = clamped;
-		const fillPct = ((clamped - 50) / 50) * 100;
-		if (jpgSliderEl) {
-			jpgSliderEl.value = String(clamped);
-			jpgSliderEl.style.setProperty('--fill', `${fillPct}%`);
-		}
-		if (jpgValueEl) jpgValueEl.textContent = String(clamped);
-		if (persist) saveSnapshotOpts();
-	};
-
-	setJpgQuality(jpgQualityPct, false);
-
-	if (jpgSliderEl) {
-		jpgSliderEl.addEventListener('input', () => setJpgQuality(Number(jpgSliderEl.value)));
-		jpgSliderEl.addEventListener('pointerup', () => jpgSliderEl.blur());
-		jpgSliderEl.addEventListener('change', () => jpgSliderEl.blur());
-	}
-	const resetJpgQuality = () => setJpgQuality(92);
-	if (jpgLabelEl) jpgLabelEl.addEventListener('dblclick', resetJpgQuality);
-	if (jpgValueEl) jpgValueEl.addEventListener('dblclick', resetJpgQuality);
-
-	const syncSnapshotTooltip = () => {
-		if (!snapshotTipEl) return;
-		snapshotTipEl.textContent = t(snapshotDefaultPng ? 'tipSnapshotPng' : 'tipSnapshot');
-	};
-
-	const syncSnapshotAlt = isAlt => {
-		if (!snapshotBtn || !snapshotLabelEl) return;
-		const showPng = snapshotDefaultPng ? !isAlt : Boolean(isAlt);
-		snapshotLabelEl.textContent = showPng ? 'PNG' : 'JPG';
-	};
-
-	syncSnapshotAlt(false);
-	syncSnapshotTooltip();
-
-	const chkSnapshotPng = document.getElementById('chkOptSnapshotPng');
-	if (chkSnapshotPng) {
-		chkSnapshotPng.checked = snapshotDefaultPng;
-		chkSnapshotPng.addEventListener('change', () => {
-			snapshotDefaultPng = chkSnapshotPng.checked;
-			saveSnapshotOpts();
-			syncSnapshotAlt(false);
-			syncSnapshotTooltip();
-		});
-	}
-
-	window.addEventListener('lang-change', syncSnapshotTooltip);
-
-	window.addEventListener('keydown', e => {
-		if (e.key === 'Alt') {
-			e.preventDefault();
-			syncSnapshotAlt(true);
-		}
-	});
-	window.addEventListener('keyup', e => {
-		if (e.key === 'Alt') syncSnapshotAlt(false);
-	});
-	window.addEventListener('blur', () => syncSnapshotAlt(false));
 
 	if (snapshotBtn) {
 		snapshotBtn.addEventListener('click', e => {
 			const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
 			if (isNoneMode || !hasValidLut || !canvas || !srcCanvas) return;
-			const isPng = snapshotDefaultPng ? !e.altKey : Boolean(e.altKey);
-			syncSnapshotAlt(false);
+			const { defaultPng, jpgQuality } = getSnapshotOptions();
+			const isPng = defaultPng ? !e.altKey : Boolean(e.altKey);
 			const chartSelect = document.getElementById('testChartSelect');
 			const chartVal = chartSelect ? chartSelect.value : 'cine';
 			const photoItem = chartVal.startsWith('photo_') ? userPhotos.find(p => p.id === chartVal) : null;
@@ -612,7 +521,6 @@ export function initPreview() {
 				: '';
 			const filename = `${lutTag}${srcTag}_preview.${isPng ? 'png' : 'jpg'}`;
 
-			const jpegQuality = jpgQualityPct / 100;
 			canvas.toBlob(blob => {
 				if (!blob) return;
 				const url = URL.createObjectURL(blob);
@@ -623,7 +531,7 @@ export function initPreview() {
 				a.click();
 				document.body.removeChild(a);
 				URL.revokeObjectURL(url);
-			}, isPng ? 'image/png' : 'image/jpeg', isPng ? undefined : jpegQuality);
+			}, isPng ? 'image/png' : 'image/jpeg', isPng ? undefined : jpgQuality);
 
 			snapshotBtn.classList.add('tip-dismissed');
 			snapshotBtn.blur();

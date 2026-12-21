@@ -1,7 +1,7 @@
-import { t } from '../core/i18n.js';
-import { ICONS } from './glyphs.js';
-import { getSavedValue, saveSettingValue } from '../core/settings.js';
-import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos } from '../preview/preview.js';
+import { t } from '@core/i18n.js';
+import { ICONS } from '@ui/gfx-glyphs.js';
+import { getSavedValue, saveSettingValue } from '@core/local-settings.js';
+import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos } from '@core/preview-engine.js';
 
 const disabledIds = new Set();
 const savedGroupEnabled = {

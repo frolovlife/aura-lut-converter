@@ -121,137 +121,7 @@
 						<span data-i18n="navSettings">Settings</span>
 					</div>
 					<div class="header-lang-dropdown">
-						<div class="header-settings-menu" role="menu">
-							<div class="settings-section">
-								<div class="keys-section-title" data-i18n="setSaveTitle">Save parameters</div>
-								<div class="settings-section-desc" data-i18n="setSaveDesc">Remember in browser between sessions</div>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptGenSize">Generated grid size</span>
-									<input type="checkbox" data-setting-key="genSize">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<hr class="settings-divider">
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptInFilter">Input Hald filter</span>
-									<input type="checkbox" data-setting-key="inFilter">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptOutFmt">Output formats</span>
-									<input type="checkbox" data-setting-key="outFmt">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptOutSize">Output grid size</span>
-									<input type="checkbox" data-setting-key="outSize">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<hr class="settings-divider">
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptSavedPhotos">Uploaded photos</span>
-									<input type="checkbox" data-setting-key="savedPhotos">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptPreviewState">Preview state</span>
-									<input type="checkbox" data-setting-key="previewState">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptActiveCharts">Active test charts</span>
-									<input type="checkbox" data-setting-key="activeCharts">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptTestChart">Current test chart or photo</span>
-									<input type="checkbox" data-setting-key="testChart">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-							</div>
-							<div class="settings-section">
-								<div class="keys-section-title" data-i18n="setOptionsTitle">Options</div>
-								<label class="settings-toggle-row" id="optDisplayP3Row">
-									<span class="settings-label-with-info">
-										<span data-i18n="setOptDisplayP3">Display P3 instead of sRGB</span>
-										<span class="help-tip" tabindex="0" data-icon="info">
-											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipColorSpace">Preview color gamut.<br><br>• <strong>sRGB</strong> (off) — for standard displays, web, and&nbsp;Rec.709. <strong>Industry standard.</strong><br><br>• <strong>Display&nbsp;P3</strong> (on) — for wide-gamut displays. Unavailable if&nbsp;your display only supports sRGB. <strong>Use with&nbsp;caution!</strong></span>
-										</span>
-									</span>
-									<input type="checkbox" id="chkOptDisplayP3">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span class="settings-label-with-info">
-										<span data-i18n="setOptSnapshotPng">Snapshot in PNG instead of JPG</span>
-										<span class="help-tip" tabindex="0" data-icon="info">
-											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipSnapshotMode">Preview snapshot button mode (in&nbsp;the&nbsp;bottom-right corner).<br><br>Holding <kbd>Alt</kbd> switches to&nbsp;the&nbsp;opposite format.</span>
-										</span>
-									</span>
-									<input type="checkbox" id="chkOptSnapshotPng">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<div class="settings-split-row">
-									<span class="settings-label-with-info">
-										<span id="jpgQualityLabel" data-i18n="setOptJpgQuality">JPG quality</span>
-										<span class="help-tip" tabindex="0" data-icon="info">
-											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipJpgQuality">Preview snapshot quality in&nbsp;JPG mode. Higher values mean better quality.</span>
-										</span>
-									</span>
-									<input type="range" id="jpgQualitySlider" min="50" max="100" step="1" value="92">
-									<span id="jpgQualityValue" class="settings-split-val">92</span>
-								</div>
-
-								<div class="keys-section-title settings-subsection-title" data-i18n="setAdvancedTitle">Advanced settings</div>
-								<div class="settings-section-desc" data-i18n="setAdvancedDesc">For experienced users</div>
-								<label class="settings-toggle-row">
-									<span class="settings-label-with-info">
-										<span data-i18n="setOptKeepExtended">Preserve extended range</span>
-										<span class="help-tip" tabindex="0" data-icon="info">
-											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipKeepExtended">Applies to&nbsp;LUTs with values outside [0.0..1.0].<br><br>• <strong>Off</strong> (default) — fits all formats into [0.0..1.0].<br><br>• <strong>On</strong> — preserves raw out-of-range values in&nbsp;floating-point formats (.CUBE, .CSP).</span>
-										</span>
-									</span>
-									<input type="checkbox" id="chkOptKeepExtended">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span class="settings-label-with-info">
-										<span data-i18n="setOptSoftKnee">Soft knee at range boundaries</span>
-										<span class="help-tip" tabindex="0" data-icon="info">
-											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipSoftKnee">Controls how values outside [0.0..1.0] are fitted into the standard range.<br><br>• <strong>Off</strong> (default) — hard-clips excess values at&nbsp;0.0 and&nbsp;1.0 without overflow.<br><br>• <strong>On</strong> — smoothly compresses boundary transitions. Applies to&nbsp;integer formats even when extended range is&nbsp;enabled.</span>
-										</span>
-									</span>
-									<input type="checkbox" id="chkOptSoftKnee">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<hr class="settings-divider">
-								<label class="settings-toggle-row">
-									<span class="settings-label-with-info">
-										<span data-i18n="setOptSkipCspPreLut">Exclude 1D Pre-LUT from .CSP</span>
-										<span class="help-tip" tabindex="0" data-icon="info">
-											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipSkipCspPreLut">Controls how input 1D shaper curves in&nbsp;.CSP files are handled.<br><br>• <strong>Off</strong> (default) — bakes 1D&nbsp;Pre-LUT curves into the&nbsp;resulting table.<br><br>• <strong>On</strong> — ignores 1D&nbsp;Pre-LUT and&nbsp;imports only the&nbsp;raw 3D/1D table.</span>
-										</span>
-									</span>
-									<input type="checkbox" id="chkOptSkipCspPreLut">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-							</div>
-
-							<div class="settings-section">
-								<div class="keys-section-title" data-i18n="setDebugTitle">Diagnostics</div>
-								<div class="settings-section-desc" data-i18n="setDebugDesc">Collect telemetry for diagnostics</div>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptParserLogs">Import parser logging</span>
-									<input type="checkbox" id="chkDebugParserLogs" data-setting-key="debugParserLogs">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<label class="settings-toggle-row">
-									<span data-i18n="setOptExportLogs">Export and build logging</span>
-									<input type="checkbox" id="chkDebugExportLogs" data-setting-key="debugExportLogs">
-									<span class="toggle-switch" aria-hidden="true"></span>
-								</label>
-								<button type="button" id="btnDownloadDebugLog" class="secondary settings-log-btn hidden" data-i18n="btnDownloadLog">Save log (.log)</button>
-							</div>
-						</div>
+						<div class="header-settings-menu" id="settingsMenu" role="menu"></div>
 					</div>
 				</div>
 
@@ -280,28 +150,7 @@
 						<span id="currentLangCode">EN</span>
 					</div>
 					<div class="header-lang-dropdown">
-						<div class="header-lang-menu" role="menu">
-							<button type="button" class="header-lang-option" data-lang-btn="en">English</button>
-							<button type="button" class="header-lang-option" data-lang-btn="ru">Русский</button>
-							<button type="button" class="header-lang-option" data-lang-btn="de">Deutsch</button>
-							<button type="button" class="header-lang-option" data-lang-btn="fr">Français</button>
-							<button type="button" class="header-lang-option" data-lang-btn="es">Español</button>
-							<button type="button" class="header-lang-option" data-lang-btn="it">Italiano</button>
-							<button type="button" class="header-lang-option" data-lang-btn="pt">Português</button>
-							<button type="button" class="header-lang-option" data-lang-btn="pt-BR">Português (Brasil)</button>
-							<button type="button" class="header-lang-option" data-lang-btn="nl">Nederlands</button>
-							<button type="button" class="header-lang-option" data-lang-btn="pl">Polski</button>
-							<button type="button" class="header-lang-option" data-lang-btn="cs">Čeština</button>
-							<button type="button" class="header-lang-option" data-lang-btn="ro">Română</button>
-							<button type="button" class="header-lang-option" data-lang-btn="sr-Latn">Srpski (gajica)</button>
-							<button type="button" class="header-lang-option" data-lang-btn="tr">Türkçe</button>
-							<button type="button" class="header-lang-option" data-lang-btn="vi">Tiếng Việt</button>
-							<button type="button" class="header-lang-option" data-lang-btn="id">Indonesia</button>
-							<button type="button" class="header-lang-option" data-lang-btn="ja">日本語</button>
-							<button type="button" class="header-lang-option" data-lang-btn="ko">한국어</button>
-							<button type="button" class="header-lang-option" data-lang-btn="zh">简体中文</button>
-							<button type="button" class="header-lang-option" data-lang-btn="zh-HK">繁體中文</button>
-						</div>
+						<div class="header-lang-menu" id="langMenu" role="menu"></div>
 					</div>
 				</div>
 			</nav>
@@ -318,16 +167,16 @@
 							<label for="genSize" class="label-with-help">
 								<span data-i18n="genSizeLabel">Grid Size (Level)</span>
 								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-bottom" data-i18n-html="tipGenSize"><strong>Level</strong> defines the&nbsp;precision of&nbsp;the&nbsp;color cube.<br><br>• <strong>Level&nbsp;8</strong> (64³ = 512×512&nbsp;px) is&nbsp;the&nbsp;standard for&nbsp;most photo and&nbsp;video editors.<br><br>• <strong>Level&nbsp;12–16</strong> provide maximum gradient smoothness for professional cinema grading.</span>
+									<span class="tooltip-box tooltip-bottom" data-i18n="tipGenSize"><strong>Level</strong> defines the&nbsp;precision of&nbsp;the&nbsp;color cube.<br><br>• <strong>Level&nbsp;8</strong> (64³ = 512×512&nbsp;px) is&nbsp;the&nbsp;standard for&nbsp;most photo and&nbsp;video editors.<br><br>• <strong>Level&nbsp;12–16</strong> provide maximum gradient smoothness for professional cinema grading.</span>
 								</span>
 							</label>
 							<select id="genSize">
-								<option value="4" data-i18n-html="optGen4">Level 4 – 16³ / 64×64 px</option>
-								<option value="5" data-i18n-html="optGen5">Level 5 – 25³ / 125×125 px</option>
-								<option value="6" data-i18n-html="optGen6">Level 6 – 36³ / 216×216 px</option>
-								<option value="8" selected data-i18n-html="optGen8">Level 8 – 64³ / 512×512 px (Recommended)</option>
-								<option value="12" data-i18n-html="optGen12">Level 12 – 144³ / 1728×1728 px</option>
-								<option value="16" data-i18n-html="optGen16">Level 16 – 256³ / 4096×4096 px</option>
+								<option value="4" data-i18n="optGen4">Level 4 – 16³ / 64×64 px</option>
+								<option value="5" data-i18n="optGen5">Level 5 – 25³ / 125×125 px</option>
+								<option value="6" data-i18n="optGen6">Level 6 – 36³ / 216×216 px</option>
+								<option value="8" selected data-i18n="optGen8">Level 8 – 64³ / 512×512 px (Recommended)</option>
+								<option value="12" data-i18n="optGen12">Level 12 – 144³ / 1728×1728 px</option>
+								<option value="16" data-i18n="optGen16">Level 16 – 256³ / 4096×4096 px</option>
 								<option value="obs_64" data-i18n="optGenObs8">OBS CLUT – 64³ / 512×512 px</option>
 							</select>
 						</div>
@@ -341,17 +190,17 @@
 						<span data-i18n="panelConverterTitle">Batch Converter</span>
 						<span class="badge" data-i18n="panelConverterBadge">Tetrahedral 3D Interpolation</span>
 					</div>
-					<label style="margin-bottom: 0;" data-i18n-html="dropSub">Hald CLUT (PNG, TIFF), as&nbsp;well as&nbsp;various 3D&nbsp;LUT, 1D&nbsp;LUT, ICC, and&nbsp;XMP files. Click a&nbsp;file in&nbsp;the&nbsp;list to&nbsp;preview.</label>
+					<label style="margin-bottom: 0;" data-i18n="dropSub">Hald CLUT (PNG, TIFF), as&nbsp;well as&nbsp;various 3D&nbsp;LUT, 1D&nbsp;LUT, ICC, and&nbsp;XMP files. Click a&nbsp;file in&nbsp;the&nbsp;list to&nbsp;preview.</label>
 					<div class="row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
 						<div>
 							<label for="inputSizeFilter" class="label-with-help">
 								<span data-i18n="lblFilter">Input Hald Filter</span>
 								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box" data-i18n-html="tipFilter">Filters the&nbsp;queue when batch-processing mixed files: convert all&nbsp;valid images or&nbsp;only charts of&nbsp;a&nbsp;specific Hald level. Does not affect ready .CUBE, .3DL, and&nbsp;.VLT files.</span>
+									<span class="tooltip-box" data-i18n="tipFilter">Filters the&nbsp;queue when batch-processing mixed files: convert all&nbsp;valid images or&nbsp;only charts of&nbsp;a&nbsp;specific Hald level. Does not affect ready .CUBE, .3DL, and&nbsp;.VLT files.</span>
 								</span>
 							</label>
 							<select id="inputSizeFilter">
-								<option value="auto" selected data-i18n-html="optFilterAuto">Any Size (Auto)</option>
+								<option value="auto" selected data-i18n="optFilterAuto">Any Size (Auto)</option>
 								<option value="16">64×64 px / 16³ (Level 4)</option>
 								<option value="25">125×125 px / 25³ (Level 5)</option>
 								<option value="36">216×216 px / 36³ (Level 6)</option>
@@ -364,7 +213,7 @@
 							<label for="outputFormatBtn" class="label-with-help">
 								<span data-i18n="lblFormat">Output LUT Format</span>
 								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-center tooltip-cols" data-i18n-html="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by&nbsp;DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and&nbsp;certain hardware LUT boxes.<br><br><strong>.CSP</strong> — professional Cinespace (Rising Sun Research) floating-point format with input 1D&nbsp;Pre-LUT shaper curves.<br><br><strong>.VLT</strong> — 12-bit 3D&nbsp;LUT format with fixed 17³ grid for Panasonic VariCam and&nbsp;Lumix cameras.<br><br><strong>XMP Profile</strong> — creative 3D&nbsp;LUT profile in&nbsp;.XMP format for Adobe Lightroom and&nbsp;Camera Raw.<br><br><strong>.ICC</strong> — color profile (3D&nbsp;LUT) for Capture One, Photoshop, and&nbsp;color management systems.<br><br><strong>.COSTYLEPACK</strong> — ready-to-use style pack for Capture One (paired .ICC and&nbsp;.COSTYLE files).<br><br><strong>OBS CLUT</strong> — a&nbsp;legacy yet still used tiled Hald&nbsp;CLUT format (512×512&nbsp;px, 64³) for OBS Studio and&nbsp;XSplit.</span>
+									<span class="tooltip-box tooltip-center tooltip-cols" data-i18n="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by&nbsp;DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and&nbsp;certain hardware LUT boxes.<br><br><strong>.CSP</strong> — professional Cinespace (Rising Sun Research) floating-point format with input 1D&nbsp;Pre-LUT shaper curves.<br><br><strong>.VLT</strong> — 12-bit 3D&nbsp;LUT format with fixed 17³ grid for Panasonic VariCam and&nbsp;Lumix cameras.<br><br><strong>XMP Profile</strong> — creative 3D&nbsp;LUT profile in&nbsp;.XMP format for Adobe Lightroom and&nbsp;Camera Raw.<br><br><strong>.ICC</strong> — color profile (3D&nbsp;LUT) for Capture One, Photoshop, and&nbsp;color management systems.<br><br><strong>.COSTYLEPACK</strong> — ready-to-use style pack for Capture One (paired .ICC and&nbsp;.COSTYLE files).<br><br><strong>OBS CLUT</strong> — a&nbsp;legacy yet still used tiled Hald&nbsp;CLUT format (512×512&nbsp;px, 64³) for OBS Studio and&nbsp;XSplit.</span>
 								</span>
 							</label>
 							<div class="multi-select" id="outputFormatWrap">
@@ -420,17 +269,17 @@
 							<label for="targetCubeSize" class="label-with-help">
 								<span data-i18n="lblGrid">Output Grid Size</span>
 								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-right" data-i18n-html="tipGrid">Defines the&nbsp;resolution of&nbsp;the&nbsp;output 3D&nbsp;cube:<br>• <strong>17×17×17</strong> — lightweight LUT for on-camera monitors and&nbsp;some cameras.<br>• <strong>33×33×33</strong> — optimal standard for photo &amp;&nbsp;video editing and&nbsp;streaming.<br>• <strong>64×64×64 / 65×65×65</strong> — high precision for complex curves (cinema grading).<br>• <strong>Match Source</strong> — preserves the&nbsp;original grid density without resampling.<br><br><strong>Note:</strong> Does not affect .VLT, XMP &amp;&nbsp;OBS&nbsp;CLUT output files.</span>
+									<span class="tooltip-box tooltip-right" data-i18n="tipGrid">Defines the&nbsp;resolution of&nbsp;the&nbsp;output 3D&nbsp;cube:<br>• <strong>17×17×17</strong> — lightweight LUT for on-camera monitors and&nbsp;some cameras.<br>• <strong>33×33×33</strong> — optimal standard for photo &amp;&nbsp;video editing and&nbsp;streaming.<br>• <strong>64×64×64 / 65×65×65</strong> — high precision for complex curves (cinema grading).<br>• <strong>Match Source</strong> — preserves the&nbsp;original grid density without resampling.<br><br><strong>Note:</strong> Does not affect .VLT, XMP &amp;&nbsp;OBS&nbsp;CLUT output files.</span>
 								</span>
 							</label>
 							<select id="targetCubeSize">
 								<option value="17">17×17×17</option>
 								<option value="25">25×25×25</option>
 								<option value="32">32×32×32</option>
-								<option value="33" selected data-i18n-html="optGrid33">33×33×33 (Recommended)</option>
+								<option value="33" selected data-i18n="optGrid33">33×33×33 (Recommended)</option>
 								<option value="64">64×64×64</option>
 								<option value="65">65×65×65</option>
-								<option value="auto" data-i18n-html="optGridAuto">Match Source (1:1)</option>
+								<option value="auto" data-i18n="optGridAuto">Match Source (1:1)</option>
 							</select>
 						</div>
 					</div>
@@ -466,7 +315,7 @@
 					<span data-i18n="panelPreviewTitle">LUT Preview</span>
 					<span class="badge" data-i18n="panelPreviewBadge">Visual 3D LUT Inspection</span>
 				</div>
-				<label style="margin-bottom: 0;" data-i18n-html="previewHint">Select one of the&nbsp;built-in test charts (below) or&nbsp;upload / drag &amp;&nbsp;drop your own photos (up&nbsp;to&nbsp;10) into the&nbsp;preview area.</label>
+				<label style="margin-bottom: 0;" data-i18n="previewHint">Select one of the&nbsp;built-in test charts (below) or&nbsp;upload / drag &amp;&nbsp;drop your own photos (up&nbsp;to&nbsp;10) into the&nbsp;preview area.</label>
 				<div class="preview-stage" id="previewStage">
 					<canvas id="previewCanvas"></canvas>
 					<div class="split-line" id="splitLine"><div class="split-handle"><span>&lt;&thinsp;&gt;</span></div></div>
@@ -517,6 +366,8 @@
 								<option value="zones" data-i18n="chartZones" data-tip="tipChartZones">Exposure Zones &amp; Tone Curves</option>
 								<option value="clipping" data-i18n="chartClipping" data-tip="tipChartClipping">Shadows &amp; Highlights Clipping</option>
 								<option value="banding" data-i18n="chartBanding" data-tip="tipChartBanding">Gradient Smoothness (Banding)</option>
+								<option value="neon" data-i18n="chartNeon" data-tip="tipChartNeon">Neon &amp; High-Chroma Stress</option>
+							</select>
 							</select>
 							<button type="button" class="preview-icon-btn preview-icon-btn-danger help-tip hidden" id="btnRemovePhoto" data-i18n-aria="tipRemovePhoto" data-icon="trash">
 								<span class="tooltip-box tooltip-compact" data-i18n="tipRemovePhoto">Remove current photo</span>
@@ -530,7 +381,7 @@
 							<button type="button" id="btnSnapshot" class="preview-icon-btn preview-snapshot-btn help-tip" data-i18n-aria="tipSnapshot" disabled>
 								<span data-icon="snapshot"></span>
 								<span id="snapshotFormatLabel" class="snapshot-ext-label">JPG</span>
-								<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n-html="tipSnapshot">Save snapshot (JPG, Alt — PNG)</span>
+								<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n="tipSnapshot">Save snapshot (JPG, Alt — PNG)</span>
 							</button>
 						</div>
 						<input type="file" id="photoInput" accept="image/*" multiple hidden>
@@ -582,6 +433,15 @@
 </noscript>
 
 <!-- Точка входа -->
+<script type="importmap">
+{
+	"imports": {
+		"@core/": "./js/core/",
+		"@codecs/": "./js/codecs/",
+		"@ui/": "./js/ui/"
+	}
+}
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

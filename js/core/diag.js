@@ -1,4 +1,4 @@
-import { sampleTetrahedral } from './math.js';
+import { sampleTetrahedral } from '@core/math.js';
 
 function buildReferenceCube(floatRGB, size) {
 	const vSize = 64, vMax = 63;

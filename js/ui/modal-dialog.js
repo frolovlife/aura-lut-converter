@@ -1,4 +1,4 @@
-import { ICONS } from './glyphs.js';
+import { ICONS } from '@ui/gfx-glyphs.js';
 
 const confirmModal = document.getElementById('confirmModal');
 const confirmModalIcon = confirmModal ? confirmModal.querySelector('.confirm-modal-icon') : null;
@@ -44,13 +44,10 @@ export function askConfirm(msg, options = {}) {
 		confirmModalIcon.innerHTML = (isStar ? ICONS.star : ICONS.help) || '';
 	}
 
-	confirmModalText.innerHTML = '';
 	if (options.title) {
-		const strong = document.createElement('strong');
-		strong.textContent = options.title;
-		confirmModalText.append(strong, document.createElement('br'), document.createTextNode(msg));
+		confirmModalText.innerHTML = `<strong>${options.title}</strong><br>${msg}`;
 	} else {
-		confirmModalText.textContent = msg;
+		confirmModalText.innerHTML = msg;
 	}
 
 	requestAnimationFrame(() => {

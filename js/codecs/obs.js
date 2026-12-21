@@ -1,4 +1,4 @@
-import { sampleTetrahedral } from '../core/math.js';
+import { sampleTetrahedral } from '@core/math.js';
 
 export function detectAndUnpackObs(floatRGB, width, height) {
 	if (width !== height) return null;

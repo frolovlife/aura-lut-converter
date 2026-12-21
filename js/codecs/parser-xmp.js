@@ -1,3 +1,5 @@
+import { appendParserLog } from '@core/local-settings.js';
+
 const Z85_CHARS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-:+=^!/*?`'|()[]{}@%$#";
 const Z85_DEC = new Int16Array(128).fill(-1);
 for (let i = 0; i < Z85_CHARS.length; i++) {
@@ -177,17 +179,10 @@ function readNum(map, keys, def = 0) {
 	return def;
 }
 
-export async function parseXmp(text, baseName = 'preset') {
+export async function parseXmp(text) {
 	if (!text || (!text.includes('camera-raw-settings') && !text.includes('crs:') && !text.includes('lr:'))) {
 		throw { key: 'errBadLut' };
 	}
-
-	const log = msg => {
-		if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-			console.log(msg);
-			window.__AURA_LOG__?.(msg);
-		}
-	};
 
 	const rootProps = collectSettingsMap(text);
 	const presetType = rootProps.get('PresetType') || 'Normal';
@@ -195,7 +190,6 @@ export async function parseXmp(text, baseName = 'preset') {
 	const lookXml = lookMatch ? lookMatch.at(1) : '';
 	const lookProps = lookXml ? collectSettingsMap(lookXml) : new Map();
 	const lookAmount = lookXml ? readNum(lookProps, new Array('Amount'), 1) : 1;
-	const lookStubbed = lookProps.get('Stubbed') === 'true';
 
 	const rgbTableHash = lookProps.get('RGBTable') || rootProps.get('RGBTable') || '';
 	let embeddedTable = null;
@@ -207,7 +201,7 @@ export async function parseXmp(text, baseName = 'preset') {
 				const inflated = await inflateBytes(b85.compressed);
 				if (inflated) {
 					embeddedTable = parseAdobeRgbTableBytes(inflated);
-					log(`[XMP] RGBTable=${rgbTableHash} inflated=${inflated.byteLength}B -> ${embeddedTable ? `${embeddedTable.size}³ (${embeddedTable.encoding})` : 'unknown'}`);
+					appendParserLog(`[XMP] RGBTable=${rgbTableHash} inflated=${inflated.byteLength}B -> ${embeddedTable ? `${embeddedTable.size}³ (${embeddedTable.encoding})` : 'unknown'}`);
 				}
 			}
 		}
@@ -233,7 +227,7 @@ export async function parseXmp(text, baseName = 'preset') {
 	if (/CorrectionActive="true"/i.test(text)) activeSpatial.push('Mask');
 	if (/<(?:crs|lr):FilterList\b/i.test(text) && /CompressedSettings=/i.test(text)) activeSpatial.push('FilterList');
 
-	log(`[XMP] type=${presetType} embeddedLut=${embeddedTable ? embeddedTable.size + '³' : 'none'} stubbedLook=${lookStubbed} spatial=[${activeSpatial.join(',')}]`);
+	appendParserLog(`[XMP] type=${presetType} embeddedLut=${embeddedTable ? embeddedTable.size + '³' : 'none'} spatial=[${activeSpatial.join(',')}]`);
 
 	if (!embeddedTable) {
 		throw { key: 'errSpatialXmp' };

@@ -1,3 +1,5 @@
+import { appendParserLog } from '@core/local-settings.js';
+
 export function parseLook(text) {
 	if (!text || !text.includes('<LUT')) {
 		throw { key: 'errBadLut' };
@@ -51,12 +53,8 @@ export function parseLook(text) {
 		.map(m => m[1].trim())
 		.filter(Boolean);
 
-	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-		const shadersInfo = shaderNames.length ? ` shaders=[${shaderNames.join(',')}]` : '';
-		const msg = `[LOOK] size=${size}³ nodes=${size * size * size}${shadersInfo}`;
-		console.log(msg);
-		window.__AURA_LOG__?.(msg);
-	}
+	const shadersInfo = shaderNames.length ? ` shaders=[${shaderNames.join(',')}]` : '';
+	appendParserLog(`[LOOK] size=${size}³ nodes=${size * size * size}${shadersInfo}`);
 
 	return {
 		autoLutSize: size,

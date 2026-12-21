@@ -1,29 +1,7 @@
-import { sampleTetrahedral } from '../core/math.js';
-import { APP_VERSION } from '../core/version.js';
-
-function formatSourceInfo(src) {
-	if (!src) return '';
-	if (typeof src === 'string') return src;
-
-	let details = '';
-	if (!src.isLutFile) {
-		const level = Math.round(Math.sqrt(src.autoLutSize));
-		const bits = (src.bitDepthInfo || '').split(' ')[0];
-		details = `Hald Level ${level}, ${src.width}x${src.height}, ${bits}`;
-	} else {
-		const ext = src.name.split('.').pop().toLowerCase();
-		if (ext === 'cube') {
-			details = `Grid Size ${src.autoLutSize}x${src.autoLutSize}x${src.autoLutSize}`;
-		} else {
-			const bits = (src.bitDepthInfo || '').replace(/^\.3dl\s*/i, '');
-			details = `Grid Size ${src.autoLutSize}x${src.autoLutSize}x${src.autoLutSize}, ${bits}`;
-		}
-	}
-	return `${src.name} (${details})`;
-}
+import { sampleTetrahedral } from '@core/math.js';
+import { APP_SIGNATURE, APP_URL, formatSourceInfo } from '@core/app-constants.js';
 
 export function build3dlTetrahedral(floatRGB, srcSize, dstSize, title, sourceMeta) {
-	const SITE_URL = 'https://github.io';
 	const cleanTitle = (title || '').replace(/"/g, '');
 	const sourceStr = formatSourceInfo(sourceMeta) || cleanTitle;
 
@@ -32,7 +10,7 @@ export function build3dlTetrahedral(floatRGB, srcSize, dstSize, title, sourceMet
 
 	const lines = [
 		`# Title: ${cleanTitle}`,
-		`# Created with Aura LUT Converter v${APP_VERSION} (${SITE_URL})`,
+		`# ${APP_SIGNATURE} (${APP_URL})`,
 		`# Source: ${sourceStr}`,
 		`# Grid Size ${dstSize}x${dstSize}x${dstSize}, 12-bit, tetrahedral 3D-interpolation`,
 		`#`,

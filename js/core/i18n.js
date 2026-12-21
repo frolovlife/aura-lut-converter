@@ -18,7 +18,7 @@ import ja from '../../locales/ja.js';
 import ko from '../../locales/ko.js';
 import zh from '../../locales/zh.js';
 import zhHK from '../../locales/zh-HK.js';
-import { getMascotSvg } from '../ui/mascots.js';
+import { getMascotSvg } from '@ui/gfx-mascots.js';
 
 const DICT = {
 	en,
@@ -73,8 +73,9 @@ let defaultOverlayHtml = null;
 export function applyDOM() {
 	document.documentElement.lang = lang;
 	document.title = t('pageTitle');
-	document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-	document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+	document.querySelectorAll('[data-i18n]').forEach(el => {
+		if (el.tagName !== 'TITLE') el.innerHTML = t(el.dataset.i18n);
+	});
 	document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
 	document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
 	document.querySelectorAll('[data-lang-btn]').forEach(btn => { btn.classList.toggle('active', btn.dataset.langBtn === lang); });

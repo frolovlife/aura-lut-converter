@@ -1,6 +1,6 @@
-import { t, getLang } from './i18n.js';
-import { ICONS, hydrateIcons } from '../ui/glyphs.js';
-import { APP_VERSION } from './version.js';
+import { t, getLang } from '@core/i18n.js';
+import { ICONS, hydrateIcons } from '@ui/gfx-glyphs.js';
+import { APP_VERSION } from '@core/app-constants.js';
 
 const docCache = new Map();
 let modalEl = null, bodyEl = null, closeBtn = null, backBtn = null;

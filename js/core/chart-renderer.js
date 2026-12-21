@@ -1,11 +1,12 @@
-import { drawCine } from './charts/chart-cine.js';
-import { drawChecker } from './charts/chart-checker.js';
-import { drawSkins } from './charts/chart-skins.js';
-import { drawWheels } from './charts/chart-wheels.js';
-import { drawVector } from './charts/chart-vector.js';
-import { drawZones } from './charts/chart-zones.js';
-import { drawClipping } from './charts/chart-clipping.js';
-import { drawBanding } from './charts/chart-banding.js';
+import { drawCine } from '@core/charts/chart-cine.js';
+import { drawChecker } from '@core/charts/chart-checker.js';
+import { drawSkins } from '@core/charts/chart-skins.js';
+import { drawWheels } from '@core/charts/chart-wheels.js';
+import { drawVector } from '@core/charts/chart-vector.js';
+import { drawZones } from '@core/charts/chart-zones.js';
+import { drawClipping } from '@core/charts/chart-clipping.js';
+import { drawBanding } from '@core/charts/chart-banding.js';
+import { drawNeon } from '@core/charts/chart-neon.js';
 
 const registry = {
 	cine: { draw: drawCine, raw: false },
@@ -15,7 +16,8 @@ const registry = {
 	vector: { draw: drawVector, raw: false },
 	zones: { draw: drawZones, raw: false },
 	clipping: { draw: drawClipping, raw: false },
-	banding: { draw: drawBanding, raw: true }
+	banding: { draw: drawBanding, raw: true },
+	neon: { draw: drawNeon, raw: false }
 };
 
 export function renderChart(type, w, h, colorSpace) {

@@ -1,4 +1,4 @@
-import { buildObsIdentity16BitRaw, buildObsGraded16BitRaw } from './obs.js';
+import { buildObsIdentity16BitRaw, buildObsGraded16BitRaw } from '@codecs/obs.js';
 
 const crcTable = new Uint32Array(256);
 for (let n = 0; 256 > n; n++) {

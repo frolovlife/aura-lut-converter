@@ -1,5 +1,6 @@
-import { cleanLine } from '../core/math.js';
-import { parse1dLut } from './parser-1d.js';
+import { cleanLine } from '@core/math.js';
+import { appendParserLog } from '@core/local-settings.js';
+import { parse1dLut } from '@codecs/parser-1d.js';
 
 export function parseCube(text) {
 	const lines = text.split(/\r?\n/);
@@ -82,15 +83,26 @@ export function parseCube(text) {
 	}
 
 	const floatRGB = new Float32Array(expected);
-	for (let i = 0; expected > i; i++) {
-		floatRGB[i] = values[i];
+	const isDefaultDomain =
+		domMin[0] === 0 && domMin[1] === 0 && domMin[2] === 0 &&
+		domMax[0] === 1 && domMax[1] === 1 && domMax[2] === 1;
+
+	if (isDefaultDomain) {
+		for (let i = 0; expected > i; i++) {
+			floatRGB[i] = values[i];
+		}
+	} else {
+		const spanR = domMax[0] - domMin[0];
+		const spanG = domMax[1] - domMin[1];
+		const spanB = domMax[2] - domMin[2];
+		for (let i = 0; expected > i; i += 3) {
+			floatRGB[i]     = (values[i]     - domMin[0]) / spanR;
+			floatRGB[i + 1] = (values[i + 1] - domMin[1]) / spanG;
+			floatRGB[i + 2] = (values[i + 2] - domMin[2]) / spanB;
+		}
 	}
 
-	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-		const msg = `[CUBE] size=${size3d}³ nodes=${expected / 3} domMin=[${domMin.join(',')}] domMax=[${domMax.join(',')}]`;
-		console.log(msg);
-		window.__AURA_LOG__?.(msg);
-	}
+	appendParserLog(`[CUBE] size=${size3d}³ nodes=${expected / 3} domMin=[${domMin.join(',')}] domMax=[${domMax.join(',')}]`);
 
 	return {
 		autoLutSize: size3d,

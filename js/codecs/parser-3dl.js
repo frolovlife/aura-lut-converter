@@ -1,4 +1,5 @@
-import { cleanLine } from '../core/math.js';
+import { cleanLine } from '@core/math.js';
+import { appendParserLog } from '@core/local-settings.js';
 
 export function parse3dl(text) {
 	const lines = text.split(/\r?\n/);
@@ -67,11 +68,7 @@ export function parse3dl(text) {
 		}
 	}
 
-	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-		const msg = `[3DL] size=${size}³ bitDepth=${bitDepth}-bit maxVal=${maxVal} shaper=${shaper ? shaper.length : 'none'}`;
-		console.log(msg);
-		window.__AURA_LOG__?.(msg);
-	}
+	appendParserLog(`[3DL] size=${size}³ bitDepth=${bitDepth}-bit maxVal=${maxVal} shaper=${shaper ? shaper.length : 'none'}`);
 
 	return {
 		autoLutSize: size,

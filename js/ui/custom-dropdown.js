@@ -1,12 +1,7 @@
-import { t } from './i18n.js';
-import { ICONS } from '../ui/glyphs.js';
+import { t } from '@core/i18n.js';
+import { ICONS } from '@ui/gfx-glyphs.js';
 
 const instances = [];
-
-function getOptionIcon(selectEl, opt) {
-	if (!opt || selectEl.id !== 'testChartSelect') return '';
-	return opt.dataset.userPhoto === '1' ? ICONS.photo : ICONS.chart;
-}
 
 function createInfoTip(tipKey, extraClass) {
 	const infoWrap = document.createElement('span');
@@ -49,11 +44,8 @@ function enhance(selectEl) {
 	const btnContent = document.createElement('div');
 	btnContent.className = 'custom-select-btn-content';
 
-	const btnIcon = document.createElement('span');
-	btnIcon.className = 'custom-select-icon hidden';
-
 	const labelSpan = document.createElement('span');
-	btnContent.append(btnIcon, labelSpan);
+	btnContent.append(labelSpan);
 
 	const btnInfoSlot = document.createElement('span');
 	btnInfoSlot.className = 'custom-select-btn-info hidden';
@@ -74,16 +66,6 @@ function enhance(selectEl) {
 		wrap.classList.toggle('is-disabled', selectEl.disabled);
 
 		const selectedOpt = selectEl.options[selectEl.selectedIndex];
-		const activeIconSvg = getOptionIcon(selectEl, selectedOpt);
-		if (activeIconSvg) {
-			btnIcon.innerHTML = activeIconSvg;
-			btnIcon.classList.remove('hidden');
-			btnIcon.classList.toggle('is-photo', selectedOpt.dataset.userPhoto === '1');
-		} else {
-			btnIcon.innerHTML = '';
-			btnIcon.classList.add('hidden');
-			btnIcon.classList.remove('is-photo');
-		}
 		labelSpan.textContent = selectedOpt ? selectedOpt.textContent.trim() : '';
 
 		btnInfoSlot.innerHTML = '';
@@ -101,30 +83,10 @@ function enhance(selectEl) {
 			item.setAttribute('role', 'option');
 			item.setAttribute('aria-selected', String(idx === selectEl.selectedIndex));
 
-			const optIconSvg = getOptionIcon(selectEl, opt);
-			if (optIconSvg) {
-				const ic = document.createElement('span');
-				ic.className = 'custom-select-icon' + (opt.dataset.userPhoto === '1' ? ' is-photo' : '');
-				ic.innerHTML = optIconSvg;
-				item.appendChild(ic);
-			}
-
 			const txt = document.createElement('span');
 			txt.className = 'custom-select-option-text';
 			txt.textContent = opt.textContent.trim();
 			item.appendChild(txt);
-
-			if (opt.dataset.userPhoto === '1') {
-				const delBtn = document.createElement('button');
-				delBtn.type = 'button';
-				delBtn.className = 'custom-select-remove';
-				delBtn.textContent = '×';
-				delBtn.addEventListener('click', e => {
-					e.stopPropagation();
-					selectEl.dispatchEvent(new CustomEvent('photo-remove-req', { detail: opt.value }));
-				});
-				item.appendChild(delBtn);
-			}
 
 			if (opt.dataset.tip) {
 				item.appendChild(createInfoTip(opt.dataset.tip, ''));

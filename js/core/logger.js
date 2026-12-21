@@ -1,4 +1,4 @@
-import { APP_VERSION } from './version.js';
+import { APP_VERSION } from '@core/app-constants.js';
 
 const logEntries = [];
 const channels = {
@@ -54,6 +54,7 @@ export function setLoggerChannel(channel, enabled) {
 
 export function appendImportLog(line) {
 	if (!channels.import) return;
+	console.log(line);
 	const ts = new Date().toISOString().slice(11, 23);
 	logEntries.push({ channel: 'import', text: `[${ts}] ${line}` });
 	syncDebugLogButton();
@@ -61,6 +62,7 @@ export function appendImportLog(line) {
 
 export function appendExportLog(line) {
 	if (!channels.export) return;
+	console.log(line);
 	const ts = new Date().toISOString().slice(11, 23);
 	logEntries.push({ channel: 'export', text: `[${ts}] ${line}` });
 	syncDebugLogButton();

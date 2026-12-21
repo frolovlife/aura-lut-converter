@@ -5,7 +5,7 @@ import {
 	refreshLoggerLabels,
 	appendParserLog,
 	appendExportLog
-} from './logger.js';
+} from '@core/logger.js';
 
 const PREFS_KEY = 'aura_lut_prefs_v1';
 const VALUES_KEY = 'aura_lut_saved_values_v1';

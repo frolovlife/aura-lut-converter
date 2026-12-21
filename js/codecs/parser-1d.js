@@ -1,4 +1,6 @@
-import { cleanLine, expand1dTo3d } from '../core/math.js';
+import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
+import { cleanLine, expand1dTo3d } from '@core/math.js';
+import { appendParserLog } from '@core/local-settings.js';
 
 const NUM_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 
@@ -272,13 +274,9 @@ export function parse1dLut(text, ext = '1dlut') {
 		}
 	}
 
-	const dstSize = 65;
+	const dstSize = INTERNAL_GRID_SIZE;
 	const cleanExt = String(ext || '1dlut').toLowerCase();
-	if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-		const msg = `[1D] ext=.${cleanExt} flavor="${formatFlavor || 'generic'}" cols=${rows[0].length} len=${len1d} expected=${expectedLen || 'auto'} scale=${norm.bitLabel} warn=[${initialWarnings.join(',')}]`;
-		console.log(msg);
-		window.__AURA_LOG__?.(msg);
-	}
+	appendParserLog(`[1D] ext=.${cleanExt} flavor="${formatFlavor || 'generic'}" cols=${rows[0].length} len=${len1d} expected=${expectedLen || 'auto'} scale=${norm.bitLabel} warn=[${initialWarnings.join(',')}]`);
 
 	return {
 		is1dLut: true,

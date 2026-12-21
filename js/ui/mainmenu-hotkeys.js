@@ -1,5 +1,5 @@
-import { t } from '../core/i18n.js';
-import { ICONS } from './glyphs.js';
+import { t } from '@core/i18n.js';
+import { ICONS } from '@ui/gfx-glyphs.js';
 
 const HOTKEY_COLUMNS = [
 	[

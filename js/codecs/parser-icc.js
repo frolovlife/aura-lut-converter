@@ -1,4 +1,6 @@
-import { sampleTetrahedral } from '../core/math.js';
+import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
+import { sampleTetrahedral } from '@core/math.js';
+import { appendParserLog } from '@core/local-settings.js';
 
 function readTag4(view, offset) {
 	return String.fromCharCode(
@@ -278,7 +280,7 @@ function parseMabTag(view, offset, size, pcs) {
 		for (let i = 0; 12 > i; i++) mat[i] = readS15Fixed16(view, mp + i * 4);
 	}
 
-	let grid = 33;
+	let grid = INTERNAL_GRID_SIZE;
 	let clutBgr = null;
 	let prec = 2;
 	if (clutOff) {
@@ -390,7 +392,7 @@ function parseMatrixTrc(view, tags) {
 	const by = readS15Fixed16(view, tags.bXYZ.offset + 12);
 	const bz = readS15Fixed16(view, tags.bXYZ.offset + 16);
 
-	const grid = 33;
+	const grid = INTERNAL_GRID_SIZE;
 	const max = grid - 1;
 	const floatRGB = new Float32Array(grid * grid * grid * 3);
 	let ptr = 0;
@@ -434,19 +436,12 @@ export function parseIcc(buffer, ext = 'icc', fileName = '') {
 	const colorSpace = readTag4(view, 16);
 	const pcs = readTag4(view, 20);
 
-	const debugLog = msg => {
-		if (typeof window !== 'undefined' && window.__AURA_DEBUG__) {
-			console.log(msg);
-			if (typeof window.__AURA_LOG__ === 'function') window.__AURA_LOG__(msg);
-		}
-	};
-
 	if (deviceClass === 'spac' || deviceClass === 'nmcl') {
-		debugLog(`[ICC] ${fileName} -> ERR(errColorSpaceIcc) | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}"`);
+		appendParserLog(`[ICC] ${fileName} -> ERR(errColorSpaceIcc) | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}"`);
 		throw { key: 'errColorSpaceIcc', message: 'Color space ICC profiles are not LUT transforms' };
 	}
 	if (colorSpace !== 'RGB ') {
-		debugLog(`[ICC] ${fileName} -> ERR(errUnsupported) | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}"`);
+		appendParserLog(`[ICC] ${fileName} -> ERR(errUnsupported) | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}"`);
 		throw { key: 'errUnsupported', message: `Unsupported ICC color space: ${colorSpace}` };
 	}
 
@@ -484,7 +479,7 @@ export function parseIcc(buffer, ext = 'icc', fileName = '') {
 
 	if (!result && tags.rXYZ && tags.gXYZ && tags.bXYZ && tags.rTRC && tags.gTRC && tags.bTRC) {
 		if (!hasVcgt && deviceClass === 'mntr') {
-			debugLog(`[ICC] ${fileName} -> ERR(errColorSpaceIcc) | v${verMajor} class="${deviceClass}" Matrix+TRC without vcgt`);
+			appendParserLog(`[ICC] ${fileName} -> ERR(errColorSpaceIcc) | v${verMajor} class="${deviceClass}" Matrix+TRC without vcgt`);
 			throw { key: 'errColorSpaceIcc', message: 'Color space ICC profile (Matrix+TRC) is not a LUT' };
 		}
 		result = parseMatrixTrc(view, tags);
@@ -492,12 +487,12 @@ export function parseIcc(buffer, ext = 'icc', fileName = '') {
 	}
 
 	if (!result) {
-		debugLog(`[ICC] ${fileName} -> ERR(noTags) | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}" tags=[${Object.keys(tags).join(',')}]`);
+		appendParserLog(`[ICC] ${fileName} -> ERR(noTags) | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}" tags=[${Object.keys(tags).join(',')}]`);
 		throw { key: 'errUnsupported', message: 'No supported 3D LUT or Matrix+TRC tags in ICC' };
 	}
 
 	const status = isDeviceProfile ? 'WARN(warnDeviceIcc)' : 'OK';
-	debugLog(`[ICC] ${fileName} -> ${status} | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}" type="${result.bitInfo}" size=${result.size} vcgt=${hasVcgt} tags=[${Object.keys(tags).join(',')}]`);
+	appendParserLog(`[ICC] ${fileName} -> ${status} | v${verMajor} class="${deviceClass}" cs="${colorSpace}" pcs="${pcs}" type="${result.bitInfo}" size=${result.size} vcgt=${hasVcgt} tags=[${Object.keys(tags).join(',')}]`);
 
 	const cleanExt = String(ext || 'icc').toUpperCase();
 	return {
