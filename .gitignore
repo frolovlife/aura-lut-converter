@@ -1,5 +1,5 @@
 # Локальные вспомогательные скрипты
-start-server.cmd
+start-server.py
 
 # Системные и временные файлы Windows
 Thumbs.db
