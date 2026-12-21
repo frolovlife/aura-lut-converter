@@ -1,4 +1,4 @@
-import { cleanLine, expand1dTo3d } from './parser-3d.js';
+import { cleanLine, expand1dTo3d } from '../core/math.js';
 
 export function parseVlt(text) {
 	const lines = text.split(/\r?\n/);

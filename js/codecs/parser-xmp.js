@@ -103,6 +103,14 @@ function parseAdobeRgbTableBytes(raw) {
 			const max = hdrSize - 1;
 			const floatRGB = new Float32Array(nodes * 3);
 
+			const decodeChannel = (inVal, byteOffset) => {
+				const d = view.getInt16(byteOffset, true);
+				let outVal = inVal + d / scale;
+				if (0 > outVal) outVal += 1;
+				else if (outVal > 1) outVal -= 1;
+				return outVal;
+			};
+
 			let ptr = headerOffset;
 			for (let r = 0; r < hdrSize; r++) {
 				const rIn = r / max;
@@ -111,9 +119,9 @@ function parseAdobeRgbTableBytes(raw) {
 					for (let b = 0; b < hdrSize; b++) {
 						const bIn = b / max;
 						const dstIdx = (b * hdrSize * hdrSize + g * hdrSize + r) * 3;
-						floatRGB[dstIdx] = rIn + view.getInt16(ptr, true) / scale;
-						floatRGB[dstIdx + 1] = gIn + view.getInt16(ptr + 2, true) / scale;
-						floatRGB[dstIdx + 2] = bIn + view.getInt16(ptr + 4, true) / scale;
+						floatRGB[dstIdx] = decodeChannel(rIn, ptr);
+						floatRGB[dstIdx + 1] = decodeChannel(gIn, ptr + 2);
+						floatRGB[dstIdx + 2] = decodeChannel(bIn, ptr + 4);
 						ptr += 6;
 					}
 				}
@@ -234,10 +242,12 @@ export async function parseXmp(text, baseName = 'preset') {
 	const warnings = new Array();
 	if (activeSpatial.length > 0) warnings.push('warnSpatialXmp');
 
+	let outFloat = embeddedTable.floatRGB;
+
 	if (Math.abs(lookAmount - 1) > 1e-4) {
 		const size = embeddedTable.size;
 		const max = size - 1;
-		const src = embeddedTable.floatRGB;
+		const src = outFloat;
 		const blended = new Float32Array(src.length);
 		let ptr = 0;
 		for (let bi = 0; bi < size; bi++) {
@@ -253,18 +263,13 @@ export async function parseXmp(text, baseName = 'preset') {
 				}
 			}
 		}
-		return {
-			autoLutSize: size,
-			bitDepthInfo: '.xmp LUT',
-			floatRGB: blended,
-			initialWarnings: warnings
-		};
+		outFloat = blended;
 	}
 
 	return {
 		autoLutSize: embeddedTable.size,
 		bitDepthInfo: '.xmp LUT',
-		floatRGB: embeddedTable.floatRGB,
+		floatRGB: outFloat,
 		initialWarnings: warnings
 	};
 }

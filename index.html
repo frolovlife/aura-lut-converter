@@ -202,6 +202,31 @@
 									<span id="jpgQualityValue" class="settings-split-val">92</span>
 								</div>
 
+								<div class="keys-section-title settings-subsection-title" data-i18n="setAdvancedTitle">Advanced settings</div>
+								<div class="settings-section-desc" data-i18n="setAdvancedDesc">For experienced users</div>
+								<label class="settings-toggle-row">
+									<span class="settings-label-with-info">
+										<span data-i18n="setOptKeepExtended">Preserve extended range</span>
+										<span class="help-tip" tabindex="0" data-icon="info">
+											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipKeepExtended">Applies to&nbsp;LUTs with values outside [0.0..1.0].<br><br>• <strong>On</strong> — preserves raw out-of-range values in&nbsp;floating-point formats (.CUBE, .CSP).<br><br>• <strong>Off</strong> — fits all formats into [0.0..1.0].</span>
+										</span>
+									</span>
+									<input type="checkbox" id="chkOptKeepExtended">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+								<label class="settings-toggle-row">
+									<span class="settings-label-with-info">
+										<span data-i18n="setOptSoftKnee">Soft knee at range boundaries</span>
+										<span class="help-tip" tabindex="0" data-icon="info">
+											<span class="tooltip-box tooltip-bottom tooltip-center" data-i18n-html="tipSoftKnee">Controls how values outside [0.0..1.0] are fitted into the standard range.<br><br>• <strong>Off</strong> — hard-clips excess values at&nbsp;0.0 and&nbsp;1.0 without overflow.<br><br>• <strong>On</strong> — smoothly compresses boundary transitions. Applies to&nbsp;integer formats even when extended range is&nbsp;enabled.</span>
+										</span>
+									</span>
+									<input type="checkbox" id="chkOptSoftKnee">
+									<span class="toggle-switch" aria-hidden="true"></span>
+								</label>
+							</div>
+
+							<div class="settings-section">
 								<div class="keys-section-title" data-i18n="setDebugTitle">Diagnostics</div>
 								<div class="settings-section-desc" data-i18n="setDebugDesc">Collect telemetry for diagnostics</div>
 								<label class="settings-toggle-row">

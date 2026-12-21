@@ -39,3 +39,96 @@ export function sampleTetrahedral(floatRGB, srcSize, rNorm, gNorm, bNorm) {
 		w0 * floatRGB[i000 + 2] + w1 * floatRGB[cA + 2] + w2 * floatRGB[cB + 2] + w3 * floatRGB[i111 + 2]
 	];
 }
+
+export function applyClamp01(floatRGB) {
+	let hasOut = false;
+	for (let i = 0; floatRGB.length > i; i++) {
+		if (0 > floatRGB[i] || floatRGB[i] > 1) {
+			hasOut = true;
+			break;
+		}
+	}
+	if (!hasOut) return { floatRGB, applied: false };
+
+	const out = new Float32Array(floatRGB.length);
+	for (let i = 0; floatRGB.length > i; i++) {
+		const v = floatRGB[i];
+		out[i] = 0 > v ? 0 : v > 1 ? 1 : v;
+	}
+	return { floatRGB: out, applied: true };
+}
+
+export function applySoftKneeRollOff(floatRGB, knee = 0.06) {
+	let hasOut = false;
+	for (let i = 0; floatRGB.length > i; i++) {
+		if (0 > floatRGB[i] || floatRGB[i] > 1) {
+			hasOut = true;
+			break;
+		}
+	}
+	if (!hasOut) return { floatRGB, applied: false };
+
+	const out = new Float32Array(floatRGB.length);
+	const hiStart = 1 - knee;
+	for (let i = 0; floatRGB.length > i; i++) {
+		const v = floatRGB[i];
+		if (knee > v) {
+			const d = knee - v;
+			out[i] = Math.max(0, knee - (knee * d) / (knee + d));
+		} else if (v > hiStart) {
+			const d = v - hiStart;
+			out[i] = Math.min(1, hiStart + (knee * d) / (knee + d));
+		} else {
+			out[i] = v;
+		}
+	}
+	return { floatRGB: out, applied: true };
+}
+
+export function prepareFloatRgbForTarget(floatRGB, isFloatTarget = false) {
+	const keepExtended = typeof window !== 'undefined' && Boolean(window.__AURA_KEEP_EXTENDED__);
+	if (isFloatTarget && keepExtended) {
+		return floatRGB;
+	}
+	const useSoftKnee = typeof window !== 'undefined' && Boolean(window.__AURA_SOFT_KNEE__);
+	return useSoftKnee
+		? applySoftKneeRollOff(floatRGB).floatRGB
+		: applyClamp01(floatRGB).floatRGB;
+}
+
+export function cleanLine(raw) {
+	const hashIdx = raw.indexOf('#');
+	const noComment = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+	return noComment.trim();
+}
+
+export function expand1dTo3d(curve1d, len1d, dstSize) {
+	const floatRGB = new Float32Array(dstSize * dstSize * dstSize * 3);
+	const max1d = len1d - 1;
+	const maxDst = dstSize - 1;
+
+	const sample = (pos, ch) => {
+		const scaled = pos * max1d;
+		const i0 = Math.min(max1d, Math.max(0, scaled | 0));
+		const i1 = Math.min(max1d, i0 + 1);
+		const f = scaled - i0;
+		const v0 = curve1d[i0 * 3 + ch];
+		const v1 = curve1d[i1 * 3 + ch];
+		return v0 + (v1 - v0) * f;
+	};
+
+	let ptr = 0;
+	for (let b = 0; dstSize > b; b++) {
+		const fb = sample(b / maxDst, 2);
+		for (let g = 0; dstSize > g; g++) {
+			const fg = sample(g / maxDst, 1);
+			for (let r = 0; dstSize > r; r++) {
+				floatRGB[ptr]     = sample(r / maxDst, 0);
+				floatRGB[ptr + 1] = fg;
+				floatRGB[ptr + 2] = fb;
+				ptr += 3;
+			}
+		}
+	}
+	return floatRGB;
+}

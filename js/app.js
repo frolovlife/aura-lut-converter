@@ -3,6 +3,7 @@ import { APP_VERSION } from './core/version.js';
 import { initAllSelects, syncAllSelects } from './core/select.js';
 import { initDocs, isDocsOpen, openDocs } from './core/docs.js';
 import { analyzeHald } from './core/diag.js';
+import { prepareFloatRgbForTarget } from './core/math.js';
 import {
 	initSettingsUI,
 	getSavedValue,
@@ -15,13 +16,15 @@ import { createZipBlob, readZipEntries } from './core/zip.js';
 import { encodePng16Bit, encodeObsGradedPng, decodePng } from './codecs/png.js';
 import { decodeTiff } from './codecs/tiff.js';
 import { detectAndUnpackObs } from './codecs/obs.js';
-import { parseCube, parse3dl } from './codecs/parser-3d.js';
+import { parseCube } from './codecs/parser-cube.js';
+import { parse3dl } from './codecs/parser-3dl.js';
 import { parseVlt } from './codecs/parser-vlt.js';
 import { parse1dLut } from './codecs/parser-1d.js';
 import { parseIcc } from './codecs/parser-icc.js';
 import { parseLook } from './codecs/parser-look.js';
 import { parseXmp } from './codecs/parser-xmp.js';
-import { buildCubeTetrahedral, build3dlTetrahedral } from './codecs/export-3d.js';
+import { buildCubeTetrahedral } from './codecs/export-cube.js';
+import { build3dlTetrahedral } from './codecs/export-3dl.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import { buildIccProfile, buildCostylePackBlob } from './codecs/export-icc.js';
 import { buildXmpProfile } from './codecs/export-xmp.js';
@@ -482,6 +485,40 @@ if (chkOptDisplayP3) {
 	});
 }
 
+const KEEP_EXTENDED_KEY = 'aura_lut_keep_extended_v1';
+const SOFT_KNEE_KEY = 'aura_lut_soft_knee_v1';
+const chkOptKeepExtended = $('chkOptKeepExtended');
+const chkOptSoftKnee = $('chkOptSoftKnee');
+
+let keepExtendedSaved = false;
+let softKneeSaved = false;
+try { keepExtendedSaved = localStorage.getItem(KEEP_EXTENDED_KEY) === '1'; } catch {}
+try { softKneeSaved = localStorage.getItem(SOFT_KNEE_KEY) === '1'; } catch {}
+window.__AURA_KEEP_EXTENDED__ = keepExtendedSaved;
+window.__AURA_SOFT_KNEE__ = softKneeSaved;
+
+const getPreviewItem = item => {
+	if (!item || !item.floatRGB) return item;
+	return { ...item, floatRGB: prepareFloatRgbForTarget(item.floatRGB, false) };
+};
+
+if (chkOptKeepExtended) {
+	chkOptKeepExtended.checked = keepExtendedSaved;
+	chkOptKeepExtended.addEventListener('change', () => {
+		window.__AURA_KEEP_EXTENDED__ = chkOptKeepExtended.checked;
+		try { localStorage.setItem(KEEP_EXTENDED_KEY, chkOptKeepExtended.checked ? '1' : '0'); } catch {}
+	});
+}
+
+if (chkOptSoftKnee) {
+	chkOptSoftKnee.checked = softKneeSaved;
+	chkOptSoftKnee.addEventListener('change', () => {
+		window.__AURA_SOFT_KNEE__ = chkOptSoftKnee.checked;
+		try { localStorage.setItem(SOFT_KNEE_KEY, chkOptSoftKnee.checked ? '1' : '0'); } catch {}
+		setLut(getPreviewItem(getActiveItem()));
+	});
+}
+
 const showStatus = (msg, type = 'info', key = null, vars = null, progress = null) => {
 	lastStatus = key ? { key: key, vars: vars, type: type, progress: progress } : null;
 	statusText.textContent = msg;
@@ -516,7 +553,7 @@ window.addEventListener('lang-change', () => {
 	syncPhotoOptions();
 	renderList();
 	if (lastStatus) showStatus(t(lastStatus.key, lastStatus.vars), lastStatus.type, lastStatus.key, lastStatus.vars, lastStatus.progress);
-	setLut(getActiveItem());
+	setLut(getPreviewItem(getActiveItem()));
 });
 
 const downloadBlob = (blob, name) => {
@@ -708,6 +745,7 @@ async function decodeFile(file) {
 			if (!warnings.includes(w)) warnings.push(w);
 		}
 		const result = {
+			rawFile: file,
 			name: file.name,
 			baseName: baseName,
 			srcExt: ext,
@@ -815,7 +853,7 @@ function renderList() {
 initQueue(
 	{ fileListEl, emptyListHint, countLabel, selectedBadge, btnRemoveInvalid, btnClear, btnConvert },
 	{
-		onActiveChange: item => setLut(item),
+		onActiveChange: item => setLut(getPreviewItem(item)),
 		onEmpty: () => resetStatus(),
 		onAfterRender: () => syncReadyStatus(),
 		getRenderState: () => {
@@ -944,14 +982,17 @@ async function handleFiles(files) {
 	finalizeBatchImport();
 }
 
+const FLOAT_EXPORT_EXTS = new Set(['cube', 'csp']);
+
 const build = async (it, dst, f, customTitle) => {
-	if (f === '3dl') return build3dlTetrahedral(it.floatRGB, it.autoLutSize, dst, it.baseName, it);
-	if (f === 'vlt') return buildVltTetrahedral(it.floatRGB, it.autoLutSize, customTitle || it.baseName, it);
-	if (f === 'xmp') return await buildXmpProfile(it.floatRGB, it.autoLutSize, it.baseName, it);
-	if (f === 'obs') return await encodeObsGradedPng(it.floatRGB, it.autoLutSize);
-	if (f === 'icc') return new Blob([buildIccProfile(it.floatRGB, it.autoLutSize, dst, it.baseName)], { type: 'application/vnd.iccprofile' });
-	if (f === 'costylepack') return await buildCostylePackBlob([{ baseName: it.baseName, floatRGB: it.floatRGB, autoLutSize: it.autoLutSize, dstSize: dst }]);
-	return buildCubeTetrahedral(it.floatRGB, it.autoLutSize, dst, it.baseName, it);
+	const rgb = prepareFloatRgbForTarget(it.floatRGB, FLOAT_EXPORT_EXTS.has(f));
+	if (f === '3dl') return build3dlTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
+	if (f === 'vlt') return buildVltTetrahedral(rgb, it.autoLutSize, customTitle || it.baseName, it);
+	if (f === 'xmp') return await buildXmpProfile(rgb, it.autoLutSize, it.baseName, it);
+	if (f === 'obs') return await encodeObsGradedPng(rgb, it.autoLutSize);
+	if (f === 'icc') return new Blob([buildIccProfile(rgb, it.autoLutSize, dst, it.baseName)], { type: 'application/vnd.iccprofile' });
+	if (f === 'costylepack') return await buildCostylePackBlob([{ baseName: it.baseName, floatRGB: rgb, autoLutSize: it.autoLutSize, dstSize: dst }]);
+	return buildCubeTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
 };
 
 const getOutName = (it, dst, f, customTitle) => {
@@ -1022,7 +1063,7 @@ btnConvert.addEventListener('click', async () => {
 			const t0 = performance.now();
 			const packItems = tasks.map(({ it }) => ({
 				baseName: it.baseName,
-				floatRGB: it.floatRGB,
+				floatRGB: prepareFloatRgbForTarget(it.floatRGB, false),
 				autoLutSize: it.autoLutSize,
 				dstSize: getTargetDstForFormat(it, 'costylepack', ch)
 			}));

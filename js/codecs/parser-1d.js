@@ -1,4 +1,4 @@
-import { cleanLine, expand1dTo3d } from './parser-3d.js';
+import { cleanLine, expand1dTo3d } from '../core/math.js';
 
 const NUM_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 

@@ -157,16 +157,24 @@ export async function buildXmpProfile(floatRGB, srcSize, title, sourceMeta) {
 	view.setUint32(12, dstSize, true);
 
 	const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+	let hasExtendedSource = false;
+	for (let i = 0; floatRGB.length > i; i++) {
+		if (0 > floatRGB[i] || floatRGB[i] > 1) {
+			hasExtendedSource = true;
+			break;
+		}
+	}
 	const scale = 65536;
 	const max = dstSize - 1;
 	const inv = 1 / max;
 	let ptr = headerBytes;
 
 	const quantizeDelta = (inVal, outVal) => {
-		const minD = Math.max(-32768, Math.ceil(-inVal * scale));
-		const maxD = Math.min(32767, Math.floor((1 - inVal) * scale));
-		const d = Math.round((clamp01(outVal) - inVal) * scale);
-		return Math.max(minD, Math.min(maxD, d));
+		const target = clamp01(outVal);
+		let rawD = Math.round((target - inVal) * scale);
+		if (rawD > 32767) rawD -= 65536;
+		else if (-32768 > rawD) rawD += 65536;
+		return Math.max(-32768, Math.min(32767, rawD));
 	};
 
 	for (let r = 0; dstSize > r; r++) {
@@ -249,7 +257,7 @@ export async function buildXmpProfile(floatRGB, srcSize, title, sourceMeta) {
 		`   </crs:Group>`,
 		`   <crs:Description>`,
 		`    <rdf:Alt>`,
-		`     <rdf:li xml:lang="x-default">Source: ${srcLabel} | 32x32x32 3D LUT</rdf:li>`,
+		`     <rdf:li xml:lang="x-default">Source: ${srcLabel} | 32x32x32 3D LUT${hasExtendedSource ? ' | Clamped from Extended Range' : ''}</rdf:li>`,
 		`    </rdf:Alt>`,
 		`   </crs:Description>`,
 		`  </rdf:Description>`,
