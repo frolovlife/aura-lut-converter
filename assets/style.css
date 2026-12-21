@@ -298,9 +298,10 @@ button.text-btn-warn:hover:not(:disabled) {
 .multi-select-btn [data-icon] {
 	display: inline-flex;
 	align-items: center;
+	flex-shrink: 0;
 }
 
-.multi-select-btn > svg {
+.multi-select-btn svg {
 	width: 16px;
 	height: 16px;
 	color: var(--muted);
@@ -309,7 +310,7 @@ button.text-btn-warn:hover:not(:disabled) {
 }
 
 .multi-select.open .multi-select-btn svg,
-.custom-select.open .multi-select-btn > svg {
+.custom-select.open .multi-select-btn svg {
 	transform: rotate(180deg);
 }
 
