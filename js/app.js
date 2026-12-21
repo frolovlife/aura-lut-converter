@@ -18,6 +18,7 @@ import { decodeTiff } from './codecs/tiff.js';
 import { detectAndUnpackObs } from './codecs/obs.js';
 import { parseCube } from './codecs/parser-cube.js';
 import { parse3dl } from './codecs/parser-3dl.js';
+import { parseCsp } from './codecs/parser-csp.js';
 import { parseVlt } from './codecs/parser-vlt.js';
 import { parse1dLut } from './codecs/parser-1d.js';
 import { parseIcc } from './codecs/parser-icc.js';
@@ -25,6 +26,7 @@ import { parseLook } from './codecs/parser-look.js';
 import { parseXmp } from './codecs/parser-xmp.js';
 import { buildCubeTetrahedral } from './codecs/export-cube.js';
 import { build3dlTetrahedral } from './codecs/export-3dl.js';
+import { buildCspTetrahedral } from './codecs/export-csp.js';
 import { formatVltBaseName, resolveUniqueVltName, buildVltTetrahedral } from './codecs/export-vlt.js';
 import { buildIccProfile, buildCostylePackBlob } from './codecs/export-icc.js';
 import { buildXmpProfile } from './codecs/export-xmp.js';
@@ -80,7 +82,7 @@ import {
 } from './ui/queue.js';
 
 const ALLOWED = new Array(16, 25, 36, 64, 144, 256);
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'csp', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
 const SUPPORTED_IMPORT_EXTS = new Set([
 	...TEXT_LUT_EXTS,
 	'icc', 'icm', 'costylepack', 'png', 'tif', 'tiff'
@@ -519,6 +521,30 @@ if (chkOptSoftKnee) {
 	});
 }
 
+const SKIP_CSP_PRELUT_KEY = 'aura_lut_skip_csp_prelut_v1';
+const chkOptSkipCspPreLut = $('chkOptSkipCspPreLut');
+let skipCspPreLutSaved = false;
+try { skipCspPreLutSaved = localStorage.getItem(SKIP_CSP_PRELUT_KEY) === '1'; } catch {}
+window.__AURA_SKIP_CSP_PRELUT__ = skipCspPreLutSaved;
+
+if (chkOptSkipCspPreLut) {
+	chkOptSkipCspPreLut.checked = skipCspPreLutSaved;
+	chkOptSkipCspPreLut.addEventListener('change', async () => {
+		window.__AURA_SKIP_CSP_PRELUT__ = chkOptSkipCspPreLut.checked;
+		try { localStorage.setItem(SKIP_CSP_PRELUT_KEY, chkOptSkipCspPreLut.checked ? '1' : '0'); } catch {}
+		const cspItems = getFiles().filter(it => it.rawFile && it.srcExt === 'csp' && !it.errorKey && !it.errorRaw);
+		if (!cspItems.length) return;
+		for (const it of cspItems) {
+			try {
+				const dec = await decodeFile(it.rawFile);
+				upsertDecodedFile(it.sig, it.name, dec);
+			} catch {}
+		}
+		renderQueue();
+		setLut(getPreviewItem(getActiveItem()));
+	});
+}
+
 const showStatus = (msg, type = 'info', key = null, vars = null, progress = null) => {
 	lastStatus = key ? { key: key, vars: vars, type: type, progress: progress } : null;
 	statusText.textContent = msg;
@@ -731,13 +757,15 @@ async function decodeFile(file) {
 			? parseCube(text)
 			: ext === '3dl'
 				? parse3dl(text)
-				: ext === 'vlt'
-					? parseVlt(text)
-					: ext === 'look'
-						? parseLook(text)
-						: ext === 'xmp'
-							? await parseXmp(text, baseName)
-							: parse1dLut(text, ext);
+				: ext === 'csp'
+					? parseCsp(text)
+					: ext === 'vlt'
+						? parseVlt(text)
+						: ext === 'look'
+							? parseLook(text)
+							: ext === 'xmp'
+								? await parseXmp(text, baseName)
+								: parse1dLut(text, ext);
 
 		const is1d = Boolean(parsed.is1dLut);
 		const warnings = Array.isArray(parsed.initialWarnings) ? parsed.initialWarnings.slice() : [];
@@ -987,6 +1015,7 @@ const FLOAT_EXPORT_EXTS = new Set(['cube', 'csp']);
 const build = async (it, dst, f, customTitle) => {
 	const rgb = prepareFloatRgbForTarget(it.floatRGB, FLOAT_EXPORT_EXTS.has(f));
 	if (f === '3dl') return build3dlTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
+	if (f === 'csp') return buildCspTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
 	if (f === 'vlt') return buildVltTetrahedral(rgb, it.autoLutSize, customTitle || it.baseName, it);
 	if (f === 'xmp') return await buildXmpProfile(rgb, it.autoLutSize, it.baseName, it);
 	if (f === 'obs') return await encodeObsGradedPng(rgb, it.autoLutSize);

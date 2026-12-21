@@ -301,7 +301,8 @@ button.text-btn-warn:hover:not(:disabled) {
 	flex-shrink: 0;
 }
 
-.multi-select-btn svg {
+.multi-select-btn > svg,
+.multi-select-btn [data-icon="chevronDown"] svg {
 	width: 16px;
 	height: 16px;
 	color: var(--muted);
@@ -309,8 +310,10 @@ button.text-btn-warn:hover:not(:disabled) {
 	transition: transform 0.15s;
 }
 
-.multi-select.open .multi-select-btn svg,
-.custom-select.open .multi-select-btn svg {
+.multi-select.open .multi-select-btn > svg,
+.multi-select.open .multi-select-btn [data-icon="chevronDown"] svg,
+.custom-select.open .multi-select-btn > svg,
+.custom-select.open .multi-select-btn [data-icon="chevronDown"] svg {
 	transform: rotate(180deg);
 }
 
@@ -2067,7 +2070,6 @@ button.header-item:focus-visible {
 
 .settings-label-with-info .help-tip {
 	flex-shrink: 0;
-	transform: translateY(-1px);
 }
 
 .settings-toggle-row.is-disabled {

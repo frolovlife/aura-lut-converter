@@ -1,7 +1,7 @@
 import { t } from '../core/i18n.js';
 import { ICONS } from './glyphs.js';
 
-const TEXT_LUT_EXTS = ['cube', '3dl', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
+const TEXT_LUT_EXTS = ['cube', '3dl', 'csp', 'vlt', 'look', 'xmp', '1dlut', '1dl', 'ilut', 'lut', 'txt', 'dat', 'alut'];
 const ICC_EXTS = ['icc', 'icm'];
 
 let parsedFiles = [];
@@ -538,8 +538,8 @@ export function renderQueue() {
 			attachRowTip('file-item-ban', ICONS.caution, t('tipItemDuplicate', { fmt: formatLabel(exts.at(0)), src: item.autoLutSize }));
 		} else {
 			if (item.isLutFile) {
-				const lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut)/i, (_, ext) => ext.toUpperCase());
-				mt.textContent = `${lutMeta} ${item.autoLutSize}³`;
+				const lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|csp|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut)/i, (_, ext) => ext.toUpperCase());
+				mt.textContent = /\+\s*(?:3D|1D)\b/i.test(lutMeta) ? lutMeta : `${lutMeta} ${item.autoLutSize}³`;
 			} else {
 				const parts = (item.bitDepthInfo || '').split(/\s+/);
 				const bits = parts.at(0) || '';
@@ -579,9 +579,10 @@ export function renderQueue() {
 	syncSelectionUI();
 	if (els.btnConvert) {
 		els.btnConvert.disabled = valid === 0;
+		const fmtText = exts.length > 1 ? t('fmtSelectedMulti') : lbl;
 		els.btnConvert.textContent = (valid === 1 && totalTasks === 1)
-			? t('btnConvertSingle', { fmt: lbl })
-			: t('btnConvertBatch', { count: valid, fmt: lbl });
+			? t('btnConvertSingle', { fmt: fmtText })
+			: t('btnConvertBatch', { count: valid, fmt: fmtText });
 	}
 	hooks.onAfterRender?.();
 }
