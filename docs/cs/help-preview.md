@@ -1,26 +1,19 @@
-# Vizuální kontrola a&nbsp;výběr LUT
+# Vizuální kontrola a výběr LUT
 
-Vestavěný modul **«Náhled LUT»** umožňuje ještě před převodem v&nbsp;reálném čase posoudit chování libovolného načteného LUT&nbsp;— jak na&nbsp;profesionálních testovacích obrazcích, tak na&nbsp;vašich vlastních fotografiích.
+Vestavěný modul **Vizuální monitor** umožňuje posoudit účinek libovolného přidaného LUT v reálném čase ještě před převodem — jak na profesionálních kalibračních tabulkách, tak na vašich vlastních fotografiích.
 
-## Testovací obrazce a&nbsp;vlastní fotografie
+## Kalibrační tabulky a vlastní fotografie
 
-* **8&nbsp;vestavěných testovacích obrazců.** Vyberte ze spodního seznamu specializované obrazce pro&nbsp;rychlou diagnostiku: univerzální *Filmový mix*, *ColorChecker Classic*, *Paletu pleťových tónů*, *Barevná kola*, *Pole vektoroskopu*, *Expoziční zóny*, *Ořez stínů a&nbsp;světel* a&nbsp;*Plynulost přechodů (banding)*. Najeďte kurzorem na&nbsp;ikonu <span data-icon="info"></span> vedle názvu obrazce, abyste viděli, na&nbsp;co přesně se&nbsp;zaměřit.
-* **Nahrání vlastních fotografií.** Klikněte na&nbsp;**«Nahrát vlastní fotografie»** nebo přetáhněte až **10&nbsp;obrázků** přímo do&nbsp;oblasti náhledu. Vaše snímky se&nbsp;neodesílají na&nbsp;internet a&nbsp;zpracovávají se&nbsp;okamžitě v&nbsp;operační paměti prohlížeče.
-* **Výběr barevného gamutu náhledu.** V&nbsp;horní nabídce můžete přepínat mezi **sRGB** a&nbsp;**Display P3** (pokud váš monitor podporuje široký barevný gamut).
+* **9 vestavěných kalibračních tabulek.** V galerii pravého panelu vybírejte specializované tabulky pro rychlou diagnostiku expozice, kontrastu, vyvážení bílé, pleťových tónů, plynulosti přechodů a barevných prostorů. Najeďte kurzorem na ikonu <span data-icon="tipInfo"></span> vedle miniatury a zobrazí se tip, na co se přesně zaměřit.
+* **Přidání vlastních fotografií.** Klikněte na tlačítko **„+ Foto“** v podsekci **„Moje fotky“** pravého panelu nebo přetáhněte až **15 obrázků** přímo do galerie. Vaše snímky se neodesílají na internet a zpracovávají se okamžitě v paměti prohlížeče; v případě potřeby je lze uchovat mezi relacemi v [nastavení](help-settings.md).
+* **Výběr barevného gamutu zobrazení.** V nastavení můžete přepínat mezi **sRGB** a **Display P3** (pokud váš monitor a prohlížeč podporují široký barevný gamut). Více o zvláštnostech práce s oběma gamuty si můžete přečíst na stránce o [nastavení programu](help-settings.md).
 
-> [!NOTE]
-> **Jaký barevný gamut zvolit?** V&nbsp;drtivé většině případů ponechte **sRGB**&nbsp;— je&nbsp;to základní oborový standard, pro&nbsp;který se&nbsp;vytváří téměř veškerý foto, video a&nbsp;webový obsah. Režim **Display P3** je&nbsp;vysoce specializovaný: je&nbsp;určen pouze pro&nbsp;projekty stříhané, upravované a&nbsp;publikované nativně v&nbsp;prostoru P3 na&nbsp;kalibrovaných širokogamutových monitorech. Při běžných materiálech sRGB budou barvy v&nbsp;náhledu vypadat uměle přesyceně.
+## Režimy srovnání
 
-## Režimy porovnání «Před / Po»
-
-* **Rozdělený pohled (výchozí).** Přetahujte svislou dělicí čáru doleva a&nbsp;doprava a&nbsp;porovnávejte původní obraz s&nbsp;výsledkem po&nbsp;aplikaci LUT v&nbsp;jednom záběru.
-* **Rychlé přepínání klávesnicí:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— procházení načtených LUT ve&nbsp;frontě.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— přepínání mezi testovacími obrazci a&nbsp;nahranými fotografiemi.
-  * <kbd>Mezerník</kbd>&nbsp;— úplné zapnutí a&nbsp;vypnutí oblasti náhledu.
-  * <kbd>PgUp</kbd>&nbsp;— režim **«S&nbsp;LUT»** (LUT přes celou oblast náhledu).
-  * <kbd>PgDn</kbd>&nbsp;— režim **«Bez LUT»** (originál přes celou oblast náhledu).
-  * <kbd>Home</kbd>&nbsp;— návrat k&nbsp;rozdělenému zobrazení s&nbsp;posuvníkem.
+* **Zapnutí zobrazení a volba režimu.** Ve výchozím nastavení je vizuální monitor vypnutý — zapněte jej přepínačem vlevo dole v oblasti zobrazení a zvolte jeden ze tří režimů: **„Clona“** (rozdělené zobrazení s posuvnou clonou), **„LUT“** (LUT přes celou oblast zobrazení) nebo **„Originál“** (původní snímek přes celou oblast zobrazení).
+* **Intenzita LUT (0–100%).** Posuvník pod oknem zobrazení plynule reguluje sílu působení LUT. Dvojitým kliknutím na popisek nebo procentuální hodnotu se síla vrátí na 100%.
+* **Rychlý srovnávací snímek.** Klikněte na tlačítko **„Uložit snímek“** pod oknem zobrazení a uložte aktuální srovnávací záběr ve formátu **JPG** nebo **PNG**.
+* **Klávesové zkratky.** Pro rychlé procházení LUT, přepínání tabulek a fotografií, změnu režimů zobrazení a ukládání snímků jsou k dispozici klávesové zkratky. Úplný přehled najdete v položce **Klávesové zkratky** v hlavní nabídce.
 
 > [!TIP]
-> **Úspora prostředků na&nbsp;slabších počítačích:** pokud pracujete na&nbsp;pomalejším počítači nebo jen třídíte velkou frontu souborů bez nutnosti prohlížet každý z&nbsp;nich, vypněte náhled (klávesou <kbd>Mezerník</kbd> nebo přepínačem vlevo dole vedle seznamu obrazců a&nbsp;fotografií) a&nbsp;zapínejte jej jen tehdy, když potřebujete zkontrolovat konkrétní LUT. Předejdete tak zátěži způsobené častým překreslováním fotografií ve&nbsp;vysokém rozlišení.
+> **Úspora prostředků na slabších PC:** pokud pracujete na pomalejším počítači nebo jen procházíte a třídíte velkou frontu souborů bez nutnosti prohlížet každý z nich, vypněte zobrazení a zapínejte jej jen tehdy, když se chcete podívat na účinek konkrétního LUT v seznamu. Odlehčíte tím systému od častého překreslování velkých fotografií ve vysokém rozlišení.

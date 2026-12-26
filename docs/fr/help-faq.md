@@ -3,7 +3,7 @@
 <details>
 <summary>Mes photos et&nbsp;mes LUT sont-elles envoyées sur&nbsp;un serveur&nbsp;?</summary>
 
-Non. Tout le&nbsp;traitement, la&nbsp;génération des&nbsp;tables, le&nbsp;rendu de&nbsp;l’aperçu et&nbsp;la&nbsp;création d’archives ZIP s’effectuent exclusivement dans&nbsp;la&nbsp;mémoire vive de&nbsp;votre navigateur. Vos fichiers et&nbsp;préréglages personnels ne&nbsp;quittent jamais votre ordinateur.
+Non. Tout le traitement, la génération des tables, le rendu du moniteur visuel et la création des archives ZIP s’effectuent exclusivement dans la mémoire vive de votre navigateur. Vos fichiers et préréglages personnels ne quittent jamais votre ordinateur.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ La&nbsp;taille compacte du&nbsp;cube **17³** et&nbsp;les noms courts au&nbsp;fo
 </details>
 
 <details>
-<summary>Pourquoi certains fichiers sont-ils ignorés avec&nbsp;le&nbsp;statut «&nbsp;Déjà en&nbsp;.CUBE 33³&nbsp;»&nbsp;?</summary>
+<summary>Pourquoi certains fichiers sont-ils ignorés avec le statut « Doublon » ?</summary>
 
-Si&nbsp;le&nbsp;fichier d’entrée possède déjà exactement le&nbsp;même format et&nbsp;la&nbsp;même taille de&nbsp;grille que ceux sélectionnés en&nbsp;sortie (par&nbsp;exemple conversion d’un **.CUBE 33³** vers **.CUBE 33³**), le&nbsp;convertisseur l’ignore afin d’éviter de&nbsp;réécrire inutilement un&nbsp;fichier identique. Choisissez un&nbsp;autre format cible ou&nbsp;une autre densité de&nbsp;grille pour&nbsp;convertir la&nbsp;table.
+Si un fichier d’entrée possède déjà exactement le même format et la même taille de grille que ceux sélectionnés en sortie (par exemple, conversion de **.CUBE 33³** vers **.CUBE 33³**), le convertisseur l’ignore avec le statut **« Doublon »** afin de ne pas réécrire inutilement un fichier identique. Si vous souhaitez réenregistrer la table dans un autre format ou modifier la densité du cube, choisissez le format ou la taille de grille correspondants.
 </details>
 
 <details>
-<summary>Pourquoi les couleurs de&nbsp;l’aperçu peuvent-elles légèrement différer de&nbsp;mon logiciel vidéo ou&nbsp;lecteur&nbsp;?</summary>
+<summary>Pourquoi les couleurs dans le moniteur visuel peuvent-elles différer légèrement de mon logiciel de montage ou lecteur ?</summary>
 
-L’affichage dépend de&nbsp;l’espace colorimétrique de&nbsp;votre écran (**sRGB** ou&nbsp;**Display P3**&nbsp;— sélectionnable dans&nbsp;l’en-tête du&nbsp;convertisseur) ainsi que de&nbsp;l’espace couleur de&nbsp;vos rushes (**Rec.709** contre **Log / HLG / PQ**). Le&nbsp;convertisseur applique la&nbsp;LUT directement dans&nbsp;l’espace choisi, sans décalages gamma système cachés ni&nbsp;réglages colorimétriques supplémentaires du&nbsp;logiciel.
+L’affichage dépend de l’espace colorimétrique de votre écran (**sRGB** ou **Display P3** — réglable dans les [paramètres](help-settings.md)) et de l’espace colorimétrique de la source (**Rec.709** contre **Log / HLG / PQ**). Le moniteur visuel applique la LUT directement dans l’espace choisi, sans décalage gamma système caché ni réglage couleur supplémentaire.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Oui, et&nbsp;sans double conversion&nbsp;: sélectionnez directement la&nbsp;mir
 <details>
 <summary>Pourquoi mes 1D&nbsp;LUT sont-elles converties en&nbsp;cube 3D&nbsp;65³&nbsp;?</summary>
 
-Les formats **.3DL**, **.VLT**, **Hald CLUT** et&nbsp;**OBS CLUT** sont par&nbsp;nature tridimensionnels (3D). Afin que vous puissiez utiliser vos courbes 1D&nbsp;dans&nbsp;n’importe quel logiciel, caméra ou&nbsp;outil de&nbsp;streaming sans la&nbsp;moindre perte de&nbsp;fluidité tonale, le&nbsp;convertisseur déploie automatiquement la&nbsp;table 1D&nbsp;en&nbsp;un cube 3D&nbsp;haute densité de&nbsp;**65×65×65**.
-</details>
-
-<details>
-<summary>Pourquoi certaines de&nbsp;mes 1D&nbsp;LUT ne&nbsp;sont-elles pas reconnues correctement&nbsp;?</summary>
-
-Différents logiciels et&nbsp;calibrateurs peuvent utiliser la&nbsp;même extension de&nbsp;fichier (par&nbsp;exemple **.lut**, **.1dl** ou&nbsp;**.1dlut**) pour&nbsp;des&nbsp;formats structurellement différents&nbsp;— des&nbsp;tables textuelles Iridas aux fichiers binaires propriétaires, en&nbsp;passant par&nbsp;des&nbsp;courbes aux en-têtes non standards ou&nbsp;des&nbsp;tables avec&nbsp;shaper intégré. En&nbsp;l’absence de&nbsp;norme unique pour&nbsp;ces extensions, un&nbsp;analyseur universel ne&nbsp;peut pas toujours identifier de&nbsp;manière univoque un&nbsp;dialecte rare. Dans&nbsp;ce&nbsp;cas, exportez d’abord la&nbsp;table depuis le&nbsp;logiciel d’origine au&nbsp;format standard **.CUBE**.
+Afin que vous puissiez utiliser vos courbes 1D dans n’importe quel logiciel, caméra ou lecteur de streaming sans la moindre perte de fluidité des transitions tonales, le convertisseur déploie automatiquement une table 1D en un cube 3D complet haute densité de **65³**.
 </details>

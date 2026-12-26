@@ -1,41 +1,66 @@
-# Přehled rozhraní a modulů programu
+# Rychlý start a přehled rozhraní
 
-Okno **Aura LUT Converter** je rozděleno na horní lištu s hlavní nabídkou a tři pracovní moduly, které pokrývají celý postup: od vytvoření šablony Hald CLUT až po dávkový převod a vizuální kontrolu.
+## Rychlý start
 
-## 1. Hlavní nabídka
+Pokud potřebujete jen převést jeden nebo více LUT bez složitého nastavování:
 
-* **Barevný gamut (`sRGB` / `Display P3`)** — přepínač barevného profilu oblasti náhledu.
-* **Klávesové zkratky** — tahák klávesových zkratek.
-* **Nápověda** — podrobné návody, taháky pro fotoeditory, přehled formátů a časté dotazy.
-* **O programu** — možnosti programu, úplný seznam funkcí a informace o verzi.
-* **Jazyk** — přepínač jazyka rozhraní a dokumentace.
+1. **Přidejte soubory** — přetáhněte požadované LUT (nebo celou složku / ZIP archiv) přímo do oblasti importu v levém panelu nebo na ni klikněte a vyberte soubory ručně.
+2. **Vyberte výstupní formát** — v seznamu zaškrtněte požadovaný formát (například **.CUBE**, **.3DL**, **.XMP**, **.COSTYLEPACK** nebo **OBS CLUT**).
+3. **Klikněte na „Převést“** — program zkontroluje LUT na chyby, provede přepočet pro zvolenou velikost mřížky a nabídne uložení hotového souboru nebo strukturovaného ZIP archivu.
 
-## 2. Generátor Identity Hald CLUT
+Pokud si chcete vytvořit vlastní LUT od nuly, jemně doladit parametry převodu nebo vizuálně vybrat nejlepší LUT na kalibračních tabulkách a vlastních fotografiích, níže najdete stručný přehled všech modulů programu.
 
-Modul v levé horní části obrazovky vytváří neutrální referenční tabulku bez barevných úprav (bezztrátový 16bitový PNG) pro zachycení úprav z libovolného editoru:
+---
 
-* **Level 4–16** — generuje čtvercovou Hald CLUT odpovídající 3D mřížce od **16³** do **256³**.
-* **OBS CLUT (64³)** — vytvoří Hald CLUT s dlaždicovou strukturou pro OBS Studio a XSplit.
+## Přehled modulů programu
 
-## 3. Dávkový převodník LUT
+Okno **Aura LUT Converter** je rozděleno na horní lištu s hlavní nabídkou a tři panely se čtyřmi pracovními moduly, které pokrývají celý cyklus práce s barvami.
 
-Hlavní pracovní modul v levém sloupci pro dekódování, kontrolu a přepočet souborů pomocí tetraedrální interpolace:
+### 1. Hlavní nabídka
 
-* **Filtr vstupních Hald** — před převodem odfiltruje rastrové Hald CLUT s nežádoucími rozměry (`Auto` umožňuje převádět všechny podporované velikosti).
-* **Výstupní formát LUT** — formát LUT při exportu. Lze vybrat více možností najednou.
-* **Velikost výstupní mřížky** — určuje hustotu cílové 3D krychle (`Auto` zachová původní rozměr, pro `.VLT` je pevně nastaveno **17³**, pro `OBS CLUT` **64³**).
-* **Fronta importovaných souborů** — podporuje přetažení myší, hromadný výběr a odstraňování souborů z fronty. Zvýrazňuje vyřazené soubory a upozorňuje na možné potíže.
+* **Klávesové zkratky** — kompletní tahák klávesových kombinací pro váš operační systém.
+* **Nastavení** — volba barevného gamutu zobrazení (**sRGB** / **Display P3**), viditelnost modulů, chování fronty a oznámení, formát a kvalita snímků obrazovky, ukládání nastavení a nahraných fotografií mezi relacemi a parametry diagnostiky LUT.
+* **Nápověda** — podrobné návody, taháky pro fotoeditory, technické specifikace a otázky s odpověďmi.
+* **O programu** — stručný popis možností, historie verzí a informace o autorovi.
+* **Jazyk** — okamžité přepnutí jazyka rozhraní a dokumentace (20 jazyků).
 
-## 4. Náhled LUT
+### 2. Generátor Identity Hald CLUT
 
-Interaktivní modul v pravém sloupci pro okamžitou kontrolu vybrané LUT z fronty:
+Modul v horní části levého panelu (lze jej vypnout v [nastavení](help-settings.md)) vytváří referenční neutrální tabulku bez barevných úprav (bezztrátový 16bitový **PNG**) pro sejmutí barevné úpravy z libovolného editoru:
 
-* **Okno náhledu** — má tři režimy: s clonou (výchozí), s LUT a bez LUT.
-* **Intenzita LUT (0%–100%)** — plynule upravuje sílu použité LUT. Dvojklik na popisek nebo procenta vrátí posuvník na 100 %.
-* **Ovládání zobrazení** — tlačítko pro zapnutí a vypnutí náhledu a přepínač režimů.
-* **Testovací tabulky a fotografie** — vestavěné kalibrační tabulky a vámi nahrané fotografie.
+* **Level 4–16** — generuje čtvercový **Hald CLUT** odpovídající 3D mřížce od **16³** do **256³**.
+* **OBS CLUT (64³)** — vytváří **Hald CLUT** s dlaždicovou strukturou (8×8 dlaždic, 512×512 px) pro OBS Studio a XSplit.
 
+### 3. Převodník
+
+Hlavní pracovní modul v levém panelu pro dekódování, kontrolu a přepočet souborů pomocí tetraedrické 3D interpolace:
+
+* **Oblast importu a fronta souborů** — přijímá jednotlivé soubory, celé složky a ZIP archivy přetažením (Drag & Drop) nebo přes průzkumník a automaticky odstraňuje duplicity. Obsahuje nástroje pro hromadný výběr, inverzi, řazení a vyčištění, kontroluje každý LUT a upozorňuje na prázdné (identity) soubory, šum, doostření, přerušení křivek nebo vinětaci.
+* **Výstupní formát LUT** — formát exportu. Můžete vybrat více formátů najednou — program pak výsledky roztřídí do podsložek uvnitř jednoho ZIP archivu.
+* **Velikost výstupní mřížky** — určuje hustotu výsledné 3D krychle („1:1“ zachová původní hustotu, pro **.VLT** je pevně nastaveno **17³** a pro **OBS CLUT** — **64³**).
+
+### 4. Vizuální monitor
+
+Interaktivní modul v prostředním panelu pro okamžitou vizuální kontrolu LUT vybraného ve frontě:
+
+* **Okno zobrazení** — ve výchozím nastavení je zobrazení vypnuté; po zapnutí funguje ve třech režimech: **„Clona“** (rozdělené zobrazení s posuvnou clonou), **„LUT“** a **„Originál“**.
+* **Ovládání zobrazení** — zapnutí a vypnutí zobrazení a přepínač režimů.
+* **Intenzita LUT (0–100%)** — plynule reguluje sílu aplikace LUT. Dvojitým kliknutím na popisek nebo procentuální hodnotu se posuvník vrátí na 100%.
+* **Navigace v galerii a snímek** — tlačítka „Zpět“ a „Vpřed“ pro listování kalibračními tabulkami a fotografiemi z galerie a tlačítko pro rychlé uložení srovnávacího snímku.
+
+### 5. Galerie kalibračních tabulek a fotografií
+
+Modul v pravém panelu pro výběr snímku, na kterém se kontroluje účinek LUT:
+
+* **Kalibrační tabulky** — 9 vestavěných testovacích tabulek pro hodnocení pleťových tónů, plynulosti přechodů a ořezu ve světlech a stínech s podrobnými nápovědami ke každé tabulce.
+* **Vlastní fotografie** — možnost nahrát až 15 vlastních snímků pro ověření LUT na reálných záběrech a v případě potřeby je uložit mezi relacemi.
+
+Každá miniatura v galerii má vlastní přepínač, který řídí její účast při postupném prohlížení. Když je přepínač zapnutý, tabulka nebo fotografie se účastní listování šipkami <kbd>←</kbd> / <kbd>→</kbd> na klávesnici i tlačítky „Zpět“ / „Vpřed“ pod oknem zobrazení.
+
+Vypnutím nepotřebných miniatur je z galerie nesmažete, ale při listování se přeskočí — můžete si tak sestavit krátkou pracovní sadu ze dvou nebo tří vhodných snímků či tabulek a rychle přepínat jen mezi nimi.
+
+Kromě toho jsou v záhlaví podsekcí „Tabulky“ a „Moje fotky“ společné přepínače, které umožňují jedním kliknutím vypnout všechny tabulky nebo všechny nahrané fotografie (za předpokladu, že v sousední podsekci zůstane alespoň jedna aktivní položka) a znovu najednou zapnout všechny tabulky nebo fotky, které byly zapnuté před hromadným vypnutím.
 <br>
 
 > [!NOTE]
-> Najeďte kurzorem na ikony <span data-icon="info"></span> a <span data-icon="help"></span> vedle ovládacích prvků rozhraní a zobrazí se podrobné tipy k jejich funkci.
+> Najeďte kurzorem na ikony <span data-icon="tipInfo"></span> a <span data-icon="tipHelp"></span> vedle prvků rozhraní, zobrazí se podrobné nápovědy o jejich fungování.

@@ -47,7 +47,7 @@ Poniżej zebrano krótkie instrukcje ładowania gotowych tablic LUT w&nbsp;najpo
 
 1. W&nbsp;bloku **Sources** (Źródła) kliknij prawym przyciskiem myszy kamerę, przechwytywanie gry lub&nbsp;scenę i&nbsp;wybierz **Filters** (Filtry).
 2. W&nbsp;sekcji **Effect Filters** (Filtry efektów) kliknij **+** i&nbsp;dodaj filtr **Apply LUT** (Zastosuj LUT).
-3. Kliknij **Browse** (Przeglądaj) i&nbsp;wskaż plik **.CUBE** lub&nbsp;**OBS CLUT** (`*_OBS.png`), a&nbsp;następnie wyreguluj siłę działania suwakiem **Amount** (Ilość).
+3. Kliknij **Browse** (Przeglądaj) i&nbsp;wskaż plik **.CUBE** lub&nbsp;**OBS CLUT** (*_OBS.png), a&nbsp;następnie wyreguluj siłę działania suwakiem **Amount** (Ilość).
 </details>
 
 <details>

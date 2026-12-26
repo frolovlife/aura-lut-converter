@@ -1,29 +1,33 @@
-# Stapelkonvertierung fertiger LUTs
+# LUT-Konvertierung
 
-Mit&nbsp;**Aura LUT Converter** lassen sich Dutzende oder&nbsp;sogar Hunderte von&nbsp;Farbtabellen in&nbsp;einem Durchgang von&nbsp;einem Format in&nbsp;ein anderes umwandeln und&nbsp;ihre Rasterdichte hochpräzise anpassen.
+Mit **Aura LUT Converter** können Sie Dutzende oder sogar Hunderte von Farbtabellen in einem einzigen Durchgang von einem Format in ein anderes konvertieren und ihre Gitterdichte mit hoher Präzision ändern.
 
-## Unterstützte Eingabedateien
+## Unterstützte Dateien
 
-* **Rastertabellen:** **Hald CLUT** (Level&nbsp;4–16) und&nbsp;**OBS CLUT** in&nbsp;den Formaten **PNG** und&nbsp;**TIFF** (8&nbsp;oder&nbsp;16&nbsp;Bit).
-* **Textbasierte 3D-LUTs:** **.CUBE**, **.3DL** und&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) beliebiger kubischer Größe.
-* **Textbasierte 1D-LUTs:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (werden automatisch in&nbsp;einen vollständigen 65³-3D-Würfel erweitert).
+* **Rastertabellen:** **Hald CLUT** (Level 4–16) und **OBS CLUT** in den Formaten **PNG** und **TIFF** (8 oder 16 Bit).
+* **Text- und XML-3D-LUTs:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** sowie eingebettete 3D-LUTs aus **.XMP**-Profilen (Adobe Lightroom / Camera Raw).
+* **Farbprofile & Stilpakete:** **.ICC** / **.ICM** und Capture One-Stilpakete **.COSTYLEPACK**.
+* **Text-1D-LUTs:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (werden automatisch in einen vollwertigen 65³-3D-Würfel erweitert).
+* **Ordner & Archive:** ganze Ordner per Drag & Drop sowie **ZIP**-Archive mit automatischem Entpacken aller unterstützten Tabellen.
 
-## So führen Sie&nbsp;eine Stapelkonvertierung durch
+## So führen Sie die Konvertierung durch
 
-1. **Dateien zur&nbsp;Warteschlange hinzufügen.**
-   Ziehen Sie&nbsp;die gewünschten Dateien (oder&nbsp;den gesamten Inhalt eines Ordners) in&nbsp;den Listenbereich des&nbsp;**Stapelkonverters** oder&nbsp;klicken Sie&nbsp;auf&nbsp;**«Dateien hinzufügen»**. Doppelte Dateien werden automatisch herausgefiltert.
-2. **Optional: Eingabe-Hald-Bilder filtern.**
-   Wenn Sie&nbsp;einen Ordner mit&nbsp;gemischten Dateien geladen haben und&nbsp;nur Tabellen eines bestimmten Levels konvertieren möchten (z.&nbsp;B. nur **Level&nbsp;8**), wählen Sie&nbsp;die gewünschte Größe unter **«Eingabe-Hald-Filter»**. Fertige **.CUBE**-, **.3DL**- und&nbsp;**.VLT**-Dateien bleiben davon unberührt.
-3. **Ein oder&nbsp;mehrere Ausgabeformate wählen.**
-   Aktivieren Sie&nbsp;im&nbsp;Menü **«Ausgabe-LUT-Format»** die gewünschten Formate:
-   * **.CUBE**&nbsp;— universeller Standard für&nbsp;Schnitt und&nbsp;Color Grading.
-   * **.3DL**&nbsp;— für&nbsp;klassische Grading-Systeme und&nbsp;bestimmte LUT-Boxen.
-   * **.VLT**&nbsp;— für&nbsp;Panasonic-VariCam- und&nbsp;-Lumix-Kameras (festes 17³-Raster und&nbsp;Dateinamen bis&nbsp;8&nbsp;Zeichen).
-   * **OBS CLUT**&nbsp;— fertige Datei `*_OBS.png` für&nbsp;den Filter «LUT anwenden» in&nbsp;OBS Studio.
-4. **Ausgabe-Rastergröße festlegen.**
-   Wählen Sie&nbsp;für&nbsp;die meisten Aufgaben **33×33×33**. Wenn die ursprüngliche Würfeldichte unverändert bleiben soll, wählen Sie&nbsp;**Wie Quelle (1:1)**.
-5. **Konvertierung starten.**
-   Klicken Sie&nbsp;auf&nbsp;**«Konvertieren &amp;&nbsp;speichern»** (oder drücken Sie&nbsp;<kbd>Enter</kbd>). Wird eine einzelne Datei in&nbsp;ein Format konvertiert, wird sie&nbsp;direkt heruntergeladen; bei&nbsp;mehreren Dateien oder&nbsp;Formaten erstellt das Programm ein übersichtliches **ZIP-Archiv** (mit&nbsp;Unterordnern bei&nbsp;mehreren Ausgabeformaten).
+1. **Dateien zur Warteschlange hinzufügen.**
+   Ziehen Sie die gewünschten Dateien, einen ganzen Ordner oder ein **ZIP**-Archiv in den Importbereich des Moduls **Konverter** oder klicken Sie darauf, um Dateien manuell auszuwählen. Doppelte Dateien werden automatisch aussortiert.
+2. **Ein oder mehrere Ausgabeformate auswählen.**
+   Markieren Sie im Menü **Ausgabe-LUT-Format** die gewünschten Formate:
+   * **.CUBE** — universeller Standard für Schnitt und Farbkorrektur.
+   * **.3DL** — für klassische Grading-Systeme und professionelle LUT-Boxen.
+   * **.CSP** — CineSpace-Format mit 32-Bit-Gleitkommagenauigkeit.
+   * **.VLT** — für Panasonic VariCam- und Lumix-Kameras (festes 17³-Gitter und Dateinamen bis 8 Zeichen).
+   * **.XMP** — Kreativprofil für Adobe Lightroom und Camera Raw.
+   * **.ICC** — Gerätefarbprofil.
+   * **.COSTYLEPACK** — fertiges Stilpaket für Capture One.
+   * **OBS CLUT** — fertige Datei *_OBS.png für den Filter „LUT anwenden“ in OBS Studio.
+3. **Ausgabe-Gittergröße festlegen.**
+   Wählen Sie für die allermeisten Aufgaben **33×33×33**. Wenn Sie die ursprüngliche Würfeldichte unverändert beibehalten möchten, wählen Sie **Wie Quelle (1:1)**.
+4. **Konvertierung starten.**
+   Klicken Sie auf **„Konvertieren“** (oder drücken Sie <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Wird eine einzelne Datei in ein einzelnes Format konvertiert, bietet das Programm das direkte Speichern an; bei mehreren Dateien oder Formaten erstellt es ein strukturiertes **ZIP-Archiv** (mit Unterordnern bei Auswahl mehrerer Ausgabeformate).
 
 > [!NOTE]
-> **Qualitätsprüfung &amp;&nbsp;Überspringen redundanter Vorgänge:** Beim Laden wird jede LUT automatisch auf&nbsp;Defekte geprüft (leere Tabelle, Rauschen, Schärfung, Vignettierung)&nbsp;— bei&nbsp;Problemen erscheint eine Warnung in&nbsp;der Liste. Zudem überspringt das Programm automatisch überflüssige Konvertierungen, wenn die Quelldatei bereits das gewählte Format und&nbsp;die gewählte Rastergröße besitzt.
+> **Qualitätsprüfung & Überspringen unnötiger Vorgänge:** Beim Laden wird jede LUT automatisch auf Fehler geprüft (leere Tabelle, Rauschen, Schärfung, Kurvenbrüche, Vignettierung) — bei Problemen erscheint eine Warnung in der Liste. Außerdem überspringt das Programm automatisch „leere“ Konvertierungen, wenn die Quelldatei bereits das gewählte Format und die gewählte Gittergröße besitzt.

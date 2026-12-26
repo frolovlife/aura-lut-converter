@@ -34,7 +34,7 @@ Kao i&nbsp;kod svakog 3D&nbsp;LUT-a, prostorni efekti koji zavise od&nbsp;koordi
 5. Sačuvajte rezultat bez gubitaka preko **File&nbsp;→ Save a&nbsp;Copy** (ili **File&nbsp;→ Export&nbsp;→ Export As**):
    * Format: **PNG (16&nbsp;bita)** ili **TIFF (16&nbsp;bita, bez kompresije ili LZW&nbsp;/ ZIP)**.
    * Ako koristite *Export As*: odznačite **Convert to&nbsp;sRGB** ako je&nbsp;profil već sRGB i&nbsp;ostavite razmeru strogo na&nbsp;**100%**.
-6. Učitajte sačuvanu datoteku u&nbsp;**Aura LUT Converter** i&nbsp;konvertujte je&nbsp;u&nbsp;**.CUBE** (preporučuje se mreža **33×33×33**) ili bilo koji drugi željeni format.
+6. Dodajte sačuvanu datoteku u&nbsp;**Aura LUT Converter** i&nbsp;konvertujte je&nbsp;u&nbsp;**.CUBE** (preporučuje se mreža **33×33×33**) ili bilo koji drugi željeni format.
 
 > [!WARNING]
 > **Ne&nbsp;koristite Save for Web (Legacy):** zastareli izvoz *Save for Web* prinudno smanjuje dubinu boja na&nbsp;**8&nbsp;bita**, što može izazvati stepenice na&nbsp;glatkim prelazima završnog LUT-a. Uvek čuvajte Hald CLUT preko **File&nbsp;→ Save a&nbsp;Copy** u&nbsp;16-bitni **PNG** ili **TIFF**.

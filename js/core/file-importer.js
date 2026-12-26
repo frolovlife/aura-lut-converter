@@ -1,8 +1,9 @@
 import { t } from '@core/i18n.js';
+import { openDialog } from '@ui/modal-dialog.js';
 import {
 	ALLOWED_HALD_SIZES,
 	TEXT_LUT_EXTS,
-	SUPPORTED_IMPORT_EXTS
+	SUPPORTED_IMPORT_EXTS,
 } from '@core/app-constants.js';
 import { analyzeHald } from '@core/diag.js';
 import { appendParserLog } from '@core/local-settings.js';
@@ -177,13 +178,37 @@ async function expandCostylepack(packFile) {
 	return iccFiles;
 }
 
+const OS_JUNK_NAMES = new Set(['desktop.ini', 'thumbs.db', '.ds_store']);
+
+async function expandZipArchive(zipFile) {
+	const buf = await zipFile.arrayBuffer();
+	const entries = await readZipEntries(buf);
+	const extracted = [];
+
+	for (const ent of entries) {
+		if (ent.name.startsWith('__MACOSX/') || ent.name.includes('/__MACOSX/')) continue;
+		const base = ent.name.split(/[/\\]/).pop();
+		if (!base || base.startsWith('._') || OS_JUNK_NAMES.has(base.toLowerCase())) continue;
+
+		const ext = base.includes('.') ? base.split('.').pop().toLowerCase() : '';
+		if (!SUPPORTED_IMPORT_EXTS.has(ext)) continue;
+
+		const innerFile = new File([ent.data], base, { lastModified: zipFile.lastModified });
+		if (ext === 'costylepack') {
+			try {
+				const packInner = await expandCostylepack(innerFile);
+				if (packInner.length > 0) extracted.push(...packInner);
+			} catch {}
+		} else {
+			extracted.push(innerFile);
+		}
+	}
+	return extracted;
+}
+
 export async function importFiles(files, { onStatus, onBatchDone } = {}) {
-	const rawArr = Array.from(files);
-	const supportedOnly = rawArr.filter(f => {
-		const ext = f.name.split('.').pop().toLowerCase();
-		return SUPPORTED_IMPORT_EXTS.has(ext);
-	});
-	const prefiltered = supportedOnly.length > 0 ? supportedOnly : rawArr;
+	const prefiltered = Array.from(files).filter(f => !OS_JUNK_NAMES.has(f.name.toLowerCase()));
+	if (!prefiltered.length) return;
 
 	const expanded = [];
 	for (const f of prefiltered) {
@@ -199,6 +224,17 @@ export async function importFiles(files, { onStatus, onBatchDone } = {}) {
 			} catch (err) {
 				expanded.push({ __packError: f, err: err });
 			}
+		} else if (ext === 'zip') {
+			try {
+				const inner = await expandZipArchive(f);
+				if (inner.length > 0) {
+					expanded.push(...inner);
+				} else {
+					expanded.push({ __packError: f, err: { key: 'errUnsupported', message: 'No supported LUT files inside .zip' } });
+				}
+			} catch (err) {
+				expanded.push({ __packError: f, err: err });
+			}
 		} else {
 			expanded.push(f);
 		}
@@ -206,26 +242,77 @@ export async function importFiles(files, { onStatus, onBatchDone } = {}) {
 
 	onStatus?.(t('statusDecoding', { count: expanded.length }), 'info', 'statusDecoding', { count: expanded.length }, 0);
 
+	const staged = [];
 	for (let i = 0; expanded.length > i; i++) {
 		const item = expanded.at(i);
 		if (item && item.__packError) {
 			const pf = item.__packError;
 			const sig = `${pf.name}_${pf.size}_${pf.lastModified}`;
-			const displayName = resolveUniqueDisplayName(pf.name, sig);
-			upsertDecodedFile(sig, displayName, {
-				errorKey: item.err.key || null,
-				errorVars: item.err.vars || null,
-				errorRaw: item.err.message || ''
+			staged.push({
+				isError: true,
+				sig,
+				rawName: pf.name,
+				data: {
+					errorKey: item.err.key || null,
+					errorVars: item.err.vars || null,
+					errorRaw: item.err.message || ''
+				}
 			});
-			continue;
+		} else {
+			const f = item;
+			const sig = `${f.name}_${f.size}_${f.lastModified}`;
+			try {
+				const dec = await decodeFile(f);
+				staged.push({
+					isError: false,
+					sig,
+					rawName: f.name,
+					data: dec
+				});
+			} catch (err) {
+				staged.push({
+					isError: true,
+					sig,
+					rawName: f.name,
+					data: {
+						errorKey: err.key || null,
+						errorVars: err.vars || null,
+						errorRaw: err.message || ''
+					}
+				});
+			}
 		}
 
-		const f = item;
-		const sig = `${f.name}_${f.size}_${f.lastModified}`;
-		const displayName = resolveUniqueDisplayName(f.name, sig);
-		try {
-			const dec = await decodeFile(f);
-			upsertDecodedFile(sig, displayName, dec);
+		const pct = Math.round(((i + 1) / expanded.length) * 100);
+		onStatus?.(t('statusDecoding', { count: expanded.length }), 'info', 'statusDecoding', { count: expanded.length }, pct);
+		if (expanded.length > 1) await new Promise(r => requestAnimationFrame(r));
+	}
+
+	const badCount = staged.filter(x => x.isError).length;
+	let includeErrors = true;
+	if (staged.length > 1 && badCount > 0) {
+		includeErrors = await openDialog(t('importUnsupportedBody', { count: badCount }), {
+			title: t('importUnsupportedTitle'),
+			icon: 'help',
+			defaultNo: true
+		});
+	}
+
+	const accepted = includeErrors ? staged : staged.filter(x => !x.isError);
+	if (!accepted.length) {
+		onBatchDone?.();
+		finalizeBatchImport();
+		return;
+	}
+
+	for (const entry of accepted) {
+		const displayName = resolveUniqueDisplayName(entry.rawName, entry.sig);
+		if (entry.isError) {
+			appendParserLog(`[IMPORT ERR] ${displayName} -> ${entry.data.errorKey || 'error'} (${entry.data.errorRaw || ''})`);
+			upsertDecodedFile(entry.sig, displayName, entry.data);
+		} else {
+			const dec = entry.data;
+			upsertDecodedFile(entry.sig, displayName, dec);
 			const warnStr = dec.warnings && dec.warnings.length ? ` warnings=[${dec.warnings.join(',')}]` : '';
 			const s = dec.autoLutSize;
 			const m = s - 1;
@@ -239,20 +326,10 @@ export async function importFiles(files, { onStatus, onBatchDone } = {}) {
 			if (dec.extraLut) {
 				const stem = displayName.replace(/\.[^/.]+$/, '');
 				const profName = `${stem}${dec.extraLut.suffix}.xmp`;
-				upsertDecodedFile(`${sig}_profile`, profName, dec.extraLut);
+				upsertDecodedFile(`${entry.sig}_profile`, profName, dec.extraLut);
 				appendParserLog(`[IMPORT OK] ${profName} -> ${dec.extraLut.bitDepthInfo} ${dec.extraLut.autoLutSize}³`);
 			}
-		} catch (err) {
-			appendParserLog(`[IMPORT ERR] ${displayName} -> ${err.key || 'error'} (${err.message || ''})`);
-			upsertDecodedFile(sig, displayName, {
-				errorKey: err.key || null,
-				errorVars: err.vars || null,
-				errorRaw: err.message || ''
-			});
 		}
-		const pct = Math.round(((i + 1) / expanded.length) * 100);
-		onStatus?.(t('statusDecoding', { count: expanded.length }), 'info', 'statusDecoding', { count: expanded.length }, pct);
-		if (expanded.length > 1) await new Promise(r => requestAnimationFrame(r));
 	}
 
 	onBatchDone?.();

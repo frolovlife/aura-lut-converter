@@ -1,29 +1,33 @@
-# Chuyển đổi hàng loạt các LUT có&nbsp;sẵn
+# Chuyển đổi LUT
 
-**Aura LUT Converter** cho&nbsp;phép chuyển đổi hàng chục thậm chí hàng trăm bảng màu từ&nbsp;định dạng này sang định dạng khác chỉ trong một lần chạy và&nbsp;thay đổi mật độ lưới của chúng với độ chính xác cao.
+**Aura LUT Converter** cho phép chuyển đổi hàng chục hoặc thậm chí hàng trăm bảng màu từ định dạng này sang định dạng khác và thay đổi mật độ lưới với độ chính xác cao chỉ trong một lần thực hiện.
 
-## Các loại tệp có&nbsp;thể tải lên
+## Các tệp được hỗ trợ
 
-* **Biểu đồ raster:** **Hald CLUT** (Level&nbsp;4–16) và&nbsp;**OBS CLUT** ở&nbsp;định dạng **PNG** và&nbsp;**TIFF** (8&nbsp;hoặc 16-bit).
-* **3D&nbsp;LUT dạng văn bản:** **.CUBE**, **.3DL** và&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) ở&nbsp;bất kỳ kích thước lưới lập phương nào.
-* **1D&nbsp;LUT dạng văn bản:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (tự động mở rộng thành khối 3D&nbsp;65³ đầy đủ).
+* **Bảng raster:** **Hald CLUT** (Level 4–16) và **OBS CLUT** ở định dạng **PNG** và **TIFF** (8 hoặc 16 bit).
+* **3D LUT văn bản và XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** và 3D LUT nhúng trong hồ sơ **.XMP** (Adobe Lightroom / Camera Raw).
+* **Hồ sơ màu và gói phong cách:** **.ICC** / **.ICM** và gói phong cách Capture One **.COSTYLEPACK**.
+* **1D LUT văn bản:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (tự động mở rộng thành khối 3D 65³ đầy đủ).
+* **Thư mục và tệp nén:** toàn bộ thư mục khi kéo thả và tệp nén **ZIP** với tính năng tự động giải nén mọi bảng màu được hỗ trợ.
 
-## Cách thực hiện chuyển đổi hàng loạt
+## Cách thực hiện chuyển đổi
 
 1. **Thêm tệp vào hàng đợi.**
-   Kéo thả các tệp mong muốn (hoặc toàn bộ nội dung của một thư mục) vào vùng danh sách của **Trình chuyển đổi hàng loạt** hoặc nhấp vào **«Thêm tệp»**. Các tệp trùng lặp sẽ tự động được lọc bỏ.
-2. **Tùy chọn lọc hình ảnh Hald đầu vào.**
-   Nếu bạn đã&nbsp;tải lên một thư mục chứa nhiều loại tệp lẫn lộn và&nbsp;chỉ muốn chuyển đổi các biểu đồ ở&nbsp;một cấp độ cụ thể (ví dụ: chỉ **Level&nbsp;8**), hãy chọn kích thước mong muốn trong mục **«Bộ lọc Hald đầu vào»**. Bộ lọc này không ảnh hưởng đến các tệp **.CUBE**, **.3DL** và&nbsp;**.VLT** có&nbsp;sẵn.
-3. **Chọn một hoặc nhiều định dạng đầu ra.**
-   Trong menu **«Định dạng LUT đầu ra»**, hãy đánh dấu các định dạng cần thiết:
-   * **.CUBE**&nbsp;— tiêu chuẩn phổ quát cho&nbsp;dựng phim và&nbsp;chỉnh màu.
-   * **.3DL**&nbsp;— cho&nbsp;các hệ thống chỉnh màu cổ điển và&nbsp;một số hộp LUT.
-   * **.VLT**&nbsp;— cho&nbsp;máy quay Panasonic VariCam và&nbsp;Lumix (lưới cố định 17³ và&nbsp;tên tệp tối đa 8&nbsp;ký tự).
-   * **OBS CLUT**&nbsp;— tệp `*_OBS.png` sẵn sàng dùng cho&nbsp;bộ lọc «Áp dụng LUT» trong OBS Studio.
-4. **Đặt kích thước lưới đầu ra.**
-   Đối với đại đa số tác vụ, hãy chọn **33×33×33**. Nếu cần giữ nguyên mật độ khối gốc mà không thay đổi, hãy chọn **Như tệp gốc (1:1)**.
-5. **Bắt đầu chuyển đổi.**
-   Nhấp vào **«Chuyển đổi và&nbsp;lưu»** (hoặc nhấn <kbd>Enter</kbd>). Nếu chỉ chuyển đổi một tệp sang một định dạng duy nhất, tệp sẽ được tải xuống trực tiếp; nếu có&nbsp;nhiều tệp hoặc nhiều định dạng, chương trình sẽ tạo một **tệp lưu trữ ZIP** gọn gàng (tự động chia thành các thư mục con khi chọn nhiều định dạng đầu ra).
+   Kéo thả các tệp cần chuyển đổi, cả thư mục hoặc tệp nén **ZIP** vào vùng nhập của mô-đun **Trình chuyển đổi** hoặc nhấp vào đó để chọn tệp thủ công. Các tệp trùng lặp sẽ tự động được loại bỏ.
+2. **Chọn một hoặc nhiều định dạng đầu ra.**
+   Trong menu **Định dạng LUT đầu ra**, hãy đánh dấu các định dạng bạn cần:
+   * **.CUBE** — tiêu chuẩn phổ quát cho dựng phim và chỉnh màu.
+   * **.3DL** — dành cho các hệ thống chỉnh màu cổ điển và hộp LUT chuyên nghiệp.
+   * **.CSP** — định dạng CineSpace với độ chính xác dấu phẩy động 32-bit.
+   * **.VLT** — dành cho máy quay Panasonic VariCam và Lumix (lưới cố định 17³ và tên tối đa 8 ký tự).
+   * **.XMP** — hồ sơ sáng tạo cho Adobe Lightroom và Camera Raw.
+   * **.ICC** — hồ sơ màu thiết bị.
+   * **.COSTYLEPACK** — gói phong cách sẵn sàng sử dụng cho Capture One.
+   * **OBS CLUT** — tệp *_OBS.png sẵn sàng cho bộ lọc «Áp dụng LUT» trong OBS Studio.
+3. **Đặt kích thước lưới đầu ra.**
+   Với phần lớn nhu cầu, hãy chọn **33×33×33**. Nếu muốn giữ nguyên mật độ khối lập phương gốc không thay đổi, hãy chọn **Giống nguồn (1:1)**.
+4. **Bắt đầu chuyển đổi.**
+   Nhấn **«Chuyển đổi»** (hoặc tổ hợp phím <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Nếu chuyển đổi một tệp sang một định dạng, chương trình sẽ đề xuất lưu trực tiếp; nếu có nhiều tệp hoặc nhiều định dạng — chương trình sẽ tạo một **tệp nén ZIP** có cấu trúc (phân loại theo thư mục con khi chọn nhiều định dạng đầu ra).
 
 > [!NOTE]
-> **Kiểm soát chất lượng và&nbsp;bỏ qua thao tác thừa:** khi tải lên, mỗi LUT sẽ tự động được kiểm tra lỗi (bảng trống, nhiễu, làm nét, tối góc)&nbsp;— nếu phát hiện vấn đề, cảnh báo sẽ xuất hiện trong danh sách. Ngoài ra, chương trình tự động bỏ qua các chuyển đổi dư thừa nếu tệp nguồn đã&nbsp;có&nbsp;đúng định dạng và&nbsp;kích thước lưới được chọn.
+> **Kiểm tra chất lượng và bỏ qua thao tác thừa:** khi tải lên, mỗi LUT đều được tự động kiểm tra lỗi (bảng rỗng, nhiễu, tăng nét, đứt gãy đường cong, tối góc) — nếu phát hiện vấn đề, cảnh báo sẽ xuất hiện trong danh sách. Ngoài ra, chương trình tự động bỏ qua các lượt chuyển đổi «rỗng» nếu tệp gốc đã có đúng định dạng và kích thước lưới được chọn.

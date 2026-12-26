@@ -1,26 +1,19 @@
-# Inspección visual y&nbsp;selección de&nbsp;LUT
+# Comprobación visual y selección de LUT
 
-El&nbsp;módulo integrado **«Vista previa LUT»** permite evaluar en&nbsp;tiempo real el&nbsp;comportamiento de&nbsp;cualquier LUT cargada incluso antes de&nbsp;convertirla, tanto sobre cartas de&nbsp;prueba profesionales como sobre tus propias fotografías.
+El módulo integrado **Monitor visual** permite evaluar en tiempo real el funcionamiento de cualquier LUT añadido antes de convertirlo, tanto en cartas de calibración profesionales como en tus propias fotografías.
 
-## Cartas de&nbsp;prueba y&nbsp;fotos propias
+## Cartas de calibración y fotos propias
 
-* **8&nbsp;cartas de&nbsp;prueba integradas.** Selecciona en&nbsp;la&nbsp;lista inferior tablas especializadas para&nbsp;un diagnóstico rápido: la&nbsp;*Mezcla Cine* general, *ColorChecker Classic*, la&nbsp;*Paleta de&nbsp;tonos de&nbsp;piel*, las&nbsp;*Ruedas de&nbsp;color*, los&nbsp;*Parches de&nbsp;vectorscopio*, las&nbsp;*Zonas de&nbsp;exposición*, el&nbsp;*Recorte de&nbsp;sombras y&nbsp;altas luces* y&nbsp;la&nbsp;*Suavidad de&nbsp;degradados (banding)*. Pasa el&nbsp;cursor sobre el&nbsp;icono <span data-icon="info"></span> junto al&nbsp;nombre de&nbsp;la&nbsp;carta para&nbsp;ver exactamente qué aspectos debes observar.
-* **Carga de&nbsp;fotos propias.** Haz clic en&nbsp;**«Subir fotos propias»** o&nbsp;arrastra hasta **10&nbsp;imágenes** directamente a&nbsp;la&nbsp;ventana de&nbsp;vista previa. Tus fotografías no&nbsp;se&nbsp;envían a&nbsp;Internet y&nbsp;se&nbsp;procesan al&nbsp;instante en&nbsp;la&nbsp;memoria del&nbsp;navegador.
-* **Selección de&nbsp;gama de&nbsp;vista previa.** En&nbsp;el&nbsp;menú superior puedes alternar entre **sRGB** y&nbsp;**Display P3** (si&nbsp;tu monitor admite gama cromática amplia).
+* **9 cartas de calibración integradas.** Elige en la galería del panel derecho cartas especializadas para diagnosticar rápidamente exposición, contraste, balance de blancos, tonos de piel, suavidad de degradados y gamas de color. Pasa el cursor sobre el icono <span data-icon="tipInfo"></span> junto a una miniatura para ver en qué fijarte.
+* **Añadir tus propias fotos.** Haz clic en el botón **«+ Foto»** en la subsección **«Mis fotos»** del panel derecho o arrastra hasta **15 imágenes** directamente a la galería. Tus fotografías no se envían a internet y se procesan al instante en la memoria del navegador; si lo deseas, puedes conservarlas entre sesiones en los [ajustes](help-settings.md).
+* **Selección de la gama de color de visualización.** En los ajustes puedes alternar entre **sRGB** y **Display P3** (si tu monitor y navegador admiten gama cromática amplia). Puedes leer más sobre las particularidades de ambas gamas en la página de [ajustes del programa](help-settings.md).
 
-> [!NOTE]
-> **¿Qué gama de&nbsp;color debo elegir?** En&nbsp;la&nbsp;gran mayoría de&nbsp;los casos deja **sRGB**: es&nbsp;el&nbsp;estándar industrial básico para&nbsp;el&nbsp;que se&nbsp;crea prácticamente todo el&nbsp;contenido de&nbsp;foto, vídeo y&nbsp;web. El&nbsp;modo **Display P3** es&nbsp;muy específico: está pensado únicamente para&nbsp;proyectos editados, etalonados y&nbsp;publicados de&nbsp;origen en&nbsp;espacio P3 en&nbsp;monitores calibrados de&nbsp;gama amplia. Si&nbsp;lo&nbsp;activas con&nbsp;material sRGB normal, los colores de&nbsp;la&nbsp;vista previa se&nbsp;verán artificialmente sobresaturados.
+## Modos de comparación
 
-## Modos de&nbsp;comparación «Antes / Después»
-
-* **Vista dividida (predeterminada).** Arrastra el&nbsp;separador vertical hacia la&nbsp;izquierda y&nbsp;la&nbsp;derecha para&nbsp;comparar la&nbsp;imagen original y&nbsp;el&nbsp;resultado con&nbsp;la&nbsp;LUT aplicada en&nbsp;un mismo encuadre.
-* **Cambio rápido mediante teclado:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— recorrer las LUT cargadas en&nbsp;la&nbsp;cola.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— cambiar entre cartas de&nbsp;prueba y&nbsp;fotos cargadas.
-  * <kbd>Espacio</kbd>&nbsp;— activar y&nbsp;desactivar por&nbsp;completo el&nbsp;área de&nbsp;vista previa.
-  * <kbd>PgUp</kbd>&nbsp;— modo **«Con&nbsp;LUT»** (LUT en&nbsp;toda el&nbsp;área de&nbsp;vista previa).
-  * <kbd>PgDn</kbd>&nbsp;— modo **«Sin&nbsp;LUT»** (original en&nbsp;toda el&nbsp;área de&nbsp;vista previa).
-  * <kbd>Home</kbd>&nbsp;— volver a&nbsp;la&nbsp;vista dividida con&nbsp;control deslizante.
+* **Activación de la vista y elección de modo.** Por defecto, el monitor visual está desactivado — actívalo con el interruptor situado abajo a la izquierda del área de visualización y elige uno de los tres modos: **«Cortina»** (vista dividida con cortina deslizante), **«LUT»** (LUT en toda el área de visualización) u **«Original»** (imagen original en toda el área de visualización).
+* **Intensidad de LUT (0–100%).** El deslizador bajo la ventana de visualización regula suavemente la fuerza del LUT. Hacer doble clic en la etiqueta o en el valor porcentual restablece la intensidad al 100%.
+* **Captura comparativa rápida.** Haz clic en el botón **«Guardar captura»** bajo la ventana de visualización para guardar el fotograma comparativo actual en **JPG** o **PNG**.
+* **Atajos de teclado.** Hay combinaciones de teclas para recorrer rápidamente los LUT, cambiar de carta y fotografía, alternar modos de visualización y guardar capturas. Puedes consultar la guía completa en el apartado **Atajos de teclado** del menú principal.
 
 > [!TIP]
-> **Ahorro de&nbsp;recursos en&nbsp;equipos poco potentes:** si&nbsp;trabajas en&nbsp;un ordenador lento o&nbsp;simplemente ordenas una cola grande de&nbsp;archivos sin necesidad de&nbsp;inspeccionar cada uno, desactiva la&nbsp;vista previa (con <kbd>Espacio</kbd> o&nbsp;con el&nbsp;interruptor abajo a&nbsp;la&nbsp;izquierda junto a&nbsp;la&nbsp;lista de&nbsp;cartas y&nbsp;fotos) y&nbsp;actívala solo cuando necesites revisar una LUT concreta. Así evitarás la&nbsp;carga provocada por&nbsp;el&nbsp;redibujado frecuente de&nbsp;fotografías en&nbsp;alta resolución.
+> **Ahorro de recursos en equipos poco potentes:** si trabajas en un ordenador lento o simplemente revisas y ordenas una cola grande de archivos sin necesidad de ver cada uno, desactiva la visualización y actívala solo cuando quieras comprobar el efecto de un LUT concreto. Esto evitará la carga provocada por el redibujado continuo de fotos grandes en alta resolución.

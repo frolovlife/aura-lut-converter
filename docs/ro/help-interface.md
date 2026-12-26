@@ -1,41 +1,66 @@
-# Prezentarea interfeței și a modulelor programului
+# Pornire rapidă și prezentare generală a interfeței
 
-Fereastra **Aura LUT Converter** este împărțită într-o bară superioară cu meniul principal și trei module de lucru care acoperă întregul flux: de la generarea unui șablon Hald CLUT până la conversia în lot și verificarea vizuală.
+## Pornire rapidă
 
-## 1. Meniul principal
+Dacă aveți nevoie doar să convertiți unul sau mai multe LUT-uri fără setări suplimentare:
 
-* **Gamă de culori (`sRGB` / `Display P3`)** — comutator pentru profilul de culoare al zonei de previzualizare.
-* **Scurtături** — fișă cu scurtături de tastatură.
-* **Ajutor** — ghiduri pas cu pas, fișe pentru editoare foto, referință de formate și întrebări frecvente.
-* **Despre** — capabilitățile programului, lista completă de funcții și informații despre versiune.
-* **Limbă** — comutator de limbă pentru interfață și documentație.
+1. **Adăugați fișiere** — trageți LUT-urile dorite (sau un dosar întreg / o arhivă ZIP) direct în zona de import din panoul stâng sau faceți clic pe aceasta pentru a selecta fișierele manual.
+2. **Alegeți formatul de ieșire** — bifați în listă formatul dorit (de exemplu, **.CUBE**, **.3DL**, **.XMP**, **.COSTYLEPACK** sau **OBS CLUT**).
+3. **Faceți clic pe «Convertește»** — programul va verifica LUT-urile pentru erori, va efectua calculul pentru grila aleasă și vă va propune salvarea fișierului final sau a unei arhive ZIP structurate.
 
-## 2. Generator Identity Hald CLUT
+Dacă doriți să creați propriul LUT de la zero, să reglați fin parametrii de conversie sau să selectați vizual cele mai bune LUT-uri pe grile de calibrare și pe propriile fotografii, mai jos găsiți o prezentare pe scurt a tuturor modulelor programului.
 
-Modulul din partea stângă sus creează o tabelă neutră de referință fără corecții de culoare (PNG pe 16 biți fără pierderi) pentru capturarea ajustărilor din orice editor:
+---
 
-* **Level 4–16** — generează un Hald CLUT pătrat echivalent cu o grilă 3D de la **16³** la **256³**.
-* **OBS CLUT (64³)** — creează un Hald CLUT cu structură tip mozaic pentru OBS Studio și XSplit.
+## Prezentarea modulelor programului
 
-## 3. Convertor LUT în lot
+Fereastra **Aura LUT Converter** este împărțită într-o bară superioară cu meniul principal și trei panouri cu patru module de lucru care acoperă întregul flux de lucru cu culoarea.
 
-Modulul principal din coloana stângă pentru decodarea, verificarea și conversia fișierelor prin interpolare tetraedrică:
+### 1. Meniul principal
 
-* **Filtru Hald de intrare** — elimină fișierele Hald CLUT raster cu dimensiuni nedorite înainte de conversie (`Auto` permite conversia tuturor dimensiunilor acceptate).
-* **Format LUT de ieșire** — formatul LUT la export. Se pot selecta mai multe opțiuni simultan.
-* **Dimensiune grilă ieșire** — stabilește densitatea cubului 3D final (`Auto` păstrează dimensiunea sursă, `.VLT` este fixat la **17³**, iar `OBS CLUT` la **64³**).
-* **Coada fișierelor importate** — acceptă Drag & Drop, selecție multiplă și ștergerea fișierelor din coadă. Evidențiază fișierele respinse și avertizează asupra posibilelor probleme.
+* **Scurtături de tastatură** — ghid complet cu combinațiile de taste pentru sistemul dvs. de operare.
+* **Setări** — alegerea spațiului de culoare pentru vizualizare (**sRGB** / **Display P3**), gestionarea afișării modulelor, comportamentul cozii și al notificărilor, formatul și calitatea capturilor de ecran, salvarea setărilor și a fotografiilor încărcate între sesiuni, precum și parametrii de diagnosticare a LUT-urilor.
+* **Ajutor** — ghiduri pas cu pas, fișe rapide pentru editoare foto, specificații tehnice și întrebări frecvente cu răspunsuri.
+* **Despre program** — scurtă descriere a funcționalităților, istoricul versiunilor și detalii despre autor.
+* **Limbă** — comutare instantanee a limbii interfeței și documentației (20 de limbi).
 
-## 4. Previzualizare LUT
+### 2. Generator Identity Hald CLUT
 
-Modul interactiv din coloana dreaptă pentru verificarea instantanee a fișierului LUT selectat în coadă:
+Modulul din partea superioară a panoului stâng (poate fi dezactivat în [setări](help-settings.md)) creează un tabel neutru de referință fără corecție de culoare (**PNG** pe 16 biți fără pierderi) pentru captarea ajustărilor de culoare din orice editor:
 
-* **Fereastră de previzualizare** — are trei moduri: cu cortină (implicit), cu LUT și fără LUT.
-* **Intensitate LUT (0%–100%)** — reglează lin intensitatea LUT-ului aplicat. Dublu-clic pe etichetă sau pe procent readuce glisorul la 100%.
-* **Controlul vizualizării** — buton pentru activarea și dezactivarea previzualizării și comutator de moduri.
-* **Tabele de test și fotografii** — tabele de calibrare integrate și fotografiile încărcate de dvs.
+* **Level 4–16** — generează un **Hald CLUT** pătrat echivalent cu o grilă 3D de la **16³** la **256³**.
+* **OBS CLUT (64³)** — creează un **Hald CLUT** cu structură în plăci (8×8 plăci, 512×512 px) pentru OBS Studio și XSplit.
 
+### 3. Convertor
+
+Modulul principal din panoul stâng pentru decodificarea, verificarea și recalibrarea fișierelor prin interpolare 3D tetraedrică:
+
+* **Zona de import și coada de fișiere** — acceptă fișiere individuale, dosare întregi și arhive ZIP prin Drag & Drop sau prin explorator, eliminând automat duplicatele. Include instrumente pentru selecție în masă, inversare, sortare și curățare, verifică fiecare LUT și avertizează asupra fișierelor goale (identity), zgomotului, clarității excesive, discontinuităților curbelor sau vignetării.
+* **Format LUT de ieșire** — formatul de export. Puteți alege mai multe formate simultan — programul va organiza rezultatele pe subdosare într-o singură arhivă ZIP.
+* **Dimensiunea grilei de ieșire** — stabilește densitatea cubului 3D final («1:1» păstrează densitatea inițială, pentru **.VLT** se fixează **17³**, iar pentru **OBS CLUT** — **64³**).
+
+### 4. Monitor vizual
+
+Modul interactiv din panoul central pentru verificarea vizuală instantanee a LUT-ului selectat în coadă:
+
+* **Fereastra de vizualizare** — implicit vizualizarea este oprită; după pornire funcționează în trei moduri: **«Cortină»** (vizualizare divizată cu cortină), **«LUT»** și **«Original»**.
+* **Controlul vizualizării** — activarea și dezactivarea vizualizării și comutatorul modurilor de afișare.
+* **Intensitatea LUT (0–100%)** — reglează fin puterea de aplicare a LUT-ului. Un dublu clic pe etichetă sau pe valoarea procentuală readuce glisorul la 100%.
+* **Navigare în galerie și captură** — butoanele «Înapoi» și «Înainte» pentru parcurgerea grilelor de calibrare și a fotografiilor din galerie, precum și butonul de salvare rapidă a unei capturi comparative.
+
+### 5. Galeria de grile de calibrare și fotografii
+
+Modulul din panoul drept pentru alegerea imaginii pe care se testează efectul LUT-ului:
+
+* **Grile de calibrare** — 9 grile integrate pentru evaluarea tonurilor pielii, a tranzițiilor uniforme și a decupării în zonele luminoase și umbre, cu explicații detaliate pentru fiecare grilă.
+* **Fotografii personalizate** — posibilitatea de a încărca până la 15 fotografii proprii pentru testarea LUT-urilor pe cadre reale și, la nevoie, de a le păstra între sesiuni.
+
+Fiecare miniatură din galerie are propriul comutator care controlează participarea sa la vizualizarea secvențială. Când comutatorul este pornit, grila sau fotografia participă la parcurgerea cu săgețile <kbd>←</kbd> / <kbd>→</kbd> de pe tastatură și cu butoanele «Înapoi» / «Înainte» de sub fereastra de vizualizare.
+
+Dacă dezactivați miniaturile inutile, acestea nu sunt șterse din galerie, ci sunt omise la parcurgere — astfel puteți alcătui un set scurt de lucru din două-trei cadre sau grile potrivite și puteți comuta rapid doar între ele.
+
+În plus, în anteturile subsecțiunilor «Grile» și «Fotografiile mele» există comutatoare generale care permit dezactivarea dintr-un singur clic a tuturor grilelor sau a tuturor fotografiilor încărcate (cu condiția ca în subsecțiunea vecină să rămână cel puțin un element activ) și reactivarea simultană a tuturor grilelor sau fotografiilor care erau pornite înainte de dezactivarea generală.
 <br>
 
 > [!NOTE]
-> Plasați cursorul peste pictogramele <span data-icon="info"></span> și <span data-icon="help"></span> de lângă elementele interfeței pentru a vedea sfaturi detaliate despre funcționarea acestora.
+> Treceți cursorul peste pictogramele <span data-icon="tipInfo"></span> și <span data-icon="tipHelp"></span> de lângă elementele interfeței pentru a vedea sfaturi detaliate despre funcționarea acestora.

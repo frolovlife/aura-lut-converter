@@ -3,9 +3,9 @@
 Willkommen im&nbsp;Benutzerhandbuch! Hier finden Sie&nbsp;alles, was Ihnen hilft, Ihre Lieblings-Farbkorrektur in&nbsp;universelle LUTs umzuwandeln, auf&nbsp;Testtafeln zu&nbsp;prüfen und&nbsp;ohne Kopfzerbrechen in&nbsp;jedem Editor einzubinden.
 
 ## Grundlagen
-* [Überblick über Benutzeroberfläche und Module (in einer Minute)](help-interface.md)
-* [Eigene LUT von&nbsp;Grund auf erstellen](help-create.md)
-* [Stapelkonvertierung fertiger LUTs](help-convert.md)
+* [Schnellstart & Oberflächenübersicht](help-interface.md)
+* [Ausführliche Beschreibung der Programmeinstellungen](help-settings.md)
+* [LUT-Konvertierung](help-convert.md)
 * [Visuelle Prüfung &amp;&nbsp;Auswahl von&nbsp;LUTs](help-preview.md)
 
 ## Anleitungen für&nbsp;Fotoeditoren (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Willkommen im&nbsp;Benutzerhandbuch! Hier finden Sie&nbsp;alles, was Ihnen hilft
 
 ## Weitere Informationen
 * [LUTs in&nbsp;verschiedenen Programmen anwenden](help-apply.md)
-* [Handbuch zu&nbsp;LUT-Formaten &amp;&nbsp;Rastergrößen](help-formats.md)
+* [Technische Daten & Format-Referenz](help-specs.md)
 * [Häufig gestellte Fragen (FAQ)](help-faq.md)
 <br>
 

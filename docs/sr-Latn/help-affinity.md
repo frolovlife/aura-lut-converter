@@ -23,7 +23,7 @@ Kao i&nbsp;u&nbsp;drugim editorima, prostorni efekti i&nbsp;maske koji zavise od
 ## Postupak korak po&nbsp;korak za&nbsp;kreiranje LUT-a preko Hald CLUT-a
 
 1. Generišite u&nbsp;programu **Aura LUT Converter** referentnu kartu (**Identity Hald CLUT**&nbsp;— optimalno **Level&nbsp;8&nbsp;— 512×512&nbsp;px** ili **OBS CLUT**).
-2. Otvorite preuzeti PNG u&nbsp;**Affinity Photo-u** i&nbsp;proverite dubinu boja i&nbsp;profil dokumenta preko **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Otvorite generisani PNG u&nbsp;**Affinity Photo-u** i&nbsp;proverite dubinu boja i&nbsp;profil dokumenta preko **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;bita po&nbsp;kanalu).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Kopirajte svoju grupu slojeva podešavanja iz&nbsp;radnog dokumenta iznad sloja sa&nbsp;Hald CLUT-om (ili primenite podešavanja u&nbsp;modulu **Develop Persona** nakon što ste isključili *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* i&nbsp;*Post-Crop Vignette*).
@@ -33,7 +33,7 @@ Kao i&nbsp;u&nbsp;drugim editorima, prostorni efekti i&nbsp;maske koji zavise od
    * **Pixel Format:** **Use document format** ili izričito **RGB 16-bit** (16&nbsp;bita).
    * **Size:** zadržite originalnu veličinu (512×512&nbsp;px) bez skaliranja.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Učitajte sačuvanu datoteku u&nbsp;modul **«Serijski konvertor»** u&nbsp;programu **Aura LUT Converter** i&nbsp;konvertujte je&nbsp;u&nbsp;**.CUBE** (preporučuje se mreža **33×33×33**) ili u&nbsp;željeni format.
+6. Dodajte sačuvanu datoteku u&nbsp;modul **Konvertor** u&nbsp;programu **Aura LUT Converter** i&nbsp;konvertujte je&nbsp;u&nbsp;**.CUBE** (preporučuje se mreža **33×33×33**) ili u&nbsp;željeni format.
 
 > [!TIP]
 > Ako pravite kolor korekciju u&nbsp;**Affinity Photo-u** od&nbsp;nule specijalno za&nbsp;budući LUT, veoma je&nbsp;praktično da&nbsp;u&nbsp;dokument postavite dva donja sloja: probnu fotografiju i&nbsp;tabelu **Hald CLUT**, a&nbsp;iznad njih dodate zajedničku grupu slojeva podešavanja. Podesite boju gledajući fotografiju, a&nbsp;pre izvoza jednostavno sakrijte sloj fotografije tako da&nbsp;ostane samo obrađeni **Hald CLUT**.

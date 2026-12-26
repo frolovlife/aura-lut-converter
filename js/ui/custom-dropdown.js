@@ -6,7 +6,7 @@ const instances = [];
 function createInfoTip(tipKey, extraClass) {
 	const infoWrap = document.createElement('span');
 	infoWrap.className = 'help-tip custom-select-info' + (extraClass ? ' ' + extraClass : '');
-	infoWrap.innerHTML = ICONS.info;
+	infoWrap.innerHTML = ICONS.tipInfo;
 
 	const tipBox = document.createElement('span');
 	tipBox.className = 'tooltip-box tooltip-fixed';

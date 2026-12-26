@@ -3,7 +3,7 @@
 <details>
 <summary>Czy moje zdjęcia i&nbsp;tablice LUT są przesyłane na&nbsp;jakiś serwer?</summary>
 
-Nie. Całe przetwarzanie, generowanie tablic, renderowanie podglądu i&nbsp;pakowanie do&nbsp;archiwum ZIP odbywa się wyłącznie w&nbsp;pamięci operacyjnej Twojej przeglądarki. Twoje pliki i&nbsp;autorskie presety nigdy nie opuszczają komputera.
+Nie. Całe przetwarzanie, generowanie tablic, działanie monitora wizualnego oraz tworzenie archiwów ZIP odbywają się wyłącznie w pamięci operacyjnej Twojej przeglądarki. Twoje pliki i autorskie presety nigdy nie opuszczają Twojego komputera.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Kompaktowy rozmiar sześcianu **17³** oraz krótkie nazwy w&nbsp;standardzie **
 </details>
 
 <details>
-<summary>Dlaczego niektóre pliki są pomijane ze&nbsp;statusem «Już .CUBE 33³»?</summary>
+<summary>Dlaczego niektóre pliki są pomijane ze statusem „Duplikat”?</summary>
 
-Jeśli plik wejściowy ma już dokładnie taki sam format i&nbsp;rozmiar siatki, jakie wybrano na&nbsp;wyjściu (np.&nbsp;konwertujesz **.CUBE 33³** na&nbsp;**.CUBE 33³**), konwerter pomija go, aby nie nadpisywać bez potrzeby identycznego pliku. Jeśli chcesz zapisać tablicę w&nbsp;innym formacie lub&nbsp;zmienić gęstość sześcianu, wybierz odpowiedni format lub&nbsp;rozmiar siatki.
+Jeśli plik wejściowy ma już dokładnie taki sam format i rozmiar siatki, jakie wybrano na wyjściu (na przykład konwertujesz **.CUBE 33³** do **.CUBE 33³**), konwerter pomija go ze statusem **„Duplikat”**, aby nie nadpisywać identycznego pliku na darmo. Jeśli chcesz zapisać tablicę ponownie w innym formacie lub zmienić gęstość sześcianu, wybierz odpowiedni format lub rozmiar siatki.
 </details>
 
 <details>
-<summary>Dlaczego kolory na&nbsp;podglądzie mogą nieznacznie różnić się od&nbsp;mojego edytora wideo lub&nbsp;odtwarzacza?</summary>
+<summary>Dlaczego kolory w monitorze wizualnym mogą nieznacznie różnić się od mojego edytora wideo lub odtwarzacza?</summary>
 
-Na&nbsp;wyświetlanie wpływa gamut barw Twojego monitora (**sRGB** lub&nbsp;**Display P3**&nbsp;— przełączany w&nbsp;nagłówku konwertera) oraz przestrzeń barwna materiału źródłowego (**Rec.709** kontra **Log / HLG / PQ**). Konwerter nakłada LUT bezpośrednio w&nbsp;przestrzeni wybranego gamutu, bez ukrytych przesunięć gamma systemu ani dodatkowych ustawień barwnych edytora.
+Na wyświetlanie wpływają przestrzeń barwna Twojego monitora (**sRGB** lub **Display P3** — przełączana w [ustawieniach](help-settings.md)) oraz przestrzeń barwna materiału źródłowego (**Rec.709** kontra **Log / HLG / PQ**). Monitor wizualny stosuje tablicę LUT bezpośrednio w przestrzeni wybranego gamutu bez ukrytych systemowych przesunięć gamma ani dodatkowych ustawień koloru edytora.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Tak, i&nbsp;to bez podwójnej konwersji: w&nbsp;generatorze wybierz od&nbsp;razu
 <details>
 <summary>Dlaczego moje 1D&nbsp;LUT-y są konwertowane na&nbsp;sześcian 3D&nbsp;65³?</summary>
 
-Formaty **.3DL**, **.VLT**, **Hald CLUT** oraz **OBS CLUT** są ze&nbsp;swej natury trójwymiarowe (3D). Abyś mógł używać swoich krzywych 1D&nbsp;w&nbsp;dowolnych programach, kamerach i&nbsp;odtwarzaczach streamingowych bez najmniejszej utraty płynności przejść tonalnych, konwerter automatycznie rozwija tablicę 1D&nbsp;w&nbsp;gęsty sześcian 3D&nbsp;o&nbsp;wymiarach **65×65×65**.
-</details>
-
-<details>
-<summary>Dlaczego niektóre moje 1D&nbsp;LUT-y nie są prawidłowo rozpoznawane?</summary>
-
-Różne programy i&nbsp;kalibratory mogą używać tego samego rozszerzenia pliku (np.&nbsp;**.lut**, **.1dl** lub&nbsp;**.1dlut**) dla&nbsp;strukturalnie odmiennych formatów&nbsp;— od&nbsp;tekstowych tablic Iridas po&nbsp;własnościowe pliki binarne, krzywe z&nbsp;niestandardowymi nagłówkami czy tablice z&nbsp;wbudowanym shaperem. Ze&nbsp;względu na&nbsp;brak jednego standardu dla&nbsp;tych rozszerzeń uniwersalny parser nie zawsze jest w&nbsp;stanie jednoznacznie rozpoznać rzadki dialekt. W&nbsp;takich przypadkach zaleca się wcześniejszy eksport tablicy z&nbsp;programu źródłowego do&nbsp;standardowego formatu **.CUBE**.
+Abyś mógł korzystać ze swoich krzywych 1D w dowolnych programach, kamerach i odtwarzaczach streamingowych bez najmniejszej utraty płynności przejść tonalnych, konwerter automatycznie rozwija tablicę 1D w pełnoprawny sześcian 3D o wysokiej gęstości **65³**.
 </details>

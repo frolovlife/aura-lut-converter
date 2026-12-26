@@ -1,5 +1,22 @@
 # Version History
 
+## v2.0
+
+A major architectural overhaul: **Aura LUT Converter** has evolved from a simple utility into a full-featured studio tool for color work, table analysis, and visual inspection.
+
+* **Three-pane studio interface.** The workspace is redesigned around professional color grading workflows: identity table generator and converter on the left, a large visual monitor in the center, and a gallery of test charts and photos on the right.
+* **New formats, color profiles, and archives.** Added import and export for **.CSP** (with 1D Pre-LUT shaper support), **XMP profiles** for Adobe Lightroom and Camera Raw, **.ICC** / **.ICM** color profiles, and **.COSTYLEPACK** style packs for Capture One, as well as automatic **ZIP archive** extraction on import.
+* **Expanded 1D LUT support.** Added import of professional studio 1D tables: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planar and interleaved), **Truelight Cube**, **Digital Vision Nucoda**, as well as **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT**, and **.TXT**.
+* **Flexible dynamic range control.** Added extended HDR range preservation without clipping (for **.CUBE** and **.CSP**), soft-knee highlight and shadow compression (*Soft Knee*), and an option to exclude input 1D curves when importing **.CSP**.
+* **Hardware GPU engine for the visual monitor.** Preview rendering is fully powered by **WebGL2** with hardware 3D textures and floating-point calculations, dramatically boosting speed at high resolutions and dense grids.
+* **New viewing capabilities.** Added a neon and high-chroma stress test chart, as well as customizable **JPG / PNG** snapshot saving with adjustable quality.
+* **Higher diagnostic accuracy.** Refined LUT analysis algorithms for more accurate defect and anomaly detection.
+* **Unified settings menu.** All parameters for workflow preferences, color gamut, snapshots, math processing, and debug logs are consolidated in one place in the header menu with flexible state persistence.
+* **More capable file queue.** Added drag-and-drop reordering, flexible multi-selection tools, and updated task status telemetry.
+* **Enhanced keyboard control.** Significantly expanded hotkeys for navigating the queue and gallery, switching monitor modes, saving snapshots, and scrolling documentation.
+* **Overhauled documentation.** The built-in documentation has been thoroughly rewritten, expanded, and aligned with the new architecture across all 20 languages.
+* **Refreshed visual identity and logo.** The logo has been reimagined on principles of pure minimalism and functionalism, where form strictly follows function: a clean cube with directional arrows accurately conveys LUT conversion and color transformation.
+
 ## v1.2
 
 ### Added

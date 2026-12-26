@@ -47,7 +47,7 @@ Hieronder vind je&nbsp;korte instructies voor&nbsp;het&nbsp;laden van&nbsp;kant-
 
 1. Klik in&nbsp;het&nbsp;blok **Sources** (Bronnen) met&nbsp;de&nbsp;rechtermuisknop op&nbsp;je&nbsp;camera, game-opname of&nbsp;scène en&nbsp;selecteer **Filters**.
 2. Klik onder **Effect Filters** (Effectfilters) op&nbsp;**+** en&nbsp;voeg het&nbsp;filter **Apply LUT** (LUT toepassen) toe.
-3. Klik op&nbsp;**Browse** (Bladeren) en&nbsp;selecteer een **.CUBE**-bestand of&nbsp;**OBS CLUT** (`*_OBS.png`), pas daarna de&nbsp;sterkte aan&nbsp;met&nbsp;de&nbsp;schuifregelaar **Amount** (Hoeveelheid).
+3. Klik op&nbsp;**Browse** (Bladeren) en&nbsp;selecteer een **.CUBE**-bestand of&nbsp;**OBS CLUT** (*_OBS.png), pas daarna de&nbsp;sterkte aan&nbsp;met&nbsp;de&nbsp;schuifregelaar **Amount** (Hoeveelheid).
 </details>
 
 <details>

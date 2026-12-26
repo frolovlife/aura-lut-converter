@@ -34,7 +34,7 @@ Como em&nbsp;qualquer 3D&nbsp;LUT, os&nbsp;efeitos espaciais que dependem de&nbs
 5. Guarde o&nbsp;resultado sem perdas através de&nbsp;**File&nbsp;→ Save a&nbsp;Copy** (ou&nbsp;**File&nbsp;→ Export&nbsp;→ Export As**):
    * Formato: **PNG (16&nbsp;bits)** ou&nbsp;**TIFF (16&nbsp;bits, sem compressão ou&nbsp;LZW&nbsp;/ ZIP)**.
    * Se&nbsp;utilizar *Export As*: desmarque **Convert to&nbsp;sRGB**, caso o&nbsp;perfil já&nbsp;seja sRGB, e&nbsp;deixe a&nbsp;escala rigorosamente em&nbsp;**100%**.
-6. Carregue o&nbsp;ficheiro guardado no&nbsp;**Aura LUT Converter** e&nbsp;converta-o para&nbsp;**.CUBE** (recomenda-se grelha **33×33×33**) ou&nbsp;qualquer outro formato pretendido.
+6. Adicione o&nbsp;ficheiro guardado no&nbsp;**Aura LUT Converter** e&nbsp;converta-o para&nbsp;**.CUBE** (recomenda-se grelha **33×33×33**) ou&nbsp;qualquer outro formato pretendido.
 
 > [!WARNING]
 > **Não utilize Save for Web (Legacy):** a&nbsp;exportação antiga *Save for Web* reduz forçadamente a&nbsp;profundidade de&nbsp;cor para&nbsp;**8&nbsp;bits**, o&nbsp;que pode fazer surgir degraus nos degradês suaves da&nbsp;LUT final. Guarde sempre Hald CLUT através de&nbsp;**File&nbsp;→ Save a&nbsp;Copy** em&nbsp;PNG ou&nbsp;TIFF com&nbsp;profundidade de&nbsp;**16&nbsp;bits**.

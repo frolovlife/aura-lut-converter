@@ -3,7 +3,7 @@
 <details>
 <summary>Werden meine Fotos und&nbsp;LUTs auf&nbsp;irgendeinen Server hochgeladen?</summary>
 
-Nein. Die gesamte Verarbeitung, Tabellenerstellung, Vorschau-Darstellung und&nbsp;ZIP-Packung erfolgt ausschließlich im&nbsp;Arbeitsspeicher Ihres Browsers. Ihre Dateien und&nbsp;eigenen Presets verlassen niemals Ihren Computer.
+Nein. Die gesamte Verarbeitung, Tabellenerstellung, Darstellung im visuellen Monitor und Erstellung von ZIP-Archiven findet ausschließlich im Arbeitsspeicher Ihres Browsers statt. Ihre Dateien und eigenen Presets verlassen niemals Ihren Computer.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Die kompakte Würfelgröße **17³** und&nbsp;kurze Dateinamen im&nbsp;**8.3**-F
 </details>
 
 <details>
-<summary>Warum werden manche Dateien mit&nbsp;dem Status «Bereits .CUBE 33³» übersprungen?</summary>
+<summary>Warum werden manche Dateien mit dem Status „Duplikat“ übersprungen?</summary>
 
-Wenn eine Eingabedatei bereits exakt dasselbe Format und&nbsp;dieselbe Rastergröße besitzt, die&nbsp;für&nbsp;die Ausgabe gewählt wurden (z.&nbsp;B. Konvertierung von **.CUBE 33³** nach **.CUBE 33³**), überspringt der Konverter sie, um keine identische Kopie unnötig neu zu schreiben. Wählen Sie ein anderes Zielformat oder eine andere Rastergröße, wenn Sie die Tabelle umwandeln möchten.
+Wenn eine Eingabedatei bereits exakt dasselbe Format und dieselbe Gittergröße besitzt, die für die Ausgabe gewählt wurden (z. B. Konvertierung von **.CUBE 33³** nach **.CUBE 33³**), überspringt der Konverter sie mit dem Status **„Duplikat“**, um eine identische Datei nicht unnötig neu zu schreiben. Wenn Sie die Tabelle in einem anderen Format speichern oder die Würfeldichte ändern möchten, wählen Sie das entsprechende Format bzw. die Gittergröße.
 </details>
 
 <details>
-<summary>Warum können Farben in&nbsp;der Vorschau leicht von&nbsp;meinem Videoeditor oder&nbsp;Mediaplayer abweichen?</summary>
+<summary>Warum können Farben im visuellen Monitor leicht von meinem Video-Editor oder Player abweichen?</summary>
 
-Die Darstellung hängt vom Farbraum Ihres Monitors (**sRGB** oder&nbsp;**Display P3**&nbsp;— umschaltbar in&nbsp;der Kopfzeile des&nbsp;Konverters) sowie vom Farbraum Ihres Quellmaterials (**Rec.709** gegenüber **Log / HLG / PQ**) ab. Der Konverter wendet die LUT direkt im gewählten Farbraum an — ohne versteckte System-Gamma-Verschiebungen oder zusätzliche Farbeinstellungen im Editor.
+Die Darstellung hängt vom Farbraum Ihres Monitors (**sRGB** oder **Display P3** — umschaltbar in den [Einstellungen](help-settings.md)) sowie vom Farbraum des Ausgangsmaterials (**Rec.709** gegenüber **Log / HLG / PQ**) ab. Der visuelle Monitor wendet die LUT direkt im gewählten Farbraum ohne versteckte System-Gammaverschiebungen oder zusätzliche Farbverwaltung an.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Ja, und&nbsp;zwar ohne doppelte Konvertierung: Wählen Sie&nbsp;im&nbsp;Generato
 <details>
 <summary>Warum werden meine 1D-LUTs in&nbsp;einen 65³-3D-Würfel konvertiert?</summary>
 
-Formate wie **.3DL**, **.VLT**, **Hald CLUT** und&nbsp;**OBS CLUT** sind von&nbsp;Natur aus dreidimensional (3D). Damit Sie&nbsp;Ihre 1D-Kurven in&nbsp;beliebigen Programmen, Kameras und&nbsp;Streaming-Tools ohne den geringsten Verlust an&nbsp;Tonwertglätte nutzen können, erweitert der Konverter die 1D-Tabelle automatisch in&nbsp;einen hochdichten **65×65×65**-3D-Würfel.
-</details>
-
-<details>
-<summary>Warum werden manche meiner 1D-LUTs nicht richtig erkannt?</summary>
-
-Verschiedene Programme und&nbsp;Kalibriergeräte verwenden mitunter dieselbe Dateiendung (etwa **.lut**, **.1dl** oder&nbsp;**.1dlut**) für&nbsp;strukturell unterschiedliche Formate — von Iridas-Texttabellen bis hin zu proprietären Binärdateien, Kurven mit nicht standardisierten Headern oder Tabellen mit eingebettetem Shaper. Da für solche Endungen kein einheitlicher Standard existiert, kann ein universeller Parser seltene Dialekte nicht immer eindeutig erkennen. Exportieren Sie die Tabelle in solchen Fällen vorab aus dem Ursprungsprogramm in&nbsp;das Standardformat **.CUBE**.
+Damit Sie Ihre 1D-Kurven in jeder Software, Kamera und Streaming-Anwendung ohne den geringsten Verlust an Tonwertabstufung nutzen können, entfaltet der Konverter eine 1D-Tabelle automatisch in einen vollwertigen hochdichten **65³**-3D-Würfel.
 </details>

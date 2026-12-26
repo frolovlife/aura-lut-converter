@@ -47,7 +47,7 @@ Dưới đây là hướng dẫn ngắn gọn cách tải các bảng LUT có&nb
 
 1. Trong khối **Sources** (Nguồn), nhấp chuột phải vào camera, nguồn quay trò chơi hoặc cảnh và&nbsp;chọn **Filters** (Bộ lọc).
 2. Trong mục **Effect Filters** (Bộ lọc hiệu ứng), nhấp vào **+** và&nbsp;thêm bộ lọc **Apply LUT** (Áp dụng LUT).
-3. Nhấp vào **Browse** (Duyệt) và&nbsp;chọn tệp **.CUBE** hoặc **OBS CLUT** (`*_OBS.png`), sau đó điều chỉnh cường độ bằng thanh trượt **Amount** (Mức độ).
+3. Nhấp vào **Browse** (Duyệt) và&nbsp;chọn tệp **.CUBE** hoặc **OBS CLUT** (*_OBS.png), sau đó điều chỉnh cường độ bằng thanh trượt **Amount** (Mức độ).
 </details>
 
 <details>

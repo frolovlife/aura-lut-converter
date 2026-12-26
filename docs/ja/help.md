@@ -3,9 +3,9 @@
 ユーザーガイドへようこそ！お気に入りのカラーグレーディングを汎用LUTに変換し、テストチャートで検証して、あらゆる編集ソフトで手間なく適用するために必要な情報がすべて揃っています。
 
 ## 基本操作
-* [インターフェースと各モジュールの概要（1分でわかる）](help-interface.md)
-* [ゼロから独自のLUTを作成する](help-create.md)
-* [既存のLUTを一括変換する](help-convert.md)
+* [クイックスタートとインターフェース概要](help-interface.md)
+* [プログラム設定の詳細説明](help-settings.md)
+* [LUT 変換](help-convert.md)
 * [LUTの視覚的チェックと選択](help-preview.md)
 
 ## 写真編集ソフト別ガイド（Hald&nbsp;CLUT）
@@ -16,7 +16,7 @@
 
 ## 追加情報
 * [各種プログラムでのLUT適用方法](help-apply.md)
-* [LUT形式とグリッドサイズのリファレンスガイド](help-formats.md)
+* [技術仕様とフォーマットリファレンス](help-specs.md)
 * [よくある質問（FAQ）](help-faq.md)
 <br>
 

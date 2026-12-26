@@ -1,5 +1,22 @@
 # Sürüm Geçmişi
 
+## v2.0
+
+Büyük mimari güncelleme: **Aura LUT Converter**, basit bir yardımcı programdan renk çalışması, tablo analizi ve görsel kontrol için tam donanımlı bir stüdyo aracına dönüştü.
+
+* **Üç panelli stüdyo arayüzü.** Çalışma alanı renk derecelendirme sistemleri mantığına göre yeniden düzenlendi: solda referans tablo oluşturucu ve dönüştürücü, ortada büyük bir görsel monitör, sağda ise test tabloları ve fotoğraflar galerisi yer alıyor.
+* **Yeni formatlar, renk profilleri ve arşivler.** **.CSP** (1D Pre-LUT giriş eğrileri desteğiyle), Adobe Lightroom ve Camera Raw için **XMP profilleri**, Capture One için **.ICC** / **.ICM** renk profilleri ve **.COSTYLEPACK** stil paketleri için içe ve dışa aktarma ile içe aktarma sırasında otomatik **ZIP arşivi** açma eklendi.
+* **Genişletilmiş 1D LUT desteği.** Profesyonel stüdyo 1D tablolarının içe aktarımı eklendi: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (düzlemsel ve taramalı), **Truelight Cube**, **Digital Vision Nucoda** ve ayrıca **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** ve **.TXT**.
+* **Esnek dinamik aralık kontrolü.** Kırpma olmadan genişletilmiş HDR aralığını koruma (**.CUBE** ve **.CSP** için), aralık sınırlarında yumuşak sıkıştırma (*Soft Knee*) ve **.CSP** içe aktarırken giriş 1D eğrilerini hariç tutma seçeneği eklendi.
+* **Görsel monitör için donanım GPU motoru.** Önizleme çizimi tamamen donanım 3D dokuları ve kayan nokta hesaplamalarıyla **WebGL2** üzerine taşındı; bu da yüksek çözünürlüklerde ve yoğun ızgaralarda hızı katbekat artırdı.
+* **Yeni görüntüleme özellikleri.** Neon ve yüksek doygunluklu renkler test tablosu ile kalite ayarlı özelleştirilebilir **JPG / PNG** önizleme anlık görüntüsü kaydetme eklendi.
+* **Daha yüksek tanılama doğruluğu.** LUT analiz algoritmaları geliştirilerek kusur ve anomali tespiti daha isabetli hale getirildi.
+* **Birleşik ayarlar menüsü.** Çalışma tercihleri, renk gamı, anlık görüntüler, matematiksel işleme ve hata ayıklama günlüklerine ait tüm parametreler ana menüde tek bir yerde toplandı ve esnek kaydetme özelliği eklendi.
+* **Daha işlevsel dosya kuyruğu.** İşlem sırasını değiştirmek için sürükle-bırak, esnek dosya seçim araçları ve yenilenmiş görev durumu telemetrisi eklendi.
+* **Gelişmiş klavye kontrolü.** Kuyruk ve galeride gezinme, monitör modlarını değiştirme, anlık görüntü kaydetme ve belgeleri kaydırma kısayolları önemli ölçüde geliştirildi.
+* **Yeniden yapılandırılmış belgeler.** Yerleşik yardım kapsamlı biçimde geliştirildi, genişletildi ve 20 dilin tamamında yeni mimariyle tam uyumlu hale getirildi.
+* **Yenilenmiş kurumsal kimlik ve logo.** Logo, biçimin işlevi sıkı sıkıya takip ettiği saf minimalizm ve işlevselcilik ilkeleriyle yeniden tasarlandı: yönlü oklara sahip sade küp, LUT dönüştürme ve renk dönüşümünün özünü tam olarak yansıtıyor.
+
 ## v1.2
 
 ### Yeni

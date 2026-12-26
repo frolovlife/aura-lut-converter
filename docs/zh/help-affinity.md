@@ -23,7 +23,7 @@
 ## 通过 Hald CLUT 创建 LUT 的分步流程
 
 1. 在 **Aura LUT Converter** 中生成一张基准测试卡（**Identity Hald CLUT**&nbsp;— 理想选择为 **Level&nbsp;8&nbsp;— 512×512&nbsp;px** 或 **OBS CLUT**）。
-2. 在 **Affinity Photo** 中打开下载的 PNG 文件，并通过 **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile** 检查文档的色深与配置文件：
+2. 在 **Affinity Photo** 中打开生成的 PNG 文件，并通过 **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile** 检查文档的色深与配置文件：
    * **Color Format：** **RGB/16**（每通道 16 位）。
    * **Color Profile：** **sRGB IEC61966-2.1**。
 3. 将工作文档中的调整图层组复制到 Hald CLUT 图层上方（或者在预先关闭 *Clarity*、*Detail Refinement*、*Noise Reduction*、*Lens Correction* 和 *Post-Crop Vignette* 后，在 **Develop Persona** 模块中进行调色）。
@@ -33,7 +33,7 @@
    * **Pixel Format：** **Use document format** 或明确选择 **RGB 16-bit**（16 位）。
    * **Size：** 保持原始尺寸（512×512&nbsp;px）不进行缩放。
    * **ICC Profile：** **Use document profile**（*sRGB IEC61966-2.1*）。
-6. 将保存的文件加载到 **Aura LUT Converter** 的 **«批量转换器»**模块中，转换为 **.CUBE**（推荐使用 **33×33×33** 网格）或所需的格式。
+6. 将保存的文件添加到 **转换器** 的 **«批量转换器»**模块中，转换为 **.CUBE**（推荐使用 **33×33×33** 网格）或所需的格式。
 
 > [!TIP]
 > 如果您在 **Affinity Photo** 中专门为将来的 LUT 从零开始调色，非常建议在文档底部放置两个图层：一张测试照片和 **Hald CLUT** 查找表，然后在它们上方添加一个共用的调整图层组。看着照片调整好色彩后，在导出前只需隐藏照片图层，即可仅保留处理后的 **Hald CLUT**。

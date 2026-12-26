@@ -1,5 +1,22 @@
 # Lịch sử phiên bản
 
+## v2.0
+
+Bản nâng cấp kiến trúc lớn: **Aura LUT Converter** đã phát triển từ một tiện ích đơn giản thành công cụ phòng thu chuyên nghiệp hoàn chỉnh cho xử lý màu, phân tích bảng màu và kiểm tra trực quan.
+
+* **Giao diện phòng thu ba khung.** Không gian làm việc được tái cấu trúc theo tư duy của các hệ thống chỉnh màu chuyên nghiệp: trình tạo bảng tham chiếu và bộ chuyển đổi ở bên trái, màn hình trực quan lớn ở giữa, cùng thư viện bảng kiểm tra và ảnh mẫu ở bên phải.
+* **Định dạng mới, hồ sơ màu và tệp nén.** Bổ sung nhập và xuất **.CSP** (hỗ trợ đường cong đầu vào 1D Pre-LUT), **hồ sơ XMP** cho Adobe Lightroom và Camera Raw, hồ sơ màu **.ICC** / **.ICM** cùng gói phong cách **.COSTYLEPACK** cho Capture One, cũng như tự động giải nén **tệp ZIP** khi nhập.
+* **Mở rộng hỗ trợ 1D LUT.** Hỗ trợ nhập các bảng 1D chuyên nghiệp cấp phòng thu: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planar và interleaved), **Truelight Cube**, **Digital Vision Nucoda**, cùng với **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** và **.TXT**.
+* **Kiểm soát dải tương phản động linh hoạt.** Bổ sung tính năng giữ nguyên dải HDR mở rộng không cắt ngọn (cho **.CUBE** và **.CSP**), nén mềm tại ngưỡng giới hạn (*Soft Knee*) và tùy chọn loại bỏ đường cong 1D đầu vào khi nhập **.CSP**.
+* **Bộ xử lý GPU phần cứng cho màn hình trực quan.** Toàn bộ quá trình kết xuất xem trước được chuyển sang **WebGL2** với kết cấu 3D phần cứng và tính toán dấu phẩy động, tăng tốc vượt trội ở độ phân giải cao và lưới mật độ lớn.
+* **Tính năng xem trước mới.** Bổ sung bảng kiểm tra màu neon và độ bão hòa cao, cùng tính năng lưu ảnh chụp màn hình **JPG / PNG** tùy chỉnh chất lượng.
+* **Nâng cao độ chính xác chẩn đoán.** Cải tiến các thuật toán phân tích LUT giúp phát hiện lỗi và bất thường chính xác hơn.
+* **Menu cài đặt hợp nhất.** Toàn bộ thiết lập về quy trình làm việc, dải màu, ảnh chụp nhanh, xử lý toán học và nhật ký gỡ lỗi được gom về một nơi duy nhất trên thanh menu chính với khả năng lưu tùy chọn linh hoạt.
+* **Hàng đợi tệp giàu tính năng hơn.** Bổ sung kéo thả để sắp xếp lại thứ tự xử lý, công cụ chọn nhiều tệp linh hoạt và hệ thống đo trạng thái tác vụ mới.
+* **Điều khiển bàn phím toàn diện.** Nâng cấp mạnh mẽ các phím tắt điều hướng hàng đợi và thư viện, chuyển chế độ màn hình, lưu ảnh chụp và cuộn tài liệu.
+* **Tài liệu hướng dẫn được biên soạn lại.** Phần trợ giúp tích hợp được nâng cấp sâu rộng và đồng bộ hoàn toàn với kiến trúc mới trên cả 20 ngôn ngữ.
+* **Bộ nhận diện và biểu trưng mới.** Biểu trưng được tái thiết kế theo nguyên lý tối giản và công năng thuần túy, nơi hình thức bám sát nội dung: khối lập phương tinh gọn với các mũi tên định hướng truyền tải trọn vẹn bản chất chuyển đổi LUT và biến đổi màu sắc.
+
 ## v1.2
 
 ### Mới

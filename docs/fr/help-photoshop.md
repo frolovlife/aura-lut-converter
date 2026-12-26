@@ -34,7 +34,7 @@ Comme pour&nbsp;toute 3D&nbsp;LUT, les effets spatiaux dépendant des&nbsp;coord
 5. Enregistrez le&nbsp;résultat sans perte via **File&nbsp;→ Save a&nbsp;Copy** (ou&nbsp;**File&nbsp;→ Export&nbsp;→ Export As**)&nbsp;:
    * Format&nbsp;: **PNG (16&nbsp;bits)** ou&nbsp;**TIFF (16&nbsp;bits, non compressé ou&nbsp;LZW&nbsp;/ ZIP)**.
    * Si&nbsp;vous utilisez *Export As*&nbsp;: décochez **Convert to&nbsp;sRGB** si&nbsp;le&nbsp;profil est&nbsp;déjà sRGB et&nbsp;laissez l’échelle strictement à&nbsp;**100&nbsp;%**.
-6. Chargez le&nbsp;fichier enregistré dans&nbsp;**Aura LUT Converter** et&nbsp;convertissez-le en&nbsp;**.CUBE** (grille **33×33×33** recommandée) ou&nbsp;dans&nbsp;tout autre format souhaité.
+6. Ajoutez le&nbsp;fichier enregistré dans&nbsp;**Aura LUT Converter** et&nbsp;convertissez-le en&nbsp;**.CUBE** (grille **33×33×33** recommandée) ou&nbsp;dans&nbsp;tout autre format souhaité.
 
 > [!WARNING]
 > **N’utilisez pas Save for Web (Legacy)&nbsp;:** l’exportation obsolète *Save for Web* réduit de&nbsp;force la&nbsp;profondeur de&nbsp;couleur à&nbsp;**8&nbsp;bits**, ce&nbsp;qui peut créer des&nbsp;effets d’escalier sur&nbsp;les dégradés doux de&nbsp;la&nbsp;LUT finale. Enregistrez toujours votre Hald CLUT via **File&nbsp;→ Save a&nbsp;Copy** en&nbsp;PNG ou&nbsp;TIFF **16&nbsp;bits**.

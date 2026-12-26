@@ -3,7 +3,7 @@
 <details>
 <summary>Apakah foto dan LUT saya diunggah ke server mana pun?</summary>
 
-Tidak. Semua pemrosesan, pembuatan tabel, rendering pratinjau, dan pengarsipan ZIP berlangsung secara eksklusif di&nbsp;dalam memori kerja browser Anda. File dan preset pribadi Anda tidak pernah meninggalkan komputer Anda.
+Tidak. Seluruh pemrosesan, pembuatan tabel, tampilan pada monitor visual, dan penyusunan arsip ZIP berlangsung sepenuhnya di memori RAM peramban Anda. Berkas serta preset pribadi Anda tidak pernah meninggalkan komputer.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Ukuran kubus ringkas **17³** dan nama pendek berstandar **8.3** (maksimal 8&nbs
 </details>
 
 <details>
-<summary>Mengapa beberapa file dilewati dengan status «Sudah .CUBE 33³»?</summary>
+<summary>Mengapa beberapa berkas dilewati dengan status «Duplikat»?</summary>
 
-Jika file input sudah memiliki format dan ukuran kisi yang persis sama dengan yang dipilih pada output (misalnya Anda mengonversi **.CUBE 33³** ke **.CUBE 33³**), konverter akan melewatinya agar tidak menulis ulang file yang identik secara sia-sia. Jika Anda ingin menyimpan tabel dalam format lain atau mengubah kepadatan kubus, pilih format atau ukuran kisi yang sesuai.
+Jika berkas masukan sudah memiliki format dan ukuran kisi yang persis sama dengan yang dipilih pada keluaran (misalnya, Anda mengonversi **.CUBE 33³** ke **.CUBE 33³**), konverter akan melewatinya dengan status **«Duplikat»** agar tidak menimpa berkas yang identik secara sia-sia. Jika Anda ingin menyimpan ulang tabel ke format lain atau mengubah kepadatan kubus, pilih format atau ukuran kisi yang sesuai.
 </details>
 
 <details>
-<summary>Mengapa warna di&nbsp;pratinjau bisa sedikit berbeda dengan editor video atau pemutar media saya?</summary>
+<summary>Mengapa warna di monitor visual bisa tampak sedikit berbeda dari editor video atau pemutar saya?</summary>
 
-Tampilan dipengaruhi oleh gamut warna monitor Anda (**sRGB** atau **Display P3**&nbsp;— dapat dialihkan di&nbsp;bagian atas konverter) dan ruang warna materi sumber (**Rec.709** dibandingkan **Log / HLG / PQ**). Konverter menerapkan LUT langsung di&nbsp;dalam ruang gamut yang dipilih tanpa pergeseran gamma sistem yang tersembunyi maupun pengaturan warna tambahan dari editor.
+Tampilan dipengaruhi oleh gamut warna monitor Anda (**sRGB** atau **Display P3** — dialihkan di [pengaturan](help-settings.md)) serta ruang warna rekaman sumber (**Rec.709** dibandingkan **Log / HLG / PQ**). Monitor visual menerapkan LUT secara langsung di ruang gamut yang dipilih tanpa pergeseran gamma sistem tersembunyi maupun pengaturan warna tambahan di editor.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Bisa, dan tanpa konversi ganda: di&nbsp;generator langsung pilih bagan referensi
 <details>
 <summary>Mengapa 1D&nbsp;LUT saya dikonversi menjadi kubus 3D&nbsp;65³?</summary>
 
-Format **.3DL**, **.VLT**, **Hald CLUT**, dan **OBS CLUT** pada dasarnya bersifat tiga dimensi (3D). Agar Anda dapat menggunakan kurva 1D&nbsp;Anda di&nbsp;program, kamera, dan pemutar streaming mana pun tanpa kehilangan sedikit pun kehalusan transisi tonal, konverter otomatis membentangkan tabel 1D&nbsp;menjadi kubus 3D&nbsp;berkepadatan tinggi berukuran **65×65×65**.
-</details>
-
-<details>
-<summary>Mengapa beberapa 1D&nbsp;LUT saya tidak dikenali dengan benar?</summary>
-
-Program dan kalibrator yang berbeda dapat menggunakan ekstensi file yang sama (misalnya **.lut**, **.1dl**, atau **.1dlut**) untuk format yang secara struktural berbeda&nbsp;— mulai dari tabel teks Iridas hingga file biner hak milik, kurva dengan header nonstandar, atau tabel dengan shaper bawaan. Karena tidak ada standar tunggal untuk ekstensi tersebut, pengurai universal tidak selalu dapat mengenali dialek yang langka secara pasti. Dalam kasus seperti ini, disarankan untuk mengekspor tabel terlebih dahulu dari program asalnya ke format standar **.CUBE**.
+Agar Anda dapat menggunakan kurva 1D Anda di berbagai program, kamera, dan pemutar streaming tanpa kehilangan kehalusan transisi tonal sedikit pun, konverter otomatis memperluas tabel 1D menjadi kubus 3D berdensitas tinggi penuh berukuran **65³**.
 </details>

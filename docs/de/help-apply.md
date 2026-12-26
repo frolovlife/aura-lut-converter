@@ -47,7 +47,7 @@ Nachfolgend finden Sie&nbsp;Kurzanleitungen zum&nbsp;Einbinden fertiger LUTs in&
 
 1. Klicken Sie&nbsp;im&nbsp;Bereich **Sources** (Quellen) mit&nbsp;der rechten Maustaste auf&nbsp;Ihre Kamera, Spielaufnahme oder&nbsp;Szene und&nbsp;wählen Sie&nbsp;**Filters** (Filter).
 2. Klicken Sie&nbsp;unter **Effect Filters** (Effektfilter) auf&nbsp;**+** und&nbsp;fügen Sie&nbsp;den Filter **Apply LUT** (LUT anwenden) hinzu.
-3. Klicken Sie&nbsp;auf&nbsp;**Browse** (Durchsuchen) und&nbsp;wählen Sie&nbsp;eine Datei **.CUBE** oder&nbsp;**OBS CLUT** (`*_OBS.png`), dann passen Sie&nbsp;die Stärke über den Regler **Amount** (Stärke) an.
+3. Klicken Sie&nbsp;auf&nbsp;**Browse** (Durchsuchen) und&nbsp;wählen Sie&nbsp;eine Datei **.CUBE** oder&nbsp;**OBS CLUT** (*_OBS.png), dann passen Sie&nbsp;die Stärke über den Regler **Amount** (Stärke) an.
 </details>
 
 <details>

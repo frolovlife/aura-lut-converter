@@ -8,85 +8,97 @@
 
 ---
 
-**Aura LUT Converter** ist ein&nbsp;spezialisiertes Werkzeug für&nbsp;die&nbsp;Arbeit MPL-2.0&nbsp;Look-Up-Tabellen (LUTs), die&nbsp;beim Color Grading von&nbsp;Fotos, Videos und&nbsp;Kinomaterial eingesetzt werden. Es&nbsp;richtet sich an&nbsp;Fotografen, Videografen, Retuscheure, Video-Editoren, Coloristen, Streamer und&nbsp;Content Creator.
+**Stapelkonverter für 3D/1D-LUTs, visueller LUT-Viewer und Generator für Hald-CLUT-Referenzbilder (Identity).**
 
-Diese eigenständige Webanwendung erzeugt verlustfreie Identity-Hald-CLUTs zur&nbsp;Erstellung eigener LUTs und&nbsp;führt Stapelkonvertierungen zwischen LUT-Formaten mithilfe tetraedrischer 3D-Interpolation MPL-2.0&nbsp;höchster Präzision durch. Eine&nbsp;integrierte interaktive Vorher-/Nachher-Ansicht hilft Ihnen, den&nbsp;passenden LUT für&nbsp;jede Aufnahme zu&nbsp;bewerten und&nbsp;auszuwählen.
-
-**Aura LUT Converter** läuft vollständig lokal in&nbsp;Ihrem Browser&nbsp;— es&nbsp;werden niemals Dateien auf&nbsp;einen Server hochgeladen und&nbsp;es&nbsp;kommen keinerlei externe Bibliotheken zum&nbsp;Einsatz.
+Eine kostenlose, eigenständige Webanwendung für Fotografen, Videografen, Retuscheure, Coloristen und Streamer. Läuft vollständig im Browser — ohne Datei-Uploads auf einen Server, ohne Registrierung und ohne externe Abhängigkeiten.
 
 ## Funktionen
 
-* **Lightroom- &amp;&nbsp;Photoshop-Presets&nbsp;— bereit für&nbsp;jedes Schnittprogramm.** Verwandeln Sie&nbsp;Ihre Lieblings-Farbpresets in&nbsp;universelle 3D-LUTs für&nbsp;DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio und&nbsp;Kamera-Monitore.
-* **Vollständige Privatsphäre &amp;&nbsp;sofortige Geschwindigkeit.** Alles wird lokal direkt in&nbsp;Ihrem Browser verarbeitet. Ihre Quelldateien, kommerziellen Presets und&nbsp;Testbilder verlassen niemals Ihren Computer.
-* **Echtzeit-Vorher-/Nachher-Prüfung auf&nbsp;Ihren Fotos und&nbsp;Testtafeln.** Vergleichen Sie&nbsp;Looks live MPL-2.0&nbsp;dem&nbsp;interaktiven Teilungsvorhang: Prüfen Sie&nbsp;Hauttöne, Farbverläufe sowie Clipping in&nbsp;Tiefen und&nbsp;Lichtern anhand von&nbsp;Referenztafeln oder&nbsp;eigenen Fotos.
-* **Intelligenter Schutz vor&nbsp;fehlerhaften LUTs.** Der&nbsp;Konverter warnt Sie&nbsp;automatisch, wenn ein&nbsp;LUT versehentlich Vignettierung, Filmkorn oder&nbsp;Nachschärfung enthält oder&nbsp;sich als&nbsp;leere Identity-Tabelle herausstellt.
-* **Stapelkonvertierung.** Ziehen Sie&nbsp;Dutzende Dateien gleichzeitig hinein, konvertieren Sie&nbsp;sie&nbsp;parallel in&nbsp;mehrere Formate und&nbsp;laden Sie&nbsp;ein&nbsp;übersichtlich strukturiertes ZIP-Archiv herunter.
-* **Schneller Tastatur-Workflow.** Blättern Sie&nbsp;durch geladene LUTs, wechseln Sie&nbsp;Testtafeln und&nbsp;Fotos, schalten Sie&nbsp;die&nbsp;Vorschau ein/aus und&nbsp;entfernen Sie&nbsp;Dateien direkt per&nbsp;Tastatur aus&nbsp;der&nbsp;Liste.
+* **Stapelkonvertierung & Referenzgenerierung.** Konvertieren Sie Dutzende LUTs zwischen `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.XMP` (Profil), `.ICC`, `.COSTYLEPACK` und `OBS CLUT` mit tetraedrischer 3D-Interpolation und verpacken Sie die Ergebnisse in ein strukturiertes ZIP-Archiv. Erstellen Sie verlustfreie 16-Bit-Vorlagen für **Hald CLUT** (Levels 4–16) und **OBS CLUT**, um eigene LUTs von Grund auf zu entwickeln.
+* **Presets & Stile aus Fotoeditoren — bereit für jedes Schnittprogramm.** Wandeln Sie Farbkorrekturen aus Lightroom, Camera Raw, Capture One, Photoshop oder Affinity Photo in universelle 3D-LUTs für DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio und Kamera-Monitore um — oder erstellen Sie umgekehrt `.XMP`-Farbprofile und `.COSTYLEPACK`-Stile aus vorhandenen LUTs.
+* **Vollwertiger Viewer für LUT-Sammlungen.** Laden Sie einen ganzen Ordner oder ein Archiv mit Dutzenden Tabellen in die Warteschlange und blättern Sie mit den Pfeiltasten auf dem großen visuellen Monitor durch. Vergleichen Sie Vorher / Nachher, prüfen Sie Farben auf 9 Kalibrierungstafeln oder eigenen Fotos, passen Sie die LUT-Intensität (`0–100%`) an und speichern Sie Vergleichs-Schnappschüsse.
+* **Intelligenter Schutz vor fehlerhaften LUTs.** Der Konverter prüft jede Datei automatisch auf leere (Identity-)Tabellen, Rauschen und Filmkorn, Schärfungsartefakte, Kurvenbrüche sowie räumliche Effekte wie Vignettierung.
+* **Volle Privatsphäre & sofortige Geschwindigkeit.** Alle Dateien werden lokal im Arbeitsspeicher Ihres Browsers dekodiert und verarbeitet. Ihre Quelldateien, kommerziellen Presets und Testfotos verlassen niemals Ihren Computer.
+* **Flexible Einstellungen & 20 Oberflächensprachen.** Unterstützung der Farbräume **sRGB** und **Display P3**, optionales Speichern von Einstellungen und hochgeladenen Fotos im Browser sowie integrierte Hilfe mit Schritt-für-Schritt-Anleitungen.
 
-## Vollständige Funktionsliste
+## Formatunterstützung
 
-* **Erzeugung von&nbsp;Identity-Referenzen:**
-  * Verlustfreie 16-Bit-**Hald-CLUT**-PNG-Vorlagen für&nbsp;**Level&nbsp;4–16**.
-  * Verlustfreie 16-Bit-**OBS-CLUT**-Vorlage (8×8-Kachellayout) für&nbsp;OBS Studio und&nbsp;XSplit.
-* **Format-Import &amp;&nbsp;Dekodierung:**
-  * Rasterbasierte **Hald-CLUT**- und&nbsp;**OBS-CLUT**-Bilder: **PNG** (8/16-Bit, RGB/RGBA) und&nbsp;**TIFF** (8/16-Bit, RGB/RGBA, unkomprimiert sowie MPL-2.0&nbsp;**LZW**- und&nbsp;**ZIP/Deflate**-Komprimierung in&nbsp;IBM- und&nbsp;Macintosh-Byte-Reihenfolge).
-  * Textbasierte 3D-LUTs: **.CUBE** (beliebige kubische Rastergröße und&nbsp;benutzerdefinierter Eingangssignalbereich), **.3DL** (automatische Erkennung von&nbsp;8/10/12/16-Bit-Tiefe und&nbsp;Unterstützung von&nbsp;Shaper-Tabellen) sowie **.VLT** (Panasonic VariCam&nbsp;/ Lumix).
-  * Textbasierte 1D-LUTs: **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT** und&nbsp;**.LUT** MPL-2.0&nbsp;automatischer Kurvenexpansion in&nbsp;einen 65³-3D-Würfel.
-* **Qualitätskontrolle &amp;&nbsp;Diagnostik:**
-  * Prüfung von&nbsp;Headern, Farbtiefe, Farbmodell (Ablehnung von&nbsp;CMYK und&nbsp;Graustufen), quadratischem Seitenverhältnis und&nbsp;unterstützten Bildauflösungen.
-  * Automatische 3D-Würfel-Diagnostik auf&nbsp;leere (Identity-)Tabellen, Rauschen und&nbsp;Korn, Nachschärfungs-/Mikrokontrast-Halos sowie räumliche Ungleichmäßigkeiten (Vignettierung, Verläufe, Masken).
-* **Stapelkonvertierung &amp;&nbsp;Paketierung:**
-  * Mehrfach-Dateiladen per&nbsp;Drag&nbsp;&amp;&nbsp;Drop oder&nbsp;Dateiauswahl MPL-2.0&nbsp;automatischer Duplikatfilterung.
-  * Filterung eingehender Hald-Bilder nach&nbsp;Level und&nbsp;automatisches Überspringen wirkungsloser Konvertierungen (Umwandlung in&nbsp;exakt dasselbe Format und&nbsp;dieselbe Rastergröße).
-  * Tetraedrische 3D-Interpolation von&nbsp;Stützpunkten (sobald Eingangs- und&nbsp;Ausgangsrastergröße voneinander abweichen) für&nbsp;maximale Farbgenauigkeit.
-  * Automatische Verpackung der&nbsp;Stapelausgaben in&nbsp;ein&nbsp;einzelnes ZIP-Archiv, sortiert in&nbsp;Format-Unterordner bei&nbsp;Auswahl mehrerer Zielformate.
-* **Export:**
-  * **.CUBE**&nbsp;— Industriestandard im&nbsp;32-Bit-Gleitkommaformat.
-  * **.3DL**&nbsp;— 12-Bit-Ganzzahlformat (0–4095) MPL-2.0&nbsp;10-Bit-Shaper-Tabelle (0–1023).
-  * **.VLT**&nbsp;— 12-Bit-Format für&nbsp;Panasonic VariCam- und&nbsp;Lumix-Kameras (festes 17³-Raster und&nbsp;automatische 8.3-Dateinamenformatierung).
-  * **OBS CLUT**&nbsp;— verlustfreies 16-Bit-PNG (512×512&nbsp;px, 64³-Raster im&nbsp;8×8-Kachellayout) für&nbsp;OBS Studio und&nbsp;XSplit.
-* **Interaktive Vorschau &amp;&nbsp;Steuerung:**
-  * Wählbarer Vorschau-Farbraum (**sRGB**&nbsp;/ **Display P3**) MPL-2.0&nbsp;automatischer Erkennung der&nbsp;Monitor-Fähigkeiten.
-  * Echtzeit-Vorher-/Nachher-Vergleich MPL-2.0&nbsp;verschiebbarem Teilungsvorhang und&nbsp;Schnellansichtsmodi (Geteilte Ansicht, Nur LUT, Nur Original).
-  * 8&nbsp;prozedurale Testtafeln MPL-2.0&nbsp;integrierten Beschreibungen sowie Unterstützung für&nbsp;bis&nbsp;zu&nbsp;10&nbsp;eigene Fotos MPL-2.0&nbsp;Duplikaterkennung.
-  * Vollständige Lokalisierung von&nbsp;Oberfläche und&nbsp;Dokumentation MPL-2.0&nbsp;sofortiger Live-Umschaltung.
-  * Tastaturkürzel zum&nbsp;Navigieren in&nbsp;der&nbsp;LUT-Warteschlange, Entfernen von&nbsp;Einträgen, Starten der&nbsp;Konvertierung, Wechseln von&nbsp;Testtafeln/Fotos und&nbsp;Ändern der&nbsp;Ansichtsmodi.
-
-## Unterstützte Rastergrößen
-
-* **Eingangstafeln &amp;&nbsp;-tabellen:** **Hald CLUT Level&nbsp;4–16** (16³–256³), textbasierte **3D-LUTs** beliebiger kubischer Rastergröße sowie **1D-LUTs** (256–4.096+ Punkte, automatisch auf&nbsp;65³ erweitert).
-* **Ausgangstabellen:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** und&nbsp;**Wie Quelle (1:1)**.
+* **Alle offenen, aktuellen 3D-LUT- und 1D-LUT-Formate.** Der Konverter liest und konvertiert gängige textbasierte und binäre 3D- und 1D-Tabellenformate (einschließlich `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.ICC`, `.COSTYLEPACK`, `Hald CLUT`, `OBS CLUT` und verschiedener 1D-Formate).
+* **`.XMP`-Dateien.** Unterstützt den Import und Export kreativer Farbprofile für Adobe Lightroom und Camera Raw mit eingebetteter 3D-Tabelle. Standard-Entwicklungspresets mit Regler-Einstellungen (Belichtung, Gradationskurven, Farbregler) werden **nicht direkt unterstützt**. Um ein solches Preset in eine LUT umzuwandeln, wenden Sie es auf eine **Hald CLUT**-Referenzdatei an und laden Sie das resultierende Bild in den Konverter (eine ausführliche Anleitung finden Sie direkt in der Anwendung).
 
 ## Anwendung starten
 
-Es&nbsp;wird dringend empfohlen, die&nbsp;Anwendung online über **GitHub Pages** unter **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (setzen Sie&nbsp;ein&nbsp;Lesezeichen im&nbsp;Browser) zu&nbsp;starten, damit Sie&nbsp;stets die&nbsp;neueste Version verwenden.
+Es wird dringend empfohlen, die Anwendung online über **GitHub Pages** unter **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** zu starten (setzen Sie ein Lesezeichen im Browser), damit Sie stets die neueste Version mit allen Updates und Funktionen nutzen.
 
-Bei&nbsp;Bedarf können Sie&nbsp;das&nbsp;Repository herunterladen und&nbsp;die&nbsp;Anwendung lokal über&nbsp;einen beliebigen HTTP-Server (z.&nbsp;B. den&nbsp;integrierten Server von&nbsp;Python oder&nbsp;Node.js) ausführen:
+Für den lokalen Start (Update-Prüfungen funktionieren dabei nicht) sind weder ein Build-Schritt noch Paketinstallationen erforderlich — starten Sie einfach einen beliebigen statischen HTTP-Server im Stammverzeichnis der Anwendung:
 
 #### Option 1: Python 3
-Im&nbsp;Terminal aus&nbsp;dem&nbsp;Stammverzeichnis des&nbsp;Projekts:
+Im Terminal aus dem Stammverzeichnis der Anwendung:
 
 ```bash
 python -m http.server 8080
 ```
 
 #### Option 2: Node.js
-Im&nbsp;Terminal aus&nbsp;dem&nbsp;Stammverzeichnis des&nbsp;Projekts (keine Installation erforderlich&nbsp;— `npx` startet automatisch einen lokalen Server):
+Im Terminal aus dem Stammverzeichnis der Anwendung (keine Installation nötig — `npx` startet automatisch einen lokalen Server):
 
 ```bash
 npx serve -l 8080 .
 ```
 
-Öffnen Sie&nbsp;anschließend `http://localhost:8080` in&nbsp;einem modernen Browser (`Chrome`, `Edge`, `Firefox`, `Safari`).
+Öffnen Sie anschließend `http://localhost:8080` in einem modernen Browser (`Chrome`, `Edge`, `Firefox`, `Safari`). Für Ordner-Drag-and-Drop und maximale Canvas-Leistung werden Chromium-basierte Browser empfohlen.
 
 > [!WARNING]
-> Das&nbsp;direkte Öffnen von&nbsp;`index.html` von&nbsp;der&nbsp;Festplatte (`file://`) funktioniert aufgrund von&nbsp;Browser-Sicherheitsbeschränkungen für&nbsp;ES-Module (`type="module"`) nicht.
+> Das direkte Öffnen der `index.html` von der Festplatte (`file:///`) funktioniert aufgrund von Browser-Sicherheitsbeschränkungen für ES-Module (`type="module"`) nicht.
+
+## Tastenkombinationen
+
+Bewegen Sie den Mauszeiger über **„Tastenkombinationen“** in der Kopfzeile der Anwendung, um die vollständige Übersicht für Ihr Betriebssystem (Windows/Linux oder macOS) anzuzeigen. Wichtigste Tasten:
+
+| Taste | Aktion |
+| :--- | :--- |
+| `↑` / `↓` | Vorherige / nächste LUT in der Warteschlange |
+| `Delete` / `Backspace` | Ausgewählte Dateien aus der Warteschlange entfernen |
+| `Ctrl/Cmd + A` | Alle Dateien in der Warteschlange auswählen |
+| `Ctrl/Cmd + Enter` | Konvertierung starten |
+| `←` / `→` | Vorherige / nächste Testtafel oder Foto |
+| `1` / `2` / `3` | Monitormodi: Geteilte Ansicht / Nur LUT / Original |
+| `0` | Visuellen Monitor ein- / ausschalten |
+| `Ctrl/Cmd + S` | Schnappschuss speichern |
+| `Ctrl/Cmd + Shift + S` | Schnappschuss in anderem Format speichern |
+| `H` oder `?` | Integrierte Hilfe öffnen |
+| `Esc` | Geöffnetes Fenster oder Menü schließen |
+
+## Projektstruktur
+
+```text
+┌── index.html                  # Interface-Layout
+├── assets/                     # Stile, Logos und lokale Schriftarten
+├── js/
+│   ├── app.js                  # Initialisierung und Modulkoordination
+│   ├── core/                   # Kernkomponenten
+│   ├── codecs/                 # Format-Parser und -Generatoren
+│   └── ui/                     # UI-Komponenten und modale Fenster
+├── locales/                    # Übersetzungswörterbücher (20 Sprachen)
+└── docs/                       # Integrierte Hilfe und Versionsverlauf
+```
 
 ---
 
 > [!NOTE]
-> Die&nbsp;ursprüngliche Benutzeroberfläche und&nbsp;Dokumentation wurden auf&nbsp;Russisch verfasst. Übersetzungen in&nbsp;andere Sprachen wurden mithilfe von&nbsp;KI erstellt. Wenn Sie&nbsp;eine&nbsp;Ungenauigkeit bemerken oder&nbsp;einen Fehler melden möchten, öffnen Sie&nbsp;bitte ein&nbsp;**Issue** oder&nbsp;einen **Pull Request** auf&nbsp;GitHub auf&nbsp;Englisch oder&nbsp;Russisch.
+> Die ursprüngliche Benutzeroberfläche und Dokumentation wurden auf Russisch verfasst. Übersetzungen in andere Sprachen wurden mit Hilfe von KI erstellt. Wenn Sie eine Ungenauigkeit bemerken oder einen Fehler melden möchten, öffnen Sie bitte ein **Issue** oder einen **Pull Request** auf GitHub auf Englisch oder Russisch.
+
+Wenn Ihnen dieses Projekt hilfreich ist, hilft ein Stern auf GitHub anderen, es zu finden ⭐
+
+Veröffentlicht unter der freien Lizenz **Mozilla Public License 2.0 (MPL-2.0)**. Weitere Informationen finden Sie in der Datei [LICENSE](LICENSE).
 
 ---
 
-Veröffentlicht unter der&nbsp;**Mozilla Public License 2.0 (MPL-2.0)**. Weitere Informationen finden Sie&nbsp;in&nbsp;der&nbsp;Datei [LICENSE](LICENSE).
+<p align="center">
+  Verleihe deinem Leben Farbe!<br>
+  <strong><a href="https://frolovlife.github.io/aura-lut-converter/">Aura LUT Converter öffnen →</a></strong>
+</p>
+
+---
+
+*Dieses Projekt ist nicht mit Adobe, Lightroom, Camera Raw, Photoshop, DaVinci Resolve, Capture One, Panasonic, OBS Studio usw. verbunden, assoziiert, autorisiert, unterstützt oder in irgendeiner Weise offiziell verknüpft. Alle Produkt-, Firmennamen und Logos sind Marken™ oder eingetragene® Marken ihrer jeweiligen Eigentümer.*

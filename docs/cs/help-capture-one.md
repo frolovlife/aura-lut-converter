@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** je&nbsp;proslulý svým barevným enginem a&nbsp;flexibilním editorem barev (*Color Editor*), ale nemá vestavěný export do&nbsp;**.CUBE**. Pomocí **Hald CLUT** můžete přenést své styly a&nbsp;barevnou korekci z&nbsp;Capture&nbsp;One do&nbsp;plnohodnotného souboru 3D&nbsp;LUT.
 
+> [!NOTE]
+> **Aura LUT Converter** podporuje přímý import balíčků stylů **.COSTYLEPACK** a barevných profilů **.ICC** / **.ICM**. Pokud už máte hotový soubor stylu nebo profilu, stačí jej jednoduše přetáhnout do převodníku. Níže uvedený postup se hodí v případech, kdy potřebujete převést na LUT ruční barevnou úpravu nebo kombinaci nastavení přímo z rozpracovaného projektu Capture One.
+
 > [!IMPORTANT]
 > **Specifika barevného enginu Capture&nbsp;One:** stejně jako v&nbsp;Lightroomu používají soubory RAW v&nbsp;Capture&nbsp;One **vstupní ICC profil fotoaparátu** a&nbsp;základní tonální křivku (*Film Standard*, *Film Extra Shadow* atd.), zatímco importovaný soubor PNG s&nbsp;tabulkou Hald CLUT je&nbsp;zpracováván jako hotový sRGB obraz. Capture&nbsp;One navíc vykresluje náhled na&nbsp;základě aktivního receptu zpracování (**Proof Profile**)&nbsp;— proto před zahájením práce bezpodmínečně zapněte náhled profilu **sRGB**.
 
@@ -48,7 +51,7 @@ Prostorové filtry a&nbsp;texturové efekty generují barevné artefakty a&nbsp;
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (velikost výstupního souboru musí zůstat přesně 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (výstupní doostření zcela vypnuto).
-6. Načtěte vyexportovaný soubor do&nbsp;modulu **«Dávkový převodník»** v&nbsp;**Aura LUT Converter** a&nbsp;převeďte jej do&nbsp;**.CUBE** (doporučuje se mřížka **33×33×33**) nebo jiného požadovaného formátu.
+6. Přidejte vyexportovaný soubor do&nbsp;modulu **Převodník** v&nbsp;**Aura LUT Converter** a&nbsp;převeďte jej do&nbsp;**.CUBE** (doporučuje se mřížka **33×33×33**) nebo jiného požadovaného formátu.
 
 > [!TIP]
 > **Pohodlné doladění stylu před exportem:** stejně jako v&nbsp;Lightroomu je&nbsp;ladění stylu na&nbsp;barevných čtverečcích Hald CLUT nepohodlné. Importujte do&nbsp;Capture&nbsp;One kontrolní fotografii v&nbsp;**16bitovém PNG nebo TIFF v&nbsp;sRGB**, zapněte režim porovnání (**Before / After**, klávesa <kbd>Y</kbd>), na&nbsp;tomto snímku dolaďte křivky a&nbsp;*Color Editor* do&nbsp;shody s&nbsp;původním RAW stylem a&nbsp;poté přeneste úpravy na&nbsp;referenční Hald CLUT pomocí **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) a&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

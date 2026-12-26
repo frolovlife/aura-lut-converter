@@ -3,9 +3,9 @@
 欢迎查阅用户手册！在这里您可以找到将喜爱的调色方案转化为通用 LUT、在测试卡上进行验证以及在任何编辑软件中轻松应用所需的全部指南。
 
 ## 基础操作
-* [界面与功能模块概览（一分钟速览）](help-interface.md)
-* [从零开始创建您自己的 LUT](help-create.md)
-* [批量转换现有 LUT](help-convert.md)
+* [快速入门与界面概览](help-interface.md)
+* [程序设置详细说明](help-settings.md)
+* [LUT 转换](help-convert.md)
 * [LUT 的视觉检查与挑选](help-preview.md)
 
 ## 照片编辑器指南（Hald&nbsp;CLUT）
@@ -16,7 +16,7 @@
 
 ## 补充信息
 * [如何在不同软件中应用 LUT](help-apply.md)
-* [LUT 格式与网格尺寸参考指南](help-formats.md)
+* [技术规格与格式参考](help-specs.md)
 * [常见问题解答（FAQ）](help-faq.md)
 <br>
 

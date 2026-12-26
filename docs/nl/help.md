@@ -3,9 +3,9 @@
 Welkom in&nbsp;de&nbsp;gebruikershandleiding! Hier vind je&nbsp;alles om&nbsp;je&nbsp;favoriete kleurcorrectie om&nbsp;te&nbsp;zetten in&nbsp;universele LUT’s, ze&nbsp;te&nbsp;controleren op&nbsp;testkaarten en&nbsp;ze&nbsp;zonder gedoe in&nbsp;elke editor te&nbsp;gebruiken.
 
 ## Basisprincipes
-* [Overzicht van interface en modules (in één minuut)](help-interface.md)
-* [Je&nbsp;eigen LUT vanaf nul maken](help-create.md)
-* [Batchconversie van&nbsp;bestaande LUT’s](help-convert.md)
+* [Snelstart & interface-overzicht](help-interface.md)
+* [Uitgebreide beschrijving van de programma-instellingen](help-settings.md)
+* [LUT-conversie](help-convert.md)
 * [Visuele controle &amp;&nbsp;selectie van&nbsp;LUT’s](help-preview.md)
 
 ## Handleidingen voor&nbsp;foto-editors (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Welkom in&nbsp;de&nbsp;gebruikershandleiding! Hier vind je&nbsp;alles om&nbsp;je
 
 ## Aanvullende informatie
 * [Hoe je&nbsp;LUT’s toepast in&nbsp;verschillende programma’s](help-apply.md)
-* [Naslaggids voor&nbsp;LUT-formaten &amp;&nbsp;rastergroottes](help-formats.md)
+* [Technische specificaties & formaatreferentie](help-specs.md)
 * [Veelgestelde vragen (FAQ)](help-faq.md)
 <br>
 

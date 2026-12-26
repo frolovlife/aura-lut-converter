@@ -8,85 +8,97 @@
 
 ---
 
-**Aura LUT Converter** là&nbsp;công cụ chuyên dụng để&nbsp;làm việc với&nbsp;các&nbsp;bảng tra cứu màu (LUT) dùng trong chỉnh màu ảnh, video và&nbsp;điện ảnh. Ứng dụng được xây dựng dành cho nhiếp ảnh gia, nhà quay phim, chuyên viên hậu kỳ ảnh, dựng phim, chuyên viên chỉnh màu (colorist), streamer và&nbsp;nhà sáng tạo nội dung.
+**Trình chuyển đổi hàng loạt 3D/1D LUT, trình xem LUT trực quan và trình tạo ảnh mẫu chuẩn (identity) Hald CLUT.**
 
-Ứng dụng web độc lập này tạo ra&nbsp;các&nbsp;bảng **Hald&nbsp;CLUT** gốc (identity) không mất dữ liệu để&nbsp;bạn tự tạo LUT riêng, đồng thời thực hiện chuyển đổi hàng loạt giữa các&nbsp;định dạng LUT với độ chính xác tuyệt đối bằng thuật toán nội suy 3D&nbsp;tứ diện. Trình xem Trước&nbsp;/ Sau tương tác tích hợp giúp bạn đánh giá và&nbsp;chọn đúng LUT cho&nbsp;từng cảnh quay.
+Ứng dụng web độc lập miễn phí dành cho nhiếp ảnh gia, nhà quay phim, chuyên gia chỉnh sửa ảnh, chuyên gia chỉnh màu và streamer. Hoạt động hoàn toàn trong trình duyệt — không tải tệp lên máy chủ, không cần đăng ký và không phụ thuộc thư viện bên ngoài.
 
-**Aura LUT Converter** chạy hoàn toàn cục bộ ngay trong trình duyệt của bạn&nbsp;— không bao giờ tải tệp lên máy chủ và&nbsp;không sử dụng bất kỳ thư viện bên ngoài nào.
+## Tính năng
 
-## Tính năng nổi bật
+* **Chuyển đổi hàng loạt và tạo mẫu chuẩn.** Chuyển đổi hàng chục LUT giữa các định dạng `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.XMP` (hồ sơ màu), `.ICC`, `.COSTYLEPACK` và `OBS CLUT` bằng nội suy 3D tứ diện, đồng thời đóng gói kết quả thành tệp lưu trữ ZIP có cấu trúc. Tạo mẫu **Hald CLUT** (Levels 4–16) và **OBS CLUT** 16-bit không mất dữ liệu để tự xây dựng bảng màu từ đầu.
+* **Preset và phong cách từ trình chỉnh sửa ảnh — sẵn sàng cho mọi trình dựng phim.** Chuyển đổi chỉnh màu từ Lightroom, Camera Raw, Capture One, Photoshop hoặc Affinity Photo thành 3D LUT phổ quát cho DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio và màn hình gắn máy quay — hoặc ngược lại, tạo hồ sơ màu `.XMP` và bộ phong cách `.COSTYLEPACK` từ các LUT có sẵn.
+* **Trình xem bộ sưu tập LUT đầy đủ tính năng.** Tải cả thư mục hoặc tệp nén chứa hàng chục bảng màu vào hàng đợi và duyệt nhanh bằng phím mũi tên trên màn hình trực quan lớn. So sánh trước / sau, đánh giá màu sắc trên 9 bảng hiệu chuẩn hoặc ảnh của chính bạn, điều chỉnh cường độ LUT (`0–100%`) và lưu ảnh chụp so sánh.
+* **Bảo vệ thông minh trước các LUT bị lỗi.** Trình chuyển đổi tự động kiểm tra từng tệp để phát hiện bảng trống (identity), nhiễu và hạt phim, lỗi làm nét, đứt gãy đường cong cũng như các hiệu ứng không gian như tối góc.
+* **Quyền riêng tư tuyệt đối và tốc độ tức thì.** Mọi tệp đều được giải mã và xử lý cục bộ trong bộ nhớ trình duyệt của bạn. Tệp gốc, preset thương mại và ảnh thử nghiệm không bao giờ rời khỏi máy tính của bạn.
+* **Cài đặt linh hoạt và 20 ngôn ngữ giao diện.** Hỗ trợ không gian màu **sRGB** và **Display P3**, tùy chọn lưu cài đặt và ảnh đã tải lên trong trình duyệt, cùng tài liệu hướng dẫn từng bước tích hợp sẵn.
 
-* **Preset từ Lightroom &amp;&nbsp;Photoshop&nbsp;— sẵn sàng cho mọi phần mềm dựng phim.** Biến các&nbsp;preset màu yêu thích của bạn thành 3D&nbsp;LUT phổ quát cho DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio và&nbsp;màn hình gắn máy quay.
-* **Quyền riêng tư tuyệt đối &amp;&nbsp;tốc độ tức thì.** Mọi thứ được xử lý cục bộ ngay bên trong trình duyệt. Ảnh gốc, preset thương mại và&nbsp;khung hình thử nghiệm không bao giờ rời khỏi máy tính của bạn.
-* **Kiểm tra Trước&nbsp;/ Sau theo thời gian thực trên ảnh của bạn và&nbsp;bảng màu chuẩn.** So sánh màu trực tiếp bằng rèm chia đôi tương tác: kiểm tra tông màu da, độ mượt của dải chuyển màu cũng như vùng cháy sáng/bệt tối trên bảng tham chiếu hoặc ảnh của chính bạn.
-* **Bảo vệ thông minh khỏi LUT lỗi.** Trình chuyển đổi tự động cảnh báo nếu một&nbsp;LUT vô tình dính hiệu ứng tối góc (vignette), hạt phim (grain), tăng độ nét hoặc là&nbsp;một bảng gốc rỗng.
-* **Chuyển đổi hàng loạt.** Kéo thả hàng chục tệp cùng lúc, chuyển đổi đồng thời sang nhiều định dạng và&nbsp;tải về một&nbsp;tệp nén ZIP được sắp xếp gọn gàng.
-* **Thao tác nhanh bằng bàn phím.** Duyệt qua danh sách LUT đang chờ, chuyển đổi bảng màu thử và&nbsp;ảnh, bật/tắt xem trước và&nbsp;xóa tệp khỏi danh sách trực tiếp từ bàn phím.
+## Hỗ trợ định dạng
 
-## Danh sách đầy đủ tính năng
+* **Tất cả các định dạng 3D LUT và 1D LUT mở hiện hành.** Trình chuyển đổi đọc và chuyển đổi các định dạng bảng 3D và 1D dạng văn bản và nhị phân phổ biến (bao gồm `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.ICC`, `.COSTYLEPACK`, `Hald CLUT`, `OBS CLUT` và nhiều định dạng 1D khác).
+* **Tệp `.XMP`.** Hỗ trợ nhập và xuất hồ sơ màu sáng tạo cho Adobe Lightroom và Camera Raw có chứa bảng 3D nhúng bên trong. Các preset chỉnh sửa thông thường dùng thanh trượt thông số (phơi sáng, đường cong tông màu, thanh trượt màu) **không được hỗ trợ** trực tiếp. Để chuyển đổi loại preset này sang LUT, hãy áp dụng nó lên ảnh chuẩn **Hald CLUT** và tải ảnh kết quả vào trình chuyển đổi (hướng dẫn chi tiết có sẵn ngay trong ứng dụng).
 
-* **Tạo bảng tham chiếu gốc (Identity):**
-  * Mẫu PNG **Hald CLUT** 16-bit không mất dữ liệu cho các&nbsp;cấp **Level&nbsp;4–16**.
-  * Mẫu **OBS CLUT** 16-bit không mất dữ liệu (bố cục lưới 8×8) cho OBS Studio và&nbsp;XSplit.
-* **Nhập &amp;&nbsp;giải mã định dạng:**
-  * Ảnh raster **Hald CLUT** và&nbsp;**OBS CLUT**: **PNG** (8/16-bit, RGB/RGBA) và&nbsp;**TIFF** (8/16-bit, RGB/RGBA, không nén cũng như nén **LZW** và&nbsp;**ZIP/Deflate** theo thứ tự byte IBM và&nbsp;Macintosh).
-  * 3D&nbsp;LUT dạng văn bản: **.CUBE** (mọi kích thước lưới lập phương và&nbsp;dải tín hiệu đầu vào tùy chỉnh), **.3DL** (tự động nhận diện độ sâu 8/10/12/16-bit và&nbsp;hỗ trợ bảng shaper) và&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix).
-  * 1D&nbsp;LUT dạng văn bản: **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT** và&nbsp;**.LUT** với tính năng tự động mở rộng đường cong thành khối 3D&nbsp;65³.
-* **Kiểm soát chất lượng &amp;&nbsp;chẩn đoán:**
-  * Kiểm tra phần đầu tệp (header), độ sâu bit, hệ màu (từ chối CMYK và&nbsp;thang độ xám), tỷ lệ khung hình vuông và&nbsp;độ phân giải ảnh được hỗ trợ.
-  * Tự động chẩn đoán khối 3D&nbsp;để phát hiện bảng rỗng (identity), nhiễu và&nbsp;hạt, quầng viền tăng nét&nbsp;/ vi tương phản và&nbsp;sự không đồng đều theo không gian (tối góc, dải chuyển, mặt nạ).
-* **Chuyển đổi hàng loạt &amp;&nbsp;đóng gói:**
-  * Tải nhiều tệp qua thao tác Kéo&nbsp;&amp;&nbsp;Thả hoặc trình chọn tệp với tính năng tự động lọc trùng lặp.
-  * Lọc ảnh Hald đầu vào theo cấp độ và&nbsp;tự động bỏ qua các&nbsp;chuyển đổi dư thừa (chuyển đổi tệp sang đúng định dạng và&nbsp;kích thước lưới ban đầu).
-  * Nội suy 3D&nbsp;tứ diện các&nbsp;điểm điều khiển (khi kích thước lưới đầu vào và&nbsp;đầu ra khác nhau) để đạt độ chính xác màu tối đa.
-  * Tự động đóng gói kết quả hàng loạt thành một&nbsp;tệp ZIP duy nhất, phân loại vào các&nbsp;thư mục con theo định dạng khi chọn nhiều định dạng đầu ra.
-* **Xuất tệp:**
-  * **.CUBE**&nbsp;— định dạng dấu phẩy động 32-bit tiêu chuẩn ngành.
-  * **.3DL**&nbsp;— định dạng số nguyên 12-bit (0–4095) kèm bảng shaper 10-bit (0–1023).
-  * **.VLT**&nbsp;— định dạng 12-bit cho máy quay Panasonic VariCam và&nbsp;Lumix (lưới cố định 17³ và&nbsp;tự động chuẩn hóa tên tệp 8.3).
-  * **OBS CLUT**&nbsp;— tệp PNG 16-bit không mất dữ liệu (512×512&nbsp;px, lưới 64³ bố cục 8×8) cho OBS Studio và&nbsp;XSplit.
-* **Xem trước tương tác &amp;&nbsp;điều khiển:**
-  * Tùy chọn không gian màu xem trước (**sRGB**&nbsp;/ **Display P3**) với khả năng tự động phát hiện hỗ trợ của màn hình.
-  * So sánh Trước&nbsp;/ Sau theo thời gian thực với rèm kéo chia đôi và&nbsp;các&nbsp;chế độ xem nhanh (Chia đôi màn hình, Chỉ LUT, Chỉ ảnh gốc).
-  * 8&nbsp;bảng màu thử nghiệm theo thuật toán kèm mô tả tích hợp và&nbsp;hỗ trợ tối đa 10&nbsp;ảnh người dùng với tính năng phát hiện trùng lặp.
-  * Bản địa hóa đầy đủ giao diện và&nbsp;tài liệu hướng dẫn với khả năng chuyển đổi tức thì.
-  * Phím tắt điều hướng danh sách LUT, xóa mục, chạy chuyển đổi, chuyển bảng màu/ảnh và&nbsp;đổi chế độ xem trước.
+## Khởi chạy ứng dụng
 
-## Kích thước lưới được hỗ trợ
+Khuyến nghị chạy ứng dụng trực tuyến qua **GitHub Pages** tại địa chỉ **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (hãy đánh dấu trang vào trình duyệt) để luôn sử dụng phiên bản mới nhất với đầy đủ cập nhật và tính năng mới.
 
-* **Bảng &amp;&nbsp;biểu đồ đầu vào:** **Hald CLUT Level&nbsp;4–16** (16³–256³), **3D&nbsp;LUT** dạng văn bản với mọi kích thước lập phương và&nbsp;**1D&nbsp;LUT** (256–4.096+ điểm tự động mở rộng lên 65³).
-* **Bảng đầu ra:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** và&nbsp;**Giữ nguyên nguồn (1:1)**.
+Để chạy cục bộ (tính năng kiểm tra cập nhật sẽ không hoạt động), bạn không cần biên dịch hay cài đặt gói phụ thuộc — chỉ cần khởi chạy bất kỳ máy chủ HTTP tĩnh nào từ thư mục gốc của ứng dụng:
 
-## Chạy ứng dụng
-
-Khuyến nghị chạy ứng dụng trực tuyến qua **GitHub Pages** tại địa chỉ **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (hãy lưu vào dấu trang trình duyệt) để luôn sử dụng phiên bản mới nhất.
-
-Nếu cần, bạn có thể tải kho mã nguồn về và&nbsp;chạy ứng dụng cục bộ bằng bất kỳ máy chủ HTTP nào (như máy chủ tích hợp sẵn của Python hoặc Node.js):
-
-#### Tùy chọn 1: Python 3
-Trong cửa sổ dòng lệnh tại thư mục gốc của dự án:
+#### Cách 1: Python 3
+Trong cửa sổ dòng lệnh từ thư mục gốc của ứng dụng:
 
 ```bash
 python -m http.server 8080
 ```
 
-#### Tùy chọn 2: Node.js
-Trong cửa sổ dòng lệnh tại thư mục gốc của dự án (không cần cài đặt&nbsp;— `npx` sẽ tự động khởi chạy máy chủ cục bộ):
+#### Cách 2: Node.js
+Trong cửa sổ dòng lệnh từ thư mục gốc của ứng dụng (không cần cài đặt gói — `npx` sẽ tự động khởi chạy máy chủ cục bộ):
 
 ```bash
 npx serve -l 8080 .
 ```
 
-Sau khi khởi chạy, hãy mở `http://localhost:8080` trên trình duyệt hiện đại (`Chrome`, `Edge`, `Firefox`, `Safari`).
+Sau khi khởi chạy, hãy mở `http://localhost:8080` trong trình duyệt hiện đại (`Chrome`, `Edge`, `Firefox`, `Safari`). Nên dùng các trình duyệt nhân Chromium để kéo thả thư mục và đạt hiệu năng Canvas tối đa.
 
 > [!WARNING]
-> Mở trực tiếp tệp `index.html` từ ổ đĩa (`file://`) sẽ không hoạt động do các&nbsp;hạn chế bảo mật của trình duyệt đối với mô-đun ES (`type="module"`).
+> Việc mở trực tiếp `index.html` từ ổ đĩa (`file:///`) sẽ không hoạt động do hạn chế bảo mật của trình duyệt đối với mô-đun ES (`type="module"`).
+
+## Phím tắt
+
+Di chuột qua mục **«Phím tắt»** trên thanh tiêu đề của ứng dụng để xem bảng hướng dẫn đầy đủ cho hệ điều hành của bạn (Windows/Linux hoặc macOS). Các phím cơ bản:
+
+| Phím | Hành động |
+| :--- | :--- |
+| `↑` / `↓` | LUT trước / tiếp theo trong hàng đợi |
+| `Delete` / `Backspace` | Xóa các tệp đã chọn khỏi hàng đợi |
+| `Ctrl/Cmd + A` | Chọn tất cả tệp trong hàng đợi |
+| `Ctrl/Cmd + Enter` | Bắt đầu chuyển đổi |
+| `←` / `→` | Bảng thử nghiệm hoặc ảnh trước / tiếp theo |
+| `1` / `2` / `3` | Chế độ màn hình: Chia đôi / Chỉ LUT / Ảnh gốc |
+| `0` | Bật / tắt màn hình trực quan |
+| `Ctrl/Cmd + S` | Lưu ảnh chụp màn hình |
+| `Ctrl/Cmd + Shift + S` | Lưu ảnh chụp ở định dạng khác |
+| `H` hoặc `?` | Mở trợ giúp tích hợp |
+| `Esc` | Đóng cửa sổ hoặc menu đang mở |
+
+## Cấu trúc dự án
+
+```text
+┌── index.html                  # Bố cục giao diện
+├── assets/                     # Giao diện, biểu trưng và phông chữ cục bộ
+├── js/
+│   ├── app.js                  # Khởi tạo và điều phối mô-đun
+│   ├── core/                   # Các thành phần cốt lõi
+│   ├── codecs/                 # Trình phân tích và tạo định dạng
+│   └── ui/                     # Thành phần giao diện và cửa sổ hộp thoại
+├── locales/                    # Từ điển bản dịch (20 ngôn ngữ)
+└── docs/                       # Trợ giúp tích hợp và lịch sử phiên bản
+```
 
 ---
 
 > [!NOTE]
-> Giao diện và&nbsp;tài liệu gốc được viết bằng tiếng Nga. Bản dịch sang các&nbsp;ngôn ngữ khác được thực hiện với sự hỗ trợ của AI. Nếu bạn phát hiện điểm chưa chính xác hoặc muốn báo lỗi, vui lòng mở **Issue** hoặc **Pull Request** trên GitHub bằng tiếng Anh hoặc tiếng Nga.
+> Giao diện và tài liệu gốc được viết bằng tiếng Nga. Bản dịch sang các ngôn ngữ khác được thực hiện với sự hỗ trợ của AI. Nếu bạn phát hiện điểm chưa chính xác hoặc muốn báo lỗi, vui lòng mở **Issue** hoặc **Pull Request** trên GitHub bằng tiếng Anh hoặc tiếng Nga.
+
+Nếu dự án này hữu ích với bạn, hãy tặng một ngôi sao trên GitHub để giúp nhiều người khác biết đến hơn ⭐
+
+Được phát hành theo giấy phép tự do **Mozilla Public License 2.0 (MPL-2.0)**. Xem chi tiết trong tệp [LICENSE](LICENSE).
 
 ---
 
-Phát hành theo **Mozilla Public License 2.0 (MPL-2.0)**. Xem [LICENSE](LICENSE) để biết thêm chi tiết.
+<p align="center">
+  Tô màu cho cuộc sống của bạn!<br>
+  <strong><a href="https://frolovlife.github.io/aura-lut-converter/">Mở Aura LUT Converter →</a></strong>
+</p>
+
+---
+
+*Dự án này không liên kết, hợp tác, được ủy quyền, chứng thực hay có bất kỳ mối liên hệ chính thức nào với Adobe, Lightroom, Camera Raw, Photoshop, DaVinci Resolve, Capture One, Panasonic, OBS Studio, v.v. Tất cả tên sản phẩm, tên công ty và biểu trưng đều là nhãn hiệu™ hoặc nhãn hiệu đã đăng ký® của các chủ sở hữu tương ứng.*

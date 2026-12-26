@@ -33,7 +33,7 @@ Diğer düzenleyicilerde olduğu gibi piksel koordinatlarına bağlı uzamsal ef
    * **Pixel Format:** **Use document format** veya açıkça **RGB 16-bit** (16&nbsp;bit).
    * **Size:** ölçeklendirme yapmadan orijinal boyutu (512×512&nbsp;px) koruyun.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Kaydedilen dosyayı **Aura LUT Converter** içindeki **«Toplu Dönüştürücü»** modülüne yükleyin ve **.CUBE** (önerilen ızgara **33×33×33**) veya ihtiyacınız olan formata dönüştürün.
+6. Kaydedilen dosyayı **Dönüştürücü** içindeki **«Toplu Dönüştürücü»** modülüne yükleyin ve **.CUBE** (önerilen ızgara **33×33×33**) veya ihtiyacınız olan formata dönüştürün.
 
 > [!TIP]
 > **Affinity Photo** içinde gelecekteki bir LUT için sıfırdan renk derecelendirmesi oluşturuyorsanız, belgeye iki alt katman (bir test fotoğrafı ve **Hald CLUT** tablosu) yerleştirmek ve bunların üzerine ortak bir ayar katmanları grubu eklemek çok pratiktir. Fotoğrafa bakarak rengi ayarlayın ve dışa aktarmadan önce yalnızca işlenmiş **Hald CLUT** kalacak şekilde fotoğraf katmanını gizleyin.

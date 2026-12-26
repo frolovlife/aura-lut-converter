@@ -3,9 +3,9 @@
 Dobro došli u&nbsp;korisničko uputstvo! Ovde ćete pronaći sve što vam je&nbsp;potrebno da&nbsp;omiljenu kolor korekciju pretvorite u&nbsp;univerzalne LUT tabele, proverite ih&nbsp;na&nbsp;test-kartama i&nbsp;bez muke primenite u&nbsp;bilo kom editoru.
 
 ## Osnove rada
-* [Pregled interfejsa i modula programa (za minut)](help-interface.md)
-* [Kreiranje sopstvenog LUT-a od&nbsp;nule](help-create.md)
-* [Serijska konverzija gotovih LUT-ova](help-convert.md)
+* [Brzi start i pregled interfejsa](help-interface.md)
+* [Detaljan opis podešavanja programa](help-settings.md)
+* [Konverzija LUT-ova](help-convert.md)
 * [Vizuelna kontrola i&nbsp;izbor LUT-ova](help-preview.md)
 
 ## Uputstva za&nbsp;foto-editore (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Dobro došli u&nbsp;korisničko uputstvo! Ovde ćete pronaći sve što vam je&nb
 
 ## Dodatne informacije
 * [Kako primeniti LUT-ove u&nbsp;različitim programima](help-apply.md)
-* [Vodič kroz formate i&nbsp;veličine LUT mreža](help-formats.md)
+* [Tehničke karakteristike i pregled formata](help-specs.md)
 * [Često postavljana pitanja (FAQ)](help-faq.md)
 <br>
 

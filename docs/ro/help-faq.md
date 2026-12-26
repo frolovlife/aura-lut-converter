@@ -3,7 +3,7 @@
 <details>
 <summary>Fotografiile și&nbsp;LUT-urile mele sunt încărcate pe&nbsp;vreun server?</summary>
 
-Nu. Toată procesarea, generarea tabelelor, randarea previzualizării și&nbsp;arhivarea ZIP au&nbsp;loc exclusiv în&nbsp;memoria operativă a&nbsp;browserului tău. Fișierele și&nbsp;preseturile tale proprii nu&nbsp;părăsesc niciodată computerul.
+Nu. Întreaga procesare, generarea tabelelor, redarea în monitorul vizual și crearea arhivelor ZIP au loc exclusiv în memoria RAM a browserului dvs. Fișierele și presetările dvs. nu părăsesc niciodată computerul.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Dimensiunea compactă a&nbsp;cubului **17³** și&nbsp;numele scurte în&nbsp;st
 </details>
 
 <details>
-<summary>De&nbsp;ce sunt omise unele fișiere cu&nbsp;starea «Deja .CUBE 33³»?</summary>
+<summary>De ce unele fișiere sunt omise cu starea «Duplicat»?</summary>
 
-Dacă fișierul de&nbsp;intrare are deja exact același format și&nbsp;aceeași dimensiune de&nbsp;grilă selectate la&nbsp;ieșire (de&nbsp;exemplu, convertești **.CUBE 33³** în&nbsp;**.CUBE 33³**), convertorul îl omite pentru&nbsp;a&nbsp;nu&nbsp;rescrie inutil un&nbsp;fișier identic. Dacă dorești să&nbsp;salvezi tabela în&nbsp;alt format sau să&nbsp;schimbi densitatea cubului, alege formatul sau dimensiunea de&nbsp;grilă corespunzătoare.
+Dacă fișierul de intrare are deja exact același format și aceeași dimensiune a grilei selectate pentru ieșire (de exemplu, convertiți **.CUBE 33³** în **.CUBE 33³**), convertorul îl omite cu starea **«Duplicat»**, pentru a nu suprascrie inutil un fișier identic. Dacă trebuie să salvați tabelul într-un alt format sau să modificați densitatea cubului, selectați formatul sau dimensiunea grilei corespunzătoare.
 </details>
 
 <details>
-<summary>De&nbsp;ce culorile din previzualizare pot diferi ușor față de&nbsp;editorul meu video sau player?</summary>
+<summary>De ce culorile din monitorul vizual pot diferi ușor față de editorul meu video sau player?</summary>
 
-Afișarea este influențată de&nbsp;gama de&nbsp;culori a&nbsp;monitorului tău (**sRGB** sau **Display P3**&nbsp;— comutabilă în&nbsp;antetul convertorului) și&nbsp;de&nbsp;spațiul de&nbsp;culoare al&nbsp;materialului sursă (**Rec.709** față de&nbsp;**Log / HLG / PQ**). Convertorul aplică LUT-ul direct în&nbsp;spațiul gamei selectate, fără deplasări gamma ascunse ale sistemului sau ajustări suplimentare de&nbsp;culoare ale editorului.
+Afișarea este influențată de gama de culori a monitorului dvs. (**sRGB** sau **Display P3** — se comută în [setări](help-settings.md)) și de spațiul de culoare al materialului sursă (**Rec.709** față de **Log / HLG / PQ**). Monitorul vizual aplică LUT-ul direct în spațiul gamei selectate, fără deplasări gamma ascunse ale sistemului sau setări suplimentare de culoare din editor.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Da, și&nbsp;fără dublă conversie: în&nbsp;generator selectează direct etal
 <details>
 <summary>De&nbsp;ce 1D&nbsp;LUT-urile mele sunt convertite într-un cub 3D&nbsp;de&nbsp;65³?</summary>
 
-Formatele **.3DL**, **.VLT**, **Hald CLUT** și&nbsp;**OBS CLUT** sunt prin natura lor tridimensionale (3D). Pentru&nbsp;a&nbsp;putea folosi curbele tale 1D&nbsp;în&nbsp;orice programe, camere și&nbsp;playere de&nbsp;streaming fără cea mai mică pierdere a&nbsp;fineții tranzițiilor tonale, convertorul extinde automat tabela 1D&nbsp;într-un cub 3D&nbsp;dens de&nbsp;**65×65×65**.
-</details>
-
-<details>
-<summary>De&nbsp;ce unele dintre 1D&nbsp;LUT-urile mele nu&nbsp;sunt recunoscute corect?</summary>
-
-Diferite programe și&nbsp;calibratoare pot utiliza aceeași extensie de&nbsp;fișier (de&nbsp;exemplu, **.lut**, **.1dl** sau **.1dlut**) pentru&nbsp;formate structural diferite&nbsp;— de&nbsp;la&nbsp;tabele text Iridas la&nbsp;fișiere binare proprietare, curbe cu&nbsp;anteturi nestandard sau tabele cu&nbsp;shaper încorporat. Din cauza lipsei unui standard unic pentru&nbsp;aceste extensii, un&nbsp;parser universal nu&nbsp;poate identifica întotdeauna fără echivoc un&nbsp;dialect rar. În&nbsp;astfel de&nbsp;cazuri se&nbsp;recomandă exportul prealabil al&nbsp;tabelei din programul sursă în&nbsp;formatul standard **.CUBE**.
+Pentru a putea folosi curbele dvs. 1D în orice programe, camere și playere de streaming fără cea mai mică pierdere a fluidității tranzițiilor tonale, convertorul extinde automat tabelul 1D într-un cub 3D complet de înaltă densitate de **65³**.
 </details>

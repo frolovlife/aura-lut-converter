@@ -13,7 +13,7 @@ let savedTargetSize = null;
 
 export const getSelectedFormats = () => outFmtChecks.filter(cb => cb.checked).map(cb => cb.value);
 
-export const formatLabel = f => f === 'obs' ? 'OBS CLUT' : f === 'xmp' ? 'XMP Profile' : '.' + f.toUpperCase();
+export const formatLabel = f => f === 'obs' ? 'OBS CLUT' : f === 'xmp' ? t('fmtXmpProfile') : '.' + f.toUpperCase();
 
 export function getSavedTargetSize() {
 	return savedTargetSize;
@@ -52,6 +52,8 @@ export function applySelectedFormats(savedList) {
 
 export function syncTargetCubeSizeLock() {
 	if (!targetSize) return;
+	const prevDisabled = targetSize.disabled;
+	const prevVal = targetSize.value;
 	const exts = getSelectedFormats();
 	const isOnlyVlt = (exts.length === 1 && exts.at(0) === 'vlt');
 	const isOnlyXmp = (exts.length === 1 && exts.at(0) === 'xmp');
@@ -69,7 +71,7 @@ export function syncTargetCubeSizeLock() {
 		}
 		targetSize.disabled = false;
 	}
-	syncAllSelects();
+	if (targetSize.disabled !== prevDisabled || targetSize.value !== prevVal) syncAllSelects();
 }
 
 export function initCustomMultiselect({ onChange } = {}) {

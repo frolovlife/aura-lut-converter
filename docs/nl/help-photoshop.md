@@ -34,7 +34,7 @@ Net als bij&nbsp;elke 3D-LUT veranderen ruimtelijke effecten die&nbsp;afhangen v
 5. Sla het&nbsp;resultaat verliesvrij op&nbsp;via **File&nbsp;→ Save a&nbsp;Copy** (of&nbsp;**File&nbsp;→ Export&nbsp;→ Export As**):
    * Formaat: **PNG (16-bit)** of&nbsp;**TIFF (16-bit, ongecomprimeerd of&nbsp;LZW&nbsp;/ ZIP)**.
    * Bij&nbsp;*Export As*: verwijder het&nbsp;vinkje bij&nbsp;**Convert to&nbsp;sRGB** als het&nbsp;profiel al&nbsp;sRGB is&nbsp;en&nbsp;laat de&nbsp;schaal strikt op&nbsp;**100%** staan.
-6. Laad het&nbsp;opgeslagen bestand in&nbsp;**Aura LUT Converter** en&nbsp;converteer het&nbsp;naar **.CUBE** (raster **33×33×33** wordt aanbevolen) of&nbsp;een ander gewenst formaat.
+6. Voeg het&nbsp;opgeslagen bestand in&nbsp;**Aura LUT Converter** en&nbsp;converteer het&nbsp;naar **.CUBE** (raster **33×33×33** wordt aanbevolen) of&nbsp;een ander gewenst formaat.
 
 > [!WARNING]
 > **Gebruik geen Save for Web (Legacy):** de&nbsp;verouderde export *Save for Web* verlaagt de&nbsp;kleurdiepte gedwongen naar **8-bit**, waardoor er&nbsp;zichtbare trappen kunnen ontstaan in&nbsp;zachte overgangen van&nbsp;de&nbsp;uiteindelijke LUT. Sla Hald CLUT altijd op&nbsp;via **File&nbsp;→ Save a&nbsp;Copy** als **16-bits** PNG of&nbsp;TIFF.

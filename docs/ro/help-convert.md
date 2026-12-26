@@ -1,29 +1,33 @@
-# Conversia în&nbsp;lot a&nbsp;LUT-urilor gata pregătite
+# Conversia LUT
 
-**Aura LUT Converter** permite convertirea într-o singură trecere a&nbsp;zeci sau chiar sute de&nbsp;tabele de&nbsp;culoare dintr-un format în&nbsp;altul și&nbsp;modificarea densității grilei acestora cu&nbsp;precizie ridicată.
+**Aura LUT Converter** permite conversia într-o singură trecere a zeci sau chiar sute de tabele de culoare dintr-un format în altul și modificarea densității grilei acestora cu precizie ridicată.
 
-## Ce&nbsp;fișiere pot fi&nbsp;încărcate
+## Fișiere acceptate
 
-* **Mire raster:** **Hald CLUT** (Level&nbsp;4–16) și&nbsp;**OBS CLUT** în&nbsp;formatele **PNG** și&nbsp;**TIFF** (pe 8&nbsp;sau 16&nbsp;biți).
-* **3D&nbsp;LUT text:** **.CUBE**, **.3DL** și&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) de&nbsp;orice dimensiune cubică a&nbsp;grilei.
-* **1D&nbsp;LUT text:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (se&nbsp;extind automat într-un cub 3D&nbsp;complet de&nbsp;65³).
+* **Tabele raster:** **Hald CLUT** (Level 4–16) și **OBS CLUT** în formatele **PNG** și **TIFF** (8 sau 16 biți).
+* **LUT-uri 3D text și XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** și LUT-uri 3D încorporate în profiluri **.XMP** (Adobe Lightroom / Camera Raw).
+* **Profiluri de culoare și pachete de stiluri:** **.ICC** / **.ICM** și pachete de stiluri Capture One **.COSTYLEPACK**.
+* **LUT-uri 1D text:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (se extind automat într-un cub 3D complet de 65³).
+* **Dosare și arhive:** dosare întregi la glisare și fixare și arhive **ZIP** cu extragerea automată a tuturor tabelelor acceptate.
 
-## Cum se&nbsp;efectuează o&nbsp;conversie în&nbsp;lot
+## Cum se efectuează conversia
 
-1. **Adaugă fișiere în&nbsp;coadă.**
-   Trage fișierele dorite (sau întregul conținut al&nbsp;unui folder) în&nbsp;zona listei din **Convertorul în&nbsp;lot** sau fă&nbsp;clic pe&nbsp;**«Adaugă fișiere»**. Duplicatele sunt filtrate automat.
-2. **Filtrează opțional imaginile Hald de&nbsp;intrare.**
-   Dacă ai&nbsp;încărcat un&nbsp;folder cu&nbsp;fișiere mixte și&nbsp;dorești să&nbsp;convertești doar mirele de&nbsp;un anumit nivel (de&nbsp;exemplu, doar **Level&nbsp;8**), selectează dimensiunea dorită în&nbsp;câmpul **«Filtru Hald de&nbsp;intrare»**. Acest filtru nu&nbsp;afectează fișierele **.CUBE**, **.3DL** și&nbsp;**.VLT** gata pregătite.
-3. **Alege unul sau mai multe formate de&nbsp;ieșire.**
-   În&nbsp;meniul **«Format LUT de&nbsp;ieșire»**, bifează formatele dorite:
-   * **.CUBE**&nbsp;— standard universal pentru&nbsp;montaj și&nbsp;gradarea culorilor.
-   * **.3DL**&nbsp;— pentru&nbsp;sistemele clasice de&nbsp;grading și&nbsp;unele cutii LUT.
-   * **.VLT**&nbsp;— pentru&nbsp;camerele Panasonic VariCam și&nbsp;Lumix (grilă fixă de&nbsp;17³ și&nbsp;nume de&nbsp;fișiere de&nbsp;până la&nbsp;8&nbsp;caractere).
-   * **OBS CLUT**&nbsp;— fișier pregătit `*_OBS.png` pentru&nbsp;filtrul «Aplică LUT» din OBS Studio.
-4. **Setează dimensiunea grilei de&nbsp;ieșire.**
-   Pentru&nbsp;marea majoritate a&nbsp;sarcinilor, alege **33×33×33**. Dacă densitatea originală a&nbsp;cubului trebuie păstrată neschimbată, alege **Ca sursa (1:1)**.
-5. **Pornește conversia.**
-   Fă&nbsp;clic pe&nbsp;**«Convertește și&nbsp;salvează»** (sau apasă <kbd>Enter</kbd>). Dacă se&nbsp;convertește un&nbsp;singur fișier într-un singur format, acesta se&nbsp;va descărca direct; dacă sunt mai multe fișiere sau formate, programul va&nbsp;crea o&nbsp;**arhivă ZIP** ordonată (împărțită în&nbsp;subfoldere la&nbsp;alegerea mai multor formate de&nbsp;ieșire).
+1. **Adăugați fișiere în coadă.**
+   Trageți fișierele dorite, un dosar întreg sau o arhivă **ZIP** în zona de import a modulului **Convertor** ori faceți clic pe aceasta pentru a selecta fișierele manual. Fișierele duplicate sunt eliminate automat.
+2. **Alegeți unul sau mai multe formate de ieșire.**
+   În meniul **Format LUT de ieșire**, bifați formatele dorite:
+   * **.CUBE** — standard universal pentru montaj și corecție de culoare.
+   * **.3DL** — pentru sisteme clasice de colorizare și LUT-box-uri profesionale.
+   * **.CSP** — format CineSpace cu precizie în virgulă mobilă pe 32 de biți.
+   * **.VLT** — pentru camerele Panasonic VariCam și Lumix (grilă fixă 17³ și nume de până la 8 caractere).
+   * **.XMP** — profil creativ pentru Adobe Lightroom și Camera Raw.
+   * **.ICC** — profil de culoare al dispozitivului.
+   * **.COSTYLEPACK** — pachet de stil gata de utilizare pentru Capture One.
+   * **OBS CLUT** — fișier *_OBS.png pregătit pentru filtrul «Aplică LUT» din OBS Studio.
+3. **Stabiliți dimensiunea grilei de ieșire.**
+   Pentru marea majoritate a sarcinilor alegeți **33×33×33**. Dacă doriți să păstrați densitatea inițială a cubului fără modificări, selectați **Ca la sursă (1:1)**.
+4. **Porniți conversia.**
+   Faceți clic pe **«Convertește»** (sau apăsați <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Dacă se convertește un singur fișier într-un singur format, programul va propune salvarea lui directă; dacă sunt mai multe fișiere sau formate, va crea o **arhivă ZIP** structurată (organizată pe subdosare la alegerea mai multor formate de ieșire).
 
 > [!NOTE]
-> **Controlul calității și&nbsp;omiterea operațiunilor inutile:** la&nbsp;încărcare, fiecare LUT este verificat automat pentru&nbsp;defecte (tabel gol, zgomot, claritate, vignetare)&nbsp;— dacă sunt detectate probleme, în&nbsp;listă va&nbsp;apărea un&nbsp;avertisment. În&nbsp;plus, programul omite automat conversiile redundante dacă fișierul sursă are deja formatul și&nbsp;dimensiunea de&nbsp;grilă selectate.
+> **Controlul calității și omiterea operațiunilor inutile:** la încărcare, fiecare LUT este verificat automat pentru defecte (tabel gol, zgomot, claritate excesivă, discontinuități ale curbelor, vignetă) — dacă sunt detectate probleme, în listă apare un avertisment. În plus, programul omite automat conversiile «în gol» dacă fișierul sursă are deja formatul și dimensiunea grilei selectate.

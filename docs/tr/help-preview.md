@@ -1,26 +1,19 @@
-# LUT’ların görsel kontrolü ve seçimi
+# Görsel İnceleme ve LUT Seçimi
 
-Yerleşik **«LUT Önizleme»** modülü, yüklü herhangi bir LUT’un davranışını dönüştürmeden önce bile gerçek zamanlı olarak değerlendirmenizi sağlar&nbsp;— hem profesyonel test kartlarında hem de kendi fotoğraflarınızda.
+Yerleşik **Görsel Monitör** modülü, eklenen herhangi bir LUT’un çalışmasını dönüştürmeden önce gerçek zamanlı olarak — hem profesyonel kalibrasyon tablolarında hem de kendi fotoğraflarınızda — değerlendirmenize olanak tanır.
 
-## Test kartları ve kendi fotoğraflarınız
+## Kalibrasyon Tabloları ve Kendi Fotoğraflarınız
 
-* **8&nbsp;yerleşik test kartı.** Hızlı tanılama için alt listeden özel kartları seçin: genel *Sinema Karışımı*, *ColorChecker Classic*, *Cilt Tonları Paleti*, *Renk Tekerlekleri*, *Vektörskop Alanları*, *Pozlama Bölgeleri*, *Gölge ve Parlak Alan Kırpılması* ve *Gradyan Yumuşaklığı (Banding)*. Tam olarak neye dikkat etmeniz gerektiğini görmek için kart adının yanındaki <span data-icon="info"></span> simgesinin üzerine gelin.
-* **Kendi fotoğraflarınızı yükleme.** **«Kendi Fotoğraflarını Yükle»** düğmesine tıklayın veya en fazla **10&nbsp;görüntüyü** doğrudan önizleme alanına sürükleyin. Fotoğraflarınız internete gönderilmez ve tarayıcı belleğinde anında işlenir.
-* **Önizleme renk gamı seçimi.** Üst menüde **sRGB** ile **Display P3** arasında geçiş yapabilirsiniz (monitörünüz geniş renk gamını destekliyorsa).
+* **9 yerleşik kalibrasyon tablosu.** Pozlama, kontrast, beyaz dengesi, cilt tonları, geçiş yumuşaklığı ve renk gamlarının hızlı tanısı için sağ paneldeki galeriden özel tablolar seçin. Tam olarak neye bakmanız gerektiğine dair ipucunu görmek için küçük resmin yanındaki <span data-icon="tipInfo"></span> simgesinin üzerine gelin.
+* **Kendi fotoğraflarınızı ekleme.** Sağ panelin **«Fotoğraflarım»** alt bölümündeki **«+ Fotoğraf»** düğmesine tıklayın veya en fazla **15 görüntüyü** doğrudan galeriye sürükleyip bırakın. Kareleriniz internete gönderilmez ve tarayıcı belleğinde anında işlenir; dilerseniz bunları [ayarlardan](help-settings.md) oturumlar arasında saklayabilirsiniz.
+* **Önizleme renk gamı seçimi.** Ayarlarda **sRGB** ve **Display P3** arasında geçiş yapabilirsiniz (monitörünüz ve tarayıcınız geniş renk gamını destekliyorsa). Her iki renk gamıyla çalışmanın ayrıntılarını [program ayarları](help-settings.md) sayfasında okuyabilirsiniz.
 
-> [!NOTE]
-> **Hangi renk gamını seçmelisiniz?** Durumların büyük çoğunluğunda **sRGB** seçili bırakın&nbsp;— neredeyse tüm fotoğraf, video ve web içeriklerinin oluşturulduğu temel endüstri standardıdır. **Display P3** modu çok özeldir: yalnızca kalibre edilmiş geniş gamlı monitörlerde yerel olarak P3 alanında kurgulanan, derecelendirilen ve yayınlanan projeler içindir. Normal sRGB materyallerde etkinleştirilirse önizlemedeki renkler yapay olarak aşırı doygun görünür.
+## Karşılaştırma Modları
 
-## «Önce / Sonra» karşılaştırma modları
-
-* **Bölünmüş görünüm (varsayılan).** Orijinal görüntüyü ve LUT uygulandıktan sonraki sonucu aynı karede karşılaştırmak için dikey ayırıcıyı sola ve sağa sürükleyin.
-* **Klavye ile hızlı geçiş:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— kuyruk listesindeki yüklü LUT’lar arasında gezinme.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— test kartları ve yüklenen fotoğraflar arasında geçiş yapma.
-  * <kbd>Boşluk</kbd>&nbsp;— önizleme alanını tamamen açma ve kapatma.
-  * <kbd>PgUp</kbd>&nbsp;— **«LUT ile»** modu (tüm önizleme alanında LUT).
-  * <kbd>PgDn</kbd>&nbsp;— **«LUT olmadan»** modu (tüm önizleme alanında orijinal).
-  * <kbd>Home</kbd>&nbsp;— kaydırıcılı bölünmüş görünüme dönüş.
+* **Görünümü açma ve mod seçimi.** Varsayılan olarak görsel monitör kapalıdır — görüntüleme alanının sol altındaki anahtarla açın ve üç moddan birini seçin: **«Perde»** (sürüklenebilir perdeli bölünmüş görünüm), **«LUT»** (tüm görüntüleme alanında LUT) veya **«Orijinal»** (tüm görüntüleme alanında kaynak görüntü).
+* **LUT Yoğunluğu (0–100%).** Görüntüleme penceresinin altındaki kaydırıcı LUT’un etki gücünü kademesiz olarak ayarlar. Etikete veya yüzde değerine çift tıklamak gücü %100’e sıfırlar.
+* **Hızlı karşılaştırma anlık görüntüsü.** Geçerli karşılaştırma karesini **JPG** veya **PNG** olarak kaydetmek için görüntüleme penceresinin altındaki **«Anlık görüntüyü kaydet»** düğmesine tıklayın.
+* **Klavye kısayolları.** LUT’ları hızla taramak, tablolar ve fotoğraflar arasında geçiş yapmak, görünüm modlarını değiştirmek ve anlık görüntü kaydetmek için tuş kombinasyonları mevcuttur. Tam kılavuza ana menüdeki **Klavye Kısayolları** öğesinden ulaşabilirsiniz.
 
 > [!TIP]
-> **Zayıf bilgisayarlarda kaynak tasarrufu:** yavaş bir bilgisayarda çalışıyorsanız veya her birini incelemeden büyük bir dosya kuyruğunu sıralıyorsanız, önizlemeyi kapatın (<kbd>Boşluk</kbd> tuşuyla veya sol altta kart ve fotoğraf listesinin yanındaki anahtarla) ve yalnızca belirli bir LUT’u incelemek istediğinizde yeniden açın. Bu, yüksek çözünürlüklü fotoğrafların sık sık yeniden çizilmesinden kaynaklanan yükü azaltır.
+> **Düşük donanımlı bilgisayarlarda kaynak tasarrufu:** daha yavaş bir bilgisayarda çalışıyorsanız veya her bir dosyaya bakmaya gerek duymadan büyük bir dosya kuyruğunu gözden geçirip sıralıyorsanız görünümü kapatın ve yalnızca listedeki belirli bir LUT’un çalışmasını görmek istediğinizde açın. Bu, yüksek çözünürlüklü büyük fotoğrafların sık yeniden çizilmesinden kaynaklanan yükü ortadan kaldırır.

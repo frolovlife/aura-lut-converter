@@ -47,7 +47,7 @@
 
 1. **Sources**(소스) 블록에서 카메라, 게임 캡처 또는 장면을 마우스 오른쪽 버튼으로 클릭하고 **Filters**(필터)를 선택합니다.
 2. **Effect Filters**(효과 필터) 섹션에서 **+**를 클릭하고 **Apply LUT**(LUT 적용) 필터를 추가합니다.
-3. **Browse**(찾아보기)를 클릭하여 **.CUBE** 파일 또는 **OBS CLUT**(`*_OBS.png`)를 선택한 뒤 **Amount**(양) 슬라이더로 강도를 조절합니다.
+3. **Browse**(찾아보기)를 클릭하여 **.CUBE** 파일 또는 **OBS CLUT**(*_OBS.png)를 선택한 뒤 **Amount**(양) 슬라이더로 강도를 조절합니다.
 </details>
 
 <details>

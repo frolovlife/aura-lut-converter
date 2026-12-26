@@ -2,7 +2,6 @@ import { t } from '@core/i18n.js';
 import { TEXT_LUT_EXTS, ICC_EXTS } from '@core/app-constants.js';
 import { ICONS } from '@ui/gfx-glyphs.js';
 
-
 let parsedFiles = [];
 let nextFileId = 1;
 let activeId = null;
@@ -12,6 +11,23 @@ let suppressNextClick = false;
 
 let els = {};
 let hooks = {};
+
+function syncQueueScrollAndMarquee() {
+	if (!els.fileListEl) return;
+	els.fileListEl.querySelectorAll('.file-item-left').forEach(wrap => {
+		const nameEl = wrap.querySelector('.file-item-name');
+		if (!nameEl) return;
+		nameEl.classList.remove('is-scrolling');
+		const availW = wrap.clientWidth;
+		const diff = availW - nameEl.scrollWidth;
+		if (diff < -2) {
+			nameEl.style.setProperty('--scroll-dist', (diff - 6) + 'px');
+			nameEl.classList.add('is-scrolling');
+		}
+	});
+}
+
+window.addEventListener('resize', syncQueueScrollAndMarquee);
 
 function startLiveReorder(e, leadItem) {
 	if (!els.fileListEl || parsedFiles.length < 2) return;
@@ -39,10 +55,10 @@ function startLiveReorder(e, leadItem) {
 		};
 	});
 
+	const slotTops = rowLayouts.map(r => r.top);
 	const firstRow = rowLayouts[0];
 	const secondRow = rowLayouts[1];
-	const stride = secondRow ? (secondRow.top - firstRow.top) : (firstRow.height + 6);
-	const groupHeight = movingItems.length * stride;
+	const stride = secondRow ? (secondRow.top - firstRow.top) : (firstRow.height + 5);
 	const movingRows = rowLayouts.filter(r => r.isMoving);
 	const staticRows = rowLayouts.filter(r => !r.isMoving);
 	const leadRow = movingRows.find(r => r.id === leadItem.id) || movingRows[0];
@@ -54,9 +70,26 @@ function startLiveReorder(e, leadItem) {
 		if (staticRows[i].top < leadOrigTop) targetSlot = i + 1;
 	}
 
+	const lastRow = rowLayouts[rowLayouts.length - 1];
+	const listBottomLimit = lastRow ? (lastRow.top + lastRow.height) : listEl.scrollHeight;
+	const initialSlot = targetSlot;
+	let unlocked = false;
+
 	const updatePositions = clientY => {
 		const scrollDelta = listEl.scrollTop - startScrollTop;
-		const dy = (clientY - startY) + scrollDelta;
+		let dy = (clientY - startY) + scrollDelta;
+
+		if (!unlocked && Math.abs(dy) >= stride * 0.45) {
+			unlocked = true;
+		}
+
+		const minStackTop = leadOrigTop + dy - leadIdxInMoving * stride;
+		const maxStackBottom = leadOrigTop + dy + (movingRows.length - 1 - leadIdxInMoving) * stride + leadRow.height;
+		if (minStackTop < firstRow.top - stride * 0.6) {
+			dy += (firstRow.top - stride * 0.6) - minStackTop;
+		} else if (maxStackBottom > listBottomLimit) {
+			dy -= maxStackBottom - listBottomLimit;
+		}
 
 		movingRows.forEach((row, mIdx) => {
 			const stackTargetTop = leadOrigTop + dy + (mIdx - leadIdxInMoving) * stride;
@@ -64,18 +97,22 @@ function startLiveReorder(e, leadItem) {
 			row.li.style.transform = `translate3d(0, ${offset}px, 0)`;
 		});
 
-		const groupCenterY = leadOrigTop + dy + stride * 0.5;
+		if (!unlocked) return;
+
+		const leadNaturalTop = slotTops[initialSlot + leadIdxInMoving] ?? (firstRow.top + (initialSlot + leadIdxInMoving) * stride);
+		const movedCenterY = leadNaturalTop + dy + leadRow.height * 0.5;
 		let newSlot = 0;
 		for (let i = 0; i < staticRows.length; i++) {
-			const naturalTop = firstRow.top + i * stride;
-			if (groupCenterY > naturalTop + staticRows[i].height * 0.5) {
+			const staticNaturalCenter = slotTops[i] + staticRows[i].height * 0.5;
+			if (movedCenterY > staticNaturalCenter) {
 				newSlot = i + 1;
 			}
 		}
 		targetSlot = newSlot;
 
 		staticRows.forEach((row, sIdx) => {
-			const destTop = firstRow.top + sIdx * stride + (sIdx >= targetSlot ? groupHeight : 0);
+			const destSlot = sIdx >= targetSlot ? (sIdx + movingRows.length) : sIdx;
+			const destTop = slotTops[destSlot] ?? (firstRow.top + destSlot * stride);
 			const offset = destTop - row.top;
 			row.li.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
 		});
@@ -119,12 +156,23 @@ function startLiveReorder(e, leadItem) {
 		if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
 
 		if (!started) return;
-		setTimeout(() => { suppressNextClick = false; }, 0);
-		listEl.classList.remove('is-reordering');
-		const reordered = staticItems.slice();
-		reordered.splice(targetSlot, 0, ...movingItems);
-		parsedFiles = reordered;
-		renderQueue();
+
+		movingRows.forEach((row, mIdx) => {
+			const finalTop = firstRow.top + (targetSlot + mIdx) * stride;
+			const offset = finalTop - row.top;
+			row.li.classList.remove('is-drag-lifted');
+			row.li.classList.add('is-drag-settling');
+			row.li.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
+		});
+
+		setTimeout(() => {
+			suppressNextClick = false;
+			listEl.classList.remove('is-reordering');
+			const reordered = staticItems.slice();
+			reordered.splice(targetSlot, 0, ...movingItems);
+			parsedFiles = reordered;
+			renderQueue();
+		}, 225);
 	};
 
 	window.addEventListener('pointermove', onMove, { passive: false });
@@ -243,7 +291,7 @@ export function syncSelectionUI() {
 
 	if (els.selectedBadge) {
 		if (selectedIds.size > 0) {
-			els.selectedBadge.innerHTML = `${t('listSelected', { count: selectedIds.size })} <span class="selected-badge-close" aria-hidden="true">×</span>`;
+			els.selectedBadge.innerHTML = `${t('listSelected', { count: selectedIds.size })} <span class="selected-badge-close" aria-hidden="true">${ICONS.badgeClose}</span>`;
 			els.selectedBadge.classList.remove('hidden');
 		} else {
 			els.selectedBadge.classList.add('hidden');
@@ -303,9 +351,9 @@ export function removeSelectedFiles() {
 
 export function removeInvalidFiles() {
 	if (!parsedFiles.length) return;
-	const { exts, ch, isMatchFilter, hasAnyValidTask } = hooks.getRenderState();
+	const { exts, ch, hasAnyValidTask } = hooks.getRenderState();
 	const hasWarn = f => Boolean(f.warnings && f.warnings.length);
-	const isItemClean = f => !f.errorKey && !f.errorRaw && isMatchFilter(f) && hasAnyValidTask(f, exts, ch) && !hasWarn(f);
+	const isItemClean = f => !f.errorKey && !f.errorRaw && hasAnyValidTask(f, exts, ch) && !hasWarn(f);
 
 	const firstRemovedIdx = parsedFiles.findIndex(f => !isItemClean(f));
 	if (0 > firstRemovedIdx) return;
@@ -347,7 +395,7 @@ export function navigateQueue(key, repeat = false) {
 	const len = parsedFiles.length;
 	const curIdx = parsedFiles.findIndex(x => x.id === activeId);
 	const firstItem = els.fileListEl?.querySelector('.file-item');
-	const rowStep = firstItem ? Math.max(1, Math.floor(els.fileListEl.clientHeight / (firstItem.offsetHeight + 6))) : 8;
+	const rowStep = firstItem ? Math.max(1, Math.floor(els.fileListEl.clientHeight / (firstItem.offsetHeight + 5))) : 8;
 	let nextIdx = 0;
 
 	if (key === 'Home') {
@@ -407,12 +455,12 @@ export function toggleActiveSelection() {
 export function renderQueue() {
 	if (!els.fileListEl) return;
 	const state = hooks.getRenderState();
-	const { exts, lbl, fv, ch, formatLabel, isMatchFilter, hasAnyValidTask, isNoOpConversion } = state;
+	const { exts, lbl, ch, formatLabel, hasAnyValidTask, isNoOpConversion } = state;
 
 	if (!parsedFiles.length) {
 		els.fileListEl.innerHTML = '';
 		els.emptyListHint?.classList.remove('hidden');
-		if (els.countLabel) els.countLabel.textContent = t('listReady', { valid: 0, total: 0 });
+		if (els.countLabel) els.countLabel.textContent = t('queueEmptyHeader');
 		if (els.selectedBadge) els.selectedBadge.classList.add('hidden');
 		if (els.btnRemoveInvalid) els.btnRemoveInvalid.classList.add('hidden');
 		if (els.btnClear) els.btnClear.disabled = true;
@@ -430,11 +478,14 @@ export function renderQueue() {
 
 	parsedFiles.forEach((item, idx) => {
 		const hasErr = Boolean(item.errorKey || item.errorRaw);
+		const isDuplicateTask = !hasErr && !hasAnyValidTask(item, exts, ch);
+
 		const li = document.createElement('li');
 		li.dataset.id = String(item.id);
 		li.className = 'file-item selectable'
 			+ (selectedIds.has(item.id) ? ' marked' : '')
-			+ (item.id === activeId ? ' active' : '');
+			+ (item.id === activeId ? ' active' : '')
+			+ ((hasErr || isDuplicateTask) ? ' is-err' : '');
 
 		li.addEventListener('pointerdown', e => {
 			if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey) return;
@@ -450,12 +501,15 @@ export function renderQueue() {
 			if (e.target.closest('.help-tip')) return;
 			if (e.shiftKey) {
 				e.preventDefault();
-				const startIdx = anchorId !== null ? parsedFiles.findIndex(x => x.id === anchorId) : idx;
-				const from = Math.min(startIdx >= 0 ? startIdx : idx, idx);
-				const to = Math.max(startIdx >= 0 ? startIdx : idx, idx);
-				if (!e.ctrlKey && !e.metaKey) selectedIds.clear();
+				const resolvedAnchorIdx = anchorId !== null ? parsedFiles.findIndex(x => x.id === anchorId) : -1;
+				const startIdx = resolvedAnchorIdx >= 0 ? resolvedAnchorIdx : idx;
+				const anchorFile = parsedFiles[startIdx];
+				const shouldUnselect = Boolean(anchorFile && selectedIds.has(anchorFile.id));
+				const from = Math.min(startIdx, idx);
+				const to = Math.max(startIdx, idx);
 				for (let i = from; to >= i; i++) {
-					selectedIds.add(parsedFiles[i].id);
+					if (shouldUnselect) selectedIds.delete(parsedFiles[i].id);
+					else selectedIds.add(parsedFiles[i].id);
 				}
 			} else if (e.ctrlKey || e.metaKey) {
 				if (selectedIds.has(item.id)) selectedIds.delete(item.id);
@@ -469,91 +523,104 @@ export function renderQueue() {
 			syncSelectionUI();
 		});
 
-		const ext = (item.srcExt || item.name.split('.').pop() || '').toLowerCase();
-		const isIccIcon = ICC_EXTS.includes(ext);
-		const isXmpIcon = ext === 'xmp' || Boolean(item.isXmp);
-		const isLutIcon = !isIccIcon && !isXmpIcon && (item.isLutFile || TEXT_LUT_EXTS.includes(ext));
-		const isImgIcon = !isIccIcon && !isXmpIcon && !isLutIcon && (ext === 'png' || ext === 'tif' || ext === 'tiff');
-
 		const lf = document.createElement('div');
 		lf.className = 'file-item-left';
-
-		const ic = document.createElement('span');
-		ic.className = 'file-item-type';
-		ic.innerHTML = isIccIcon ? ICONS.fileIcc : isXmpIcon ? ICONS.fileXmp : isLutIcon ? ICONS.fileLut : isImgIcon ? ICONS.fileImg : ICONS.fileDoc;
 
 		const ns = document.createElement('span');
 		ns.className = 'file-item-name';
 		ns.textContent = item.name;
 		ns.title = item.name;
-		lf.append(ic, ns);
+		lf.appendChild(ns);
 
-		const rt = document.createElement('div');
-		rt.className = 'file-item-right';
 		const mt = document.createElement('span');
 		mt.className = 'file-item-meta';
 
-		const attachRowTip = (cls, iconSvg, tipHtml) => {
+		const statusSlot = document.createElement('span');
+		statusSlot.className = 'q-status';
+
+		const attachStatusTip = (cls, innerHtml, tipHtml, isSingleLine = false) => {
 			const wrap = document.createElement('span');
 			wrap.className = `help-tip ${cls}`;
 			wrap.tabIndex = 0;
-			wrap.innerHTML = iconSvg;
+			wrap.innerHTML = innerHtml;
 
 			const tipBox = document.createElement('span');
-			tipBox.className = 'tooltip-box tooltip-fixed';
+			tipBox.className = isSingleLine ? 'tooltip-box tooltip-fixed tooltip-nowrap' : 'tooltip-box tooltip-fixed';
 			tipBox.innerHTML = tipHtml;
 
-			const positionTip = () => {
-				tipBox.style.width = '';
-				const range = document.createRange();
-				range.selectNodeContents(tipBox);
-				const textW = range.getBoundingClientRect().width;
-				if (textW > 0) {
-					tipBox.style.width = Math.ceil(textW) + 'px';
+			const positionTip = (anchorEl = wrap) => {
+				if (!isSingleLine) {
+					tipBox.style.width = '';
+					const range = document.createRange();
+					range.selectNodeContents(tipBox);
+					const textW = range.getBoundingClientRect().width;
+					if (textW > 0) {
+						tipBox.style.width = (Math.ceil(textW) + 26) + 'px';
+					}
 				}
-				const rect = wrap.getBoundingClientRect();
+				const rect = anchorEl.getBoundingClientRect();
 				tipBox.style.left = Math.max(12, rect.right - tipBox.offsetWidth) + 'px';
 				tipBox.style.top = (rect.top - tipBox.offsetHeight - 8) + 'px';
 			};
 
-			wrap.addEventListener('mouseenter', positionTip);
-			wrap.addEventListener('focus', positionTip);
+			wrap.addEventListener('mouseenter', () => positionTip(wrap));
+			wrap.addEventListener('focus', () => positionTip(wrap));
+			wrap.addEventListener('click', () => wrap.blur());
+			wrap.addEventListener('mouseleave', () => wrap.blur());
 			wrap.appendChild(tipBox);
-			rt.appendChild(wrap);
+			statusSlot.appendChild(wrap);
+
+			mt.classList.add('has-status-tip');
+			mt.addEventListener('mouseenter', () => {
+				positionTip(mt);
+				wrap.classList.add('is-forced-open');
+			});
+			mt.addEventListener('mouseleave', () => {
+				wrap.classList.remove('is-forced-open');
+			});
 		};
 
 		if (hasErr) {
 			const errText = item.errorKey ? t(item.errorKey, item.errorVars) : item.errorRaw;
 			mt.textContent = t('itemError');
 			mt.classList.add('err');
-			attachRowTip('file-item-err', ICONS.errCross, errText);
-		} else if (!isMatchFilter(item)) {
-			mt.textContent = t('itemFiltered');
-			mt.classList.add('err');
-			attachRowTip('file-item-ban', ICONS.caution, t('tipItemFiltered', { src: item.autoLutSize, dst: fv }));
-		} else if (!hasAnyValidTask(item, exts, ch)) {
+			attachStatusTip('st-err-box', ICONS.queueErr, errText);
+		} else if (isDuplicateTask) {
 			mt.textContent = t('itemDuplicate');
 			mt.classList.add('err');
-			attachRowTip('file-item-ban', ICONS.caution, t('tipItemDuplicate', { fmt: formatLabel(exts.at(0)), src: item.autoLutSize }));
+			attachStatusTip('st-err-box', ICONS.queueErr, t('tipItemDuplicate', { fmt: formatLabel(exts.at(0)), src: item.autoLutSize }));
 		} else {
 			if (item.isLutFile) {
-				const lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|csp|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut)/i, (_, ext) => ext.toUpperCase());
-				mt.textContent = /\+\s*(?:3D|1D)\b/i.test(lutMeta) ? lutMeta : `${lutMeta} ${item.autoLutSize}³`;
+				let lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|csp|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut|icc|icm|costylepack)/i, (_, ext) => ext.toUpperCase());
+				let rawStr = /\+\s*(?:3D|1D)\b/i.test(lutMeta) ? lutMeta : `${lutMeta} ${item.autoLutSize}³`;
+				rawStr = rawStr
+					.replace(/\b1D\s*\((\d+)\)\s*\+\s*3D\b/i, '$1\u00A0(1D)')
+					.replace(/\b1D\s*(?:→|->)\s*3D\s*\((\d+)\)(?:\s*\d+³)?/i, '$1\u00A0(1D)')
+					.replace(/\s*\+\s*/g, ' ')
+					.replace(/\bXMP\s+LUT\b/i, 'XMP\u00A0LUT')
+					.trim();
+				mt.textContent = rawStr.split(/ +/).join(' · ');
 			} else {
 				const parts = (item.bitDepthInfo || '').split(/\s+/);
 				const bits = parts.at(0) || '';
 				const ext = (parts.at(1) || '').toUpperCase();
 				const tag = item.isObsClut ? ' (OBS)' : '';
-				mt.textContent = `${ext}${tag} ${item.width}²px ${bits} ${item.autoLutSize}³`;
+				mt.textContent = [`${ext}${tag}`, bits, `${item.autoLutSize}³`].filter(Boolean).join(' · ');
 			}
 			const hasWarn = Boolean(item.warnings && item.warnings.length);
-			mt.classList.add(hasWarn ? 'warn' : 'ok');
+			mt.classList.add(hasWarn ? 'warn' : (item.isConverted ? 'done' : 'ok'));
 			valid++;
 			if (!hasWarn) clean++;
 			totalTasks += exts.filter(f => !isNoOpConversion(item, f, ch)).length;
 
 			if (hasWarn) {
-				attachRowTip('file-item-warn', ICONS.warning, item.warnings.map(k => t(k)).join('<br><br>'));
+				attachStatusTip('file-item-warn', ICONS.queueWarn, item.warnings.map(k => t(k)).join('<br><br>'));
+			} else if (item.isConverted) {
+				attachStatusTip('st-check', ICONS.queueDone, t('tipStatusDone'), true);
+			} else if (item.isChecking) {
+				attachStatusTip('st-wait', ICONS.queueWait, t('tipStatusChecking'), true);
+			} else {
+				attachStatusTip('st-dot-wrap', ICONS.queueReady, t('tipStatusReady'), true);
 			}
 		}
 
@@ -566,8 +633,7 @@ export function renderQueue() {
 			removeFileById(item.id);
 		});
 
-		rt.append(mt, del);
-		li.append(lf, rt);
+		li.append(lf, mt, statusSlot, del);
 		els.fileListEl.appendChild(li);
 	});
 
@@ -583,5 +649,6 @@ export function renderQueue() {
 			? t('btnConvertSingle', { fmt: fmtText })
 			: t('btnConvertBatch', { count: valid, fmt: fmtText });
 	}
+	requestAnimationFrame(syncQueueScrollAndMarquee);
 	hooks.onAfterRender?.();
 }

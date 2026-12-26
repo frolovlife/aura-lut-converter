@@ -23,7 +23,7 @@ Assim como em&nbsp;outros editores, os&nbsp;efeitos espaciais e&nbsp;as&nbsp;má
 ## Algoritmo passo a&nbsp;passo de&nbsp;criação de&nbsp;LUT por&nbsp;meio de&nbsp;Hald CLUT
 
 1. Gere no&nbsp;**Aura LUT Converter** uma carta de&nbsp;referência (**Identity Hald CLUT**&nbsp;— idealmente **Level&nbsp;8&nbsp;— 512×512&nbsp;px** ou&nbsp;**OBS CLUT**).
-2. Abra o&nbsp;PNG baixado no&nbsp;**Affinity Photo** e&nbsp;verifique a&nbsp;profundidade de&nbsp;cor e&nbsp;o&nbsp;perfil do&nbsp;documento por&nbsp;meio de&nbsp;**Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Abra o&nbsp;PNG gerado no&nbsp;**Affinity Photo** e&nbsp;verifique a&nbsp;profundidade de&nbsp;cor e&nbsp;o&nbsp;perfil do&nbsp;documento por&nbsp;meio de&nbsp;**Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;bits por&nbsp;canal).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Copie o&nbsp;seu grupo de&nbsp;camadas de&nbsp;ajuste do&nbsp;documento de&nbsp;trabalho para&nbsp;cima da&nbsp;camada com&nbsp;a&nbsp;Hald CLUT (ou&nbsp;aplique os&nbsp;ajustes no&nbsp;módulo **Develop Persona**, desativando antes *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* e&nbsp;*Post-Crop Vignette*).
@@ -33,7 +33,7 @@ Assim como em&nbsp;outros editores, os&nbsp;efeitos espaciais e&nbsp;as&nbsp;má
    * **Pixel Format:** **Use document format** ou&nbsp;explicitamente **RGB 16-bit** (16&nbsp;bits).
    * **Size:** mantenha o&nbsp;tamanho original (512×512&nbsp;px) sem redimensionamento.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Carregue o&nbsp;arquivo salvo no&nbsp;módulo **«Conversor em&nbsp;lote»** do&nbsp;**Aura LUT Converter** e&nbsp;converta-o para&nbsp;**.CUBE** (recomenda-se grade **33×33×33**) ou&nbsp;para&nbsp;o&nbsp;formato de&nbsp;que precisa.
+6. Adicione o&nbsp;arquivo salvo no&nbsp;módulo **Conversor** do&nbsp;**Aura LUT Converter** e&nbsp;converta-o para&nbsp;**.CUBE** (recomenda-se grade **33×33×33**) ou&nbsp;para&nbsp;o&nbsp;formato de&nbsp;que precisa.
 
 > [!TIP]
 > Se&nbsp;você estiver criando uma gradação de&nbsp;cor no&nbsp;**Affinity Photo** do&nbsp;zero especificamente para&nbsp;uma futura LUT, é&nbsp;muito prático colocar no&nbsp;documento duas camadas inferiores: uma foto de&nbsp;teste e&nbsp;a&nbsp;tabela **Hald CLUT**, e&nbsp;por&nbsp;cima adicionar um&nbsp;grupo comum de&nbsp;camadas de&nbsp;ajuste. Ajuste a&nbsp;cor olhando para&nbsp;a&nbsp;foto e, antes de&nbsp;exportar, oculte simplesmente a&nbsp;camada da&nbsp;foto para&nbsp;que fique apenas o&nbsp;**Hald CLUT** tratado.

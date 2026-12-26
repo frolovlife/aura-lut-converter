@@ -3,7 +3,7 @@
 Kompletan vodič kroz alate u&nbsp;programu Lightroom Classic prilikom konverzije preseta u&nbsp;3D&nbsp;LUT pomoću Hald CLUT-a. Sva podešavanja su&nbsp;podeljena u&nbsp;tri grupe prema tome koliko precizno matematika LUT tabela može da&nbsp;ih&nbsp;reprodukuje.
 
 > [!IMPORTANT]
-> **RAW naspram PNG/TIFF-a:** Lightroom Classic i&nbsp;Adobe Camera Raw koriste drugačiju matematiku endžina boja za&nbsp;**RAW datoteke** i&nbsp;rasterske slike (**JPEG, PNG, TIFF**). Prilikom uvoza referentne tabele Hald CLUT (PNG) nisu dostupni profili kamere (na&nbsp;primer, *Adobe Color*, *Camera Vivid* ili DCP profili trećih strana), a&nbsp;balans bele se&nbsp;preračunava iz&nbsp;kelvina u&nbsp;relativnu skalu `-100…+100`. Zbog ovih tehničkih osobina samog Lightroom-a mnogi RAW preseti ne&nbsp;mogu automatski da&nbsp;se&nbsp;prenesu u&nbsp;LUT sa&nbsp;100% tačnošću i&nbsp;zahtevaju malo ručno doterivanje pre izvoza.
+> **RAW naspram PNG/TIFF-a:** Lightroom Classic i&nbsp;Adobe Camera Raw koriste drugačiju matematiku endžina boja za&nbsp;**RAW datoteke** i&nbsp;rasterske slike (**JPEG, PNG, TIFF**). Prilikom uvoza referentne tabele Hald CLUT (PNG) nisu dostupni profili kamere (na&nbsp;primer, *Adobe Color*, *Camera Vivid* ili DCP profili trećih strana), a&nbsp;balans bele se&nbsp;preračunava iz&nbsp;kelvina u&nbsp;relativnu skalu -100…+100. Zbog ovih tehničkih osobina samog Lightroom-a mnogi RAW preseti ne&nbsp;mogu automatski da&nbsp;se&nbsp;prenesu u&nbsp;LUT sa&nbsp;100% tačnošću i&nbsp;zahtevaju malo ručno doterivanje pre izvoza.
 
 ## 1. Prenose se&nbsp;savršeno (koristite bez brige)
 
@@ -29,7 +29,7 @@ Ovi alati koriste adaptivne ili nelinearne algoritme. Prilikom upisa u&nbsp;LUT 
 * **Whites i&nbsp;Blacks (Beli i&nbsp;Crni tonovi)**&nbsp;— rade sa&nbsp;odsecanjem osvetljenosti koje pri konverziji u&nbsp;LUT često prenaglašava ili potapa kontrast na&nbsp;krajevima.
   *Čime zameniti:* pomeriti krajnje tačke u&nbsp;**Tone Curve**.
 * **Profile (Profil kamere na&nbsp;samom vrhu)**&nbsp;— sopstveni profili ili profili kamere (*Camera Standard*, *Vivid* itd.) sadrže skrivene LUT-ove i&nbsp;krive koje se&nbsp;ne&nbsp;primenjuju na&nbsp;PNG tabelu Hald CLUT. Ako preset koristi neutralni osnovni profil (**Adobe Standard**&nbsp;/ **Color**)&nbsp;— sve je&nbsp;u&nbsp;redu; ako koristi profil kamere&nbsp;— pri prenosu na&nbsp;PNG mogu se&nbsp;promeniti kontrast i&nbsp;nijanse.
-* **Temp i&nbsp;Tint u&nbsp;kelvinima (RAW balans bele)**&nbsp;— ako je&nbsp;preset čuvao balans bele u&nbsp;apsolutnim kelvinima (na&nbsp;primer, *As&nbsp;Shot* ili 5500&nbsp;K), pri primeni na&nbsp;PNG klizač **Temp** na&nbsp;skali `-100…+100` može da&nbsp;se&nbsp;pomeri drugačije nego kod RAW-a. Uvek vizuelno proverite da&nbsp;li se&nbsp;toplina nijanse na&nbsp;Hald tabeli poklapa sa&nbsp;referentnom fotografijom.
+* **Temp i&nbsp;Tint u&nbsp;kelvinima (RAW balans bele)**&nbsp;— ako je&nbsp;preset čuvao balans bele u&nbsp;apsolutnim kelvinima (na&nbsp;primer, *As&nbsp;Shot* ili 5500&nbsp;K), pri primeni na&nbsp;PNG klizač **Temp** na&nbsp;skali -100…+100 može da&nbsp;se&nbsp;pomeri drugačije nego kod RAW-a. Uvek vizuelno proverite da&nbsp;li se&nbsp;toplina nijanse na&nbsp;Hald tabeli poklapa sa&nbsp;referentnom fotografijom.
 
 ## 3. Ne&nbsp;prenose se&nbsp;ili oštećuju LUT (obavezno isključiti)
 

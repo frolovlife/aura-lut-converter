@@ -34,7 +34,7 @@
 5. Сохраните результат без&nbsp;потерь через **File&nbsp;→ Save a&nbsp;Copy** (или **File&nbsp;→ Export&nbsp;→ Export As**):
    * Формат: **PNG (16&nbsp;бит)** или&nbsp;**TIFF (16&nbsp;бит, без&nbsp;сжатия или&nbsp;LZW&nbsp;/ ZIP)**.
    * Если используете *Export As*: снимите галочку **Convert to&nbsp;sRGB**, если профиль уже sRGB, и&nbsp;оставьте масштаб строго **100%**.
-6. Загрузите сохранённый файл в&nbsp;**Aura LUT Converter** и&nbsp;сконвертируйте в&nbsp;**.CUBE** (рекомендуется сетка **33×33×33**) или&nbsp;любой другой нужный формат.
+6. Добавьте сохранённый файл в&nbsp;**Aura LUT Converter** и&nbsp;сконвертируйте в&nbsp;**.CUBE** (рекомендуется сетка **33×33×33**) или&nbsp;любой другой нужный формат.
 
 > [!WARNING]
 > **Не используйте Save for Web (Legacy):** устаревший экспорт *Save for Web* принудительно понижает глубину цвета до&nbsp;**8&nbsp;бит**, из-за чего в&nbsp;итоговом LUT могут появиться ступеньки на&nbsp;плавных градиентах. Всегда сохраняйте Hald&nbsp;CLUT через **File&nbsp;→ Save a&nbsp;Copy** в&nbsp;PNG или&nbsp;TIFF глубиной **16&nbsp;бит**.

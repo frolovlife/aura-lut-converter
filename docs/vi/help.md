@@ -3,9 +3,9 @@
 Chào mừng bạn đến với hướng dẫn sử dụng! Tại đây bạn sẽ tìm thấy mọi thứ cần thiết để&nbsp;biến quy trình chỉnh màu yêu thích thành các LUT phổ quát, kiểm tra chúng trên biểu đồ thử nghiệm và&nbsp;áp dụng vào bất kỳ trình chỉnh sửa nào một cách dễ dàng.
 
 ## Kiến thức cơ bản
-* [Tổng quan giao diện và các mô-đun (trong một phút)](help-interface.md)
-* [Tự tạo LUT của riêng bạn từ&nbsp;đầu](help-create.md)
-* [Chuyển đổi hàng loạt các LUT có&nbsp;sẵn](help-convert.md)
+* [Bắt đầu nhanh và tổng quan giao diện](help-interface.md)
+* [Mô tả chi tiết cài đặt chương trình](help-settings.md)
+* [Chuyển đổi LUT](help-convert.md)
 * [Kiểm tra trực quan và&nbsp;lựa chọn LUT](help-preview.md)
 
 ## Hướng dẫn cho&nbsp;trình chỉnh sửa ảnh (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Chào mừng bạn đến với hướng dẫn sử dụng! Tại đây bạn s�
 
 ## Thông tin bổ sung
 * [Cách áp dụng LUT trong các phần mềm khác nhau](help-apply.md)
-* [Tài liệu tham khảo định dạng và&nbsp;kích thước lưới LUT](help-formats.md)
+* [Thông số kỹ thuật và tài liệu tham khảo định dạng](help-specs.md)
 * [Câu hỏi thường gặp (FAQ)](help-faq.md)
 <br>
 

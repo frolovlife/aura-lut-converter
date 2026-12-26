@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** dikenal karena mesin warnanya dan editor warna yang fleksibel (*Color Editor*), tetapi tidak memiliki fitur ekspor bawaan ke **.CUBE**. Dengan **Hald CLUT**, Anda dapat mentransfer gaya (Styles) dan gradasi warna Anda dari Capture&nbsp;One ke dalam file 3D&nbsp;LUT lengkap.
 
+> [!NOTE]
+> **Aura LUT Converter** mendukung impor langsung paket gaya **.COSTYLEPACK** serta profil warna **.ICC** / **.ICM**. Jika Anda sudah memiliki berkas gaya atau profil yang siap pakai, cukup seret berkas tersebut ke konverter. Panduan di bawah ini berguna apabila Anda ingin mengubah koreksi warna manual atau kombinasi pengaturan langsung dari proyek aktif Capture One menjadi LUT.
+
 > [!IMPORTANT]
 > **Karakteristik mesin warna Capture&nbsp;One:** seperti di&nbsp;Lightroom, file RAW di&nbsp;Capture&nbsp;One menggunakan **profil ICC input kamera** dan kurva nada dasar (*Film Standard*, *Film Extra Shadow*, dll.), sedangkan file PNG yang diimpor berisi tabel Hald CLUT diproses sebagai gambar sRGB yang sudah jadi. Selain itu, Capture&nbsp;One membangun pratinjau berdasarkan resep pemrosesan yang aktif (**Proof Profile**)&nbsp;— oleh karena itu, sebelum memulai, wajib aktifkan pratinjau profil **sRGB**.
 
@@ -48,7 +51,7 @@ Filter spasial dan efek tekstur menghasilkan artefak warna dan noise saat ditera
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (ukuran file output harus tetap persis 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (penajaman output dinonaktifkan sepenuhnya).
-6. Muat file yang diekspor ke dalam modul **«Konverter Massal»** di&nbsp;**Aura LUT Converter** dan konversi ke **.CUBE** (disarankan kisi **33×33×33**) atau format lain yang diinginkan.
+6. Tambahkan file yang diekspor ke dalam modul **Konverter** di&nbsp;**Aura LUT Converter** dan konversi ke **.CUBE** (disarankan kisi **33×33×33**) atau format lain yang diinginkan.
 
 > [!TIP]
 > **Penyetelan gaya yang nyaman sebelum ekspor:** seperti di&nbsp;Lightroom, menyetel gaya pada kotak-kotak warna-warni Hald CLUT tidak praktis. Impor ke Capture&nbsp;One foto kontrol dalam format **PNG atau TIFF 16-bit dalam sRGB**, aktifkan mode perbandingan (**Before / After**, tombol <kbd>Y</kbd>), sesuaikan kurva dan *Color Editor* pada bingkai tersebut hingga cocok dengan gaya RAW asli, lalu transfer penyesuaian ke bagan referensi Hald CLUT melalui **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) dan **Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

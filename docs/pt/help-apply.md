@@ -47,7 +47,7 @@ Abaixo estão reunidas instruções breves sobre como carregar LUT prontas a&nbs
 
 1. No&nbsp;bloco **Sources** (Fontes), clique com&nbsp;o&nbsp;botão direito do&nbsp;rato na&nbsp;câmara, captura de&nbsp;jogo ou&nbsp;cena e&nbsp;selecione **Filters** (Filtros).
 2. Na&nbsp;secção **Effect Filters** (Filtros de&nbsp;efeitos), clique em&nbsp;**+** e&nbsp;adicione o&nbsp;filtro **Apply LUT** (Aplicar LUT).
-3. Clique em&nbsp;**Browse** (Procurar) e&nbsp;indique o&nbsp;ficheiro **.CUBE** ou&nbsp;**OBS CLUT** (`*_OBS.png`), depois ajuste a&nbsp;intensidade com&nbsp;o&nbsp;controlo deslizante **Amount** (Quantidade).
+3. Clique em&nbsp;**Browse** (Procurar) e&nbsp;indique o&nbsp;ficheiro **.CUBE** ou&nbsp;**OBS CLUT** (*_OBS.png), depois ajuste a&nbsp;intensidade com&nbsp;o&nbsp;controlo deslizante **Amount** (Quantidade).
 </details>
 
 <details>

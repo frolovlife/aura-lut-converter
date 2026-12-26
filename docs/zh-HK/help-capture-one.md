@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** 以其出色的色彩引擎與靈活的色彩編輯器（*Color Editor*）而聞名，但不提供直接匯出為 **.CUBE** 的功能。借助 **Hald CLUT**，您可以將 Capture One 中的樣式與調色方案完整遷移到獨立的 3D&nbsp;LUT 檔案中。
 
+> [!NOTE]
+> **Aura LUT Converter** 支援直接匯入 **.COSTYLEPACK** 樣式包以及 **.ICC** / **.ICM** 色彩設定檔。如果您已有現成的樣式或設定檔，只需將其拖放到轉換器中即可。當您希望直接從進行中的 Capture One 專案中將手動調色或設定組合轉換為 LUT 時，以下指南會非常有用。
+
 > [!IMPORTANT]
 > **Capture&nbsp;One 色彩引擎的特性：** 與 Lightroom 類似，Capture One 中的 RAW 檔案會使用**相機的輸入 ICC 描述檔**與基礎色調曲線（*Film Standard*、*Film Extra Shadow* 等），而匯入的包含 Hald CLUT 查找表的 PNG 檔案則會作為成品 sRGB 影像進行處理。此外，Capture One 會根據目前啟用的處理配方（**Proof Profile**）生成預覽——因此在開始工作前，務必開啟 **sRGB** 描述檔預覽。
 
@@ -48,7 +51,7 @@
    * **ICC Profile：** **sRGB IEC61966-2.1**。
    * **Scale：** **Fixed&nbsp;— 100%**（輸出檔案尺寸必須嚴格保持為 512×512&nbsp;px）。
    * **Adjustments / Sharpening：** **No Output Sharpening**（徹底關閉輸出銳利化）。
-6. 將匯出的檔案載入到 **Aura LUT Converter** 的 **«批次轉換器»**模組中，轉換為 **.CUBE**（推薦使用 **33×33×33** 網格）或所需的其他格式。
+6. 將匯出的檔案新增到 **轉換器** 的 **«批次轉換器»**模組中，轉換為 **.CUBE**（推薦使用 **33×33×33** 網格）或所需的其他格式。
 
 > [!TIP]
 > **匯出前便捷微調樣式的技巧：** 與 Lightroom 相同，在五顏六色的 Hald CLUT 方格上直接調整樣式很不直覺。請向 Capture&nbsp;One 中匯入一張 **sRGB 下的 16 位元 PNG 或 TIFF** 對照照片，開啟對比模式（**Before / After**，快捷鍵 <kbd>Y</kbd>），在該畫面上調整曲線與 *Color Editor* 直至與原始 RAW 樣式一致，然後透過 **Copy Adjustments**（<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>）與 **Apply Adjustments**（<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>）將設定同步到基準 Hald CLUT 測試卡上即可。

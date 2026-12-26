@@ -1,5 +1,22 @@
 # Historie verzí
 
+## v2.0
+
+Zásadní architektonická aktualizace: **Aura LUT Converter** se proměnil z jednoduché utility v plnohodnotný studiový nástroj pro práci s barvami, analýzu tabulek a vizuální kontrolu.
+
+* **Třípanelové studiové rozhraní.** Pracovní plocha je přepracována podle logiky koloristických systémů: generátor referenčních tabulek a konvertor vlevo, velký vizuální monitor uprostřed a galerie testovacích tabulek a fotografií vpravo.
+* **Nové formáty, barevné profily a archivy.** Přidán import a export do **.CSP** (s podporou vstupních křivek 1D Pre-LUT), **XMP profilů** pro Adobe Lightroom a Camera Raw, barevných profilů **.ICC** / **.ICM** a balíčků stylů **.COSTYLEPACK** pro Capture One, stejně jako automatické rozbalování **ZIP archivů** při importu.
+* **Rozšířená podpora 1D LUT.** Implementován import profesionálních studiových 1D tabulek: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planární a prokládaný), **Truelight Cube**, **Digital Vision Nucoda** a také **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** a **.TXT**.
+* **Flexibilní řízení dynamického rozsahu.** Přidáno zachování rozšířeného HDR rozsahu bez ořezu (pro **.CUBE** a **.CSP**), měkká komprese na hranicích rozsahu (*Soft Knee*) a možnost vyloučit vstupní 1D křivky při importu **.CSP**.
+* **Hardwarový GPU engine vizuálního monitoru.** Vykreslování náhledu je plně postaveno na **WebGL2** s hardwarovými 3D texturami a výpočty v plovoucí desetinné čárce, což mnohonásobně zrychlilo práci ve vysokém rozlišení a u hustých mřížek.
+* **Nové možnosti zobrazení.** Přidána testovací tabulka neonových a vysoce sytých barev a konfigurovatelné ukládání snímků náhledu do **JPG / PNG** s nastavením kvality.
+* **Vyšší přesnost diagnostiky.** Vylepšeny algoritmy analýzy LUT, díky čemuž kontrola vad a anomálií pracuje přesněji.
+* **Jednotná nabídka nastavení.** Všechny parametry práce, barevného gamutu, snímků, matematického zpracování a ladicích protokolů jsou soustředěny na jednom místě v hlavní nabídce s flexibilním ukládáním voleb.
+* **Funkčnější fronta souborů.** Přidáno přetahování položek pro změnu pořadí zpracování, flexibilní výběr souborů a aktualizovaná telemetrie stavu úloh.
+* **Pokročilé ovládání z klávesnice.** Výrazně rozšířené klávesové zkratky pro navigaci ve frontě a galerii, přepínání režimů monitoru, ukládání snímků a posouvání dokumentace.
+* **Přepracovaná dokumentace.** Vestavěná nápověda byla zásadně dopracována, rozšířena a uvedena do plného souladu s novou architekturou ve všech 20 jazycích.
+* **Obnovený vizuální styl a logo.** Logo bylo přepracováno na principech čistého minimalismu a funkcionalismu, kde forma přísně následuje obsah: strohá krychle se směrovými šipkami výstižně vyjadřuje podstatu konverze LUT a transformace barev.
+
 ## v1.2
 
 ### Novinky

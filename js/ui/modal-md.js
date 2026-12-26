@@ -66,6 +66,12 @@ function slugify(text) {
 		.replace(/\s+/g, '-');
 }
 
+function appendAssetVersion(url) {
+	const raw = String(url || '').trim();
+	if (/^(?:https?:)?\/\//i.test(raw) || raw.includes('?')) return raw;
+	return `${raw}?v=${encodeURIComponent(APP_VERSION)}`;
+}
+
 function sanitizeTag(rawTag) {
 	const match = rawTag.match(/^<\/?\s*([a-zA-Z0-9]+)([\s\S]*?)\s*\/?>$/);
 	if (!match) return escapeHtml(rawTag);
@@ -92,9 +98,10 @@ function sanitizeTag(rawTag) {
 		if (tagName === 'input' && attrName === 'type' && attrVal.toLowerCase() !== 'checkbox') {
 			continue;
 		}
+		const finalVal = attrName === 'src' ? appendAssetVersion(attrVal) : attrVal;
 		attrPairs.push(attrVal === '' && (attrName === 'checked' || attrName === 'disabled' || attrName === 'open')
 			? attrName
-			: `${attrName}="${escapeHtml(attrVal)}"`);
+			: `${attrName}="${escapeHtml(finalVal)}"`);
 	}
 
 	if (tagName === 'a') {
@@ -124,7 +131,7 @@ function parseInline(text) {
 	s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => {
 		if (!isSafeUrl(src, true)) return escapeHtml(alt);
 		const tAttr = title ? ` title="${escapeHtml(title)}"` : '';
-		return put(`<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${tAttr}>`);
+		return put(`<img src="${escapeHtml(appendAssetVersion(src))}" alt="${escapeHtml(alt)}"${tAttr}>`);
 	});
 
 	s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, label, href, title) => {
@@ -167,11 +174,11 @@ function parseTableRow(line) {
 }
 
 const ALERT_ICONS = {
-	note: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"></circle><line x1="8" y1="7.4" x2="8" y2="11.2"></line><circle cx="8" cy="5.0" r="0.9" fill="currentColor" stroke="none"></circle></svg>',
-	tip: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5h4"></path><path d="M6.7 14.5h2.6"></path><path d="M5.5 10.2C4.4 9.3 3.75 8 3.75 6.5a4.25 4.25 0 1 1 8.5 0c0 1.5-.65 2.8-1.75 3.7-.45.38-.75.92-.82 1.5H6.32c-.07-.58-.37-1.12-.82-1.5z"></path></svg>',
-	important: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2A1.7 1.7 0 0 1 4.2 1.5h7.6a1.7 1.7 0 0 1 1.7 1.7v6.6a1.7 1.7 0 0 1-1.7 1.7H6.6L3.4 14.2v-2.7H4.2a1.7 1.7 0 0 1-1.7-1.7V3.2z"></path><line x1="8" y1="4.6" x2="8" y2="7.6"></line><circle cx="8" cy="9.7" r="0.85" fill="currentColor" stroke="none"></circle></svg>',
-	warning: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.13 2.5a1 1 0 0 1 1.74 0l5.18 9a1 1 0 0 1-.87 1.5H2.82a1 1 0 0 1-.87-1.5l5.18-9z"></path><path d="M8 6v3"></path><circle cx="8" cy="11.2" r="0.85" fill="currentColor" stroke="none"></circle></svg>',
-	caution: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5.6 1.75 10.4 1.75 14.25 5.6 14.25 10.4 10.4 14.25 5.6 14.25 1.75 10.4 1.75 5.6"></polygon><line x1="8" y1="5" x2="8" y2="8.5"></line><circle cx="8" cy="10.9" r="0.85" fill="currentColor" stroke="none"></circle></svg>'
+	note: ICONS.docNote,
+	tip: ICONS.docTip,
+	important: ICONS.docImportant,
+	warning: ICONS.docWarn,
+	caution: ICONS.docCaution
 };
 
 const ALERT_KEYS = {
@@ -579,6 +586,12 @@ export function initDocs() {
 		btn.addEventListener('mouseleave', () => {
 			btn.classList.remove('tip-dismissed');
 		});
+		btn.addEventListener('keydown', e => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				btn.click();
+			}
+		});
 	});
 
 	if (closeBtn) closeBtn.addEventListener('click', closeDocs);
@@ -623,7 +636,7 @@ export function initDocs() {
 		if (e.key === 'Escape') {
 			e.preventDefault();
 			closeDocs();
-		} else if (!isInput && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+		} else if (!isInput && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
 			if ((e.key === 'ArrowLeft' || e.key === 'Backspace') && historyStack.length > 0) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -632,8 +645,50 @@ export function initDocs() {
 				e.preventDefault();
 				e.stopPropagation();
 				forwardDocs();
+			} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				e.stopPropagation();
+				const dir = e.key === 'ArrowDown' ? 1 : -1;
+				if (!e.repeat) {
+					bodyEl.scrollBy({ top: dir * 72, behavior: 'smooth' });
+				} else if (!bodyEl._arrowScrollRaf) {
+					bodyEl._arrowScrollDir = dir;
+					let lastTs = performance.now();
+					const step = now => {
+						if (!bodyEl._arrowScrollDir || !isDocsOpen()) {
+							bodyEl._arrowScrollRaf = 0;
+							return;
+						}
+						const dt = Math.min(48, now - lastTs);
+						lastTs = now;
+						bodyEl.scrollTop += bodyEl._arrowScrollDir * dt * 1.15;
+						bodyEl._arrowScrollRaf = requestAnimationFrame(step);
+					};
+					bodyEl._arrowScrollRaf = requestAnimationFrame(step);
+				}
+			} else if (e.key === 'PageDown' || e.key === 'PageUp') {
+				e.preventDefault();
+				e.stopPropagation();
+				const pageStep = Math.max(120, Math.round(bodyEl.clientHeight * 0.85));
+				const delta = e.key === 'PageDown' ? pageStep : -pageStep;
+				bodyEl.scrollBy({ top: delta, behavior: e.repeat ? 'auto' : 'smooth' });
+			} else if (e.key === 'Home' || e.key === 'End') {
+				e.preventDefault();
+				e.stopPropagation();
+				const targetTop = e.key === 'Home' ? 0 : bodyEl.scrollHeight;
+				bodyEl.scrollTo({ top: targetTop, behavior: 'smooth' });
 			}
 		}
+	});
+
+	document.addEventListener('keyup', e => {
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			if (bodyEl) bodyEl._arrowScrollDir = 0;
+		}
+	});
+
+	window.addEventListener('blur', () => {
+		if (bodyEl) bodyEl._arrowScrollDir = 0;
 	});
 
 	window.addEventListener('mouseup', e => {

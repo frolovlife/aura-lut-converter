@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** este renumit pentru&nbsp;motorul său de&nbsp;culoare și&nbsp;editorul flexibil de&nbsp;culori (*Color Editor*), dar nu&nbsp;dispune de&nbsp;export nativ în&nbsp;**.CUBE**. Cu&nbsp;**Hald CLUT** poți transfera stilurile și&nbsp;gradarea ta de&nbsp;culoare din Capture&nbsp;One într-un fișier 3D&nbsp;LUT complet.
 
+> [!NOTE]
+> **Aura LUT Converter** acceptă importul direct al pachetelor de stiluri **.COSTYLEPACK** și al profilurilor de culoare **.ICC** / **.ICM**. Dacă aveți deja un fișier de stil sau de profil pregătit, este suficient să îl trageți în convertor. Instrucțiunile de mai jos sunt utile atunci când doriți să transformați într-un LUT o corecție de culoare manuală sau o combinație de reglaje direct dintr-un proiect de lucru Capture One.
+
 > [!IMPORTANT]
 > **Particularitățile motorului de&nbsp;culoare Capture&nbsp;One:** la&nbsp;fel ca&nbsp;în&nbsp;Lightroom, fișierele RAW în&nbsp;Capture&nbsp;One utilizează **profilul ICC de&nbsp;intrare al&nbsp;camerei** și&nbsp;o&nbsp;curbă tonală de&nbsp;bază (*Film Standard*, *Film Extra Shadow* etc.), în&nbsp;timp ce&nbsp;un fișier PNG importat cu&nbsp;tabela Hald CLUT este procesat ca&nbsp;o&nbsp;imagine sRGB gata pregătită. În&nbsp;plus, Capture&nbsp;One construiește previzualizarea pe&nbsp;baza rețetei active de&nbsp;procesare (**Proof Profile**)&nbsp;— de&nbsp;aceea, înainte de&nbsp;a&nbsp;începe, activează obligatoriu previzualizarea profilului **sRGB**.
 
@@ -48,7 +51,7 @@ Filtrele spațiale și&nbsp;efectele de&nbsp;textură generează artefacte de&nb
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (dimensiunea fișierului de&nbsp;ieșire trebuie să&nbsp;rămână exact 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (claritatea la&nbsp;export complet dezactivată).
-6. Încarcă fișierul exportat în&nbsp;modulul **«Convertor în&nbsp;lot»** din **Aura LUT Converter** și&nbsp;convertește-l în&nbsp;**.CUBE** (se&nbsp;recomandă grila **33×33×33**) sau în&nbsp;alt format dorit.
+6. Încarcă fișierul exportat în&nbsp;modulul **Convertor** din **Aura LUT Converter** și&nbsp;convertește-l în&nbsp;**.CUBE** (se&nbsp;recomandă grila **33×33×33**) sau în&nbsp;alt format dorit.
 
 > [!TIP]
 > **Ajustare comodă a&nbsp;stilului înainte de&nbsp;export:** la&nbsp;fel ca&nbsp;în&nbsp;Lightroom, ajustarea unui stil pe&nbsp;pătrățelele colorate ale mirei Hald CLUT este incomodă. Importă în&nbsp;Capture&nbsp;One o&nbsp;fotografie de&nbsp;control în&nbsp;**PNG sau TIFF pe&nbsp;16&nbsp;biți în&nbsp;sRGB**, activează modul de&nbsp;comparație (**Before / After**, tasta <kbd>Y</kbd>), potrivește pe&nbsp;acel cadru curbele și&nbsp;*Color Editor* până la&nbsp;corespondența cu&nbsp;stilul RAW original, apoi transferă ajustările pe&nbsp;mira de&nbsp;referință Hald CLUT prin **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) și&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

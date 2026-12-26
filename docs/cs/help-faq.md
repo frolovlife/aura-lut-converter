@@ -3,7 +3,7 @@
 <details>
 <summary>Nahrávají se&nbsp;moje fotografie a&nbsp;tabulky LUT na&nbsp;nějaký server?</summary>
 
-Ne. Veškeré zpracování, generování tabulek, vykreslování náhledu i&nbsp;balení do&nbsp;archivu ZIP probíhá výhradně v&nbsp;operační paměti vašeho prohlížeče. Vaše soubory a&nbsp;autorské presety nikdy neopustí váš počítač.
+Ne. Veškeré zpracování, generování tabulek, vykreslování ve vizuálním monitoru i vytváření ZIP archivů probíhá výhradně v operační paměti vašeho prohlížeče. Vaše soubory a autorské presety nikdy neopustí váš počítač.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Kompaktní velikost krychle **17³** a&nbsp;krátké názvy ve&nbsp;standardu **
 </details>
 
 <details>
-<summary>Proč jsou některé soubory přeskakovány se&nbsp;stavem «Již .CUBE 33³»?</summary>
+<summary>Proč se některé soubory přeskakují se stavem „Duplikát“?</summary>
 
-Pokud má vstupní soubor již naprosto stejný formát a&nbsp;velikost mřížky, jaké byly zvoleny na&nbsp;výstupu (např.&nbsp;převádíte **.CUBE 33³** na&nbsp;**.CUBE 33³**), převodník jej přeskočí, aby zbytečně nepřepisoval totožný soubor. Chcete-li tabulku uložit v&nbsp;jiném formátu nebo změnit hustotu krychle, zvolte příslušný formát nebo velikost mřížky.
+Pokud vstupní soubor již má přesně stejný formát a velikost mřížky, jaké jsou zvoleny na výstupu (například převádíte **.CUBE 33³** do **.CUBE 33³**), převodník jej přeskočí se stavem **„Duplikát“**, aby zbytečně nepřepisoval totožný soubor. Pokud potřebujete tabulku přeuložit do jiného formátu nebo změnit hustotu krychle, zvolte odpovídající formát nebo velikost mřížky.
 </details>
 
 <details>
-<summary>Proč se&nbsp;mohou barvy v&nbsp;náhledu mírně lišit od mého videoeditoru nebo přehrávače?</summary>
+<summary>Proč se barvy ve vizuálním monitoru mohou mírně lišit od mého videoeditoru nebo přehrávače?</summary>
 
-Zobrazení ovlivňuje barevný gamut vašeho monitoru (**sRGB** nebo **Display P3**&nbsp;— přepínatelný v&nbsp;záhlaví převodníku) a&nbsp;barevný prostor zdrojového materiálu (**Rec.709** oproti **Log / HLG / PQ**). Převodník aplikuje LUT přímo v&nbsp;prostoru zvoleného gamutu, bez skrytých systémových posunů gama a&nbsp;dodatečných barevných úprav editoru.
+Zobrazení ovlivňuje barevný gamut vašeho monitoru (**sRGB** nebo **Display P3** — přepíná se v [nastavení](help-settings.md)) a barevný prostor zdrojového materiálu (**Rec.709** oproti **Log / HLG / PQ**). Vizuální monitor aplikuje LUT přímo v prostoru zvoleného gamutu bez skrytých systémových posunů gama nebo dodatečných nastavení barev v editoru.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Ano, a&nbsp;to bez dvojité konverze: v&nbsp;generátoru rovnou vyberte referen�
 <details>
 <summary>Proč se&nbsp;moje 1D&nbsp;LUT převádějí na&nbsp;3D&nbsp;krychli 65³?</summary>
 
-Formáty **.3DL**, **.VLT**, **Hald CLUT** a&nbsp;**OBS CLUT** jsou ze&nbsp;své podstaty trojrozměrné (3D). Abyste mohli své 1D&nbsp;křivky používat v&nbsp;jakýchkoli programech, kamerách a&nbsp;streamovacích přehrávačích bez nejmenší ztráty plynulosti tonálních přechodů, převodník automaticky rozvine 1D&nbsp;tabulku do&nbsp;husté 3D&nbsp;krychle o&nbsp;rozměrech **65×65×65**.
-</details>
-
-<details>
-<summary>Proč některé moje 1D&nbsp;LUT nejsou správně rozpoznány?</summary>
-
-Různé programy a&nbsp;kalibrátory mohou používat stejnou příponu souboru (např.&nbsp;**.lut**, **.1dl** nebo **.1dlut**) pro&nbsp;strukturálně odlišné formáty&nbsp;— od&nbsp;textových tabulek Iridas po&nbsp;proprietární binární soubory, křivky s&nbsp;nestandardními hlavičkami nebo tabulky s&nbsp;vestavěným shaperem. Vzhledem k&nbsp;absenci jednotného standardu pro&nbsp;tyto přípony nedokáže univerzální parser vždy jednoznačně rozpoznat vzácný dialekt. V&nbsp;takových případech se&nbsp;doporučuje tabulku předem exportovat z&nbsp;původního programu do&nbsp;standardního formátu **.CUBE**.
+Abyste mohli své 1D křivky používat v jakýchkoli programech, kamerách a streamovacích přehrávačích bez sebemenší ztráty plynulosti tonálních přechodů, převodník automaticky rozvine 1D tabulku do plnohodnotné 3D krychle o vysoké hustotě **65³**.
 </details>

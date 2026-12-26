@@ -8,85 +8,97 @@
 
 ---
 
-**Aura LUT Converter** é uma&nbsp;ferramenta dedicada ao&nbsp;trabalho com&nbsp;Look-Up Tables (LUTs) utilizadas na&nbsp;gradação de&nbsp;cor de&nbsp;fotografia, vídeo e&nbsp;cinema. Foi concebida para&nbsp;fotógrafos, videógrafos, retocadores, editores de&nbsp;vídeo, coloristas, streamers e&nbsp;criadores de&nbsp;conteúdo.
+**Conversor em lote de LUT 3D/1D, visualizador visual de LUT e gerador de referências (identity) Hald CLUT.**
 
-Esta aplicação web autónoma gera cartas **Hald&nbsp;CLUT** neutras (identity) sem&nbsp;perdas para&nbsp;criar as&nbsp;suas próprias LUTs e&nbsp;realiza conversões em&nbsp;lote entre formatos LUT com&nbsp;precisão cirúrgica através de&nbsp;interpolação 3D&nbsp;tetraédrica. Um&nbsp;visualizador interativo Antes&nbsp;/ Depois integrado ajuda a&nbsp;avaliar e&nbsp;escolher a&nbsp;LUT certa para&nbsp;cada plano.
-
-**Aura LUT Converter** funciona totalmente de&nbsp;forma local no&nbsp;seu navegador&nbsp;— nenhum ficheiro é alguma vez enviado para&nbsp;um&nbsp;servidor e&nbsp;não são utilizadas bibliotecas externas.
+Uma aplicação web gratuita e autónoma para fotógrafos, videógrafos, retocadores, coloristas e streamers. Funciona totalmente no seu navegador — sem envio de ficheiros para servidores, sem registo e sem dependências externas.
 
 ## Funcionalidades
 
-* **Predefinições do&nbsp;Lightroom e&nbsp;Photoshop&nbsp;— prontas para&nbsp;qualquer editor de&nbsp;vídeo.** Transforme as&nbsp;suas predefinições de&nbsp;cor favoritas em&nbsp;LUTs 3D&nbsp;universais para&nbsp;DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio e&nbsp;monitores de&nbsp;câmara.
-* **Privacidade total e&nbsp;velocidade instantânea.** Tudo é processado localmente dentro do&nbsp;seu navegador. As&nbsp;suas imagens originais, predefinições comerciais e&nbsp;fotogramas de&nbsp;teste nunca saem do&nbsp;seu computador.
-* **Inspeção Antes&nbsp;/ Depois em&nbsp;tempo real nas&nbsp;suas fotos e&nbsp;cartas de&nbsp;teste.** Compare gradações ao&nbsp;vivo com&nbsp;a&nbsp;cortina divisória interativa: verifique tons de&nbsp;pele, suavidade de&nbsp;gradientes e&nbsp;corte nas&nbsp;sombras e&nbsp;altas-luzes em&nbsp;cartas de&nbsp;referência ou&nbsp;nas&nbsp;suas próprias fotografias.
-* **Proteção inteligente contra LUTs defeituosas.** O&nbsp;conversor avisa-o automaticamente se&nbsp;uma&nbsp;LUT incluir acidentalmente vinhetagem, grão de&nbsp;filme, nitidez ou&nbsp;se&nbsp;revelar uma&nbsp;tabela neutra vazia.
-* **Conversão em&nbsp;lote.** Arraste dezenas de&nbsp;ficheiros de&nbsp;uma&nbsp;só vez, converta-os simultaneamente para&nbsp;vários formatos e&nbsp;transfira um&nbsp;arquivo ZIP devidamente organizado.
-* **Fluxo de&nbsp;trabalho rápido por&nbsp;teclado.** Percorra as&nbsp;LUTs em&nbsp;fila, alterne cartas de&nbsp;teste e&nbsp;fotos, ative/desative a&nbsp;pré-visualização e&nbsp;remova ficheiros da&nbsp;lista diretamente a&nbsp;partir do&nbsp;teclado.
+* **Conversão em lote e geração de referências.** Converta dezenas de LUT entre os formatos `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.XMP` (perfil), `.ICC`, `.COSTYLEPACK` e `OBS CLUT` com interpolação 3D tetraédrica e empacote os resultados num arquivo ZIP estruturado. Gere modelos **Hald CLUT** (Levels 4–16) e **OBS CLUT** de 16 bits sem perdas para criar as suas próprias tabelas de raiz.
+* **Predefinições e estilos de editores de fotografia — prontos para qualquer editor de vídeo.** Transforme a gradação de cor do Lightroom, Camera Raw, Capture One, Photoshop ou Affinity Photo em LUT 3D universais para DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio e monitores de câmara — ou vice-versa, crie perfis de cor `.XMP` e estilos `.COSTYLEPACK` a partir de LUT existentes.
+* **Visualizador completo de coleções de LUT.** Carregue uma pasta inteira ou um arquivo com dezenas de tabelas para a fila e percorra-as com as teclas de seta no grande monitor visual. Compare antes / depois, avalie a cor em 9 cartas de calibração ou nas suas próprias fotografias, ajuste a intensidade da LUT (`0–100%`) e guarde capturas comparativas.
+* **Proteção inteligente contra LUT defeituosas.** O conversor verifica automaticamente cada ficheiro quanto a tabelas vazias (identity), ruído e grão, artefactos de nitidez, quebras nas curvas e efeitos espaciais como vinhetagem.
+* **Privacidade total e velocidade instantânea.** Todos os ficheiros são descodificados e processados localmente na memória do seu navegador. Os seus ficheiros originais, predefinições comerciais e fotografias de teste nunca saem do seu computador.
+* **Definições flexíveis e 20 idiomas de interface.** Suporte para os espaços de cor **sRGB** e **Display P3**, gravação opcional de definições e fotografias carregadas no navegador e ajuda integrada com guias passo a passo.
 
-## Lista completa de&nbsp;funcionalidades
+## Suporte de formatos
 
-* **Geração de&nbsp;referências neutras (Identity):**
-  * Modelos PNG **Hald CLUT** de&nbsp;16&nbsp;bits sem&nbsp;perdas para&nbsp;os&nbsp;níveis **Level&nbsp;4–16**.
-  * Modelo **OBS CLUT** de&nbsp;16&nbsp;bits sem&nbsp;perdas (disposição em&nbsp;mosaico 8×8) para&nbsp;OBS Studio e&nbsp;XSplit.
-* **Importação e&nbsp;descodificação de&nbsp;formatos:**
-  * Imagens raster **Hald CLUT** e&nbsp;**OBS CLUT**: **PNG** (8/16&nbsp;bits, RGB/RGBA) e&nbsp;**TIFF** (8/16&nbsp;bits, RGB/RGBA, sem&nbsp;compressão bem como comprimido com&nbsp;**LZW** e&nbsp;**ZIP/Deflate** na&nbsp;ordem de&nbsp;bytes IBM e&nbsp;Macintosh).
-  * LUTs 3D&nbsp;de&nbsp;texto: **.CUBE** (qualquer tamanho de&nbsp;grelha cúbica e&nbsp;intervalo de&nbsp;sinal de&nbsp;entrada personalizado), **.3DL** (deteção automática de&nbsp;profundidade de&nbsp;8/10/12/16&nbsp;bits e&nbsp;suporte para&nbsp;tabela shaper) e&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix).
-  * LUTs 1D&nbsp;de&nbsp;texto: **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT** e&nbsp;**.LUT** com&nbsp;expansão automática de&nbsp;curvas para&nbsp;um&nbsp;cubo 3D&nbsp;de&nbsp;65³.
-* **Controlo de&nbsp;qualidade e&nbsp;diagnóstico:**
-  * Validação de&nbsp;cabeçalhos, profundidade de&nbsp;bits, modelo de&nbsp;cor (rejeição de&nbsp;CMYK e&nbsp;tons de&nbsp;cinzento), proporção quadrada e&nbsp;resoluções de&nbsp;imagem suportadas.
-  * Diagnóstico automático do&nbsp;cubo 3D&nbsp;para&nbsp;tabelas vazias (identity), ruído e&nbsp;grão, halos de&nbsp;nitidez&nbsp;/ microcontraste e&nbsp;irregularidades espaciais (vinhetagem, gradientes, máscaras).
-* **Conversão em&nbsp;lote e&nbsp;empacotamento:**
-  * Carregamento de&nbsp;vários ficheiros por&nbsp;Drag&nbsp;&amp;&nbsp;Drop ou&nbsp;seletor de&nbsp;ficheiros com&nbsp;filtragem automática de&nbsp;duplicados.
-  * Filtragem de&nbsp;imagens Hald de&nbsp;entrada por&nbsp;nível e&nbsp;omissão automática de&nbsp;conversões redundantes (converter um&nbsp;ficheiro exatamente para&nbsp;o&nbsp;mesmo formato e&nbsp;tamanho de&nbsp;grelha).
-  * Interpolação 3D&nbsp;tetraédrica de&nbsp;pontos de&nbsp;controlo (sempre que os&nbsp;tamanhos das&nbsp;grelhas de&nbsp;entrada e&nbsp;saída diferem) para&nbsp;máxima precisão cromática.
-  * Empacotamento automático dos&nbsp;resultados do&nbsp;lote num&nbsp;único arquivo ZIP, organizado em&nbsp;subpastas por&nbsp;formato quando são selecionados vários formatos de&nbsp;saída.
-* **Exportação:**
-  * **.CUBE**&nbsp;— formato padrão da&nbsp;indústria em&nbsp;vírgula flutuante de&nbsp;32&nbsp;bits.
-  * **.3DL**&nbsp;— formato inteiro de&nbsp;12&nbsp;bits (0–4095) com&nbsp;tabela shaper de&nbsp;10&nbsp;bits (0–1023).
-  * **.VLT**&nbsp;— formato de&nbsp;12&nbsp;bits para&nbsp;câmaras Panasonic VariCam e&nbsp;Lumix (grelha fixa de&nbsp;17³ e&nbsp;formatação automática de&nbsp;nomes de&nbsp;ficheiros em&nbsp;8.3).
-  * **OBS CLUT**&nbsp;— PNG de&nbsp;16&nbsp;bits sem&nbsp;perdas (512×512&nbsp;px, grelha de&nbsp;64³ em&nbsp;mosaico 8×8) para&nbsp;OBS Studio e&nbsp;XSplit.
-* **Pré-visualização interativa e&nbsp;controlos:**
-  * Gama de&nbsp;cores de&nbsp;pré-visualização selecionável (**sRGB**&nbsp;/ **Display P3**) com&nbsp;deteção automática das&nbsp;capacidades do&nbsp;monitor.
-  * Comparação Antes&nbsp;/ Depois em&nbsp;tempo real com&nbsp;cortina divisória arrastável e&nbsp;modos de&nbsp;visualização rápida (Vista dividida, Apenas LUT, Apenas original).
-  * 8&nbsp;cartas de&nbsp;teste procedurais com&nbsp;descrições integradas e&nbsp;suporte para&nbsp;até 10&nbsp;fotos do&nbsp;utilizador com&nbsp;deteção de&nbsp;duplicados.
-  * Localização completa da&nbsp;interface e&nbsp;da&nbsp;documentação com&nbsp;alternância instantânea ao&nbsp;vivo.
-  * Atalhos de&nbsp;teclado para&nbsp;navegar na&nbsp;fila de&nbsp;LUTs, remover itens, iniciar a&nbsp;conversão, alternar cartas de&nbsp;teste/fotos e&nbsp;alterar modos de&nbsp;pré-visualização.
+* **Todos os formatos abertos e atuais de LUT 3D e 1D.** O conversor lê e converte os formatos de texto e binários mais comuns de tabelas 3D e 1D (incluindo `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.ICC`, `.COSTYLEPACK`, `Hald CLUT`, `OBS CLUT` e vários formatos 1D).
+* **Ficheiros `.XMP`.** Suporta a importação e exportação de perfis criativos para Adobe Lightroom e Camera Raw que contenham uma tabela 3D incorporada. As predefinições de revelação padrão com ajustes de controlos deslizantes (exposição, curvas de tons, controlos de cor) **não são suportadas** diretamente. Para converter uma predefinição deste tipo numa LUT, aplique-a a uma referência **Hald CLUT** e carregue a imagem resultante no conversor (instruções detalhadas estão disponíveis na aplicação).
 
-## Tamanhos de&nbsp;grelha suportados
+## Executar a aplicação
 
-* **Cartas e&nbsp;tabelas de&nbsp;entrada:** **Hald CLUT Level&nbsp;4–16** (16³–256³), **LUTs 3D** de&nbsp;texto de&nbsp;qualquer tamanho cúbico e&nbsp;**LUTs 1D** (256–4.096+ pontos expandidos automaticamente para&nbsp;65³).
-* **Tabelas de&nbsp;saída:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** e&nbsp;**Igual à&nbsp;origem (1:1)**.
+Recomenda-se vivamente executar a aplicação online através do **GitHub Pages** em **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (adicione-a aos favoritos do navegador) para utilizar sempre a versão mais recente com todas as atualizações e novidades.
 
-## Executar a&nbsp;aplicação
-
-Recomenda-se vivamente executar a&nbsp;aplicação online através do&nbsp;**GitHub Pages** em&nbsp;**[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (adicione-a aos&nbsp;favoritos do&nbsp;navegador) para&nbsp;utilizar sempre a&nbsp;versão mais recente.
-
-Se&nbsp;necessário, pode transferir o&nbsp;repositório e&nbsp;executar a&nbsp;aplicação localmente através de&nbsp;qualquer servidor HTTP (como o&nbsp;servidor integrado do&nbsp;Python ou&nbsp;Node.js):
+Para execução local (a verificação de atualizações não funcionará), não é necessária compilação nem instalação de dependências — basta iniciar qualquer servidor HTTP estático a partir da pasta raiz da aplicação:
 
 #### Opção 1: Python 3
-No&nbsp;terminal, a&nbsp;partir da&nbsp;pasta raiz do&nbsp;projeto:
+No terminal, a partir da pasta raiz da aplicação:
 
 ```bash
 python -m http.server 8080
 ```
 
 #### Opção 2: Node.js
-No&nbsp;terminal, a&nbsp;partir da&nbsp;pasta raiz do&nbsp;projeto (não requer instalação&nbsp;— o&nbsp;`npx` iniciará automaticamente um&nbsp;servidor local):
+No terminal, a partir da pasta raiz da aplicação (não requer instalação — o `npx` iniciará um servidor local automaticamente):
 
 ```bash
 npx serve -l 8080 .
 ```
 
-Após iniciar, abra `http://localhost:8080` num&nbsp;navegador moderno (`Chrome`, `Edge`, `Firefox`, `Safari`).
+Depois de iniciar, abra `http://localhost:8080` num navegador moderno (`Chrome`, `Edge`, `Firefox`, `Safari`). Recomendam-se navegadores baseados em Chromium para arrastar pastas e obter o máximo desempenho de Canvas.
 
 > [!WARNING]
-> Abrir `index.html` diretamente a&nbsp;partir do&nbsp;disco (`file://`) não funcionará devido às&nbsp;restrições de&nbsp;segurança dos&nbsp;navegadores para&nbsp;módulos ES (`type="module"`).
+> Abrir o `index.html` diretamente a partir do disco (`file:///`) não funcionará devido às restrições de segurança dos navegadores para módulos ES (`type="module"`).
+
+## Atalhos de teclado
+
+Passe o cursor sobre **«Atalhos de teclado»** no cabeçalho da aplicação para ver a folha de referência completa para o seu sistema operativo (Windows/Linux ou macOS). Atalhos principais:
+
+| Tecla | Ação |
+| :--- | :--- |
+| `↑` / `↓` | LUT anterior / seguinte na fila |
+| `Delete` / `Backspace` | Remover ficheiros selecionados da fila |
+| `Ctrl/Cmd + A` | Selecionar todos os ficheiros na fila |
+| `Ctrl/Cmd + Enter` | Iniciar conversão |
+| `←` / `→` | Carta de teste ou fotografia anterior / seguinte |
+| `1` / `2` / `3` | Modos do monitor: Vista dividida / Apenas LUT / Original |
+| `0` | Ativar / desativar monitor visual |
+| `Ctrl/Cmd + S` | Guardar captura |
+| `Ctrl/Cmd + Shift + S` | Guardar captura noutro formato |
+| `H` ou `?` | Abrir ajuda integrada |
+| `Esc` | Fechar janela ou menu aberto |
+
+## Estrutura do projeto
+
+```text
+┌── index.html                  # Estrutura da interface
+├── assets/                     # Estilos, logótipos e tipos de letra locais
+├── js/
+│   ├── app.js                  # Inicialização e coordenação de módulos
+│   ├── core/                   # Componentes principais
+│   ├── codecs/                 # Analisadores e geradores de formatos
+│   └── ui/                     # Componentes de interface e janelas modais
+├── locales/                    # Dicionários de tradução (20 idiomas)
+└── docs/                       # Ajuda integrada e histórico de versões
+```
 
 ---
 
 > [!NOTE]
-> A&nbsp;interface e&nbsp;a&nbsp;documentação originais foram escritas em&nbsp;russo. As&nbsp;traduções para&nbsp;outros idiomas foram criadas com&nbsp;a&nbsp;ajuda de&nbsp;IA. Se&nbsp;detetar alguma imprecisão ou&nbsp;quiser reportar um&nbsp;erro, abra uma&nbsp;**Issue** ou&nbsp;um&nbsp;**Pull Request** no&nbsp;GitHub em&nbsp;inglês ou&nbsp;russo.
+> A interface e a documentação originais foram escritas em russo. As traduções para outros idiomas foram criadas com a ajuda de IA. Se detetar alguma imprecisão ou quiser reportar um erro, abra uma **Issue** ou um **Pull Request** no GitHub em inglês ou russo.
+
+Se este projeto lhe for útil, dar uma estrela no GitHub ajuda outras pessoas a descobri-lo ⭐
+
+Distribuído sob a licença livre **Mozilla Public License 2.0 (MPL-2.0)**. Consulte o ficheiro [LICENSE](LICENSE) para mais detalhes.
 
 ---
 
-Distribuído sob a&nbsp;**Mozilla Public License 2.0 (MPL-2.0)**. Consulte [LICENSE](LICENSE) para&nbsp;obter mais detalhes.
+<p align="center">
+  Dê cor à sua vida!<br>
+  <strong><a href="https://frolovlife.github.io/aura-lut-converter/">Abrir Aura LUT Converter →</a></strong>
+</p>
+
+---
+
+*Este projeto não é afiliado, associado, autorizado, endossado nem de qualquer forma oficialmente ligado à Adobe, Lightroom, Camera Raw, Photoshop, DaVinci Resolve, Capture One, Panasonic, OBS Studio, etc. Todos os nomes de produtos, empresas e logótipos são marcas comerciais™ ou marcas registadas® dos respetivos proprietários.*

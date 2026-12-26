@@ -3,9 +3,9 @@
 Bun venit în&nbsp;ghidul de&nbsp;utilizare! Aici vei găsi tot ce&nbsp;îți trebuie pentru&nbsp;a&nbsp;transforma corecția ta de&nbsp;culoare preferată în&nbsp;LUT-uri universale, a&nbsp;le&nbsp;verifica pe&nbsp;mire de&nbsp;test și&nbsp;a&nbsp;le&nbsp;folosi în&nbsp;orice editor fără bătăi de&nbsp;cap.
 
 ## Noțiuni de&nbsp;bază
-* [Prezentarea interfeței și a modulelor programului (într-un minut)](help-interface.md)
-* [Crearea propriului LUT de&nbsp;la&nbsp;zero](help-create.md)
-* [Conversia în&nbsp;lot a&nbsp;LUT-urilor gata pregătite](help-convert.md)
+* [Pornire rapidă și prezentare generală a interfeței](help-interface.md)
+* [Descriere detaliată a setărilor programului](help-settings.md)
+* [Conversia LUT](help-convert.md)
 * [Controlul vizual și&nbsp;selectarea LUT-urilor](help-preview.md)
 
 ## Ghiduri pentru&nbsp;editoare foto (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Bun venit în&nbsp;ghidul de&nbsp;utilizare! Aici vei găsi tot ce&nbsp;îți tr
 
 ## Informații suplimentare
 * [Cum se&nbsp;aplică LUT-urile în&nbsp;diferite programe](help-apply.md)
-* [Ghidul formatelor și&nbsp;dimensiunilor de&nbsp;grilă LUT](help-formats.md)
+* [Specificații tehnice și referință formate](help-specs.md)
 * [Întrebări frecvente (FAQ)](help-faq.md)
 <br>
 

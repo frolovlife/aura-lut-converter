@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** ist&nbsp;für&nbsp;seine präzise Farb-Engine und&nbsp;den flexiblen *Color Editor* bekannt, bietet aber keinen integrierten Export nach&nbsp;**.CUBE**. Mit&nbsp;**Hald CLUT** können Sie&nbsp;Ihre Stile und&nbsp;Farbkorrekturen aus&nbsp;Capture&nbsp;One in&nbsp;eine vollwertige 3D-LUT übertragen.
 
+> [!NOTE]
+> **Aura LUT Converter** unterstützt den direkten Import von **.COSTYLEPACK**-Stilpaketen sowie **.ICC**- / **.ICM**-Farbprofilen. Wenn Sie bereits eine fertige Stil- oder Profildatei besitzen, ziehen Sie diese einfach in den Konverter. Die folgende Anleitung ist nützlich, wenn Sie eine manuelle Farbkorrektur oder eine Kombination von Anpassungen direkt aus einem laufenden Capture One-Projekt in eine LUT umwandeln möchten.
+
 > [!IMPORTANT]
 > **Besonderheiten der&nbsp;Capture-One-Farb-Engine:** Wie in&nbsp;Lightroom verwenden RAW-Dateien in&nbsp;Capture&nbsp;One ein Kamera-**ICC-Profil** sowie eine Basis-Tonwertkurve (*Film Standard*, *Film Extra Shadow* usw.), während ein importiertes PNG mit&nbsp;einer Hald-CLUT-Tafel als fertiges sRGB-Bild verarbeitet wird. Zudem berechnet Capture&nbsp;One die Vorschau auf&nbsp;Basis des&nbsp;aktiven Verarbeitungsrezepts (**Proof Profile**)&nbsp;— aktivieren Sie&nbsp;daher vor&nbsp;Arbeitsbeginn unbedingt die Vorschau für&nbsp;**sRGB**.
 
@@ -48,7 +51,7 @@ Räumliche Filter und&nbsp;Textureffekte erzeugen auf&nbsp;einer Hald-CLUT-Tafel
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100&nbsp;%** (die Ausgabedatei muss exakt 512×512&nbsp;px groß bleiben).
    * **Adjustments / Sharpening:** **No Output Sharpening** (Ausgabeschärfung komplett deaktiviert).
-6. Laden Sie&nbsp;die exportierte Datei in&nbsp;den **Stapelkonverter** von&nbsp;**Aura LUT Converter** und&nbsp;konvertieren Sie&nbsp;sie in&nbsp;**.CUBE** (empfohlen wird **33×33×33**) oder&nbsp;ein anderes gewünschtes Format.
+6. Fügen Sie&nbsp;die exportierte Datei in&nbsp;den **Konverter** von&nbsp;**Aura LUT Converter** und&nbsp;konvertieren Sie&nbsp;sie in&nbsp;**.CUBE** (empfohlen wird **33×33×33**) oder&nbsp;ein anderes gewünschtes Format.
 
 > [!TIP]
 > **Komfortable Stil-Abstimmung vor&nbsp;dem Export:** Genau wie in&nbsp;Lightroom lässt sich ein Look auf&nbsp;den bunten Quadraten einer Hald CLUT schlecht visuell beurteilen. Importieren Sie&nbsp;ein Referenzfoto als **16-Bit-PNG oder&nbsp;-TIFF in&nbsp;sRGB** in&nbsp;Capture&nbsp;One, aktivieren Sie&nbsp;den Vergleichsmodus (**Before / After**, Taste <kbd>Y</kbd>), gleichen Sie&nbsp;Kurven und&nbsp;*Color Editor* auf&nbsp;diesem Foto an&nbsp;den ursprünglichen RAW-Stil an&nbsp;und&nbsp;übertragen Sie&nbsp;die Einstellungen per&nbsp;**Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) und&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>) auf&nbsp;die Referenz-Hald-CLUT.

@@ -47,7 +47,7 @@ U&nbsp;nastavku su&nbsp;data kratka uputstva za&nbsp;učitavanje gotovih LUT tab
 
 1. U&nbsp;bloku **Sources** (Izvori) kliknite desnim tasterom miša na&nbsp;kameru, snimanje igre ili scenu i&nbsp;izaberite **Filters** (Filteri).
 2. U&nbsp;odeljku **Effect Filters** (Filteri efekata) kliknite na&nbsp;**+** i&nbsp;dodajte filter **Apply LUT** (Primeni LUT).
-3. Kliknite na&nbsp;**Browse** (Pregledaj) i&nbsp;izaberite datoteku **.CUBE** ili **OBS CLUT** (`*_OBS.png`), a&nbsp;zatim podesite jačinu klizačem **Amount** (Količina).
+3. Kliknite na&nbsp;**Browse** (Pregledaj) i&nbsp;izaberite datoteku **.CUBE** ili **OBS CLUT** (*_OBS.png), a&nbsp;zatim podesite jačinu klizačem **Amount** (Količina).
 </details>
 
 <details>

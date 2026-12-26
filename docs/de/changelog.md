@@ -1,5 +1,22 @@
 # Versionsverlauf
 
+## v2.0
+
+Umfassende Architektur-Überarbeitung: **Aura LUT Converter** wurde von einem einfachen Hilfsprogramm zu einem vollwertigen Studio-Werkzeug für Farbkorrektur, Tabellenanalyse und visuelle Kontrolle weiterentwickelt.
+
+* **Dreispaltige Studio-Oberfläche.** Der Arbeitsbereich folgt der Logik professioneller Color-Grading-Systeme: Referenztabellen-Generator und Konverter links, ein großer visueller Monitor in der Mitte sowie eine Galerie mit Testtafeln und Fotos rechts.
+* **Neue Formate, Farbprofile und Archive.** Import und Export für **.CSP** (mit 1D-Pre-LUT-Unterstützung), **XMP-Profile** für Adobe Lightroom und Camera Raw, **.ICC**- / **.ICM**-Farbprofile und **.COSTYLEPACK**-Stilpakete für Capture One sowie automatisches Entpacken von **ZIP-Archiven** beim Import.
+* **Erweiterte 1D-LUT-Unterstützung.** Import professioneller Studio-1D-Tabellen: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planar und interleaved), **Truelight Cube**, **Digital Vision Nucoda** sowie **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** und **.TXT**.
+* **Flexible Dynamikbereichs-Steuerung.** Erhalt des erweiterten HDR-Bereichs ohne Beschneidung (für **.CUBE** und **.CSP**), sanfte Komprimierung an den Bereichsgrenzen (*Soft Knee*) sowie die Option, 1D-Eingangskurven beim Import von **.CSP** auszuschließen.
+* **Hardware-GPU-Engine für den visuellen Monitor.** Die Vorschau-Darstellung basiert vollständig auf **WebGL2** mit Hardware-3D-Texturen und Gleitkommaberechnungen, was die Geschwindigkeit bei hohen Auflösungen und dichten Gittern vervielfacht.
+* **Neue Vorschaufunktionen.** Neue Testtafel für Neon- und stark gesättigte Farben sowie konfigurierbares Speichern von Vorschau-Schnappschüssen in **JPG / PNG** mit einstellbarer Qualität.
+* **Höhere Diagnosegenauigkeit.** Überarbeitete LUT-Analysealgorithmen erkennen Defekte und Anomalien jetzt noch präziser.
+* **Einheitliches Einstellungsmenü.** Alle Parameter für Arbeitsweise, Farbraum, Schnappschüsse, mathematische Verarbeitung und Debug-Protokolle sind zentral im Hauptmenü gebündelt und lassen sich flexibel speichern.
+* **Leistungsfähigere Dateiwarteschlange.** Neuordnung per Drag-and-Drop, flexible Mehrfachauswahl und aktualisierte Status-Telemetrie für laufende Aufgaben.
+* **Erweiterte Tastatursteuerung.** Deutlich ausgebaute Tastenkombinationen für die Navigation in Warteschlange und Galerie, Monitor-Modi, Schnappschüsse und das Scrollen in der Dokumentation.
+* **Überarbeitete Dokumentation.** Die integrierte Hilfe wurde grundlegend überarbeitet, erweitert und in allen 20 Sprachen an die neue Architektur angepasst.
+* **Neues Erscheinungsbild und Logo.** Das Logo wurde nach den Prinzipien von Minimalismus und Funktionalismus neu gestaltet: Ein klarer Würfel mit gerichteten Pfeilen bringt LUT-Konvertierung und Farbtransformation präzise auf den Punkt.
+
 ## v1.2
 
 ### Neu

@@ -3,7 +3,7 @@
 Kompletní průvodce nástroji v&nbsp;Lightroom Classic při převodu presetu do&nbsp;3D&nbsp;LUT pomocí Hald CLUT. Všechna nastavení jsou rozdělena do&nbsp;tří skupin podle toho, jak přesně je&nbsp;dokáže matematika tabulek LUT reprodukovat.
 
 > [!IMPORTANT]
-> **RAW versus PNG/TIFF:** Lightroom Classic a&nbsp;Adobe Camera Raw používají jinou matematiku barevného enginu pro&nbsp;**soubory RAW** a&nbsp;rastrové obrázky (**JPEG, PNG, TIFF**). Po&nbsp;importu referenční tabulky Hald CLUT (PNG) nejsou k&nbsp;dispozici profily fotoaparátu (např.&nbsp;*Adobe Color*, *Camera Vivid* nebo profily DCP třetích stran) a&nbsp;vyvážení bílé se&nbsp;přepočítává z&nbsp;kelvinů na&nbsp;relativní stupnici `-100…+100`. Kvůli těmto technickým vlastnostem samotného Lightroomu nelze mnoho RAW presetů přenést do&nbsp;LUT automaticky se&nbsp;100% přesností a&nbsp;vyžadují drobné ruční doladění před exportem.
+> **RAW versus PNG/TIFF:** Lightroom Classic a&nbsp;Adobe Camera Raw používají jinou matematiku barevného enginu pro&nbsp;**soubory RAW** a&nbsp;rastrové obrázky (**JPEG, PNG, TIFF**). Po&nbsp;importu referenční tabulky Hald CLUT (PNG) nejsou k&nbsp;dispozici profily fotoaparátu (např.&nbsp;*Adobe Color*, *Camera Vivid* nebo profily DCP třetích stran) a&nbsp;vyvážení bílé se&nbsp;přepočítává z&nbsp;kelvinů na&nbsp;relativní stupnici -100…+100. Kvůli těmto technickým vlastnostem samotného Lightroomu nelze mnoho RAW presetů přenést do&nbsp;LUT automaticky se&nbsp;100% přesností a&nbsp;vyžadují drobné ruční doladění před exportem.
 
 ## 1. Přenášejí se dokonale (používejte bez obav)
 
@@ -29,7 +29,7 @@ Tyto nástroje používají adaptivní nebo nelineární algoritmy. Při zápisu
 * **Whites a&nbsp;Blacks (Bílé a&nbsp;Černé)**&nbsp;— pracují s&nbsp;ořezem jasu, který při převodu do&nbsp;LUT často přehání nebo utápí kontrast na&nbsp;okrajích.
   *Čím nahradit:* posunout krajní body v&nbsp;**Tone Curve**.
 * **Profile (Profil fotoaparátu úplně nahoře)**&nbsp;— vlastní profily nebo profily fotoaparátu (*Camera Standard*, *Vivid* atd.) obsahují skryté LUT a&nbsp;křivky, které se&nbsp;na&nbsp;PNG tabulku Hald CLUT neaplikují. Používá-li preset neutrální základní profil (**Adobe Standard**&nbsp;/ **Color**)&nbsp;— vše je&nbsp;v&nbsp;pořádku; používá-li profil fotoaparátu&nbsp;— při přenosu na&nbsp;PNG se&nbsp;mohou změnit kontrast i&nbsp;odstíny.
-* **Temp a&nbsp;Tint v&nbsp;kelvinech (Vyvážení bílé RAW)**&nbsp;— pokud preset ukládal vyvážení bílé v&nbsp;absolutních kelvinech (např.&nbsp;*As&nbsp;Shot* nebo 5500&nbsp;K), při aplikaci na&nbsp;PNG se&nbsp;posuvník **Temp** na&nbsp;stupnici `-100…+100` může posunout jinak než u&nbsp;RAW. Vždy vizuálně zkontrolujte, zda teplost odstínu na&nbsp;tabulce Hald odpovídá referenční fotografii.
+* **Temp a&nbsp;Tint v&nbsp;kelvinech (Vyvážení bílé RAW)**&nbsp;— pokud preset ukládal vyvážení bílé v&nbsp;absolutních kelvinech (např.&nbsp;*As&nbsp;Shot* nebo 5500&nbsp;K), při aplikaci na&nbsp;PNG se&nbsp;posuvník **Temp** na&nbsp;stupnici -100…+100 může posunout jinak než u&nbsp;RAW. Vždy vizuálně zkontrolujte, zda teplost odstínu na&nbsp;tabulce Hald odpovídá referenční fotografii.
 
 ## 3. Nepřenášejí se nebo poškozují LUT (bezpodmínečně vypnout)
 

@@ -23,7 +23,7 @@
 ## Пошаговый алгоритм создания LUT через Hald&nbsp;CLUT
 
 1. Сгенерируйте в&nbsp;**Aura LUT Converter** эталонный (identity) **Hald&nbsp;CLUT** (оптимально **Level&nbsp;8&nbsp;— 512×512&nbsp;px** или&nbsp;**OBS&nbsp;CLUT**).
-2. Откройте скачанный PNG в&nbsp;**Affinity&nbsp;Photo** и&nbsp;проверьте глубину цвета и&nbsp;профиль документа через **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Откройте сгенерированный PNG в&nbsp;**Affinity&nbsp;Photo** и&nbsp;проверьте глубину цвета и&nbsp;профиль документа через **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;бит на&nbsp;канал).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Скопируйте группу ваших корректирующих слоёв из&nbsp;рабочего документа поверх слоя с&nbsp;Hald&nbsp;CLUT (либо примените настройки в&nbsp;модуле **Develop Persona**, предварительно отключив *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* и&nbsp;*Post-Crop Vignette*).
@@ -33,7 +33,7 @@
    * **Pixel Format:** **Use document format** или&nbsp;явно **RGB 16-bit** (16&nbsp;бит).
    * **Size:** оставьте исходный размер (512×512&nbsp;px) без&nbsp;масштабирования.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Загрузите сохранённый файл в&nbsp;модуль **«Пакетный конвертер»** в&nbsp;**Aura LUT Converter** и&nbsp;сконвертируйте в&nbsp;**.CUBE** (рекомендуется сетка **33×33×33**) или&nbsp;нужный вам формат.
+6. Добавьте сохранённый файл в&nbsp;модуль **Конвертер** в&nbsp;**Aura LUT Converter** и&nbsp;сконвертируйте в&nbsp;**.CUBE** (рекомендуется сетка **33×33×33**) или&nbsp;нужный вам формат.
 
 > [!TIP]
 > Если вы создаёте цветокоррекцию в&nbsp;**Affinity&nbsp;Photo** с&nbsp;нуля специально под&nbsp;будущий LUT, удобно положить в&nbsp;документ два нижних слоя: тестовую фотографию и&nbsp;таблицу **Hald&nbsp;CLUT**, а&nbsp;сверху накинуть общую группу корректирующих слоёв. Настраивайте цвет, глядя на&nbsp;фотографию, а&nbsp;перед экспортом просто скройте слой с&nbsp;фотографией, чтобы остался только окрашенный **Hald&nbsp;CLUT**.

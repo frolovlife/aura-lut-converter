@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One**은 뛰어난 색상 엔진과 유연한 색상 편집기(*Color Editor*)로 잘 알려져 있지만 **.CUBE**로 직접 내보내는 기능은 없습니다. **Hald CLUT**를 사용하면 Capture One의 스타일과 컬러 그레이딩을 완전한 3D&nbsp;LUT 파일로 전송할 수 있습니다.
 
+> [!NOTE]
+> **Aura LUT Converter**는 **.COSTYLEPACK** 스타일 팩과 **.ICC** / **.ICM** 색상 프로필의 직접 가져오기를 지원합니다. 이미 준비된 스타일이나 프로필 파일이 있다면 변환기로 끌어다 놓기만 하면 됩니다. 아래 안내서는 작업 중인 Capture One 프로젝트에서 수동 색보정이나 설정 조합을 직접 LUT로 변환하고자 할 때 유용합니다.
+
 > [!IMPORTANT]
 > **Capture&nbsp;One 색상 엔진의 특징:** Lightroom과 마찬가지로 Capture One의 RAW 파일은 **카메라의 입력 ICC 프로필**과 기본 톤 곡선(*Film Standard*, *Film Extra Shadow* 등)을 사용하는 반면, Hald CLUT 테이블이 포함된 가져온 PNG 파일은 완성된 sRGB 이미지로 처리됩니다. 또한 Capture One은 활성 처리 레시피(**Proof Profile**)를 기준으로 미리보기를 구성하므로 작업을 시작하기 전에 반드시 **sRGB** 프로필 미리보기를 활성화해야 합니다.
 
@@ -48,7 +51,7 @@
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%**(출력 파일 크기가 정확히 512×512&nbsp;px로 유지되어야 함).
    * **Adjustments / Sharpening:** **No Output Sharpening**(출력 선명하게 완전 비활성화).
-6. 내보낸 파일을 **Aura LUT Converter**의 **«일괄 변환기»** 모듈에 불러와 **.CUBE**(권장 그리드 **33×33×33**) 또는 원하는 다른 형식으로 변환합니다.
+6. 내보낸 파일을 **변환기**의 **«일괄 변환기»** 모듈에 추가하여 **.CUBE**(권장 그리드 **33×33×33**) 또는 원하는 다른 형식으로 변환합니다.
 
 > [!TIP]
 > **내보내기 전 편리한 스타일 미세 조정:** Lightroom과 마찬가지로 Hald CLUT의 알록달록한 사각형 위에서 스타일을 맞추기는 불편합니다. **sRGB의 16비트 PNG 또는 TIFF** 형식 대조 사진을 Capture&nbsp;One으로 가져와 비교 모드(**Before / After**, <kbd>Y</kbd> 키)를 켜고, 해당 프레임에서 곡선과 *Color Editor*를 원본 RAW 스타일과 일치하도록 조정한 뒤 **Copy Adjustments**(<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>)와 **Apply Adjustments**(<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>)를 통해 기준 Hald CLUT 차트로 설정을 전송하세요.

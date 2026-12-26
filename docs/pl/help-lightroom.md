@@ -3,7 +3,7 @@
 Kompletny przewodnik po narzędziach Lightroom Classic podczas konwersji presetu do&nbsp;3D&nbsp;LUT za&nbsp;pomocą Hald CLUT. Wszystkie ustawienia podzielono na&nbsp;trzy grupy w&nbsp;zależności od&nbsp;tego, jak dokładnie matematyka tablic LUT potrafi je&nbsp;odwzorować.
 
 > [!IMPORTANT]
-> **RAW kontra PNG/TIFF:** Lightroom Classic oraz Adobe Camera Raw stosują inną matematykę silnika barwnego dla&nbsp;**plików RAW** oraz obrazów rastrowych (**JPEG, PNG, TIFF**). Po&nbsp;zaimportowaniu planszy wzorcowej Hald CLUT (PNG) niedostępne są profile aparatu (np.&nbsp;*Adobe Color*, *Camera Vivid* czy profile DCP firm trzecich), a&nbsp;balans bieli przeliczany jest z&nbsp;kelwinów na&nbsp;skalę względną `-100…+100`. Z&nbsp;powodu tych właściwości technicznych Lightrooma wielu presetów RAW nie da&nbsp;się automatycznie przenieść do&nbsp;LUT-a ze&nbsp;100% dokładnością&nbsp;— wymagają one niewielkiej ręcznej korekty przed eksportem.
+> **RAW kontra PNG/TIFF:** Lightroom Classic oraz Adobe Camera Raw stosują inną matematykę silnika barwnego dla&nbsp;**plików RAW** oraz obrazów rastrowych (**JPEG, PNG, TIFF**). Po&nbsp;zaimportowaniu planszy wzorcowej Hald CLUT (PNG) niedostępne są profile aparatu (np.&nbsp;*Adobe Color*, *Camera Vivid* czy profile DCP firm trzecich), a&nbsp;balans bieli przeliczany jest z&nbsp;kelwinów na&nbsp;skalę względną -100…+100. Z&nbsp;powodu tych właściwości technicznych Lightrooma wielu presetów RAW nie da&nbsp;się automatycznie przenieść do&nbsp;LUT-a ze&nbsp;100% dokładnością&nbsp;— wymagają one niewielkiej ręcznej korekty przed eksportem.
 
 ## 1. Przenoszą się idealnie (używaj bez obaw)
 
@@ -29,7 +29,7 @@ Narzędzia te korzystają z&nbsp;algorytmów adaptacyjnych lub&nbsp;nieliniowych
 * **Whites i&nbsp;Blacks (Biele i&nbsp;Czernie)**&nbsp;— operują przycinaniem jasności, które po&nbsp;konwersji do&nbsp;LUT-a często przesadza lub&nbsp;spłaszcza kontrast na&nbsp;krańcach.
   *Czym zastąpić:* przesunąć punkty krańcowe w&nbsp;**Tone Curve**.
 * **Profile (Profil aparatu na&nbsp;samej górze)**&nbsp;— profile własne lub&nbsp;profile aparatu (*Camera Standard*, *Vivid* itp.) zawierają ukryte LUT-y i&nbsp;krzywe, które nie są nakładane na&nbsp;planszę PNG Hald CLUT. Jeśli preset korzysta z&nbsp;neutralnego profilu bazowego (**Adobe Standard**&nbsp;/ **Color**)&nbsp;— wszystko jest w&nbsp;porządku; jeśli z&nbsp;profilu aparatu&nbsp;— na&nbsp;PNG mogą zmienić się kontrast i&nbsp;odcienie.
-* **Temp i&nbsp;Tint w&nbsp;kelwinach (Balans bieli RAW)**&nbsp;— jeśli preset zapisywał balans bieli w&nbsp;bezwzględnych kelwinach (np.&nbsp;*As&nbsp;Shot* lub&nbsp;5500&nbsp;K), po&nbsp;nałożeniu na&nbsp;PNG suwak **Temp** na&nbsp;skali `-100…+100` może przesunąć się inaczej niż na&nbsp;RAW-ie. Zawsze sprawdzaj wizualnie, czy ciepłota odcienia na&nbsp;planszy Hald zgadza się ze zdjęciem wzorcowym.
+* **Temp i&nbsp;Tint w&nbsp;kelwinach (Balans bieli RAW)**&nbsp;— jeśli preset zapisywał balans bieli w&nbsp;bezwzględnych kelwinach (np.&nbsp;*As&nbsp;Shot* lub&nbsp;5500&nbsp;K), po&nbsp;nałożeniu na&nbsp;PNG suwak **Temp** na&nbsp;skali -100…+100 może przesunąć się inaczej niż na&nbsp;RAW-ie. Zawsze sprawdzaj wizualnie, czy ciepłota odcienia na&nbsp;planszy Hald zgadza się ze zdjęciem wzorcowym.
 
 ## 3. Nie przenoszą się lub&nbsp;psują LUT-a (bezwzględnie wyłączyć)
 

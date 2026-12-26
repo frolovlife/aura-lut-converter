@@ -34,7 +34,7 @@ Stejně jako v&nbsp;jakékoli 3D&nbsp;LUT se&nbsp;prostorové efekty závislé n
 5. Uložte výsledek bezztrátově přes **File&nbsp;→ Save a&nbsp;Copy** (nebo **File&nbsp;→ Export&nbsp;→ Export As**):
    * Formát: **PNG (16&nbsp;bitů)** nebo **TIFF (16&nbsp;bitů, bez komprese nebo LZW&nbsp;/ ZIP)**.
    * Při použití *Export As*: zrušte zaškrtnutí **Convert to&nbsp;sRGB**, pokud je&nbsp;profil již sRGB, a&nbsp;ponechte měřítko přísně na&nbsp;**100%**.
-6. Načtěte uložený soubor do&nbsp;**Aura LUT Converter** a&nbsp;převeďte jej do&nbsp;**.CUBE** (doporučuje se mřížka **33×33×33**) nebo jakéhokoli jiného požadovaného formátu.
+6. Přidejte uložený soubor do&nbsp;**Aura LUT Converter** a&nbsp;převeďte jej do&nbsp;**.CUBE** (doporučuje se mřížka **33×33×33**) nebo jakéhokoli jiného požadovaného formátu.
 
 > [!WARNING]
 > **Nepoužívejte Save for Web (Legacy):** zastaralý export *Save for Web* nuceně snižuje barevnou hloubku na&nbsp;**8&nbsp;bitů**, což může způsobit viditelné schody na&nbsp;jemných přechodech výsledné LUT. Vždy ukládejte Hald CLUT přes **File&nbsp;→ Save a&nbsp;Copy** do&nbsp;PNG nebo TIFF s&nbsp;hloubkou **16&nbsp;bitů**.

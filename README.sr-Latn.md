@@ -8,85 +8,97 @@
 
 ---
 
-**Aura LUT Converter** je&nbsp;specijalizovani alat za&nbsp;rad sa&nbsp;tabelama za&nbsp;mapiranje boja (LUT) koje se&nbsp;koriste u&nbsp;kolor korekciji fotografija, videa i&nbsp;filmskog materijala. Namenjen je&nbsp;fotografima, snimateljima, retušerima, video-montažerima, koloristima, strimerima i&nbsp;kreatorima sadržaja.
+**Grupni konvertor za 3D/1D LUT, vizuelni pregledač LUT-ova i generator referentnih (identity) Hald CLUT šablona.**
 
-Ova samostalna veb-aplikacija generiše neutralne (identity) **Hald&nbsp;CLUT** šablone bez&nbsp;gubitaka za&nbsp;kreiranje sopstvenih LUT-ova i&nbsp;obavlja grupnu konverziju između LUT formata sa&nbsp;hirurškom preciznošću pomoću tetraedarske 3D&nbsp;interpolacije. Ugrađeni interaktivni pregledač Pre&nbsp;/ Posle pomaže vam da&nbsp;ocenite i&nbsp;izaberete odgovarajući LUT za&nbsp;svaki kadar.
+Besplatna samostalna veb-aplikacija za fotografe, snimatelje, retušere, koloriste i strimere. Radi u potpunosti u vašem pregledaču — bez slanja datoteka na server, bez registracije i bez spoljnih zavisnosti.
 
-**Aura LUT Converter** radi u&nbsp;potpunosti lokalno u&nbsp;vašem pregledaču&nbsp;— nijedna datoteka se&nbsp;nikada ne&nbsp;šalje na&nbsp;server i&nbsp;ne&nbsp;koriste se&nbsp;nikakve spoljne biblioteke.
+## Mogućnosti programa
 
-## Mogućnosti
+* **Grupna konverzija i generisanje referenci.** Konvertujte desetine LUT-ova između formata `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.XMP` (profil), `.ICC`, `.COSTYLEPACK` i `OBS CLUT` pomoću tetraedarske 3D interpolacije i upakujte rezultate u strukturiranu ZIP arhivu. Generišite 16-bitne **Hald CLUT** (Levels 4–16) i **OBS CLUT** šablone bez gubitaka za pravljenje sopstvenih tabela od nule.
+* **Preseti i stilovi iz foto-editora — spremni za svaki video-editor.** Pretvorite korekciju boja iz programa Lightroom, Camera Raw, Capture One, Photoshop ili Affinity Photo u univerzalne 3D LUT-ove za DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio i monitore na kameri — ili obrnuto, napravite `.XMP` profile boja i `.COSTYLEPACK` stilove od postojećih LUT-ova.
+* **Potpuni pregledač kolekcija LUT-ova.** Učitajte ceo folder ili arhivu sa desetinama tabela u red čekanja i listajte ih tasterima sa strelicama na velikom vizuelnom monitoru. Upoređujte pre / posle, procenite boje na 9 kalibracionih tabela ili sopstvenim fotografijama, podesite intenzitet LUT-a (`0–100%`) i sačuvajte snimke poređenja.
+* **Pametna zaštita od neispravnih LUT-ova.** Konvertor automatski proverava svaku datoteku na prazne (identity) tabele, šum i zrno, artefakte oštrenja, prekide krivih i prostorne efekte poput vinjetiranja.
+* **Potpuna privatnost i trenutna brzina.** Sve datoteke se dekodiraju i obrađuju lokalno u memoriji vašeg pregledača. Vaši izvorni fajlovi, komercijalni preseti i probne fotografije nikada ne napuštaju vaš računar.
+* **Fleksibilna podešavanja i 20 jezika interfejsa.** Podrška za prostore boja **sRGB** i **Display P3**, opciono čuvanje podešavanja i otpremljenih fotografija u pregledaču, kao i ugrađena pomoć sa detaljnim uputstvima.
 
-* **Lightroom i&nbsp;Photoshop preseti&nbsp;— spremni za&nbsp;svaki program za&nbsp;montažu.** Pretvorite svoje omiljene kolor presete u&nbsp;univerzalne 3D&nbsp;LUT-ove za&nbsp;DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio i&nbsp;monitore na&nbsp;kameri.
-* **Potpuna privatnost i&nbsp;trenutna brzina.** Sve se&nbsp;obrađuje lokalno direktno u&nbsp;vašem pregledaču. Vaše izvorne slike, komercijalni preseti i&nbsp;testni kadrovi nikada ne&nbsp;napuštaju vaš računar.
-* **Provera Pre&nbsp;/ Posle u&nbsp;realnom vremenu na&nbsp;vašim fotografijama i&nbsp;test-kartama.** Uporedite kolor korekciju uživo pomoću interaktivne zavese za&nbsp;podelu: proverite tonove kože, glatkoću prelaza i&nbsp;odsecanje senki i&nbsp;svetlih delova na&nbsp;referentnim kartama ili&nbsp;sopstvenim fotografijama.
-* **Pametna zaštita od&nbsp;neispravnih LUT-ova.** Konvertor vas automatski upozorava ako su&nbsp;u&nbsp;LUT slučajno ugrađeni vinjeta, filmsko zrno, izoštravanje ili&nbsp;ako se&nbsp;pokaže da&nbsp;je&nbsp;tabela prazna (identity).
-* **Grupna konverzija.** Prevucite desetine datoteka odjednom, konvertujte ih&nbsp;istovremeno u&nbsp;više formata i&nbsp;preuzmite uredno organizovanu ZIP arhivu.
-* **Brz rad pomoću tastature.** Krećite se&nbsp;kroz LUT-ove u&nbsp;redu čekanja, menjajte test-karte i&nbsp;fotografije, uključujte/isključujte pregled i&nbsp;uklanjajte datoteke sa&nbsp;liste direktno sa&nbsp;tastature.
+## Podrška za formate
 
-## Kompletna lista funkcija
+* **Svi otvoreni savremeni formati 3D LUT i 1D LUT.** Konvertor čita i konvertuje uobičajene tekstualne i binarne formate 3D i 1D tabela (uključujući `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.ICC`, `.COSTYLEPACK`, `Hald CLUT`, `OBS CLUT` i razne 1D formate).
+* **`.XMP` datoteke.** Podržava uvoz i izvoz kreativnih profila za Adobe Lightroom i Camera Raw koji sadrže ugrađenu 3D tabelu. Obični preseti sa parametrima obrade (ekspozicija, krive tonova, klizači boja) **nisu direktno podržani**. Da biste takav preset pretvorili u LUT, primenite ga na referentni **Hald CLUT** i učitajte dobijenu sliku u konvertor (detaljnije uputstvo dostupno je u samom programu).
 
-* **Generisanje neutralnih referenci (Identity):**
-  * 16-bitni **Hald CLUT** PNG šabloni bez&nbsp;gubitaka za&nbsp;nivoe **Level&nbsp;4–16**.
-  * 16-bitni **OBS CLUT** šablon bez&nbsp;gubitaka (raspored pločica 8×8) za&nbsp;OBS Studio i&nbsp;XSplit.
-* **Uvoz i&nbsp;dekodiranje formata:**
-  * Rasterske **Hald CLUT** i&nbsp;**OBS CLUT** slike: **PNG** (8/16-bit, RGB/RGBA) i&nbsp;**TIFF** (8/16-bit, RGB/RGBA, nekomprimovano kao i&nbsp;komprimovano pomoću **LZW** i&nbsp;**ZIP/Deflate** u&nbsp;IBM i&nbsp;Macintosh redosledu bajtova).
-  * Tekstualni 3D&nbsp;LUT-ovi: **.CUBE** (bilo koja kubna veličina mreže i&nbsp;prilagođeni opseg ulaznog signala), **.3DL** (automatsko prepoznavanje dubine od&nbsp;8/10/12/16&nbsp;bita i&nbsp;podrška za&nbsp;shaper tabelu) i&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix).
-  * Tekstualni 1D&nbsp;LUT-ovi: **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT** i&nbsp;**.LUT** sa&nbsp;automatskim proširivanjem krivih u&nbsp;3D&nbsp;kocku 65³.
-* **Kontrola kvaliteta i&nbsp;dijagnostika:**
-  * Provera zaglavlja, dubine bita, modela boja (odbacivanje CMYK-a i&nbsp;sivih tonova), kvadratnog odnosa stranica i&nbsp;podržanih rezolucija slike.
-  * Automatska dijagnostika 3D&nbsp;kocke na&nbsp;prazne (identity) tabele, šum i&nbsp;zrno, oreole izoštravanja&nbsp;/ mikrokontrasta i&nbsp;prostornu neravnomernost (vinjetiranje, gradijente, maske).
-* **Grupna konverzija i&nbsp;pakovanje:**
-  * Učitavanje više datoteka prevlačenjem (Drag&nbsp;&amp;&nbsp;Drop) ili&nbsp;izborom datoteka uz&nbsp;automatsko filtriranje duplikata.
-  * Filtriranje ulaznih Hald slika po&nbsp;nivou i&nbsp;automatsko preskakanje suvišnih konverzija (konverzija datoteke u&nbsp;potpuno isti format i&nbsp;veličinu mreže).
-  * Tetraedarska 3D&nbsp;interpolacija kontrolnih tačaka (kad god se&nbsp;veličine ulazne i&nbsp;izlazne mreže razlikuju) za&nbsp;maksimalnu tačnost boja.
-  * Automatsko pakovanje grupnih rezultata u&nbsp;jedinstvenu ZIP arhivu, sortiranu u&nbsp;podfascikle po&nbsp;formatima kada je&nbsp;izabrano više izlaznih formata.
-* **Izvoz:**
-  * **.CUBE**&nbsp;— industrijski standard u&nbsp;32-bitnom formatu sa&nbsp;pokretnim zarezom.
-  * **.3DL**&nbsp;— 12-bitni celobrojni format (0–4095) sa&nbsp;10-bitnom shaper tabelom (0–1023).
-  * **.VLT**&nbsp;— 12-bitni format za&nbsp;Panasonic VariCam i&nbsp;Lumix kamere (fiksna mreža 17³ i&nbsp;automatsko formatiranje naziva datoteka u&nbsp;8.3).
-  * **OBS CLUT**&nbsp;— 16-bitni PNG bez&nbsp;gubitaka (512×512&nbsp;px, mreža 64³ u&nbsp;rasporedu pločica 8×8) za&nbsp;OBS Studio i&nbsp;XSplit.
-* **Interaktivni pregled i&nbsp;kontrole:**
-  * Izbor opsega boja pregleda (**sRGB**&nbsp;/ **Display P3**) sa&nbsp;automatskim prepoznavanjem mogućnosti monitora.
-  * Poređenje Pre&nbsp;/ Posle u&nbsp;realnom vremenu sa&nbsp;pokretnom zavesom i&nbsp;režimima brzog pregleda (Podeljeni prikaz, Samo LUT, Samo original).
-  * 8&nbsp;proceduralnih test-karti sa&nbsp;ugrađenim opisima i&nbsp;podrška za&nbsp;do&nbsp;10&nbsp;korisničkih fotografija sa&nbsp;otkrivanjem duplikata.
-  * Potpuna lokalizacija interfejsa i&nbsp;dokumentacije sa&nbsp;trenutnim prebacivanjem uživo.
-  * Prečice na&nbsp;tastaturi za&nbsp;kretanje kroz red LUT-ova, uklanjanje stavki, pokretanje konverzije, promenu test-karti/fotografija i&nbsp;promenu režima pregleda.
+## Pokretanje
 
-## Podržane veličine mreže
+Preporučuje se pokretanje aplikacije na mreži putem **GitHub Pages** na adresi **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (dodajte je u obeleživače pregledača) kako biste uvek koristili najnoviju verziju sa svim ažuriranjima i novinama.
 
-* **Ulazne karte i&nbsp;tabele:** **Hald CLUT Level&nbsp;4–16** (16³–256³), tekstualni **3D&nbsp;LUT-ovi** bilo koje kubne veličine mreže i&nbsp;**1D&nbsp;LUT-ovi** (256–4.096+ tačaka automatski proširenih na&nbsp;65³).
-* **Izlazne tabele:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** i&nbsp;**Kao izvor (1:1)**.
-
-## Pokretanje aplikacije
-
-Toplo se&nbsp;preporučuje pokretanje aplikacije na&nbsp;mreži putem **GitHub Pages** na&nbsp;adresi **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (sačuvajte je&nbsp;u&nbsp;obeleživače pregledača) kako biste uvek koristili najnoviju verziju.
-
-Po&nbsp;potrebi možete preuzeti repozitorijum i&nbsp;pokrenuti aplikaciju lokalno pomoću bilo kog HTTP servera (kao što je&nbsp;ugrađeni Python server ili&nbsp;Node.js):
+Za lokalno pokretanje (provera ažuriranja neće raditi) nije potrebno kompajliranje niti instalacija zavisnosti — dovoljno je pokrenuti bilo koji statički HTTP server iz osnovnog foldera programa:
 
 #### Opcija 1: Python 3
-U&nbsp;terminalu iz&nbsp;osnovne fascikle projekta:
+U komandnoj liniji iz osnovnog foldera programa:
 
 ```bash
 python -m http.server 8080
 ```
 
 #### Opcija 2: Node.js
-U&nbsp;terminalu iz&nbsp;osnovne fascikle projekta (nije potrebna instalacija&nbsp;— `npx` će&nbsp;automatski pokrenuti lokalni server):
+U komandnoj liniji iz osnovnog foldera programa (instalacija paketa nije potrebna — `npx` automatski pokreće lokalni server):
 
 ```bash
 npx serve -l 8080 .
 ```
 
-Nakon pokretanja otvorite `http://localhost:8080` u&nbsp;savremenom pregledaču (`Chrome`, `Edge`, `Firefox`, `Safari`).
+Nakon pokretanja otvorite `http://localhost:8080` u savremenom pregledaču (`Chrome`, `Edge`, `Firefox`, `Safari`). Za prevlačenje foldera i maksimalnu brzinu Canvas-a najbolje rade pregledači zasnovani na Chromium-u.
 
 > [!WARNING]
-> Direktno otvaranje datoteke `index.html` sa&nbsp;diska (`file://`) neće raditi zbog bezbednosnih ograničenja pregledača za&nbsp;ES module (`type="module"`).
+> Direktno otvaranje `index.html` sa diska (`file:///`) neće raditi zbog bezbednosnih ograničenja pregledača za ES module (`type="module"`).
+
+## Prečice na tastaturi
+
+Pređite kursorom preko stavke **«Prečice na tastaturi»** u zaglavlju aplikacije da biste videli kompletan podsetnik za vaš OS (Windows/Linux ili macOS). Osnovni tasteri:
+
+| Taster | Radnja |
+| :--- | :--- |
+| `↑` / `↓` | Prethodni / sledeći LUT u redu čekanja |
+| `Delete` / `Backspace` | Ukloni izabrane datoteke iz reda čekanja |
+| `Ctrl/Cmd + A` | Izaberi sve datoteke u redu čekanja |
+| `Ctrl/Cmd + Enter` | Pokreni konverziju |
+| `←` / `→` | Prethodna / sledeća probna tabela ili fotografija |
+| `1` / `2` / `3` | Režimi monitora: Podeljeni prikaz / Samo LUT / Original |
+| `0` | Uključi / isključi vizuelni monitor |
+| `Ctrl/Cmd + S` | Sačuvaj snimak |
+| `Ctrl/Cmd + Shift + S` | Sačuvaj snimak u drugom formatu |
+| `H` ili `?` | Otvori ugrađenu pomoć |
+| `Esc` | Zatvori otvoreni prozor ili meni |
+
+## Struktura projekta
+
+```text
+┌── index.html                  # Struktura interfejsa
+├── assets/                     # Stilovi, logotipi i lokalni fontovi
+├── js/
+│   ├── app.js                  # Inicijalizacija i koordinacija modula
+│   ├── core/                   # Komponente jezgra
+│   ├── codecs/                 # Parseri i generatori formata
+│   └── ui/                     # Komponente interfejsa i modalni prozori
+├── locales/                    # Rečnici prevoda (20 jezika)
+└── docs/                       # Ugrađena pomoć i istorija verzija
+```
 
 ---
 
 > [!NOTE]
-> Originalni interfejs i&nbsp;dokumentacija su&nbsp;napisani na&nbsp;ruskom jeziku. Prevodi na&nbsp;ostale jezike su&nbsp;napravljeni uz&nbsp;pomoć AI. Ako primetite nepreciznost ili&nbsp;želite da&nbsp;prijavite grešku, otvorite **Issue** ili&nbsp;**Pull Request** na&nbsp;GitHubu na&nbsp;engleskom ili&nbsp;ruskom jeziku.
+> Originalni interfejs i dokumentacija napisani su na ruskom jeziku. Prevodi na ostale jezike urađeni su uz pomoć veštačke inteligencije. Ako primetite nepreciznost ili želite da prijavite grešku, otvorite **Issue** ili **Pull Request** na GitHub-u na engleskom ili ruskom jeziku.
+
+Ako vam je ovaj projekat koristan, zvezdica na GitHub-u pomaže drugima da ga pronađu ⭐
+
+Projekat se distribuira pod slobodnom licencom **Mozilla Public License 2.0 (MPL-2.0)**. Detalje pogledajte u datoteci [LICENSE](LICENSE).
 
 ---
 
-Distribuirano pod&nbsp;**Mozilla Public License 2.0 (MPL-2.0)**. Pogledajte [LICENSE](LICENSE) za&nbsp;detalje.
+<p align="center">
+  Oboji svoj život!<br>
+  <strong><a href="https://frolovlife.github.io/aura-lut-converter/">Otvori Aura LUT Converter →</a></strong>
+</p>
+
+---
+
+*Ovaj projekat nije povezan, udružen, ovlašćen, odobren niti na bilo koji način zvanično povezan sa kompanijama Adobe, Lightroom, Camera Raw, Photoshop, DaVinci Resolve, Capture One, Panasonic, OBS Studio itd. Svi nazivi proizvoda, kompanija i logotipi su zaštitni znaci™ ili registrovani® zaštitni znaci njihovih odgovarajućih vlasnika.*

@@ -8,11 +8,14 @@
 	<link rel="stylesheet" href="assets/docs.css">
 	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-	<meta name="description" content="Identity Hald CLUT generator, batch 3D LUT converter (Hald, .CUBE, .3DL, .VLT, OBS CLUT), and real-time LUT previewer.">
+	
 
 	<!-- SEO & Canonical -->
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
 	<meta name="color-scheme" content="dark">
-	<meta name="theme-color" content="#121214">
+	<meta name="theme-color" content="#0f0f0f">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="https://frolovlife.github.io/aura-lut-converter/">
 
@@ -46,7 +49,7 @@
 		"@type": "WebApplication",
 		"name": "Aura LUT Converter",
 		"url": "https://frolovlife.github.io/aura-lut-converter/",
-		"softwareVersion": "1.3",
+		"softwareVersion": "2.0",
 		"description": "Free offline-capable browser Identity Hald CLUT generator, batch 3D & 1D LUT converter (.CUBE, .3DL, .VLT, OBS CLUT, Hald PNG/TIFF, .1DLUT, .1DL, .ILUT, .LUT, Sony F5LT, LUT16, Lustre, Truelight, Nucoda), and real-time color grading LUT previewer.",
 		"applicationCategory": "MultimediaApplication",
 		"operatingSystem": "Any",
@@ -79,12 +82,18 @@
 	<div class="app-preloader" id="appPreloader" aria-hidden="true">
 		<div class="app-preloader-inner">
 			<svg class="app-preloader-logo" viewBox="0 0 299 54" fill="none" aria-hidden="true">
-				<g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" transform="translate(-3) scale(1.9286)">
-					<path stroke="#e4e4e7" d="m14 1.3 11 6.35v12.7L14 26.7 3 20.35V7.65Z"/>
-					<circle stroke="#3b82f6" cx="14" cy="14" r="6.3" stroke-width="2"/>
-					<circle fill="#e4e4e7" cx="14" cy="14" r="2.65" stroke="none"/>
+				<defs>
+					<clipPath id="a">
+						<path d="m15.232.339 9.984 5.764c.783.452 1.231 1.229 1.231 2.134v11.527c0 .905-.448 1.681-1.231 2.133l-9.984 5.764c-.784.452-1.68.452-2.464 0l-9.985-5.764c-.783-.452-1.231-1.228-1.231-2.133V8.237c0-.905.448-1.682 1.231-2.134L12.768.339c.784-.452 1.68-.452 2.464 0"/>
+					</clipPath>
+				</defs>
+				<g transform="translate(-2.5477 .482)scale(1.8941429)">
+					<path fill="#f1f1f1" d="m15.232.339 9.984 5.764c.783.452 1.231 1.229 1.231 2.134v11.527c0 .905-.448 1.681-1.231 2.133l-9.984 5.764c-.784.452-1.68.452-2.464 0l-9.985-5.764c-.783-.452-1.231-1.228-1.231-2.133V8.237c0-.905.448-1.682 1.231-2.134L12.768.339c.784-.452 1.68-.452 2.464 0" class="cube"/>
+					<g clip-path="url(#a)">
+						<path fill="#3b82f6" d="M8.269 12.975c-1.504,1.025 -2.598,2.474 -3.191,4.103 -0.742,2.041 -0.704,4.373 0.292,6.51 0.995,2.132 2.754,3.658 4.792,4.4 2.04,0.743 4.372,0.704 6.51,-0.293 1.249,-0.581 2.737,-0.036 3.317,1.214 0.581,1.251 0.038,2.738 -1.213,3.319 -3.369,1.57 -7.064,1.623 -10.312,0.441 -3.253,-1.183 -6.052,-3.604 -7.625,-6.977 -1.57,-3.369 -1.624,-7.062 -0.442,-10.311 1.048,-2.88 3.064,-5.402 5.853,-7.035 0.224,-0.131 0.31,-0.408 0.201,-0.642l-0.571 -1.227c-0.077,-0.164 -0.062,-0.343 0.04,-0.493 0.103,-0.149 0.263,-0.228 0.445,-0.216l8.879 0.592c0.187,0.013 0.34,0.118 0.42,0.287 0.079,0.17 0.061,0.355 -0.05,0.506l-5.253 7.182c-0.107,0.147 -0.272,0.221 -0.453,0.202 -0.18,-0.016 -0.327,-0.12 -0.404,-0.286l-0.501 -1.075c-0.065,-0.136 -0.175,-0.23 -0.321,-0.27 -0.146,-0.04 -0.288,-0.016 -0.413,0.069l0 0zm9.371 0.688l-5.255 7.181c-0.11,0.152 -0.128,0.338 -0.048,0.507 0.078,0.17 0.232,0.274 0.419,0.287l8.878 0.592c0.182,0.012 0.343,-0.066 0.445,-0.216 0.103,-0.15 0.118,-0.329 0.041,-0.494l-0.571 -1.225c-0.11,-0.234 -0.022,-0.511 0.2,-0.642 2.79,-1.632 4.806,-4.156 5.854,-7.035 1.183,-3.25 1.128,-6.944 -0.441,-10.313 -1.573,-3.373 -4.373,-5.792 -7.625,-6.976 -3.249,-1.182 -6.944,-1.128 -10.311,0.442 -1.252,0.581 -1.795,2.067 -1.215,3.318 0.581,1.25 2.067,1.795 3.318,1.214 2.138,-0.997 4.469,-1.036 6.51,-0.293 2.038,0.743 3.797,2.267 4.79,4.399 0.997,2.137 1.036,4.47 0.293,6.511 -0.593,1.629 -1.687,3.078 -3.191,4.104 -0.127,0.085 -0.269,0.108 -0.415,0.068 -0.146,-0.04 -0.256,-0.133 -0.319,-0.27l-0.502 -1.075c-0.076,-0.165 -0.223,-0.269 -0.404,-0.286 -0.18,-0.018 -0.344,0.055 -0.451,0.202l0 0z"/>
+					</g>
 				</g>
-				<path fill="#e4e4e7" d="m58.9458 36.5 7.616-19.2576h4.6784L78.7746 36.5h-4.76l-1.0608-2.992h-8.1872l-1.088 2.992zm7.208-6.9904h5.4128l-2.6656-7.4528zm19.2848 7.208q-3.2368 0-5.0048-1.632-1.7408-1.632-1.7408-4.9232v-7.9968h4.3248v7.6704q0 .8432.2176 1.5232.2448.6528.7616 1.0608.544.3808 1.4416.3808.9792 0 1.4416-.4352.4896-.4352.6528-1.1152.1632-.7072.1632-1.4144v-7.6704h4.2976v7.9968q0 3.4544-1.768 5.0048-1.7408 1.5504-4.7872 1.5504M93.381 36.5V22.1656h3.808l.2992 1.5232q.544-.7888 1.1968-1.1696.68-.3808 1.36-.4896.7072-.136 1.36-.136.408 0 .7344.0272.3536 0 .4624.0272v4.1344h-.8976q-1.1424 0-2.0672.3536-.8976.3536-1.4144 1.1696t-.5168 2.2848V36.5Zm14.0352.2176q-1.0064 0-1.904-.272t-1.6048-.816-1.1152-1.36-.408-1.904q0-1.5504.6256-2.448.6528-.9248 1.7408-1.36 1.1152-.4624 2.5296-.5984t2.9376-.136h1.36q0-.68-.272-1.1696-.2448-.5168-.7616-.816t-1.2784-.2992q-.544 0-1.0064.1632-.4624.136-.7888.408-.2992.2448-.3808.6256h-4.3248q.1632-1.2784.7616-2.176.5984-.9248 1.5232-1.496t2.04-.8432q1.1424-.2992 2.3392-.2992 2.1216 0 3.4816.7888 1.3872.7888 2.0672 2.312.7072 1.5232.7072 3.7808V36.5h-3.944l-.0272-1.8768q-.68 1.0336-1.5504 1.4688t-1.632.5168q-.7616.1088-1.1152.1088m1.088-3.3456q.816 0 1.5232-.3536.7072-.3808 1.1424-.952.4624-.5984.4624-1.2784v-.2176h-2.9376q-.3536 0-.7344.0816-.3808.0544-.68.2176-.272.136-.4624.408-.1632.2448-.1632.68 0 .4624.2448.7888.2448.2992.6528.4624.4352.1632.952.1632m15.5312 3.128V17.2424h4.4064v15.2048h9.4928V36.5Zm23.1472.2176q-2.856 0-4.7056-1.0336t-2.7472-3.0464q-.8704-2.0128-.8704-4.896V17.2424h4.4064v10.744q0 1.1696.3536 2.2304t1.224 1.7408q.8704.6528 2.3936.6528 1.5504 0 2.3392-.68.816-.68 1.1152-1.7408.3264-1.0608.3264-2.2032v-10.744h4.4064v10.4992q0 2.856-.8704 4.8688t-2.6928 3.0736q-1.8224 1.0336-4.6784 1.0336m14.6608-.2176V21.3224h-5.7936v-4.08h16.048v4.08h-5.848V36.5Zm25.7856.2176q-2.992 0-5.1136-1.1968t-3.2368-3.4q-1.088-2.2032-1.088-5.168 0-3.0192 1.1424-5.2496t3.2368-3.4544q2.1216-1.2512 5.0048-1.2512 2.2304 0 4.0256.7888t2.9104 2.3392q1.1424 1.5232 1.3872 3.8624h-4.216q-.3264-1.3328-1.3328-2.0672-.9792-.7616-2.6656-.7616-1.8224 0-2.9104.8432-1.088.816-1.5776 2.0944-.4624 1.2784-.4624 2.6656 0 1.4416.4896 2.7744.5168 1.3328 1.6048 2.176 1.1152.8432 2.9376.8432 1.088 0 1.904-.3264.8432-.3264 1.3872-.952t.7616-1.496h4.3248q-.2176 2.2576-1.4416 3.808-1.1968 1.5504-3.0736 2.3392-1.8496.7888-3.9984.7888m16.1024 0q-2.1488 0-3.8352-.8704-1.6592-.8704-2.6112-2.5024-.952-1.6592-.952-3.9712 0-2.3664.952-4.0256.9792-1.6864 2.6384-2.5568 1.6592-.8976 3.7536-.8976 2.1216 0 3.7536.9248 1.632.8976 2.584 2.584.952 1.6592.952 4.0256 0 2.312-.9248 3.944-.8976 1.632-2.5296 2.5024-1.632.8432-3.7808.8432m-.0816-3.9984q1.1424 0 1.8224-.4896t.952-1.2512q.2992-.7616.2992-1.5776t-.2992-1.632q-.272-.816-.952-1.3328-.6528-.544-1.8224-.544-1.1424 0-1.8224.544-.68.5168-.9792 1.3328-.2992.7888-.2992 1.632 0 .816.2992 1.6048.3264.7616.9792 1.2512.68.4624 1.8224.4624M211.837 36.5V22.1656h3.9984l.2448 1.4688q.6256-.7072 1.3872-1.088.7888-.3808 1.5504-.5168.7888-.136 1.36-.136 2.04 0 3.1824.9248 1.1696.8976 1.6592 2.4208t.4896 3.3456V36.5h-4.2976v-7.4528q0-.5712-.1088-1.1152-.1088-.5712-.3808-1.0336-.2448-.4896-.7072-.7616-.4624-.2992-1.1968-.2992-.952 0-1.6048.4624t-.952 1.2512q-.2992.7616-.2992 1.7136V36.5Zm18.6048 0-4.8688-14.3344h4.7056L233.3522 33.1l3.0464-10.9344h4.6784L236.2082 36.5Zm17.272.2176q-2.2304 0-3.8624-.8976-1.6048-.8976-2.4752-2.5296-.8704-1.6592-.8704-3.8896t.8976-3.9168 2.5024-2.6384q1.632-.952 3.8352-.952 1.6048 0 2.8288.5168 1.2512.5168 2.1216 1.4688.8976.952 1.3328 2.2576.4624 1.3056.4624 2.856l-.0544.816q-.0272.3808-.136.7888h-9.52q.0816.68.408 1.2512t.9248.8976 1.5232.3264q.6528 0 1.1696-.136.544-.1632.8976-.4352.3536-.2992.4624-.6528h4.2432q-.3536 1.7136-1.36 2.8016-1.0064 1.0608-2.3936 1.5776-1.3872.4896-2.9376.4896m2.6656-9.0304q0-.5712-.2992-1.1152-.272-.544-.8704-.8704-.5984-.3536-1.5504-.3536-.9248 0-1.5504.3536t-.9248.8976-.3264 1.088zM255.33 36.5V22.1656h3.808l.2992 1.5232q.544-.7888 1.1968-1.1696.68-.3808 1.36-.4896.7072-.136 1.36-.136.408 0 .7344.0272.3536 0 .4624.0272v4.1344h-.8976q-1.1424 0-2.0672.3536-.8976.3536-1.4144 1.1696t-.5168 2.2848V36.5Zm15.504.1904q-2.4752 0-3.7264-1.3872-1.2512-1.4144-1.2512-3.808v-5.4944h-2.0672v-3.8352h2.0672v-3.7264h4.3248v3.7264h4.3248v3.8352h-4.3248v4.5424q0 .6528.1904 1.1152t.5984.7344q.4352.2448 1.1152.2448t1.1152-.1904q.4352-.2176.7344-.4624l1.224 3.3728q-.5712.4896-1.36.7888-.7616.2992-1.5232.408-.7616.136-1.4416.136m10.9888.0272q-2.2304 0-3.8624-.8976-1.6048-.8976-2.4752-2.5296-.8704-1.6592-.8704-3.8896t.8976-3.9168 2.5024-2.6384q1.632-.952 3.8352-.952 1.6048 0 2.8288.5168 1.2512.5168 2.1216 1.4688.8976.952 1.3328 2.2576.4624 1.3056.4624 2.856l-.0544.816q-.0272.3808-.136.7888h-9.52q.0816.68.408 1.2512t.9248.8976 1.5232.3264q.6528 0 1.1696-.136.544-.1632.8976-.4352.3536-.2992.4624-.6528h4.2432q-.3536 1.7136-1.36 2.8016-1.0064 1.0608-2.3936 1.5776-1.3872.4896-2.9376.4896m2.6656-9.0304q0-.5712-.2992-1.1152-.272-.544-.8704-.8704-.5984-.3536-1.5504-.3536-.9248 0-1.5504.3536t-.9248.8976-.3264 1.088zm4.9504 8.8128V22.1656h3.808l.2992 1.5232q.544-.7888 1.1968-1.1696.68-.3808 1.36-.4896.7072-.136 1.36-.136.408 0 .7344.0272.3536 0 .4624.0272v4.1344h-.8976q-1.1424 0-2.0672.3536-.8976.3536-1.4144 1.1696t-.5168 2.2848V36.5Z"/>
+				<path fill="#f1f1f1" d="m58.9458 36.5 7.616-19.2576h4.6784L78.7746 36.5h-4.76l-1.0608-2.992h-8.1872l-1.088 2.992zm7.208-6.9904h5.4128l-2.6656-7.4528zm19.2848 7.208q-3.2368 0-5.0048-1.632-1.7408-1.632-1.7408-4.9232v-7.9968h4.3248v7.6704q0 .8432.2176 1.5232.2448.6528.7616 1.0608.544.3808 1.4416.3808.9792 0 1.4416-.4352.4896-.4352.6528-1.1152.1632-.7072.1632-1.4144v-7.6704h4.2976v7.9968q0 3.4544-1.768 5.0048-1.7408 1.5504-4.7872 1.5504M93.381 36.5V22.1656h3.808l.2992 1.5232q.544-.7888 1.1968-1.1696.68-.3808 1.36-.4896.7072-.136 1.36-.136.408 0 .7344.0272.3536 0 .4624.0272v4.1344h-.8976q-1.1424 0-2.0672.3536-.8976.3536-1.4144 1.1696t-.5168 2.2848V36.5Zm14.0352.2176q-1.0064 0-1.904-.272t-1.6048-.816-1.1152-1.36-.408-1.904q0-1.5504.6256-2.448.6528-.9248 1.7408-1.36 1.1152-.4624 2.5296-.5984t2.9376-.136h1.36q0-.68-.272-1.1696-.2448-.5168-.7616-.816t-1.2784-.2992q-.544 0-1.0064.1632-.4624.136-.7888.408-.2992.2448-.3808.6256h-4.3248q.1632-1.2784.7616-2.176.5984-.9248 1.5232-1.496t2.04-.8432q1.1424-.2992 2.3392-.2992 2.1216 0 3.4816.7888 1.3872.7888 2.0672 2.312.7072 1.5232.7072 3.7808V36.5h-3.944l-.0272-1.8768q-.68 1.0336-1.5504 1.4688t-1.632.5168q-.7616.1088-1.1152.1088m1.088-3.3456q.816 0 1.5232-.3536.7072-.3808 1.1424-.952.4624-.5984.4624-1.2784v-.2176h-2.9376q-.3536 0-.7344.0816-.3808.0544-.68.2176-.272.136-.4624.408-.1632.2448-.1632.68 0 .4624.2448.7888.2448.2992.6528.4624.4352.1632.952.1632m15.5312 3.128V17.2424h4.4064v15.2048h9.4928V36.5Zm23.1472.2176q-2.856 0-4.7056-1.0336t-2.7472-3.0464q-.8704-2.0128-.8704-4.896V17.2424h4.4064v10.744q0 1.1696.3536 2.2304t1.224 1.7408q.8704.6528 2.3936.6528 1.5504 0 2.3392-.68.816-.68 1.1152-1.7408.3264-1.0608.3264-2.2032v-10.744h4.4064v10.4992q0 2.856-.8704 4.8688t-2.6928 3.0736q-1.8224 1.0336-4.6784 1.0336m14.6608-.2176V21.3224h-5.7936v-4.08h16.048v4.08h-5.848V36.5Zm25.7856.2176q-2.992 0-5.1136-1.1968t-3.2368-3.4q-1.088-2.2032-1.088-5.168 0-3.0192 1.1424-5.2496t3.2368-3.4544q2.1216-1.2512 5.0048-1.2512 2.2304 0 4.0256.7888t2.9104 2.3392q1.1424 1.5232 1.3872 3.8624h-4.216q-.3264-1.3328-1.3328-2.0672-.9792-.7616-2.6656-.7616-1.8224 0-2.9104.8432-1.088.816-1.5776 2.0944-.4624 1.2784-.4624 2.6656 0 1.4416.4896 2.7744.5168 1.3328 1.6048 2.176 1.1152.8432 2.9376.8432 1.088 0 1.904-.3264.8432-.3264 1.3872-.952t.7616-1.496h4.3248q-.2176 2.2576-1.4416 3.808-1.1968 1.5504-3.0736 2.3392-1.8496.7888-3.9984.7888m16.1024 0q-2.1488 0-3.8352-.8704-1.6592-.8704-2.6112-2.5024-.952-1.6592-.952-3.9712 0-2.3664.952-4.0256.9792-1.6864 2.6384-2.5568 1.6592-.8976 3.7536-.8976 2.1216 0 3.7536.9248 1.632.8976 2.584 2.584.952 1.6592.952 4.0256 0 2.312-.9248 3.944-.8976 1.632-2.5296 2.5024-1.632.8432-3.7808.8432m-.0816-3.9984q1.1424 0 1.8224-.4896t.952-1.2512q.2992-.7616.2992-1.5776t-.2992-1.632q-.272-.816-.952-1.3328-.6528-.544-1.8224-.544-1.1424 0-1.8224.544-.68.5168-.9792 1.3328-.2992.7888-.2992 1.632 0 .816.2992 1.6048.3264.7616.9792 1.2512.68.4624 1.8224.4624M211.837 36.5V22.1656h3.9984l.2448 1.4688q.6256-.7072 1.3872-1.088.7888-.3808 1.5504-.5168.7888-.136 1.36-.136 2.04 0 3.1824.9248 1.1696.8976 1.6592 2.4208t.4896 3.3456V36.5h-4.2976v-7.4528q0-.5712-.1088-1.1152-.1088-.5712-.3808-1.0336-.2448-.4896-.7072-.7616-.4624-.2992-1.1968-.2992-.952 0-1.6048.4624t-.952 1.2512q-.2992.7616-.2992 1.7136V36.5Zm18.6048 0-4.8688-14.3344h4.7056L233.3522 33.1l3.0464-10.9344h4.6784L236.2082 36.5Zm17.272.2176q-2.2304 0-3.8624-.8976-1.6048-.8976-2.4752-2.5296-.8704-1.6592-.8704-3.8896t.8976-3.9168 2.5024-2.6384q1.632-.952 3.8352-.952 1.6048 0 2.8288.5168 1.2512.5168 2.1216 1.4688.8976.952 1.3328 2.2576.4624 1.3056.4624 2.856l-.0544.816q-.0272.3808-.136.7888h-9.52q.0816.68.408 1.2512t.9248.8976 1.5232.3264q.6528 0 1.1696-.136.544-.1632.8976-.4352.3536-.2992.4624-.6528h4.2432q-.3536 1.7136-1.36 2.8016-1.0064 1.0608-2.3936 1.5776-1.3872.4896-2.9376.4896m2.6656-9.0304q0-.5712-.2992-1.1152-.272-.544-.8704-.8704-.5984-.3536-1.5504-.3536-.9248 0-1.5504.3536t-.9248.8976-.3264 1.088zM255.33 36.5V22.1656h3.808l.2992 1.5232q.544-.7888 1.1968-1.1696.68-.3808 1.36-.4896.7072-.136 1.36-.136.408 0 .7344.0272.3536 0 .4624.0272v4.1344h-.8976q-1.1424 0-2.0672.3536-.8976.3536-1.4144 1.1696t-.5168 2.2848V36.5Zm15.504.1904q-2.4752 0-3.7264-1.3872-1.2512-1.4144-1.2512-3.808v-5.4944h-2.0672v-3.8352h2.0672v-3.7264h4.3248v3.7264h4.3248v3.8352h-4.3248v4.5424q0 .6528.1904 1.1152t.5984.7344q.4352.2448 1.1152.2448t1.1152-.1904q.4352-.2176.7344-.4624l1.224 3.3728q-.5712.4896-1.36.7888-.7616.2992-1.5232.408-.7616.136-1.4416.136m10.9888.0272q-2.2304 0-3.8624-.8976-1.6048-.8976-2.4752-2.5296-.8704-1.6592-.8704-3.8896t.8976-3.9168 2.5024-2.6384q1.632-.952 3.8352-.952 1.6048 0 2.8288.5168 1.2512.5168 2.1216 1.4688.8976.952 1.3328 2.2576.4624 1.3056.4624 2.856l-.0544.816q-.0272.3808-.136.7888h-9.52q.0816.68.408 1.2512t.9248.8976 1.5232.3264q.6528 0 1.1696-.136.544-.1632.8976-.4352.3536-.2992.4624-.6528h4.2432q-.3536 1.7136-1.36 2.8016-1.0064 1.0608-2.3936 1.5776-1.3872.4896-2.9376.4896m2.6656-9.0304q0-.5712-.2992-1.1152-.272-.544-.8704-.8704-.5984-.3536-1.5504-.3536-.9248 0-1.5504.3536t-.9248.8976-.3264 1.088zm4.9504 8.8128V22.1656h3.808l.2992 1.5232q.544-.7888 1.1968-1.1696.68-.3808 1.36-.4896.7072-.136 1.36-.136.408 0 .7344.0272.3536 0 .4624.0272v4.1344h-.8976q-1.1424 0-2.0672.3536-.8976.3536-1.4144 1.1696t-.5168 2.2848V36.5Z"/>
 			</svg>
 			<div class="app-preloader-bar"><span></span></div>
 		</div>
@@ -93,32 +102,35 @@
 	<div class="page-wrapper">
 		<header class="page-header">
 			<div class="brand-lockup">
-				<svg class="brand-logo" width="56" height="56" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<path d="M14 1.3L25 7.65V20.35L14 26.7L3 20.35V7.65L14 1.3Z"/>
-					<circle cx="14" cy="14" r="6.3" stroke="var(--accent)" stroke-width="2.0"/>
-					<circle cx="14" cy="14" r="2.65" fill="currentColor" stroke="none"/>
+				<svg class="brand-logo" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28">
+					<defs>
+						<clipPath id="a">
+							<path d="m15.232.339 9.984 5.764c.783.452 1.231 1.229 1.231 2.134v11.527c0 .905-.448 1.681-1.231 2.133l-9.984 5.764c-.784.452-1.68.452-2.464 0l-9.985-5.764c-.783-.452-1.231-1.228-1.231-2.133V8.237c0-.905.448-1.682 1.231-2.134L12.768.339c.784-.452 1.68-.452 2.464 0"/>
+						</clipPath>
+					</defs>
+					<path fill="#f1f1f1" d="m15.232.339 9.984 5.764c.783.452 1.231 1.229 1.231 2.134v11.527c0 .905-.448 1.681-1.231 2.133l-9.984 5.764c-.784.452-1.68.452-2.464 0l-9.985-5.764c-.783-.452-1.231-1.228-1.231-2.133V8.237c0-.905.448-1.682 1.231-2.134L12.768.339c.784-.452 1.68-.452 2.464 0"/>
+					<g clip-path="url(#a)">
+						<path fill="#3b82f6" d="M8.269 12.975c-1.504,1.025 -2.598,2.474 -3.191,4.103 -0.742,2.041 -0.704,4.373 0.292,6.51 0.995,2.132 2.754,3.658 4.792,4.4 2.04,0.743 4.372,0.704 6.51,-0.293 1.249,-0.581 2.737,-0.036 3.317,1.214 0.581,1.251 0.038,2.738 -1.213,3.319 -3.369,1.57 -7.064,1.623 -10.312,0.441 -3.253,-1.183 -6.052,-3.604 -7.625,-6.977 -1.57,-3.369 -1.624,-7.062 -0.442,-10.311 1.048,-2.88 3.064,-5.402 5.853,-7.035 0.224,-0.131 0.31,-0.408 0.201,-0.642l-0.571 -1.227c-0.077,-0.164 -0.062,-0.343 0.04,-0.493 0.103,-0.149 0.263,-0.228 0.445,-0.216l8.879 0.592c0.187,0.013 0.34,0.118 0.42,0.287 0.079,0.17 0.061,0.355 -0.05,0.506l-5.253 7.182c-0.107,0.147 -0.272,0.221 -0.453,0.202 -0.18,-0.016 -0.327,-0.12 -0.404,-0.286l-0.501 -1.075c-0.065,-0.136 -0.175,-0.23 -0.321,-0.27 -0.146,-0.04 -0.288,-0.016 -0.413,0.069l0 0zm9.371 0.688l-5.255 7.181c-0.11,0.152 -0.128,0.338 -0.048,0.507 0.078,0.17 0.232,0.274 0.419,0.287l8.878 0.592c0.182,0.012 0.343,-0.066 0.445,-0.216 0.103,-0.15 0.118,-0.329 0.041,-0.494l-0.571 -1.225c-0.11,-0.234 -0.022,-0.511 0.2,-0.642 2.79,-1.632 4.806,-4.156 5.854,-7.035 1.183,-3.25 1.128,-6.944 -0.441,-10.313 -1.573,-3.373 -4.373,-5.792 -7.625,-6.976 -3.249,-1.182 -6.944,-1.128 -10.311,0.442 -1.252,0.581 -1.795,2.067 -1.215,3.318 0.581,1.25 2.067,1.795 3.318,1.214 2.138,-0.997 4.469,-1.036 6.51,-0.293 2.038,0.743 3.797,2.267 4.79,4.399 0.997,2.137 1.036,4.47 0.293,6.511 -0.593,1.629 -1.687,3.078 -3.191,4.104 -0.127,0.085 -0.269,0.108 -0.415,0.068 -0.146,-0.04 -0.256,-0.133 -0.319,-0.27l-0.502 -1.075c-0.076,-0.165 -0.223,-0.269 -0.404,-0.286 -0.18,-0.018 -0.344,0.055 -0.451,0.202l0 0z"/>
+					</g>
 				</svg>
-				<div class="brand-text">
-					<div class="brand-title-row">
-						<h1>Aura LUT Converter</h1>
-						<span class="brand-version" id="appVersionBadge"></span>
-					</div>
-					<p class="subtitle" data-i18n="subtitle">Offline 3D LUT converter and visual previewer</p>
+				<div class="brand-title-row">
+					<h1>Aura LUT Converter</h1>
+					<span class="brand-version" id="appVersionBadge" data-doc-open="changelog" role="button" tabindex="0"></span>
 				</div>
 			</div>
-
 			<nav class="header-nav" aria-label="Header navigation">
-
-				<!-- Клавиатура (с тултипом) -->
-				<div class="header-item header-keys" tabindex="0" data-icon="keyboard">
+				<!-- Клавиатура -->
+				<div class="header-item header-keys" tabindex="0">
 					<span data-i18n="navKeys">Hotkeys</span>
+					<span class="nav-chevron" data-icon="chevronDown"></span>
 					<div id="keysTooltip" class="tooltip-box tooltip-bottom tooltip-right keys-tooltip"></div>
 				</div>
 
-				<!-- Настройки (выпадающее меню с тумблерами) -->
+				<!-- Настройки -->
 				<div class="header-settings" tabindex="0">
-					<div class="header-item" data-icon="settings">
+					<div class="header-item">
 						<span data-i18n="navSettings">Settings</span>
+						<span class="nav-chevron" data-icon="chevronDown"></span>
 					</div>
 					<div class="header-lang-dropdown">
 						<div class="header-settings-menu" id="settingsMenu" role="menu"></div>
@@ -126,28 +138,22 @@
 				</div>
 
 				<!-- Справка -->
-				<button type="button" class="header-item header-doc-btn" data-doc-open="help" data-icon="docs">
+				<button type="button" class="header-item header-doc-btn" data-doc-open="help">
 					<span data-i18n="navHelp">Help</span>
 					<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipHelp">How to use the app</span>
 				</button>
 
 				<!-- О программе -->
-				<button type="button" class="header-item header-doc-btn" data-doc-open="about" data-icon="about">
+				<button type="button" class="header-item header-doc-btn" data-doc-open="about">
 					<span data-i18n="navAbout">About</span>
 					<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipAbout">About the app &amp; features</span>
 				</button>
 
-				<!-- Внешняя ссылка
-				<a class="header-item header-extlink" href="#" target="_blank" rel="noopener noreferrer" data-icon="extLink">
-					<span data-i18n="navExtlink">External Link</span>
-					<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipExtlink">Get out of here ;)</span>
-				</a>
-				-->
-
-				<!-- Язык (выпадающее меню при наведении) -->
+				<!-- Язык -->
 				<div class="header-lang" tabindex="0">
-					<div class="header-item" data-icon="lang">
+					<div class="header-item">
 						<span id="currentLangCode">EN</span>
+						<span class="nav-chevron" data-icon="chevronDown"></span>
 					</div>
 					<div class="header-lang-dropdown">
 						<div class="header-lang-menu" id="langMenu" role="menu"></div>
@@ -155,21 +161,22 @@
 				</div>
 			</nav>
 		</header>
-		<div class="workspace">
-			<div class="container">
-				<section class="card">
-					<div class="card-title">
-						<span data-i18n="panelGeneratorTitle">Identity Hald CLUT Generator</span>
-						<span class="badge" data-i18n="panelGeneratorBadge">16-bit PNG (Lossless)</span>
+		<main class="workspace triptych">
+			<!-- ЛЕВАЯ КОЛОНКА -->
+			<div class="left-col">
+				<!-- Карточка 1: Генератор Hald CLUT -->
+				<section class="col-pane" id="generatorPane">
+					<div class="pane-head">
+						<span data-i18n="panelGeneratorTitle">Hald CLUT Generator</span>
 					</div>
-					<div class="row">
-						<div>
-							<label for="genSize" class="label-with-help">
-								<span data-i18n="genSizeLabel">Grid Size (Level)</span>
-								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-bottom" data-i18n="tipGenSize"><strong>Level</strong> defines the&nbsp;precision of&nbsp;the&nbsp;color cube.<br><br>• <strong>Level&nbsp;8</strong> (64³ = 512×512&nbsp;px) is&nbsp;the&nbsp;standard for&nbsp;most photo and&nbsp;video editors.<br><br>• <strong>Level&nbsp;12–16</strong> provide maximum gradient smoothness for professional cinema grading.</span>
-								</span>
-							</label>
+					<div class="gen-sub">
+						<label for="genSize" class="label-with-help">
+							<span data-i18n="genSizeLabel">Grid Size (Level)</span>
+							<span class="help-tip" tabindex="0" data-icon="tipHelp">
+								<span class="tooltip-box tooltip-bottom" data-i18n="tipGenSize"><strong>Level</strong> defines the&nbsp;precision of&nbsp;the&nbsp;color cube.<br><br>• <strong>Level&nbsp;8</strong> (64³ = 512×512&nbsp;px) is&nbsp;the&nbsp;standard for&nbsp;most photo and&nbsp;video editors.<br><br>• <strong>Level&nbsp;12–16</strong> provide maximum gradient smoothness for professional cinema grading.</span>
+							</span>
+						</label>
+						<div class="gen-row">
 							<select id="genSize">
 								<option value="4" data-i18n="optGen4">Level 4 – 16³ / 64×64 px</option>
 								<option value="5" data-i18n="optGen5">Level 5 – 25³ / 125×125 px</option>
@@ -179,41 +186,23 @@
 								<option value="16" data-i18n="optGen16">Level 16 – 256³ / 4096×4096 px</option>
 								<option value="obs_64" data-i18n="optGenObs8">OBS CLUT – 64³ / 512×512 px</option>
 							</select>
-						</div>
-						<div class="align-end">
-							<button class="secondary full-width" id="btnGenerate" data-i18n="btnGenerate">Generate &amp; Save PNG</button>
+							<button type="button" class="secondary" id="btnGenerate" data-i18n="btnGenerate">Generate</button>
 						</div>
 					</div>
 				</section>
-				<section class="card">
-					<div class="card-title">
-						<span data-i18n="panelConverterTitle">Batch Converter</span>
-						<span class="badge" data-i18n="panelConverterBadge">Tetrahedral 3D Interpolation</span>
+
+				<!-- Карточка 2: Конвертер (верхняя часть с параметрами) -->
+				<section class="col-pane grow">
+					<div class="pane-head">
+						<span data-i18n="panelConverterTitle">Converter</span>
 					</div>
-					<label style="margin-bottom: 0;" data-i18n="dropSub">Hald CLUT (PNG, TIFF), as&nbsp;well as&nbsp;various 3D&nbsp;LUT, 1D&nbsp;LUT, ICC, and&nbsp;XMP files. Click a&nbsp;file in&nbsp;the&nbsp;list to&nbsp;preview.</label>
-					<div class="row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-						<div>
-							<label for="inputSizeFilter" class="label-with-help">
-								<span data-i18n="lblFilter">Input Hald Filter</span>
-								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box" data-i18n="tipFilter">Filters the&nbsp;queue when batch-processing mixed files: convert all&nbsp;valid images or&nbsp;only charts of&nbsp;a&nbsp;specific Hald level. Does not affect ready .CUBE, .3DL, and&nbsp;.VLT files.</span>
-								</span>
-							</label>
-							<select id="inputSizeFilter">
-								<option value="auto" selected data-i18n="optFilterAuto">Any Size (Auto)</option>
-								<option value="16">64×64 px / 16³ (Level 4)</option>
-								<option value="25">125×125 px / 25³ (Level 5)</option>
-								<option value="36">216×216 px / 36³ (Level 6)</option>
-								<option value="64">512×512 px / 64³ (Level 8)</option>
-								<option value="144">1728×1728 px / 144³ (Level 12)</option>
-								<option value="256">4096×4096 px / 256³ (Level 16)</option>
-							</select>
-						</div>
+
+					<div class="params-sub">
 						<div>
 							<label for="outputFormatBtn" class="label-with-help">
 								<span data-i18n="lblFormat">Output LUT Format</span>
-								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-center tooltip-cols" data-i18n="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by&nbsp;DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and&nbsp;certain hardware LUT boxes.<br><br><strong>.CSP</strong> — professional Cinespace (Rising Sun Research) floating-point format with input 1D&nbsp;Pre-LUT shaper curves.<br><br><strong>.VLT</strong> — 12-bit 3D&nbsp;LUT format with fixed 17³ grid for Panasonic VariCam and&nbsp;Lumix cameras.<br><br><strong>XMP Profile</strong> — creative 3D&nbsp;LUT profile in&nbsp;.XMP format for Adobe Lightroom and&nbsp;Camera Raw.<br><br><strong>.ICC</strong> — color profile (3D&nbsp;LUT) for Capture One, Photoshop, and&nbsp;color management systems.<br><br><strong>.COSTYLEPACK</strong> — ready-to-use style pack for Capture One (paired .ICC and&nbsp;.COSTYLE files).<br><br><strong>OBS CLUT</strong> — a&nbsp;legacy yet still used tiled Hald&nbsp;CLUT format (512×512&nbsp;px, 64³) for OBS Studio and&nbsp;XSplit.</span>
+								<span class="help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-bottom tooltip-cols" data-i18n="tipFormat"><strong>.CUBE</strong> — universal floating-point industry standard (supported by&nbsp;DaVinci Resolve, Premiere Pro, Photoshop, Final Cut, etc.).<br><br><strong>.3DL</strong> — legacy format for older grading systems and&nbsp;certain hardware LUT boxes.<br><br><strong>.CSP</strong> — professional Cinespace (Rising Sun Research) floating-point format with input 1D&nbsp;Pre-LUT shaper curves.<br><br><strong>.VLT</strong> — 12-bit 3D&nbsp;LUT format with fixed 17³ grid for Panasonic VariCam and&nbsp;Lumix cameras.<br><br><strong>XMP Profile</strong> — creative 3D&nbsp;LUT profile in&nbsp;.XMP format for Adobe Lightroom and&nbsp;Camera Raw.<br><br><strong>.ICC</strong> — color profile (3D&nbsp;LUT) for Capture One, Photoshop, and&nbsp;color management systems.<br><br><strong>.COSTYLEPACK</strong> — ready-to-use style pack for Capture One (paired .ICC and&nbsp;.COSTYLE files).<br><br><strong>OBS CLUT</strong> — a&nbsp;legacy yet still used tiled Hald&nbsp;CLUT format (512×512&nbsp;px, 64³) for OBS Studio and&nbsp;XSplit.</span>
 								</span>
 							</label>
 							<div class="multi-select" id="outputFormatWrap">
@@ -243,7 +232,7 @@
 										<span class="toggle-switch" aria-hidden="true"></span>
 									</label>
 									<label class="multi-select-option">
-										<span>XMP Profile</span>
+										<span data-i18n="fmtXmpProfile">.XMP (Profile)</span>
 										<input type="checkbox" value="xmp">
 										<span class="toggle-switch" aria-hidden="true"></span>
 									</label>
@@ -265,11 +254,12 @@
 								</div>
 							</div>
 						</div>
+
 						<div>
 							<label for="targetCubeSize" class="label-with-help">
 								<span data-i18n="lblGrid">Output Grid Size</span>
-								<span class="help-tip" tabindex="0" data-icon="help">
-									<span class="tooltip-box tooltip-right" data-i18n="tipGrid">Defines the&nbsp;resolution of&nbsp;the&nbsp;output 3D&nbsp;cube:<br>• <strong>17×17×17</strong> — lightweight LUT for on-camera monitors and&nbsp;some cameras.<br>• <strong>33×33×33</strong> — optimal standard for photo &amp;&nbsp;video editing and&nbsp;streaming.<br>• <strong>64×64×64 / 65×65×65</strong> — high precision for complex curves (cinema grading).<br>• <strong>Match Source</strong> — preserves the&nbsp;original grid density without resampling.<br><br><strong>Note:</strong> Does not affect .VLT, XMP &amp;&nbsp;OBS&nbsp;CLUT output files.</span>
+								<span class="help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-bottom tooltip-right" data-i18n="tipGrid">Defines the&nbsp;resolution of&nbsp;the&nbsp;output 3D&nbsp;cube:<br>• <strong>17×17×17</strong> — lightweight LUT for on-camera monitors and&nbsp;some cameras.<br>• <strong>33×33×33</strong> — optimal standard for photo &amp;&nbsp;video editing and&nbsp;streaming.<br>• <strong>64×64×64 / 65×65×65</strong> — high precision for complex curves (cinema grading).<br>• <strong>Match Source</strong> — preserves the&nbsp;original grid density without resampling.<br><br><strong>Note:</strong> Does not affect .VLT, XMP &amp;&nbsp;OBS&nbsp;CLUT output files.</span>
 								</span>
 							</label>
 							<select id="targetCubeSize">
@@ -283,114 +273,288 @@
 							</select>
 						</div>
 					</div>
-					<input type="file" id="fileInput" accept=".cube,.3dl,.csp,.vlt,.look,.xmp,.1dlut,.1dl,.ilut,.lut,.txt,.dat,.alut,.icc,.icm,.costylepack,.png,.tif,.tiff" multiple hidden>
-					<div class="file-list-wrapper" id="fileListContainer">
-						<div class="list-header">
+					<input type="file" id="fileInput" accept=".cube,.3dl,.csp,.vlt,.look,.xmp,.1dlut,.1dl,.ilut,.lut,.txt,.dat,.alut,.icc,.icm,.costylepack,.zip,.png,.tif,.tiff" multiple hidden>
+
+					<!-- Очередь файлов -->
+					<div class="queue-sub file-list-wrapper" id="fileListContainer">
+						<div class="queue-sub-head list-header">
 							<div class="list-header-info">
 								<span id="fileCountLabel">Ready to convert: 0 of 0</span>
 								<button type="button" id="selectedCountBadge" class="selected-count-badge hidden"></button>
 							</div>
-							<div class="list-header-actions">
-								<button type="button" class="text-btn text-btn-warn hidden" id="btnRemoveInvalid" data-i18n="btnRemoveInvalid">Remove flawed</button>
-								<button type="button" class="text-btn" id="btnAddMore" data-i18n="btnAddMore">Add files</button>
-								<button type="button" class="text-btn" id="btnClear" data-i18n="btnClear">Clear list</button>
+							<div class="queue-sub-btns list-header-actions">
+								<button type="button" class="btn-mini text-btn-warn hidden" id="btnRemoveInvalid" data-i18n="btnRemoveInvalid">Remove flawed</button>
+								<button type="button" class="btn-mini" id="btnAddMore" data-i18n="btnAddMore" title="Add files">+</button>
+								<button type="button" class="btn-mini" id="btnClear" data-i18n="btnClear">Clear</button>
 							</div>
 						</div>
-						<ul class="file-list" id="fileList"></ul>
-						<div class="empty-list-hint" id="emptyListHint" data-i18n="emptyListHint">Drag &amp; drop files here or click «Add files»</div>
-					</div>
-					<div class="status visible" id="statusBox">
-						<span id="statusText" data-i18n="statusIdle">Add files to get started.</span>
-						<div class="status-progress hidden" id="statusProgressWrap">
-							<div class="status-progress-bar" id="statusProgressBar"></div>
+
+						<ul class="file-list q-list" id="fileList"></ul>
+
+						<div class="empty-drop empty-list-hint" id="emptyListHint">
+							<span class="empty-icon" data-icon="emptyCube" aria-hidden="true"></span>
+							<strong data-i18n="emptyQueueTitle">Queue is empty</strong>
+							<span data-i18n="emptyListHint">Click «+» above or drag &amp; drop LUT files here</span>
+							<span class="empty-exts-list" id="emptyExtsList"></span>
 						</div>
 					</div>
-					<div class="actions">
-						<button id="btnConvert" disabled data-i18n="btnConvertDefault">Convert &amp; Save</button>
+
+					<!-- Нижняя панель телеметрии и кнопка конвертации -->
+					<div class="exp-box">
+						<div class="status visible telemetry-wrap st-idle" id="statusBox">
+							<div class="telemetry-row">
+								<div class="telemetry-left">
+									<span class="tel-led"></span>
+									<span class="tel-msg" id="statusText" data-i18n="statusIdle">Add files to get started.</span>
+								</div>
+								<span class="tel-pct" id="statusCountPct"></span>
+							</div>
+							<div class="status-progress tel-track" id="statusProgressWrap">
+								<div class="status-progress-bar tel-fill" id="statusProgressBar"></div>
+							</div>
+						</div>
+						<div class="actions">
+							<button type="button" class="btn-go" id="btnConvert" disabled data-i18n="btnConvertDefault">Convert</button>
+						</div>
 					</div>
 				</section>
 			</div>
-			<aside class="preview-panel card">
-				<div class="card-title">
-					<span data-i18n="panelPreviewTitle">LUT Preview</span>
-					<span class="badge" data-i18n="panelPreviewBadge">Visual 3D LUT Inspection</span>
-				</div>
-				<label style="margin-bottom: 0;" data-i18n="previewHint">Select one of the&nbsp;built-in test charts (below) or&nbsp;upload / drag &amp;&nbsp;drop your own photos (up&nbsp;to&nbsp;10) into the&nbsp;preview area.</label>
-				<div class="preview-stage" id="previewStage">
+
+			<!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Монитор превью -->
+			<section class="center-stage preview-panel">
+				<div class="preview-stage viewport-area" id="previewStage">
 					<canvas id="previewCanvas"></canvas>
-					<div class="split-line" id="splitLine"><div class="split-handle"><span>&lt;&thinsp;&gt;</span></div></div>
-					<div class="preview-labels" id="previewLabels">
-						<span id="lblBeforeSpan" data-i18n="lblBefore">BEFORE</span>
-						<span id="lblWithLutSpan" class="preview-label-center hidden" data-i18n="lblWithLut">WITH LUT</span>
-						<span id="lblWithoutLutSpan" class="preview-label-center hidden" data-i18n="lblWithoutLut">WITHOUT LUT</span>
-						<span id="lblAfterSpan" data-i18n="lblAfter">AFTER</span>
+
+					<!-- Плавающая плашка имени активного LUT в левом верхнем углу -->
+					<div class="hud-top-left" id="hudActiveLutWrap">
+						<strong id="hudActiveLut" data-i18n="hudNoLut">No LUT selected</strong>
 					</div>
-					<div id="previewNoneOverlay" class="preview-none-overlay" hidden aria-hidden="true" data-icon="eyeClosed"></div>
-					<div id="previewLutErrorBadge" class="preview-lut-error-badge hidden" aria-hidden="true">
-						<span data-icon="warning"></span>
-						<span id="previewLutErrorText"></span>
-						<span data-icon="warning"></span>
+
+					<div class="split-line" id="splitLine">
+						<div class="split-handle" data-icon="splitHandle"></div>
+					</div>
+
+					<div class="preview-labels" id="previewLabels">
+						<span id="lblBeforeSpan" data-i18n="modeOrigShort">Original</span>
+						<span id="lblWithLutSpan" class="preview-label-center hidden" data-i18n="modeLutShort">LUT</span>
+						<span id="lblWithoutLutSpan" class="preview-label-center hidden" data-i18n="modeOrigShort">Original</span>
+						<span id="lblAfterSpan" data-i18n="modeLutShort">LUT</span>
+					</div>
+
+					<div id="previewNoneOverlay" class="preview-none-overlay" hidden aria-hidden="true">
+						<svg viewBox="0 0 900 600" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+							<!-- Внешние уголки кадра 3:2 -->
+							<path d="M24 72V24h48M876 72V24h-48M24 528v48h48M876 528v48h-48"/>
+							<!-- Уголки безопасной зоны (Safe Area) -->
+							<path d="M78 114V78h36M822 114V78h-36M78 486v36h36M822 486v36h-36" opacity="0.65"/>
+							<!-- Короткие риски по центрам сторон -->
+							<path d="M450 24v12M450 564v12M24 300h12M864 300h12" opacity="0.55"/>
+							<!-- Центральный крест -->
+							<path d="M450 286v28M436 300h28" stroke-width="1" opacity="0.6"/>
+							<!-- Матрица из 17 точек автофокуса (5 + 7 + 5) -->
+							<g stroke-width="1.1" opacity="0.78">
+								<rect x="314" y="214" width="16" height="16" rx="1.5"/>
+								<circle cx="322" cy="222" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="378" y="214" width="16" height="16" rx="1.5"/>
+								<circle cx="386" cy="222" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="442" y="214" width="16" height="16" rx="1.5"/>
+								<circle cx="450" cy="222" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="506" y="214" width="16" height="16" rx="1.5"/>
+								<circle cx="514" cy="222" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="570" y="214" width="16" height="16" rx="1.5"/>
+								<circle cx="578" cy="222" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="250" y="292" width="16" height="16" rx="1.5"/>
+								<circle cx="258" cy="300" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="314" y="292" width="16" height="16" rx="1.5"/>
+								<circle cx="322" cy="300" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="378" y="292" width="16" height="16" rx="1.5"/>
+								<circle cx="386" cy="300" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="440" y="290" width="20" height="20" rx="2" stroke="var(--accent)" stroke-width="1.4" opacity="1"/>
+								<rect x="506" y="292" width="16" height="16" rx="1.5"/>
+								<circle cx="514" cy="300" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="570" y="292" width="16" height="16" rx="1.5"/>
+								<circle cx="578" cy="300" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="634" y="292" width="16" height="16" rx="1.5"/>
+								<circle cx="642" cy="300" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="314" y="370" width="16" height="16" rx="1.5"/>
+								<circle cx="322" cy="378" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="378" y="370" width="16" height="16" rx="1.5"/>
+								<circle cx="386" cy="378" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="442" y="370" width="16" height="16" rx="1.5"/>
+								<circle cx="450" cy="378" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="506" y="370" width="16" height="16" rx="1.5"/>
+								<circle cx="514" cy="378" r="1.3" fill="currentColor" stroke="none"/>
+								<rect x="570" y="370" width="16" height="16" rx="1.5"/>
+								<circle cx="578" cy="378" r="1.3" fill="currentColor" stroke="none"/>
+							</g>
+						</svg>
+					</div>
+
+					<div class="preview-lut-error-badge hidden" id="previewLutErrorBadge" role="status" aria-live="polite"><span id="previewLutErrorText" data-i18n="previewLutError">LUT Error</span></div>
+				</div>
+
+				<div class="monitor-dock preview-controls">
+					<div class="mode-pill view-mode-group" role="group">
+						<span class="view-mode-pill" aria-hidden="true"></span>
+						<button type="button" id="btnTogglePreview" class="preview-icon-btn" aria-label="Toggle preview">
+							<span data-icon="eyeClosed"></span>
+						</button>
+						<button type="button" id="btnModeSplit" class="view-mode-btn active" data-view-mode="split" data-i18n="modeSplitShort">Split</button>
+						<button type="button" id="btnModeLut" class="view-mode-btn" data-view-mode="lut" data-i18n="modeLutShort">LUT</button>
+						<button type="button" id="btnModeOrig" class="view-mode-btn" data-view-mode="orig" data-i18n="modeOrigShort">Original</button>
+					</div>
+
+					<div id="lutIntensityRow" class="intensity-grp preview-intensity-row is-disabled">
+						<label id="lutIntensityLabel" data-i18n="lblLutIntensity">Intensity</label>
+						<input type="range" id="lutIntensitySlider" class="lut-slider" min="0" max="100" step="1" value="100" disabled>
+						<strong id="lutIntensityValue" class="intensity-val preview-intensity-value">100%</strong>
+					</div>
+
+					<div class="monitor-dock-right">
+						<button type="button" id="btnGalleryPrev" class="btn secondary preview-nav-btn help-tip" data-i18n-aria="tipGalleryPrev" aria-label="Previous chart / photo">
+							<span data-icon="chevronLeft"></span>
+							<span class="tooltip-box tooltip-center tooltip-nowrap" data-i18n="tipGalleryPrev">Previous chart / photo</span>
+						</button>
+						<button type="button" id="btnGalleryNext" class="btn secondary preview-nav-btn help-tip" data-i18n-aria="tipGalleryNext" aria-label="Next chart / photo">
+							<span data-icon="chevronRight"></span>
+							<span class="tooltip-box tooltip-center tooltip-nowrap" data-i18n="tipGalleryNext">Next chart / photo</span>
+						</button>
+						<button type="button" id="btnSnapshot" class="btn secondary btn-snap preview-snapshot-btn help-tip" data-i18n-aria="tipSnapshot" disabled>
+							<span data-i18n="btnSaveSnapshot">Save Snapshot</span>
+							<span class="snapshot-ext-wrap">(<span id="snapshotFormatLabel" class="snapshot-ext-label">JPG</span>)</span>
+							<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n="tipSnapshot">Save snapshot (JPG, Alt — PNG)</span>
+						</button>
 					</div>
 				</div>
-				<div class="preview-controls">
-					<div id="lutIntensityRow" class="preview-intensity-row is-disabled">
-						<label id="lutIntensityLabel" data-i18n="lblLutIntensity">LUT intensity</label>
-						<input type="range" id="lutIntensitySlider" min="0" max="100" step="1" value="100" disabled>
-						<span id="lutIntensityValue" class="preview-intensity-value">100%</span>
-					</div>
-					<div class="preview-btns">
-						<div class="chart-select-wrap">
-							<button type="button" id="btnTogglePreview" class="preview-icon-btn help-tip" aria-label="Toggle preview">
-								<span data-icon="eyeOpen"></span>
-								<span data-icon="eyeClosed"></span>
-								<span class="tooltip-box tooltip-left-compact" data-i18n="tipTogglePreview">Toggle preview</span>
-							</button>
-							<div class="view-mode-group" role="group">
-								<span class="view-mode-pill" aria-hidden="true"></span>
-								<button type="button" id="btnModeSplit" class="view-mode-btn help-tip active" data-view-mode="split" data-i18n-aria="keyModeSplit" data-icon="viewSplit">
-									<span class="tooltip-box tooltip-compact" data-i18n="keyModeSplit">Split view</span>
-								</button>
-								<button type="button" id="btnModeLut" class="view-mode-btn help-tip" data-view-mode="lut" data-i18n-aria="keyModeLut" data-icon="viewLut">
-									<span class="tooltip-box tooltip-compact" data-i18n="keyModeLut">LUT only</span>
-								</button>
-								<button type="button" id="btnModeOrig" class="view-mode-btn help-tip" data-view-mode="orig" data-i18n-aria="keyModeOrig" data-icon="viewOrig">
-									<span class="tooltip-box tooltip-compact" data-i18n="keyModeOrig">Original only</span>
-								</button>
+			</section>
+			<!-- ПРАВАЯ КОЛОНКА: Галерея -->
+			<aside class="col-pane gallery-pane">
+				<div class="pane-head">
+					<span data-i18n="panelGalleryTitle">Gallery</span>
+				</div>
+
+				<!-- Скрытые элементы для полной обратной совместимости с текущим JS-контроллером -->
+				<select id="testChartSelect" hidden>
+					<option value="cine" data-i18n="chartCine" data-tip="tipChartCine">Cine Mix</option>
+					<option value="checker" data-i18n="chartChecker" data-tip="tipChartChecker">ColorChecker Classic</option>
+					<option value="skins" data-i18n="chartSkins" data-tip="tipChartSkins">Skin Tone Palette</option>
+					<option value="wheels" data-i18n="chartWheels" data-tip="tipChartWheels">HSL Color Wheels</option>
+					<option value="vector" data-i18n="chartVector" data-tip="tipChartVector">Vectorscope Patches</option>
+					<option value="zones" data-i18n="chartZones" data-tip="tipChartZones">Exposure Zones &amp; Tone Curves</option>
+					<option value="clipping" data-i18n="chartClipping" data-tip="tipChartClipping">Shadows &amp; Highlights Clipping</option>
+					<option value="banding" data-i18n="chartBanding" data-tip="tipChartBanding">Gradient Smoothness (Banding)</option>
+					<option value="neon" data-i18n="chartNeon" data-tip="tipChartNeon">Neon &amp; High-Chroma Stress</option>
+				</select>
+				<button type="button" id="btnRemovePhoto" hidden></button>
+				<input type="file" id="photoInput" accept="image/*" multiple hidden>
+
+				<div class="gal-body">
+					<!-- Секция 1: Тестовые таблицы -->
+					<div class="gal-sec">
+						<div class="gal-sec-title">
+							<span data-i18n="galChartsTitle">Test Charts</span>
+							<button type="button" class="grp-sw" id="toggleChartsGroup" aria-label="Toggle all test charts"></button>
+						</div>
+						<div class="thumb-grid" id="testChartsGrid">
+							<div class="thumb active" data-chart="cine">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartCineShort">Cine Mix</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartCine">Cine Mix</span>
+								</span>
 							</div>
-							<select id="testChartSelect">
-								<option value="cine" data-i18n="chartCine" data-tip="tipChartCine">Cine Mix</option>
-								<option value="checker" data-i18n="chartChecker" data-tip="tipChartChecker">ColorChecker Classic</option>
-								<option value="skins" data-i18n="chartSkins" data-tip="tipChartSkins">Skin Tone Palette</option>
-								<option value="wheels" data-i18n="chartWheels" data-tip="tipChartWheels">HSL Color Wheels</option>
-								<option value="vector" data-i18n="chartVector" data-tip="tipChartVector">Vectorscope Patches</option>
-								<option value="zones" data-i18n="chartZones" data-tip="tipChartZones">Exposure Zones &amp; Tone Curves</option>
-								<option value="clipping" data-i18n="chartClipping" data-tip="tipChartClipping">Shadows &amp; Highlights Clipping</option>
-								<option value="banding" data-i18n="chartBanding" data-tip="tipChartBanding">Gradient Smoothness (Banding)</option>
-								<option value="neon" data-i18n="chartNeon" data-tip="tipChartNeon">Neon &amp; High-Chroma Stress</option>
-							</select>
-							</select>
-							<button type="button" class="preview-icon-btn preview-icon-btn-danger help-tip hidden" id="btnRemovePhoto" data-i18n-aria="tipRemovePhoto" data-icon="trash">
-								<span class="tooltip-box tooltip-compact" data-i18n="tipRemovePhoto">Remove current photo</span>
-							</button>
-							<button type="button" class="preview-icon-btn preview-icon-btn-danger help-tip hidden" id="btnRemoveAllPhotos" data-i18n-aria="tipRemoveAllPhotos" data-icon="reset">
-								<span class="tooltip-box tooltip-compact" data-i18n="tipRemoveAllPhotos">Remove all photos</span>
-							</button>
+							<div class="thumb" data-chart="checker">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartCheckerShort">ColorChecker</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartChecker">ColorChecker Classic</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="skins">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartSkinsShort">Skin Tones</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartSkins">Skin Tone Palette</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="wheels">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartWheelsShort">Wheels</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartWheels">HSL Color Wheels</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="vector">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartVectorShort">Vectorscope</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartVector">Vectorscope Patches</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="zones">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartZonesShort">Zones</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartZones">Exposure Zones &amp; Tone Curves</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="clipping">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartClippingShort">Clipping</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartClipping">Shadows &amp; Highlights Clipping</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="banding">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartBandingShort">Banding</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartBanding">Gradient Smoothness (Banding)</span>
+								</span>
+							</div>
+							<div class="thumb" data-chart="neon">
+								<canvas class="thumb-canvas" width="96" height="64"></canvas>
+								<span class="t-lbl" data-i18n="chartNeonShort">Neon</span>
+								<span class="t-sw" title="Include in cycle"></span>
+								<span class="t-info help-tip" tabindex="0" data-icon="tipHelp">
+									<span class="tooltip-box tooltip-right" data-i18n="tipChartNeon">Neon &amp; High-Chroma Stress</span>
+								</span>
+							</div>
 						</div>
-						<div class="preview-upload-group">
-							<button type="button" class="secondary" id="btnUploadPhoto" data-i18n="btnUploadPhoto">Upload Photos</button>
-							<button type="button" id="btnSnapshot" class="preview-icon-btn preview-snapshot-btn help-tip" data-i18n-aria="tipSnapshot" disabled>
-								<span data-icon="snapshot"></span>
-								<span id="snapshotFormatLabel" class="snapshot-ext-label">JPG</span>
-								<span class="tooltip-box tooltip-right tooltip-left-compact" data-i18n="tipSnapshot">Save snapshot (JPG, Alt — PNG)</span>
-							</button>
-						</div>
-						<input type="file" id="photoInput" accept="image/*" multiple hidden>
 					</div>
+
+					<!-- Секция 2: Мои фото -->
+					<div class="gal-sec grow">
+						<div class="gal-sec-title">
+							<span id="photoSecTitle" data-i18n="galPhotosTitle">My Photos</span>
+							<button type="button" class="grp-sw" id="togglePhotosGroup" aria-label="Toggle all user photos"></button>
+						</div>
+						<div id="photoContainer">
+							<div class="thumb-grid hidden" id="userPhotosGrid"></div>
+							<div class="photos-empty" id="emptyPhotosHint">
+								<span class="empty-icon" data-icon="emptyPhoto" aria-hidden="true"></span>
+								<strong data-i18n="emptyPhotosTitle">No photos uploaded</strong>
+								<span data-i18n="emptyPhotosHint">Click «+ Photo» below or drag &amp; drop images here</span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="gal-footer">
+					<button type="button" class="btn secondary" id="btnUploadPhoto" data-i18n="btnAddPhoto">+ Photo</button>
+					<button type="button" class="btn secondary" id="btnRemoveAllPhotos" data-i18n="btnRemoveAllShort" disabled>Remove all</button>
 				</div>
 			</aside>
-		</div>
+		</main>
 	</div>
-
 	<!-- Модальное окно документации (Помощь / О программе) -->
 	<div id="docModal" class="doc-modal hidden" role="dialog" aria-modal="true">
 		<div class="doc-modal-backdrop" data-doc-close="1"></div>
@@ -402,22 +566,22 @@
 	</div>
 
 	<!-- Диалог подтверждения удаления выделенных файлов -->
-	<div id="confirmModal" class="confirm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalText">
-		<div class="confirm-modal-backdrop" data-confirm-close="1"></div>
-		<div class="confirm-modal-window">
-			<div class="confirm-modal-body">
-				<span class="confirm-modal-icon" data-icon="help" aria-hidden="true"></span>
-				<p id="confirmModalText" class="confirm-modal-text"></p>
+	<div id="dialogModal" class="dialog-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dialogModalText">
+		<div class="dialog-modal-backdrop" data-dialog-close="1"></div>
+		<div class="dialog-modal-window">
+			<div class="dialog-modal-body">
+				<span class="dialog-modal-icon" data-icon="dialogHelp" aria-hidden="true"></span>
+				<p id="dialogModalText" class="dialog-modal-text"></p>
 			</div>
-			<div class="confirm-modal-actions">
-				<button type="button" id="confirmBtnYes" class="confirm-btn-yes is-focused" data-i18n="btnYes">Yes</button>
-				<button type="button" id="confirmBtnNo" class="secondary confirm-btn-no" data-i18n="btnNo">No</button>
+			<div class="dialog-modal-actions">
+				<button type="button" id="dialogBtnYes" class="confirm-btn-yes is-focused" data-i18n="btnYes">Yes</button>
+				<button type="button" id="dialogBtnNo" class="secondary confirm-btn-no" data-i18n="btnNo">No</button>
 			</div>
 		</div>
 	</div>
 
 <noscript>
-	<section style="max-width:860px;margin:2rem auto;padding:1.5rem;background:#18181b;color:#f4f4f5;border:1px solid #27272a;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+	<section style="max-width:860px;margin:2rem auto;padding:1.5rem;background:#181818;color:#f1f1f1;border:1px solid #2a2a2a;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
 		<h2>Aura LUT Converter — Free Browser 3D &amp; 1D LUT Converter and Hald CLUT Generator</h2>
 		<p>Aura LUT Converter is a client-side color grading tool that converts, inspects, and previews Lookup Tables locally in your browser without uploading files to any server.</p>
 		<ul>
@@ -426,7 +590,7 @@
 			<li><strong>Real-Time Preview &amp; Diagnostics:</strong> Interactive Before/After split-screen comparison, sRGB and Display P3 color gamut support, LUT intensity control, JPEG/PNG preview snapshot export, built-in test charts, custom photo testing, and automated LUT anomaly detection.</li>
 			<li><strong>Languages:</strong> Available in 20 languages including English, Russian, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Czech, Romanian, Serbian, Turkish, Vietnamese, Indonesian, Japanese, Korean, and Chinese.</li>
 		</ul>
-		<hr style="border:none;border-top:1px solid #27272a;margin:1.25rem 0;">
+		<hr style="border:none;border-top:1px solid #2a2a2a;margin:1.25rem 0;">
 		<h3>Aura LUT Converter — бесплатный онлайн-конвертер 3D и 1D LUT в браузере</h3>
 		<p>Локальный конвертер, генератор тестовых таблиц Hald CLUT (16-бит PNG) и визуальный предпросмотрщик LUT без отправки файлов на сервер. Поддерживает импорт и экспорт .CUBE, .3DL, Panasonic .VLT, OBS CLUT, 8/16-битных PNG и TIFF Hald CLUT, а также 1D LUT (.1dlut, .1dl, .ilut, .lut, .alut, Sony F5LT, LUT16, Lustre, Truelight, Nucoda) с проверкой на дефекты и сравнением «До / После».</p>
 	</section>
@@ -438,7 +602,8 @@
 	"imports": {
 		"@core/": "./js/core/",
 		"@codecs/": "./js/codecs/",
-		"@ui/": "./js/ui/"
+		"@ui/": "./js/ui/",
+		"@locales/": "./locales/"
 	}
 }
 </script>

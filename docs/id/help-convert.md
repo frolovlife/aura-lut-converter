@@ -1,29 +1,33 @@
-# Konversi massal LUT yang sudah jadi
+# Konversi LUT
 
-**Aura LUT Converter** memungkinkan Anda mengonversi puluhan bahkan ratusan tabel warna dari satu format ke format lain dalam sekali jalan serta mengubah kepadatan kisinya dengan akurasi tinggi.
+**Aura LUT Converter** memungkinkan Anda mengonversi puluhan bahkan ratusan tabel warna dari satu format ke format lain serta mengubah kepadatan kisinya dengan presisi tinggi dalam sekali jalan.
 
-## File apa saja yang dapat dimuat
+## Berkas yang didukung
 
-* **Bagan raster:** **Hald CLUT** (Level&nbsp;4–16) dan **OBS CLUT** dalam format **PNG** dan **TIFF** (8 atau 16-bit).
-* **3D&nbsp;LUT berbasis teks:** **.CUBE**, **.3DL**, dan **.VLT** (Panasonic VariCam&nbsp;/ Lumix) dengan ukuran kisi kubik apa pun.
-* **1D&nbsp;LUT berbasis teks:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (otomatis diperluas menjadi kubus 3D&nbsp;65³ penuh).
+* **Tabel raster:** **Hald CLUT** (Level 4–16) dan **OBS CLUT** dalam format **PNG** dan **TIFF** (8 atau 16 bit).
+* **3D LUT teks dan XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK**, serta 3D LUT tertanam dari profil **.XMP** (Adobe Lightroom / Camera Raw).
+* **Profil warna dan paket gaya:** **.ICC** / **.ICM** dan paket gaya Capture One **.COSTYLEPACK**.
+* **1D LUT teks:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (otomatis diperluas menjadi kubus 3D 65³ penuh).
+* **Folder dan arsip:** seluruh folder saat seret-lepas serta arsip **ZIP** dengan ekstraksi otomatis semua tabel yang didukung.
 
-## Cara melakukan konversi massal
+## Cara melakukan konversi
 
-1. **Tambahkan file ke antrean.**
-   Seret file yang diinginkan (atau seluruh isi folder) ke area daftar **Konverter Massal** atau klik **«Tambah File»**. File duplikat akan disaring secara otomatis.
-2. **Filter gambar Hald input secara opsional.**
-   Jika Anda memuat folder berisi file campuran dan hanya ingin mengonversi bagan pada level tertentu (misalnya hanya **Level&nbsp;8**), pilih ukuran yang diinginkan pada **«Filter Hald Input»**. Filter ini tidak memengaruhi file **.CUBE**, **.3DL**, dan **.VLT** yang sudah jadi.
-3. **Pilih satu atau beberapa format output.**
-   Pada menu **«Format LUT Output»**, centang format yang diinginkan:
-   * **.CUBE**&nbsp;— standar universal untuk pengeditan dan gradasi warna.
-   * **.3DL**&nbsp;— untuk sistem grading klasik dan beberapa kotak LUT.
-   * **.VLT**&nbsp;— untuk kamera Panasonic VariCam dan Lumix (kisi tetap 17³ dan nama file hingga 8&nbsp;karakter).
-   * **OBS CLUT**&nbsp;— file siap pakai `*_OBS.png` untuk filter «Terapkan LUT» di&nbsp;OBS Studio.
-4. **Atur ukuran kisi output.**
-   Untuk sebagian besar kebutuhan, pilih **33×33×33**. Jika kepadatan kubus asli harus dipertahankan tanpa perubahan, pilih **Sama seperti sumber (1:1)**.
-5. **Mulai konversi.**
-   Klik **«Konversi &amp;&nbsp;Simpan»** (atau tekan <kbd>Enter</kbd>). Jika satu file dikonversi ke satu format, file akan langsung diunduh; jika ada beberapa file atau format, program akan membuat **arsip ZIP** yang rapi (dibagi ke dalam subfolder saat memilih beberapa format output).
+1. **Tambahkan berkas ke antrean.**
+   Seret berkas yang diinginkan, seluruh folder, atau arsip **ZIP** ke area impor modul **Konverter** atau klik area tersebut untuk memilih berkas secara manual. Berkas duplikat akan disaring secara otomatis.
+2. **Pilih satu atau beberapa format keluaran.**
+   Pada menu **Format LUT Keluaran**, centang format yang Anda perlukan:
+   * **.CUBE** — standar universal untuk penyuntingan dan koreksi warna.
+   * **.3DL** — untuk sistem grading klasik dan kotak LUT profesional.
+   * **.CSP** — format CineSpace dengan presisi titik mengambang 32-bit.
+   * **.VLT** — untuk kamera Panasonic VariCam dan Lumix (kisi tetap 17³ dan nama hingga 8 karakter).
+   * **.XMP** — profil kreatif untuk Adobe Lightroom dan Camera Raw.
+   * **.ICC** — profil warna perangkat.
+   * **.COSTYLEPACK** — paket gaya siap pakai untuk Capture One.
+   * **OBS CLUT** — berkas *_OBS.png siap pakai untuk filter «Terapkan LUT» di OBS Studio.
+3. **Atur ukuran kisi keluaran.**
+   Untuk sebagian besar kebutuhan, pilih **33×33×33**. Jika ingin mempertahankan kepadatan kubus asal tanpa perubahan, pilih **Sama seperti sumber (1:1)**.
+4. **Mulai konversi.**
+   Klik **«Konversi»** (atau tekan tombol <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Jika satu berkas dikonversi ke satu format, program akan menawarkan untuk menyimpannya secara langsung; jika berkas atau formatnya lebih dari satu — program akan membuat **arsip ZIP** terstruktur (tertata dalam subfolder saat beberapa format keluaran dipilih).
 
 > [!NOTE]
-> **Kontrol kualitas dan pelewatan operasi yang tidak perlu:** saat dimuat, setiap LUT otomatis diperiksa dari cacat (tabel kosong, noise, penajaman, vinyet)&nbsp;— jika ditemukan masalah, peringatan akan muncul di&nbsp;daftar. Selain itu, program otomatis melewati konversi yang berlebihan jika file sumber sudah memiliki format dan ukuran kisi yang dipilih.
+> **Pemeriksaan kualitas dan pengabaian operasi yang tidak perlu:** saat dimuat, setiap LUT otomatis diperiksa dari cacat (tabel kosong, derau, penajaman, patahan kurva, vinyet) — jika ditemukan masalah, peringatan akan muncul di daftar. Selain itu, program otomatis melewati konversi «kosong» apabila berkas sumber sudah memiliki format dan ukuran kisi yang dipilih.

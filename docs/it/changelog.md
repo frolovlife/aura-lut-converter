@@ -1,5 +1,22 @@
 # Cronologia delle versioni
 
+## v2.0
+
+Importante aggiornamento architetturale: **Aura LUT Converter** si trasforma da semplice utility a strumento da studio completo per la gestione del colore, l’analisi delle tabelle e il controllo visivo.
+
+* **Interfaccia da studio a tre pannelli.** Lo spazio di lavoro è riorganizzato secondo la logica dei sistemi di color grading: generatore di tabelle di riferimento e convertitore a sinistra, grande monitor visivo al centro, galleria di tabelle di test e foto a destra.
+* **Nuovi formati, profili colore e archivi.** Aggiunti importazione ed esportazione in **.CSP** (con supporto delle curve 1D Pre-LUT), **profili XMP** per Adobe Lightroom e Camera Raw, profili colore **.ICC** / **.ICM** e pacchetti **.COSTYLEPACK** per Capture One, oltre all’estrazione automatica degli **archivi ZIP** durante l’importazione.
+* **Supporto esteso per LUT 1D.** Implementata l’importazione di tabelle 1D professionali da studio: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planare e interlacciato), **Truelight Cube**, **Digital Vision Nucoda**, oltre a **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** e **.TXT**.
+* **Gestione flessibile della gamma dinamica.** Aggiunti mantenimento della gamma HDR estesa senza clipping (per **.CUBE** e **.CSP**), compressione morbida ai limiti della gamma (*Soft Knee*) e possibilità di escludere le curve 1D in ingresso durante l’importazione di **.CSP**.
+* **Motore GPU hardware per il monitor visivo.** Il rendering dell’anteprima è interamente basato su **WebGL2** con texture 3D hardware e calcoli in virgola mobile, velocizzando notevolmente il lavoro ad alte risoluzioni e con griglie dense.
+* **Nuove funzioni di anteprima.** Aggiunta una tabella di test per colori neon e ad alta saturazione e salvataggio configurabile delle istantanee in **JPG / PNG** con regolazione della qualità.
+* **Maggiore precisione diagnostica.** Perfezionati gli algoritmi di analisi delle LUT per individuare difetti e anomalie con maggiore accuratezza.
+* **Menu impostazioni unificato.** Tutti i parametri di funzionamento, spazio colore, istantanee, elaborazione matematica e log di debug sono raccolti in un unico punto nel menu principale con salvataggio flessibile delle opzioni.
+* **Coda file più funzionale.** Aggiunti riordino tramite trascinamento, selezione multipla flessibile e telemetria di stato rinnovata.
+* **Controllo da tastiera potenziato.** Scorciatoie ampiamente arricchite per navigare nella coda e nella galleria, cambiare modalità del monitor, salvare istantanee e scorrere la documentazione.
+* **Documentazione rinnovata.** La guida integrata è stata profondamente rivista, ampliata e allineata alla nuova architettura in tutte le 20 lingue.
+* **Identità visiva e logo aggiornati.** Il logo è stato ripensato secondo i principi del minimalismo e del funzionalismo puro, in cui la forma segue rigorosamente la funzione: un cubo essenziale con frecce direzionali esprime al meglio la conversione LUT e la trasformazione del colore.
+
 ## v1.2
 
 ### Novità

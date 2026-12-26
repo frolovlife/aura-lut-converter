@@ -3,7 +3,7 @@
 Hald CLUT kullanarak bir ön ayarı 3D&nbsp;LUT’a dönüştürürken Lightroom Classic araçlarına ilişkin kapsamlı kılavuz. Tüm ayarlar, LUT tablolarının matematiğinin bunları ne kadar doğru yeniden üretebildiğine göre üç gruba ayrılmıştır.
 
 > [!IMPORTANT]
-> **RAW ve PNG/TIFF farkı:** Lightroom Classic ve Adobe Camera Raw, **RAW dosyaları** ile raster görüntüler (**JPEG, PNG, TIFF**) için farklı bir renk motoru matematiği kullanır. Hald CLUT referans tablosu (PNG) içe aktarıldığında kamera profilleri (örneğin *Adobe Color*, *Camera Vivid* veya üçüncü taraf DCP profilleri) kullanılamaz ve beyaz dengesi Kelvin değerinden `-100…+100` göreceli ölçeğine yeniden hesaplanır. Lightroom’un bu teknik özellikleri nedeniyle birçok RAW ön ayarı otomatik olarak %100 doğrulukla bir LUT’a aktarılamaz ve dışa aktarmadan önce küçük bir manuel ince ayar gerektirir.
+> **RAW ve PNG/TIFF farkı:** Lightroom Classic ve Adobe Camera Raw, **RAW dosyaları** ile raster görüntüler (**JPEG, PNG, TIFF**) için farklı bir renk motoru matematiği kullanır. Hald CLUT referans tablosu (PNG) içe aktarıldığında kamera profilleri (örneğin *Adobe Color*, *Camera Vivid* veya üçüncü taraf DCP profilleri) kullanılamaz ve beyaz dengesi Kelvin değerinden -100…+100 göreceli ölçeğine yeniden hesaplanır. Lightroom’un bu teknik özellikleri nedeniyle birçok RAW ön ayarı otomatik olarak %100 doğrulukla bir LUT’a aktarılamaz ve dışa aktarmadan önce küçük bir manuel ince ayar gerektirir.
 
 ## 1. Mükemmel şekilde aktarılır (çekinmeden kullanın)
 
@@ -29,7 +29,7 @@ Bu araçlar uyarlanabilir veya doğrusal olmayan algoritmalar kullanır. LUT ız
 * **Whites ve Blacks (Beyazlar ve Siyahlar)**&nbsp;— LUT’a dönüştürüldüğünde uç noktalardaki kontrastı sıklıkla abartan veya boğan parlaklık kırpmasıyla çalışır.
   *Ne ile değiştirilmeli:* **Tone Curve** içinde uç noktaları kaydırın.
 * **Profile (En üstteki kamera profili)**&nbsp;— özel profiller veya kamera profilleri (*Camera Standard*, *Vivid* vb.), PNG Hald CLUT tablosuna uygulanmayan gizli LUT’lar ve eğriler içerir. Ön ayar nötr bir temel profil (**Adobe Standard**&nbsp;/ **Color**) kullanıyorsa sorun yoktur; kamera profili kullanıyorsa PNG’ye aktarımda kontrast ve tonlar değişebilir.
-* **Kelvin cinsinden Temp ve Tint (RAW beyaz dengesi)**&nbsp;— ön ayar beyaz dengesini mutlak Kelvin değerinde (örneğin *As&nbsp;Shot* veya 5500&nbsp;K) kaydettiyse, PNG’ye uygulandığında `-100…+100` ölçeğindeki **Temp** kaydırıcısı RAW’dakinden farklı kayabilir. Hald tablosundaki ton sıcaklığının referans fotoğrafla eşleştiğini her zaman görsel olarak kontrol edin.
+* **Kelvin cinsinden Temp ve Tint (RAW beyaz dengesi)**&nbsp;— ön ayar beyaz dengesini mutlak Kelvin değerinde (örneğin *As&nbsp;Shot* veya 5500&nbsp;K) kaydettiyse, PNG’ye uygulandığında -100…+100 ölçeğindeki **Temp** kaydırıcısı RAW’dakinden farklı kayabilir. Hald tablosundaki ton sıcaklığının referans fotoğrafla eşleştiğini her zaman görsel olarak kontrol edin.
 
 ## 3. Aktarılmaz veya LUT’u bozar (mutlaka kapatın)
 

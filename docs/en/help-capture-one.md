@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** is&nbsp;renowned for&nbsp;its color engine and&nbsp;flexible *Color Editor*, yet it&nbsp;lacks native **.CUBE** export. Using **Hald&nbsp;CLUT**, you can capture your Capture&nbsp;One styles and&nbsp;color grades into a&nbsp;full 3D&nbsp;LUT.
 
+> [!NOTE]
+> **Aura LUT Converter** supports direct import of **.COSTYLEPACK** style packs and **.ICC** / **.ICM** color profiles. If you already have a ready-made style or profile file, simply drag and drop it into the converter. The guide below is useful when you want to turn manual color grading or a combination of adjustments directly from an active Capture One project into a LUT.
+
 > [!IMPORTANT]
 > **Capture&nbsp;One color engine specifics:** just like in&nbsp;Lightroom, RAW files in&nbsp;Capture&nbsp;One use an&nbsp;input **camera ICC profile** and&nbsp;a&nbsp;base tone curve (*Film Standard*, *Film Extra Shadow*, etc.), whereas an&nbsp;imported Hald&nbsp;CLUT PNG is&nbsp;processed as&nbsp;a&nbsp;finished sRGB image. Furthermore, Capture&nbsp;One renders its preview based on&nbsp;the active **Proof Profile**&nbsp;&mdash; so&nbsp;be&nbsp;sure to&nbsp;enable **sRGB** proofing before adjusting colors.
 
@@ -48,7 +51,7 @@ Spatial filters and&nbsp;texture effects introduce color artifacts and&nbsp;nois
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;&mdash; 100%** (output dimensions must remain exactly 512&times;512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening**.
-6. Load the exported file into the **Batch Converter** module in&nbsp;**Aura LUT Converter** and&nbsp;convert it&nbsp;to&nbsp;**.CUBE** (**33&times;33&times;33** grid recommended) or&nbsp;your target format.
+6. Add the exported file into the **Converter** module in&nbsp;**Aura LUT Converter** and&nbsp;convert it&nbsp;to&nbsp;**.CUBE** (**33&times;33&times;33** grid recommended) or&nbsp;your target format.
 
 > [!TIP]
 > **Easy style matching before export:** just like in&nbsp;Lightroom, adjusting a&nbsp;style directly on&nbsp;colored Hald&nbsp;CLUT squares is&nbsp;difficult. Import a&nbsp;reference photo into Capture&nbsp;One as&nbsp;a&nbsp;**16-bit PNG or&nbsp;TIFF in&nbsp;sRGB**, toggle comparison mode (**Before / After**, <kbd>Y</kbd>), fine-tune your curves and&nbsp;*Color Editor* on&nbsp;that raster image until it&nbsp;matches the original RAW style, and&nbsp;then transfer the settings onto your reference Hald&nbsp;CLUT via **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) and&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

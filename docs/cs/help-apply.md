@@ -47,7 +47,7 @@ Níže jsou uvedeny stručné návody pro&nbsp;načtení hotových tabulek LUT v
 
 1. V&nbsp;bloku **Sources** (Zdroje) klikněte pravým tlačítkem myši na&nbsp;kameru, záznam hry nebo scénu a&nbsp;zvolte **Filters** (Filtry).
 2. V&nbsp;sekci **Effect Filters** (Efektové filtry) klikněte na&nbsp;**+** a&nbsp;přidejte filtr **Apply LUT** (Použít LUT).
-3. Klikněte na&nbsp;**Browse** (Procházet) a&nbsp;vyberte soubor **.CUBE** nebo **OBS CLUT** (`*_OBS.png`), poté upravte sílu posuvníkem **Amount** (Množství).
+3. Klikněte na&nbsp;**Browse** (Procházet) a&nbsp;vyberte soubor **.CUBE** nebo **OBS CLUT** (*_OBS.png), poté upravte sílu posuvníkem **Amount** (Množství).
 </details>
 
 <details>

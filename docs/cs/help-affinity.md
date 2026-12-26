@@ -33,7 +33,7 @@ Stejně jako v&nbsp;jiných editorech vyvolávají prostorové efekty a&nbsp;mas
    * **Pixel Format:** **Use document format** nebo výslovně **RGB 16-bit** (16&nbsp;bitů).
    * **Size:** ponechte původní velikost (512×512&nbsp;px) bez změny měřítka.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Načtěte uložený soubor do&nbsp;modulu **«Dávkový převodník»** v&nbsp;**Aura LUT Converter** a&nbsp;převeďte jej do&nbsp;**.CUBE** (doporučuje se mřížka **33×33×33**) nebo do&nbsp;požadovaného formátu.
+6. Přidejte uložený soubor do&nbsp;modulu **Převodník** v&nbsp;**Aura LUT Converter** a&nbsp;převeďte jej do&nbsp;**.CUBE** (doporučuje se mřížka **33×33×33**) nebo do&nbsp;požadovaného formátu.
 
 > [!TIP]
 > Pokud vytváříte barevnou korekci v&nbsp;**Affinity Photo** od&nbsp;nuly speciálně pro&nbsp;budoucí LUT, je&nbsp;velmi praktické umístit v&nbsp;dokumentu dvě spodní vrstvy: testovací fotografii a&nbsp;tabulku **Hald CLUT**, a&nbsp;nad ně přidat společnou skupinu vrstev úprav. Dolaďte barvu při pohledu na&nbsp;fotografii a&nbsp;před exportem jednoduše skryjte vrstvu fotografie, aby zůstala pouze upravená **Hald CLUT**.

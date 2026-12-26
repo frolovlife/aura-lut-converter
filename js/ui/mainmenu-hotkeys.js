@@ -7,10 +7,8 @@ const HOTKEY_COLUMNS = [
 			titleKey: 'panelConverterTitle',
 			rows: [
 				{ keys: [{ icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: '/', labelKey: 'keyNavLuts' },
-				{ keys: [{ text: 'PgUp', mac: 'Fn {arrowUp}', wide: true }], labelKey: 'keyNavPageUp' },
-				{ keys: [{ text: 'PgDn', mac: 'Fn {arrowDown}', wide: true }], labelKey: 'keyNavPageDown' },
-				{ keys: [{ text: 'Home', mac: 'Fn {arrowLeft}', wide: true }], labelKey: 'keyNavHome' },
-				{ keys: [{ text: 'End', mac: 'Fn {arrowRight}', wide: true }], labelKey: 'keyNavEnd' },
+				{ keys: [{ text: 'PgUp', mac: 'Fn&nbsp;{arrowUp}', wide: true }, { text: 'PgDn', mac: 'Fn&nbsp;{arrowDown}', wide: true }], joiner: '/', labelKey: 'keyNavPage' },
+				{ keys: [{ text: 'Home', mac: 'Fn&nbsp;{arrowLeft}', wide: true }, { text: 'End', mac: 'Fn&nbsp;{arrowRight}', wide: true }], joiner: '/', labelKey: 'keyNavHomeEnd' },
 				{ keys: [{ textKey: 'keySpace', wide: true, cls: 'kbd-space' }], labelKey: 'keyClickToggle' },
 				{ keys: [{ text: 'Ins', wide: true }], labelKey: 'keySelectLut' },
 				{ keys: [{ text: 'Shift', mac: '⇧', wide: true }, { icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: ['+', '/'], labelKey: 'keySelectArrow' },
@@ -20,27 +18,37 @@ const HOTKEY_COLUMNS = [
 				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { mouse: 'mouseLeft' }], joiner: '+', labelKey: 'keyClickToggle' },
 				{ keys: [{ text: 'Shift', mac: '⇧', wide: true }, { mouse: 'mouseLeft' }], joiner: '+', labelKey: 'keyClickRange' },
 				{ keys: [{ text: 'Del', mac: 'Fn&nbsp;{macDel}', wide: true }, { text: 'Backspace', mac: '{macDel}', wide: true }], joiner: '/', labelKey: 'keyDeleteLut' },
-				{ keys: [{ text: 'Enter', mac: 'Return', wide: true, cls: 'kbd-enter' }], labelKey: 'keyConvert' }
+				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'Enter', mac: 'Return', wide: true, cls: 'kbd-enter' }], joiner: '+', labelKey: 'keyConvert' }
 			]
 		}
 	],
 	[
 		{
-			titleKey: 'panelPreviewTitle',
+			titleKey: 'panelMonitorTitle',
 			rows: [
 				{ keys: [{ icon: 'arrowLeft' }, { icon: 'arrowRight' }], joiner: '/', labelKey: 'keyNavCharts' },
 				{ keys: [{ text: '0' }], labelKey: 'keyTogglePreview' },
-				{ keys: [{ icon: 'kbdSlash' }], labelKey: 'keyModeSplit' },
-				{ keys: [{ icon: 'kbdPlus' }], labelKey: 'keyModeLut' },
-				{ keys: [{ icon: 'kbdMinus' }], labelKey: 'keyModeOrig' },
-				{ keys: [{ mouse: 'mouseLeft' }, { mouse: 'mouseLeft' }], labelKey: 'keyDblClickIntensity' }
+				{ keys: [{ text: '1' }], labelKey: 'keyModeSplit' },
+				{ keys: [{ text: '2' }], labelKey: 'keyModeLut' },
+				{ keys: [{ text: '3' }], labelKey: 'keyModeOrig' },
+				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'S' }], joiner: '+', labelKey: 'keySnapshot' },
+				{ keys: [{ text: 'Ctrl', mac: '⌘', wide: true }, { text: 'Shift', mac: '⇧', wide: true }, { text: 'S' }], joiner: '+', labelKey: 'keySnapshotAlt' }
 			]
 		},
 		{
 			titleKey: 'panelDocsTitle',
 			rows: [
+				{ keys: [{ text: 'H' }, { text: '?' }], joiner: '/', labelKey: 'keyOpenHelp' },
 				{ keys: [{ icon: 'arrowLeft' }, { text: 'Backspace', mac: '{macDel}', wide: true }], joiner: '/', labelKey: 'keyDocsBack' },
 				{ keys: [{ icon: 'arrowRight' }], labelKey: 'keyDocsForward' },
+				{ keys: [{ icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: '/', labelKey: 'keyDocsScroll' },
+				{ keys: [{ text: 'PgUp', mac: 'Fn&nbsp;{arrowUp}', wide: true }, { text: 'PgDn', mac: 'Fn&nbsp;{arrowDown}', wide: true }], joiner: '/', labelKey: 'keyNavPage' },
+				{ keys: [{ text: 'Home', mac: 'Fn&nbsp;{arrowLeft}', wide: true }, { text: 'End', mac: 'Fn&nbsp;{arrowRight}', wide: true }], joiner: '/', labelKey: 'keyDocsHomeEnd' }
+			]
+		},
+		{
+			titleKey: 'panelGlobalTitle',
+			rows: [
 				{ keys: [{ text: 'Esc', wide: true }], labelKey: 'keyCloseModal' }
 			]
 		}

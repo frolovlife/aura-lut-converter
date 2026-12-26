@@ -1,26 +1,19 @@
-# Visuelle Prüfung &amp;&nbsp;Auswahl von&nbsp;LUTs
+# Visuelle Prüfung & LUT-Auswahl
 
-Mit&nbsp;dem integrierten Modul **«LUT-Vorschau»** können Sie&nbsp;die Wirkung jeder geladenen LUT noch vor&nbsp;der Konvertierung in&nbsp;Echtzeit beurteilen&nbsp;— sowohl auf&nbsp;professionellen Testtafeln als auch auf&nbsp;Ihren eigenen Fotos.
+Mit dem integrierten Modul **Visueller Monitor** können Sie jede hinzugefügte LUT bereits vor der Konvertierung in Echtzeit beurteilen — sowohl auf professionellen Kalibrierungstafeln als auch auf Ihren eigenen Fotos.
 
-## Testtafeln und&nbsp;eigene Fotos
+## Kalibrierungstafeln & eigene Fotos
 
-* **8&nbsp;integrierte Testtafeln.** Wählen Sie&nbsp;in&nbsp;der unteren Liste spezialisierte Tafeln für&nbsp;eine schnelle Diagnose: den vielseitigen *Cine-Mix*, *ColorChecker Classic*, *Hautton-Palette*, *Farbräder*, *Vektorskop-Felder*, *Belichtungszonen*, *Tiefen- &amp;&nbsp;Lichter-Clipping* sowie&nbsp;*Verlaufsglätte (Banding)*. Bewegen Sie&nbsp;den Mauszeiger über das Symbol <span data-icon="info"></span> neben dem Namen der&nbsp;Tafel, um zu&nbsp;sehen, worauf genau zu&nbsp;achten ist.
-* **Eigene Fotos hochladen.** Klicken Sie&nbsp;auf&nbsp;**«Eigene Fotos hochladen»** oder&nbsp;ziehen Sie&nbsp;bis&nbsp;zu&nbsp;**10&nbsp;Bilder** direkt in&nbsp;das Vorschaufenster. Ihre Aufnahmen werden nicht ins Internet übertragen, sondern sofort im&nbsp;Arbeitsspeicher des&nbsp;Browsers verarbeitet.
-* **Auswahl des&nbsp;Vorschau-Farbraums.** Im&nbsp;oberen Menü können Sie&nbsp;zwischen **sRGB** und&nbsp;**Display P3** wechseln (sofern Ihr Monitor einen erweiterten Farbraum unterstützt).
+* **9 integrierte Kalibrierungstafeln.** Wählen Sie in der Galerie im rechten Bereich spezialisierte Tafeln zur schnellen Diagnose von Belichtung, Kontrast, Weißabgleich, Hauttönen, Verlaufsglätte und Farbräumen. Bewegen Sie den Mauszeiger über das Symbol <span data-icon="tipInfo"></span> neben einer Miniaturansicht, um Hinweise anzuzeigen, worauf Sie achten sollten.
+* **Eigene Fotos hinzufügen.** Klicken Sie im Unterbereich **„Meine Fotos“** des rechten Bereichs auf die Schaltfläche **„+ Foto“** oder ziehen Sie bis zu **15 Bilder** direkt in die Galerie. Ihre Aufnahmen werden nicht ins Internet hochgeladen, sondern sofort im Arbeitsspeicher des Browsers verarbeitet; auf Wunsch lassen sie sich in den [Einstellungen](help-settings.md) sitzungsübergreifend speichern.
+* **Wahl des Vorschau-Farbraums.** In den Einstellungen können Sie zwischen **sRGB** und **Display P3** wechseln (sofern Ihr Monitor und Browser den erweiterten Farbraum unterstützen). Mehr über die Besonderheiten beider Farbräume erfahren Sie auf der Seite über die [Programmeinstellungen](help-settings.md).
 
-> [!NOTE]
-> **Welchen Farbraum sollte ich wählen?** Belassen Sie&nbsp;in&nbsp;den allermeisten Fällen **sRGB**&nbsp;— das ist der grundlegende Industriestandard, für&nbsp;den nahezu sämtliche Foto-, Video- und&nbsp;Webinhalte erstellt werden. Der Modus **Display P3** ist ein Spezialmodus für&nbsp;Projekte, die durchgängig im&nbsp;P3-Farbraum auf&nbsp;kalibrierten Wide-Gamut-Monitoren geschnitten, gegradet und&nbsp;veröffentlicht werden. Bei&nbsp;gewöhnlichem sRGB-Material wirken Farben im&nbsp;P3-Modus künstlich übersättigt.
+## Vergleichsmodi
 
-## Vergleichsmodi «Vorher / Nachher»
-
-* **Geteilte Ansicht (Standard).** Ziehen Sie&nbsp;die vertikale Trennlinie nach links und&nbsp;rechts, um das Ausgangsbild und&nbsp;das Ergebnis mit&nbsp;angewendeter LUT im&nbsp;selben Bild zu&nbsp;vergleichen.
-* **Schnelle Umschaltung per&nbsp;Tastatur:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— geladene LUTs in&nbsp;der Warteschlange durchschalten.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— zwischen Testtafeln und&nbsp;geladenen Fotos wechseln.
-  * <kbd>Leertaste</kbd>&nbsp;— Vorschaubereich komplett ein- oder&nbsp;ausschalten.
-  * <kbd>PgUp</kbd>&nbsp;— Modus **«Mit&nbsp;LUT»** (LUT auf&nbsp;gesamter Vorschaufläche).
-  * <kbd>PgDn</kbd>&nbsp;— Modus **«Ohne&nbsp;LUT»** (Original auf&nbsp;gesamter Vorschaufläche).
-  * <kbd>Home</kbd>&nbsp;— zurück zur&nbsp;geteilten Ansicht mit&nbsp;Schieberegler.
+* **Ansicht einschalten & Modus wählen.** Standardmäßig ist der visuelle Monitor ausgeschaltet — schalten Sie ihn über den Schalter unten links im Ansichtsfenster ein und wählen Sie einen von drei Modi: **„Vorhang“** (geteilte Ansicht mit verschiebbarem Vorhang), **„LUT“** (LUT im gesamten Ansichtsfenster) oder **„Original“** (Ausgangsbild im gesamten Ansichtsfenster).
+* **LUT-Intensität (0–100%).** Der Schieberegler unter dem Ansichtsfenster regelt stufenlos die Wirkungsstärke der LUT. Ein Doppelklick auf die Beschriftung oder den Prozentwert setzt die Stärke auf 100% zurück.
+* **Schneller Vergleichs-Schnappschuss.** Klicken Sie unter dem Ansichtsfenster auf **„Schnappschuss speichern“**, um das aktuelle Vergleichsbild als **JPG** oder **PNG** zu sichern.
+* **Tastenkombinationen.** Für das schnelle Durchblättern von LUTs, Wechseln von Tafeln und Fotos, Ändern der Ansichtsmodi und Speichern von Schnappschüssen stehen Tastenkürzel bereit. Eine vollständige Übersicht finden Sie im Hauptmenü unter **Tastenkombinationen**.
 
 > [!TIP]
-> **Ressourcen auf&nbsp;schwächeren PCs sparen:** Wenn Sie&nbsp;an&nbsp;einem langsameren Computer arbeiten oder&nbsp;einfach eine große Dateiliste sortieren möchten, ohne jede LUT ansehen zu&nbsp;müssen, deaktivieren Sie&nbsp;die Vorschau (mit&nbsp;<kbd>Leertaste</kbd> oder&nbsp;dem Schalter unten links neben der&nbsp;Tafel- und&nbsp;Fotoauswahl) und&nbsp;aktivieren Sie&nbsp;sie nur bei&nbsp;Bedarf. Das vermeidet unnötige Rechenlast durch ständiges Neuzeichnen hochauflösender Fotos.
+> **Ressourcen auf schwächeren PCs sparen:** Wenn Sie an einem langsameren Computer arbeiten oder lediglich eine große Datei-Warteschlange durchsehen und sortieren, ohne jede einzelne Datei betrachten zu müssen, schalten Sie die Ansicht aus und aktivieren Sie sie nur dann, wenn Sie die Wirkung einer bestimmten LUT prüfen möchten. Das vermeidet die Last durch häufiges Neuzeichnen großer hochauflösender Fotos.

@@ -1,26 +1,19 @@
-# Kiểm tra trực quan và&nbsp;lựa chọn LUT
+# Kiểm tra trực quan và chọn lọc LUT
 
-Mô-đun tích hợp **«Xem trước LUT»** cho&nbsp;phép bạn đánh giá theo thời gian thực hiệu ứng của bất kỳ LUT nào đã&nbsp;tải ngay trước khi chuyển đổi&nbsp;— cả trên biểu đồ thử nghiệm chuyên nghiệp lẫn trên ảnh của chính bạn.
+Mô-đun tích hợp **Màn hình trực quan** cho phép bạn đánh giá hiệu quả của bất kỳ LUT nào đã thêm theo thời gian thực ngay trước khi chuyển đổi — cả trên các bảng hiệu chuẩn chuyên nghiệp lẫn trên chính những bức ảnh của bạn.
 
-## Biểu đồ thử nghiệm và&nbsp;ảnh cá nhân
+## Bảng hiệu chuẩn và ảnh của bạn
 
-* **8&nbsp;biểu đồ thử nghiệm tích hợp.** Chọn từ danh sách bên dưới các biểu đồ chuyên dụng để&nbsp;chẩn đoán nhanh: *Hỗn hợp Điện ảnh* tổng hợp, *ColorChecker Classic*, *Bảng tông màu da*, *Bánh xe màu*, *Ô&nbsp;mẫu Vectorscope*, *Vùng phơi sáng*, *Cắt vùng tối và&nbsp;vùng sáng* cùng *Độ mượt dải chuyển màu (banding)*. Di chuột qua biểu tượng <span data-icon="info"></span> bên cạnh tên biểu đồ để&nbsp;xem chính xác cần chú ý điều gì.
-* **Tải ảnh của riêng bạn lên.** Nhấp vào **«Tải ảnh của bạn lên»** hoặc kéo thả tối đa **10&nbsp;hình ảnh** trực tiếp vào vùng xem trước. Ảnh của bạn không được gửi lên mạng mà được xử lý tức thì trong bộ nhớ trình duyệt.
-* **Chọn gam màu xem trước.** Trong menu phía trên, bạn có&nbsp;thể chuyển đổi giữa **sRGB** và&nbsp;**Display P3** (nếu màn hình của bạn hỗ trợ gam màu rộng).
+* **9 bảng hiệu chuẩn tích hợp.** Chọn trong thư viện ở bảng bên phải các bảng chuyên dụng để chẩn đoán nhanh độ phơi sáng, tương phản, cân bằng trắng, tông màu da, độ mượt dải chuyển sắc và không gian màu. Di chuột qua biểu tượng <span data-icon="tipInfo"></span> cạnh hình thu nhỏ để xem gợi ý cần quan sát điểm nào.
+* **Thêm ảnh của riêng bạn.** Nhấn nút **«+ Ảnh»** trong mục con **«Ảnh của tôi»** ở bảng bên phải hoặc kéo thả tối đa **15 hình ảnh** trực tiếp vào thư viện. Ảnh của bạn không được gửi lên internet mà xử lý tức thì trong bộ nhớ trình duyệt, đồng thời bạn có thể lưu giữ chúng giữa các phiên làm việc trong phần [cài đặt](help-settings.md) nếu muốn.
+* **Chọn không gian màu xem trước.** Trong phần cài đặt, bạn có thể chuyển đổi giữa **sRGB** và **Display P3** (nếu màn hình và trình duyệt của bạn hỗ trợ dải màu rộng). Bạn có thể đọc thêm về đặc điểm làm việc với cả hai dải màu tại trang [cài đặt chương trình](help-settings.md).
 
-> [!NOTE]
-> **Nên chọn gam màu nào?** Trong đại đa số trường hợp, hãy giữ nguyên **sRGB**&nbsp;— đây là tiêu chuẩn công nghiệp cơ bản mà hầu hết nội dung ảnh, video và&nbsp;web được tạo ra. Chế độ **Display P3** mang tính chuyên biệt cao: chỉ dành cho&nbsp;các dự án được dựng, chỉnh màu và&nbsp;xuất bản gốc trong không gian P3 trên màn hình gam màu rộng đã&nbsp;hiệu chuẩn. Nếu bật chế độ này cho&nbsp;tài liệu sRGB thông thường, màu sắc trong bản xem trước sẽ bị bão hòa quá mức một cách giả tạo.
+## Các chế độ so sánh
 
-## Các chế độ so&nbsp;sánh «Trước / Sau»
-
-* **Chia đôi màn hình (mặc định).** Kéo đường phân cách dọc sang trái và&nbsp;phải để&nbsp;so&nbsp;sánh ảnh gốc với kết quả sau khi áp dụng LUT trên cùng một khung hình.
-* **Chuyển đổi nhanh bằng bàn phím:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— duyệt qua các LUT đã&nbsp;tải trong danh sách hàng đợi.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— chuyển đổi giữa biểu đồ thử nghiệm và&nbsp;ảnh đã&nbsp;tải lên.
-  * <kbd>Dấu cách</kbd>&nbsp;— bật và&nbsp;tắt hoàn toàn vùng xem trước.
-  * <kbd>PgUp</kbd>&nbsp;— chế độ **«Có&nbsp;LUT»** (áp dụng LUT trên toàn bộ vùng xem trước).
-  * <kbd>PgDn</kbd>&nbsp;— chế độ **«Không có&nbsp;LUT»** (hiển thị ảnh gốc trên toàn bộ vùng xem trước).
-  * <kbd>Home</kbd>&nbsp;— quay lại chế độ chia đôi màn hình có&nbsp;thanh trượt.
+* **Bật chế độ xem và chọn kiểu hiển thị.** Mặc định màn hình trực quan đang tắt — hãy bật bằng công tắc ở góc dưới bên trái vùng xem và chọn một trong ba chế độ: **«Màn kéo»** (chia đôi với màn kéo di chuyển được), **«LUT»** (hiển thị LUT trên toàn bộ vùng xem) hoặc **«Ảnh gốc»** (hiển thị ảnh gốc trên toàn bộ vùng xem).
+* **Cường độ LUT (0–100%).** Thanh trượt bên dưới cửa sổ xem điều chỉnh mượt mà mức độ tác động của LUT. Nhấp đúp vào nhãn hoặc giá trị phần trăm sẽ đặt lại cường độ về 100%.
+* **Chụp ảnh so sánh nhanh.** Nhấn nút **«Lưu ảnh chụp»** bên dưới cửa sổ xem để lưu khung hình so sánh hiện tại sang **JPG** hoặc **PNG**.
+* **Phím tắt.** Có sẵn các tổ hợp phím để duyệt nhanh LUT, chuyển đổi bảng màu và ảnh, thay đổi chế độ xem và lưu ảnh chụp. Bạn có thể xem toàn bộ bảng tra cứu tại mục **Phím tắt** trên menu chính.
 
 > [!TIP]
-> **Tiết kiệm tài nguyên trên máy tính cấu hình yếu:** nếu bạn làm việc trên máy tính chậm hoặc chỉ đang sắp xếp hàng đợi lớn các tệp mà không cần xem từng tệp, hãy tắt xem trước (bằng phím <kbd>Dấu cách</kbd> hoặc công tắc ở&nbsp;góc dưới bên trái cạnh danh sách biểu đồ và&nbsp;ảnh) và&nbsp;chỉ bật lại khi cần kiểm tra một LUT cụ thể. Điều này giúp tránh tải nặng do&nbsp;việc vẽ lại liên tục các bức ảnh độ phân giải cao.
+> **Tiết kiệm tài nguyên trên máy tính cấu hình yếu:** nếu bạn làm việc trên máy tính chậm hoặc chỉ đang lướt qua và sắp xếp một hàng đợi tệp lớn mà không cần xem từng tệp một, hãy tắt chế độ xem và chỉ bật lại khi muốn kiểm tra tác dụng của một LUT cụ thể trong danh sách. Điều này sẽ giảm tải do việc vẽ lại liên tục các bức ảnh lớn độ phân giải cao.

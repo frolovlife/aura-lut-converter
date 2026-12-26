@@ -8,85 +8,97 @@
 
 ---
 
-**Aura LUT Converter** to&nbsp;wyspecjalizowane narzędzie do&nbsp;pracy z&nbsp;tablicami Look-Up Table (LUT) wykorzystywanymi w&nbsp;korekcji barwnej fotografii, wideo oraz&nbsp;materiałów filmowych. Powstało z&nbsp;myślą o&nbsp;fotografach, filmowcach, retuszerach, montażystach, kolorystach, streamerach i&nbsp;twórcach treści.
+**Wsadowy konwerter LUT 3D/1D, wizualna przeglądarka LUT oraz generator wzorców (identity) Hald CLUT.**
 
-Ta samodzielna aplikacja webowa generuje bezstratne tablice wzorcowe (identity) **Hald&nbsp;CLUT** do&nbsp;tworzenia własnych LUT-ów oraz&nbsp;wykonuje wsadową konwersję między formatami LUT z&nbsp;chirurgiczną precyzją dzięki tetraedrycznej interpolacji 3D. Wbudowany interaktywny podgląd Przed&nbsp;/ Po ułatwia ocenę i&nbsp;wybór odpowiedniego LUT-a do&nbsp;każdego ujęcia.
+Darmowa, samodzielna aplikacja internetowa dla fotografów, filmowców, retuszerów, kolorystów i streamerów. Działa całkowicie w przeglądarce — bez wysyłania plików na serwer, bez rejestracji i bez zewnętrznych zależności.
 
-**Aura LUT Converter** działa całkowicie lokalnie w&nbsp;przeglądarce&nbsp;— żadne pliki nie są nigdy wysyłane na&nbsp;serwer i&nbsp;nie są używane żadne zewnętrzne biblioteki.
+## Funkcje programu
 
-## Możliwości
+* **Konwersja wsadowa i generowanie wzorców.** Konwertuj dziesiątki tablic LUT między formatami `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.XMP` (profil), `.ICC`, `.COSTYLEPACK` oraz `OBS CLUT` za pomocą tetraedrycznej interpolacji 3D i pakuj wyniki do uporządkowanego archiwum ZIP. Generuj bezstratne 16-bitowe wzorce **Hald CLUT** (Levels 4–16) oraz **OBS CLUT**, aby tworzyć własne tablice od podstaw.
+* **Presety i style z edytorów zdjęć — gotowe do każdego programu wideo.** Przekształcaj korekcję barwną z Lightroom, Camera Raw, Capture One, Photoshop lub Affinity Photo w uniwersalne tablice 3D LUT dla DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio oraz monitorów kamerowych — lub odwrotnie, twórz profile kolorów `.XMP` i style `.COSTYLEPACK` z gotowych tablic LUT.
+* **Pełnoprawna przeglądarka kolekcji LUT.** Wczytaj do kolejki cały folder lub archiwum z dziesiątkami tablic i przeglądaj je strzałkami klawiatury na dużym monitorze wizualnym. Porównuj przed / po, oceniaj kolory na 9 tablicach kalibracyjnych lub własnych zdjęciach, reguluj intensywność LUT (`0–100%`) i zapisuj zrzuty porównawcze.
+* **Inteligentna ochrona przed uszkodzonymi LUT.** Konwerter automatycznie sprawdza każdy plik pod kątem pustych tablic (identity), szumu i ziarna, artefaktów wyostrzania, nieciągłości krzywych oraz efektów przestrzennych, takich jak winietowanie.
+* **Pełna prywatność i natychmiastowe działanie.** Wszystkie pliki są dekodowane i przetwarzane lokalnie w pamięci przeglądarki. Twoje materiały źródłowe, komercyjne presety i zdjęcia testowe nigdy nie opuszczają komputera.
+* **Elastyczne ustawienia i 20 języków interfejsu.** Obsługa przestrzeni barwnych **sRGB** i **Display P3**, opcjonalne zapisywanie ustawień i wczytanych zdjęć w przeglądarce oraz wbudowana pomoc z przewodnikami krok po kroku.
 
-* **Presety z&nbsp;Lightrooma i&nbsp;Photoshopa&nbsp;— gotowe do&nbsp;każdego programu montażowego.** Zamień ulubione presety kolorystyczne w&nbsp;uniwersalne tablice 3D&nbsp;LUT dla&nbsp;DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio oraz&nbsp;monitorów podglądowych.
-* **Pełna prywatność i&nbsp;natychmiastowa szybkość.** Wszystko jest przetwarzane lokalnie bezpośrednio w&nbsp;przeglądarce. Twoje zdjęcia źródłowe, komercyjne presety i&nbsp;klatki testowe nigdy nie opuszczają komputera.
-* **Podgląd Przed&nbsp;/ Po w&nbsp;czasie rzeczywistym na&nbsp;Twoich zdjęciach i&nbsp;tablicach testowych.** Porównuj gradację na&nbsp;żywo za&nbsp;pomocą interaktywnej kurtyny: oceniaj odcienie skóry, płynność przejść tonalnych oraz&nbsp;obcinanie świateł i&nbsp;cieni na&nbsp;tablicach wzorcowych lub&nbsp;własnych fotografiach.
-* **Inteligentna ochrona przed&nbsp;uszkodzonymi LUT-ami.** Konwerter automatycznie ostrzeże, jeśli w&nbsp;LUT przypadkowo zapisała się winieta, ziarno filmowe, wyostrzanie lub&nbsp;gdy tablica okaże się pusta (identity).
-* **Konwersja wsadowa.** Przeciągnij dziesiątki plików naraz, przekonwertuj je&nbsp;jednocześnie do&nbsp;wielu formatów i&nbsp;pobierz uporządkowane archiwum ZIP.
-* **Szybka obsługa z&nbsp;klawiatury.** Przełączaj LUT-y w&nbsp;kolejce, zmieniaj tablice testowe i&nbsp;zdjęcia, włączaj/wyłączaj podgląd oraz&nbsp;usuwaj pliki z&nbsp;listy bezpośrednio z&nbsp;klawiatury.
+## Obsługa formatów
 
-## Pełna lista funkcji
+* **Wszystkie otwarte, aktualne formaty 3D LUT i 1D LUT.** Konwerter odczytuje i konwertuje popularne tekstowe i binarne formaty tablic 3D oraz 1D (w tym `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.ICC`, `.COSTYLEPACK`, `Hald CLUT`, `OBS CLUT` oraz różne formaty 1D).
+* **Pliki `.XMP`.** Obsługiwany jest import i eksport profili kreatywnych Adobe Lightroom i Camera Raw zawierających wbudowaną tablicę 3D. Zwykłe presety z parametrami wywoływania (ekspozycja, krzywe tonalne, suwaki kolorów) **nie są obsługiwane** bezpośrednio. Aby przenieść taki preset do LUT, zastosuj go na wzorcowym obrazie **Hald CLUT** i wczytaj wynikowy plik do konwertera (szczegółowa instrukcja znajduje się wewnątrz aplikacji).
 
-* **Generowanie wzorców (Identity):**
-  * Bezstratne 16-bitowe szablony PNG **Hald CLUT** dla&nbsp;poziomów **Level&nbsp;4–16**.
-  * Bezstratny 16-bitowy szablon **OBS CLUT** (układ kafelkowy 8×8) dla&nbsp;OBS Studio i&nbsp;XSplit.
-* **Import i&nbsp;dekodowanie formatów:**
-  * Rastrowe obrazy **Hald CLUT** i&nbsp;**OBS CLUT**: **PNG** (8/16-bit, RGB/RGBA) oraz&nbsp;**TIFF** (8/16-bit, RGB/RGBA, bez&nbsp;kompresji oraz&nbsp;z&nbsp;kompresją **LZW** i&nbsp;**ZIP/Deflate** w&nbsp;kolejności bajtów IBM i&nbsp;Macintosh).
-  * Tekstowe 3D&nbsp;LUT: **.CUBE** (dowolny sześcienny rozmiar siatki i&nbsp;niestandardowy zakres sygnału wejściowego), **.3DL** (automatyczne wykrywanie głębi 8/10/12/16-bit i&nbsp;obsługa tablicy shaper) oraz&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix).
-  * Tekstowe 1D&nbsp;LUT: **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT** i&nbsp;**.LUT** z&nbsp;automatycznym rozwinięciem krzywych do&nbsp;sześcianu 3D&nbsp;65³.
-* **Kontrola jakości i&nbsp;diagnostyka:**
-  * Walidacja nagłówków, głębi bitowej, modelu barw (odrzucanie CMYK i&nbsp;skali szarości), kwadratowych proporcji oraz&nbsp;obsługiwanych rozdzielczości obrazu.
-  * Automatyczna diagnostyka sześcianu 3D&nbsp;pod&nbsp;kątem pustych tablic (identity), szumu i&nbsp;ziarna, aureoli wyostrzania&nbsp;/ mikrokontrastu oraz&nbsp;nierównomierności przestrzennej (winietowanie, gradienty, maski).
-* **Konwersja wsadowa i&nbsp;pakowanie:**
-  * Wczytywanie wielu plików metodą Drag&nbsp;&amp;&nbsp;Drop lub&nbsp;przez okno wyboru z&nbsp;automatycznym filtrowaniem duplikatów.
-  * Filtrowanie wejściowych obrazów Hald według poziomu oraz&nbsp;automatyczne pomijanie zbędnych konwersji (konwersja pliku do&nbsp;dokładnie tego samego formatu i&nbsp;rozmiaru siatki).
-  * Tetraedryczna interpolacja 3D&nbsp;punktów kontrolnych (gdy rozmiary siatki wejściowej i&nbsp;wyjściowej różnią się) dla&nbsp;maksymalnej wierności kolorów.
-  * Automatyczne pakowanie wyników wsadowych do&nbsp;jednego archiwum ZIP, posortowanego na&nbsp;podfoldery według formatów po&nbsp;wybraniu wielu formatów wyjściowych.
-* **Eksport:**
-  * **.CUBE**&nbsp;— standard branżowy w&nbsp;32-bitowym formacie zmiennoprzecinkowym.
-  * **.3DL**&nbsp;— 12-bitowy format całkowitoliczbowy (0–4095) z&nbsp;10-bitową tablicą shaper (0–1023).
-  * **.VLT**&nbsp;— 12-bitowy format dla&nbsp;kamer Panasonic VariCam i&nbsp;Lumix (stała siatka 17³ oraz&nbsp;automatyczne formatowanie nazw plików w&nbsp;standardzie 8.3).
-  * **OBS CLUT**&nbsp;— bezstratny 16-bitowy PNG (512×512&nbsp;px, siatka 64³ w&nbsp;układzie kafelkowym 8×8) dla&nbsp;OBS Studio i&nbsp;XSplit.
-* **Interaktywny podgląd i&nbsp;sterowanie:**
-  * Wybór przestrzeni barw podglądu (**sRGB**&nbsp;/ **Display P3**) z&nbsp;automatycznym wykrywaniem możliwości monitora.
-  * Porównanie Przed&nbsp;/ Po w&nbsp;czasie rzeczywistym z&nbsp;przesuwaną kurtyną i&nbsp;trybami szybkiego podglądu (Widok podzielony, Tylko LUT, Tylko oryginał).
-  * 8&nbsp;proceduralnych tablic testowych z&nbsp;wbudowanymi opisami oraz&nbsp;obsługa do&nbsp;10&nbsp;własnych zdjęć z&nbsp;wykrywaniem duplikatów.
-  * Pełna lokalizacja interfejsu i&nbsp;dokumentacji z&nbsp;natychmiastowym przełączaniem na&nbsp;żywo.
-  * Skróty klawiszowe do&nbsp;nawigacji po&nbsp;kolejce LUT, usuwania elementów, uruchamiania konwersji, przełączania tablic testowych/zdjęć oraz&nbsp;zmiany trybów podglądu.
+## Uruchamianie
 
-## Obsługiwane rozmiary siatek
+Zdecydowanie zaleca się uruchamianie aplikacji online przez **GitHub Pages** pod adresem **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (dodaj ją do zakładek przeglądarki), aby zawsze korzystać z najnowszej wersji ze wszystkimi aktualizacjami i nowościami.
 
-* **Tablice wejściowe:** **Hald CLUT Level&nbsp;4–16** (16³–256³), tekstowe **3D&nbsp;LUT** o&nbsp;dowolnym sześciennym rozmiarze siatki oraz&nbsp;**1D&nbsp;LUT** (256–4096+ punktów automatycznie rozwijanych do&nbsp;65³).
-* **Tablice wyjściowe:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** oraz&nbsp;**Jak źródło (1:1)**.
-
-## Uruchamianie aplikacji
-
-Zdecydowanie zaleca się uruchamianie aplikacji online przez **GitHub Pages** pod&nbsp;adresem **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** (dodaj stronę do&nbsp;zakładek w&nbsp;przeglądarce), aby&nbsp;zawsze korzystać z&nbsp;najnowszej wersji.
-
-W&nbsp;razie potrzeby możesz pobrać repozytorium i&nbsp;uruchomić aplikację lokalnie za&nbsp;pomocą dowolnego serwera HTTP (np.&nbsp;wbudowanego serwera Pythona lub&nbsp;Node.js):
+Do uruchomienia lokalnego (sprawdzanie aktualizacji nie będzie działać) nie jest wymagane budowanie ani instalowanie zależności — wystarczy uruchomić dowolny statyczny serwer HTTP z głównego folderu aplikacji:
 
 #### Opcja 1: Python 3
-W&nbsp;terminalu z&nbsp;głównego katalogu projektu:
+W wierszu poleceń z głównego folderu aplikacji:
 
 ```bash
 python -m http.server 8080
 ```
 
 #### Opcja 2: Node.js
-W&nbsp;terminalu z&nbsp;głównego katalogu projektu (instalacja nie jest wymagana&nbsp;— `npx` automatycznie uruchomi lokalny serwer):
+W wierszu poleceń z głównego folderu aplikacji (instalacja pakietów nie jest wymagana — `npx` automatycznie uruchomi lokalny serwer):
 
 ```bash
 npx serve -l 8080 .
 ```
 
-Po&nbsp;uruchomieniu otwórz `http://localhost:8080` w&nbsp;nowoczesnej przeglądarce (`Chrome`, `Edge`, `Firefox`, `Safari`).
+Po uruchomieniu otwórz `http://localhost:8080` w nowoczesnej przeglądarce (`Chrome`, `Edge`, `Firefox`, `Safari`). Do przeciągania folderów i uzyskania maksymalnej wydajności Canvas najlepiej nadają się przeglądarki oparte na Chromium.
 
 > [!WARNING]
-> Bezpośrednie otwarcie pliku `index.html` z&nbsp;dysku (`file://`) nie zadziała ze&nbsp;względu na&nbsp;ograniczenia bezpieczeństwa przeglądarek dotyczące modułów ES (`type="module"`).
+> Bezpośrednie otwarcie pliku `index.html` z dysku (`file:///`) nie zadziała ze względu na ograniczenia bezpieczeństwa przeglądarek dla modułów ES (`type="module"`).
+
+## Skróty klawiszowe
+
+Najedź kursorem na pozycję **„Skróty klawiszowe”** w nagłówku aplikacji, aby zobaczyć pełną ściągawkę dla swojego systemu (Windows/Linux lub macOS). Podstawowe klawisze:
+
+| Klawisz | Działanie |
+| :--- | :--- |
+| `↑` / `↓` | Poprzedni / następny LUT w kolejce |
+| `Delete` / `Backspace` | Usuń zaznaczone pliki z kolejki |
+| `Ctrl/Cmd + A` | Zaznacz wszystkie pliki w kolejce |
+| `Ctrl/Cmd + Enter` | Rozpocznij konwersję |
+| `←` / `→` | Poprzednia / następna tablica testowa lub zdjęcie |
+| `1` / `2` / `3` | Tryby monitora: Widok podzielony / Tylko LUT / Oryginał |
+| `0` | Włącz / wyłącz monitor wizualny |
+| `Ctrl/Cmd + S` | Zapisz zrzut |
+| `Ctrl/Cmd + Shift + S` | Zapisz zrzut w innym formacie |
+| `H` lub `?` | Otwórz wbudowaną pomoc |
+| `Esc` | Zamknij otwarte okno lub menu |
+
+## Struktura projektu
+
+```text
+┌── index.html                  # Szkielet interfejsu
+├── assets/                     # Style, logotypy i lokalne czcionki
+├── js/
+│   ├── app.js                  # Inicjalizacja i koordynacja modułów
+│   ├── core/                   # Komponenty rdzenia
+│   ├── codecs/                 # Parsery i generatory formatów
+│   └── ui/                     # Komponenty interfejsu i okna modalne
+├── locales/                    # Słowniki tłumaczeń (20 języków)
+└── docs/                       # Wbudowana pomoc i historia wersji
+```
 
 ---
 
 > [!NOTE]
-> Oryginalny interfejs i&nbsp;dokumentacja zostały napisane w&nbsp;języku rosyjskim. Tłumaczenia na&nbsp;pozostałe języki powstały przy&nbsp;pomocy AI. Jeśli zauważysz nieścisłość lub&nbsp;chcesz zgłosić błąd, otwórz **Issue** lub&nbsp;**Pull Request** na&nbsp;GitHubie w&nbsp;języku angielskim lub&nbsp;rosyjskim.
+> Oryginalny interfejs i dokumentacja zostały napisane w języku rosyjskim. Tłumaczenia na pozostałe języki wykonano z pomocą AI. Jeśli zauważysz nieścisłość lub chcesz zgłosić błąd, otwórz **Issue** lub **Pull Request** na GitHubie w języku angielskim lub rosyjskim.
+
+Jeśli projekt okazał się przydatny, gwiazdka na GitHubie pomoże innym go znaleźć ⭐
+
+Projekt jest rozpowszechniany na wolnej licencji **Mozilla Public License 2.0 (MPL-2.0)**. Szczegóły w pliku [LICENSE](LICENSE).
 
 ---
 
-Udostępniane na&nbsp;**Mozilla Public License 2.0 (MPL-2.0)**. Szczegóły znajdziesz w&nbsp;pliku [LICENSE](LICENSE).
+<p align="center">
+  Pokoloruj swoje życie!<br>
+  <strong><a href="https://frolovlife.github.io/aura-lut-converter/">Otwórz Aura LUT Converter →</a></strong>
+</p>
+
+---
+
+*Ten projekt nie jest powiązany, stowarzyszony, autoryzowany, wspierany ani w żaden sposób oficjalnie połączony z firmami Adobe, Lightroom, Camera Raw, Photoshop, DaVinci Resolve, Capture One, Panasonic, OBS Studio itp. Wszystkie nazwy produktów, firm i logotypy są znakami towarowymi™ lub zastrzeżonymi® znakami towarowymi ich odpowiednich właścicieli.*

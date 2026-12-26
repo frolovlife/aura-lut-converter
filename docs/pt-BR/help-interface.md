@@ -1,41 +1,66 @@
-# Visão geral da interface e dos módulos
+# Início rápido e visão geral da interface
 
-A janela do **Aura LUT Converter** é dividida em uma barra superior com o menu principal e três módulos de trabalho que cobrem todo o fluxo: desde a criação de um modelo Hald CLUT até a conversão em lote e inspeção visual.
+## Início rápido
 
-## 1. Menu principal
+Se você precisa apenas converter um ou vários LUTs sem configurações extras:
 
-* **Gama de cores (`sRGB` / `Display P3`)** — seletor do perfil de cor da área de pré-visualização.
-* **Atalhos** — cola de atalhos de teclado.
-* **Ajuda** — guias passo a passo, colas para editores de fotos, referência de formatos e perguntas frequentes.
-* **Sobre** — capacidades do programa, lista completa de recursos e informações da versão.
-* **Idioma** — seletor de idioma da interface e da documentação.
+1. **Adicione arquivos** — arraste os LUTs desejados (ou uma pasta inteira / arquivo ZIP) diretamente para a área de importação no painel esquerdo ou clique nela para selecionar os arquivos manualmente.
+2. **Escolha o formato de saída** — marque na lista o formato desejado (por exemplo, **.CUBE**, **.3DL**, **.XMP**, **.COSTYLEPACK** ou **OBS CLUT**).
+3. **Clique em "Converter"** — o programa verificará se há erros nos LUTs, fará o cálculo conforme a grade escolhida e oferecerá salvar o arquivo final ou um arquivo ZIP estruturado.
 
-## 2. Gerador Identity Hald CLUT
+Se você quiser criar seu próprio LUT do zero, ajustar com precisão os parâmetros de conversão ou selecionar visualmente os melhores LUTs em cartas de calibração e em suas próprias fotos, confira abaixo uma visão geral de todos os módulos do programa.
 
-O módulo no canto superior esquerdo cria uma tabela neutra de referência sem correção de cor (PNG de 16 bits sem perdas) para capturar ajustes de qualquer editor:
+---
 
-* **Level 4–16** — gera uma Hald CLUT quadrada equivalente a uma grade 3D de **16³** a **256³**.
-* **OBS CLUT (64³)** — cria uma Hald CLUT com estrutura em ladrilhos para OBS Studio e XSplit.
+## Visão geral dos módulos do programa
 
-## 3. Conversor de LUT em lote
+A janela do **Aura LUT Converter** é dividida em uma barra superior com o menu principal e três painéis com quatro módulos de trabalho que cobrem todo o ciclo de trabalho com cores.
 
-O módulo principal na coluna esquerda para decodificar, validar e converter arquivos usando interpolação tetraédrica:
+### 1. Menu principal
 
-* **Filtro de Hald de entrada** — filtra Hald CLUTs raster de dimensões indesejadas antes da conversão (`Auto` permite converter todos os tamanhos compatíveis).
-* **Formato LUT de saída** — formato de LUT na exportação. É possível selecionar várias opções ao mesmo tempo.
-* **Tamanho da grade de saída** — define a densidade do cubo 3D final (`Auto` mantém a dimensão original, `.VLT` é fixado em **17³**, `OBS CLUT` em **64³**).
-* **Fila de arquivos importados** — suporta arrastar e soltar, seleção múltipla e remoção de arquivos da fila. Destaca os arquivos rejeitados e alerta sobre possíveis problemas.
+* **Teclas de atalho** — guia rápido completo com as combinações de teclas para o seu sistema operacional.
+* **Configurações** — escolha do espaço de cor de visualização (**sRGB** / **Display P3**), exibição dos módulos, comportamento da fila e das notificações, formato e qualidade das capturas de tela, salvamento de configurações e fotos carregadas entre sessões e opções de diagnóstico de LUT.
+* **Ajuda** — guias passo a passo, dicas rápidas para editores de fotos, especificações técnicas e perguntas frequentes com respostas.
+* **Sobre** — breve descrição dos recursos, histórico de versões e informações sobre o autor.
+* **Idioma** — troca instantânea do idioma da interface e da documentação (20 idiomas).
 
-## 4. Pré-visualização de LUT
+### 2. Gerador de Identity Hald CLUT
 
-Módulo interativo na coluna direita para verificação imediata da LUT selecionada na fila:
+Este módulo na parte superior do painel esquerdo (pode ser desativado nas [configurações](help-settings.md)) cria uma tabela neutra de referência sem color grading (**PNG** de 16 bits sem perdas) para capturar a correção de cor de qualquer editor:
 
-* **Janela de pré-visualização** — possui três modos: com cortina (padrão), com LUT e sem LUT.
-* **Intensidade da LUT (0%–100%)** — ajusta suavemente a força da LUT aplicada. Um clique duplo no rótulo ou na porcentagem redefine o controle para 100%.
-* **Controles de visualização** — botão para ativar e desativar a pré-visualização e seletor de modos.
-* **Tabelas de teste e fotos** — tabelas de calibração integradas e suas fotos carregadas.
+* **Level 4–16** — gera um **Hald CLUT** quadrado equivalente a uma grade 3D de **16³** a **256³**.
+* **OBS CLUT (64³)** — cria um **Hald CLUT** em blocos (8×8 blocos, 512×512 px) para OBS Studio e XSplit.
 
+### 3. Conversor
+
+Módulo principal no painel esquerdo para decodificar, verificar e reamostrar arquivos por meio de interpolação 3D tetraédrica:
+
+* **Área de importação e fila de arquivos** — aceita arquivos individuais, pastas inteiras e arquivos ZIP por Drag & Drop ou pelo seletor, descartando duplicatas automaticamente. Conta com ferramentas de seleção em massa, inversão, ordenação e limpeza, verifica cada LUT e alerta sobre arquivos vazios (identity), ruído, nitidez, quebras nas curvas ou vinheta.
+* **Formato LUT de saída** — formato de exportação. Você pode escolher vários formatos de uma vez — o programa organizará os resultados em subpastas dentro de um único arquivo ZIP.
+* **Tamanho da grade de saída** — define a densidade do cubo 3D final ("1:1" mantém a densidade original, para **.VLT** é fixado em **17³** e para **OBS CLUT** em **64³**).
+
+### 4. Monitor visual
+
+Módulo interativo no painel central para verificação visual instantânea do LUT selecionado na fila:
+
+* **Janela de visualização** — desligada por padrão; após ativada, funciona em três modos: **"Cortina"** (visualização dividida com cortina), **"LUT"** e **"Original"**.
+* **Controles de visualização** — ativação e desativação da visualização e seletor de modos de exibição.
+* **Intensidade do LUT (0–100%)** — ajusta suavemente a força de aplicação do LUT. Um clique duplo no rótulo ou no valor percentual redefine o controle deslizante para 100%.
+* **Navegação na galeria e captura** — botões "Anterior" e "Próximo" para navegar pelas cartas de calibração e fotos da galeria, além de um botão para salvar rapidamente uma captura comparativa.
+
+### 5. Galeria de cartas de calibração e fotos
+
+Módulo no painel direito para escolher a imagem na qual o funcionamento do LUT é testado:
+
+* **Cartas de calibração** — 9 cartas integradas para avaliar tons de pele, suavidade de gradientes e recorte nos realces e sombras, com dicas detalhadas para cada carta.
+* **Fotos personalizadas** — possibilidade de carregar até 15 fotos próprias para testar LUTs em imagens reais e, se desejar, mantê-las salvas entre sessões.
+
+Cada miniatura na galeria tem seu próprio interruptor que controla sua participação na navegação sequencial. Quando ativado, a carta ou foto participa ao avançar com as setas <kbd>←</kbd> / <kbd>→</kbd> no teclado e com os botões "Anterior" / "Próximo" abaixo da janela de visualização.
+
+Se você desativar miniaturas desnecessárias, elas não são excluídas da galeria, mas são puladas ao navegar — assim você pode montar um conjunto rápido de trabalho com duas ou três fotos ou cartas adequadas e alternar rapidamente apenas entre elas.
+
+Além disso, nos cabeçalhos das subseções "Cartas" e "Minhas fotos" há interruptores gerais que permitem desativar com um clique todas as cartas ou todas as fotos carregadas (desde que permaneça pelo menos um item ativo na subseção vizinha) e reativar de uma vez todas as cartas ou fotos que estavam ativadas antes de serem desligadas.
 <br>
 
 > [!NOTE]
-> Passe o cursor sobre os ícones <span data-icon="info"></span> e <span data-icon="help"></span> ao lado dos controles da interface para ver dicas detalhadas sobre o funcionamento deles.
+> Passe o cursor sobre os ícones <span data-icon="tipInfo"></span> e <span data-icon="tipHelp"></span> ao lado dos elementos da interface para ver dicas detalhadas sobre seu funcionamento.

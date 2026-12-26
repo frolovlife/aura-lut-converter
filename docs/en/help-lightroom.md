@@ -3,7 +3,7 @@
 A&nbsp;complete cheat sheet for&nbsp;Lightroom Classic tools when converting a&nbsp;preset into a&nbsp;3D&nbsp;LUT via Hald&nbsp;CLUT. All adjustments are grouped into three categories based on&nbsp;how accurately 3D&nbsp;LUT math can reproduce them.
 
 > [!IMPORTANT]
-> **RAW vs. PNG/TIFF:** Lightroom Classic and&nbsp;Adobe Camera Raw use different color-engine math for&nbsp;**RAW files** versus raster images (**JPEG, PNG, TIFF**). When you import a&nbsp;reference Hald&nbsp;CLUT chart (PNG), camera profiles (such as&nbsp;*Adobe Color*, *Camera Vivid*, or&nbsp;third-party DCP profiles) are unavailable, and&nbsp;White Balance is&nbsp;remapped from&nbsp;Kelvin to&nbsp;a&nbsp;relative `-100…+100` scale. Because of&nbsp;these internal Lightroom mechanics, many RAW presets cannot be&nbsp;transferred into a&nbsp;LUT with 100% precision automatically and&nbsp;require minor manual fine-tuning before export.
+> **RAW vs. PNG/TIFF:** Lightroom Classic and&nbsp;Adobe Camera Raw use different color-engine math for&nbsp;**RAW files** versus raster images (**JPEG, PNG, TIFF**). When you import a&nbsp;reference Hald&nbsp;CLUT chart (PNG), camera profiles (such as&nbsp;*Adobe Color*, *Camera Vivid*, or&nbsp;third-party DCP profiles) are unavailable, and&nbsp;White Balance is&nbsp;remapped from&nbsp;Kelvin to&nbsp;a&nbsp;relative -100…+100 scale. Because of&nbsp;these internal Lightroom mechanics, many RAW presets cannot be&nbsp;transferred into a&nbsp;LUT with 100% precision automatically and&nbsp;require minor manual fine-tuning before export.
 
 ## 1. Transfer Perfectly (Safe to Use)
 
@@ -29,7 +29,7 @@ These tools rely on&nbsp;adaptive or&nbsp;nonlinear algorithms. When baked into 
 * **Whites &amp;&nbsp;Blacks**&nbsp;&mdash; apply dynamic clipping thresholds that often crush or&nbsp;over-boost contrast near the endpoints when converted to&nbsp;a&nbsp;LUT.
   *What to&nbsp;use instead:* adjust the endpoints in&nbsp;the **Tone Curve**.
 * **Profile (Camera Profile at&nbsp;the top)**&nbsp;&mdash; custom profiles or&nbsp;camera-matching profiles (*Camera Standard*, *Vivid*, etc.) contain hidden embedded LUTs and&nbsp;curves that do&nbsp;not apply to&nbsp;a&nbsp;PNG Hald&nbsp;CLUT chart. If&nbsp;the preset uses the neutral base profile (**Adobe Standard**&nbsp;/ **Color**), everything matches; if&nbsp;it&nbsp;uses a&nbsp;camera profile, contrast and&nbsp;hues may shift on&nbsp;PNG.
-* **Temp &amp;&nbsp;Tint in&nbsp;Kelvin (RAW White Balance)**&nbsp;&mdash; if&nbsp;the preset saved White Balance in&nbsp;absolute Kelvin values (such as&nbsp;*As&nbsp;Shot* or&nbsp;5500&nbsp;K), applying it&nbsp;to&nbsp;a&nbsp;PNG may shift the `-100…+100` **Temp** slider differently than on&nbsp;RAW. Always verify visually that the warmth on&nbsp;your Hald chart matches your reference photo.
+* **Temp &amp;&nbsp;Tint in&nbsp;Kelvin (RAW White Balance)**&nbsp;&mdash; if&nbsp;the preset saved White Balance in&nbsp;absolute Kelvin values (such as&nbsp;*As&nbsp;Shot* or&nbsp;5500&nbsp;K), applying it&nbsp;to&nbsp;a&nbsp;PNG may shift the -100…+100 **Temp** slider differently than on&nbsp;RAW. Always verify visually that the warmth on&nbsp;your Hald chart matches your reference photo.
 
 ## 3. Do Not Transfer or Break the LUT (Must Disable)
 

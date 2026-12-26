@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** słynie ze swojego silnika barwnego oraz elastycznego edytora kolorów (*Color Editor*), lecz nie oferuje wbudowanego eksportu do&nbsp;**.CUBE**. Za&nbsp;pomocą **Hald CLUT** możesz przenieść swoje style i&nbsp;korekcję barwną z&nbsp;Capture&nbsp;One do&nbsp;pełnowartościowego pliku 3D&nbsp;LUT.
 
+> [!NOTE]
+> **Aura LUT Converter** obsługuje bezpośredni import pakietów stylów **.COSTYLEPACK** oraz profili kolorów **.ICC** / **.ICM**. Jeśli masz już gotowy plik stylu lub profilu, wystarczy przeciągnąć go do konwertera. Poniższa instrukcja przyda się wtedy, gdy chcesz zamienić na LUT ręczną korekcję barwną lub kombinację ustawień bezpośrednio z roboczego projektu Capture One.
+
 > [!IMPORTANT]
 > **Specyfika silnika barwnego Capture&nbsp;One:** podobnie jak w&nbsp;Lightroomie, pliki RAW w&nbsp;Capture&nbsp;One korzystają z&nbsp;**wejściowego profilu ICC aparatu** oraz bazowej krzywej tonalnej (*Film Standard*, *Film Extra Shadow* itd.), podczas gdy zaimportowany plik PNG z&nbsp;planszą Hald CLUT jest przetwarzany jako gotowy obraz sRGB. Ponadto Capture&nbsp;One buduje podgląd na&nbsp;podstawie aktywnej receptury przetwarzania (**Proof Profile**)&nbsp;— dlatego przed rozpoczęciem pracy bezwzględnie włącz podgląd profilu **sRGB**.
 
@@ -48,7 +51,7 @@ Filtry przestrzenne i&nbsp;efekty tekstury generują przekłamania barw oraz szu
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (rozmiar pliku wyjściowego musi pozostać dokładnie 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (wyostrzanie wyjściowe całkowicie wyłączone).
-6. Wczytaj wyeksportowany plik do&nbsp;modułu **«Konwerter wsadowy»** w&nbsp;**Aura LUT Converter** i&nbsp;przekonwertuj go&nbsp;do&nbsp;**.CUBE** (zalecana siatka **33×33×33**) lub&nbsp;innego wymaganego formatu.
+6. Dodaj wyeksportowany plik do&nbsp;modułu **Konwerter** w&nbsp;**Aura LUT Converter** i&nbsp;przekonwertuj go&nbsp;do&nbsp;**.CUBE** (zalecana siatka **33×33×33**) lub&nbsp;innego wymaganego formatu.
 
 > [!TIP]
 > **Wygodne dostrajanie stylu przed eksportem:** podobnie jak w&nbsp;Lightroomie, dopasowanie stylu na&nbsp;kolorowych kwadracikach planszy Hald CLUT jest niewygodne. Zaimportuj do&nbsp;Capture&nbsp;One zdjęcie kontrolne w&nbsp;**16-bitowym PNG lub&nbsp;TIFF w&nbsp;sRGB**, włącz tryb porównania (**Before / After**, klawisz <kbd>Y</kbd>), dopasuj na&nbsp;tym ujęciu krzywe oraz *Color Editor* do&nbsp;zgodności z&nbsp;oryginalnym stylem RAW, a&nbsp;następnie przenieś ustawienia na&nbsp;wzorcową planszę Hald CLUT za&nbsp;pomocą **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) oraz **Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

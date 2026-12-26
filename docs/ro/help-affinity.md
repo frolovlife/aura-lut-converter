@@ -23,7 +23,7 @@ La&nbsp;fel ca&nbsp;în&nbsp;alte editoare, efectele spațiale și&nbsp;măștil
 ## Algoritm pas cu&nbsp;pas de&nbsp;creare a&nbsp;LUT-ului prin Hald CLUT
 
 1. Generează în&nbsp;**Aura LUT Converter** o&nbsp;miră de&nbsp;referință (**Identity Hald CLUT**&nbsp;— optim **Level&nbsp;8&nbsp;— 512×512&nbsp;px** sau **OBS CLUT**).
-2. Deschide fișierul PNG descărcat în&nbsp;**Affinity Photo** și&nbsp;verifică adâncimea de&nbsp;culoare și&nbsp;profilul documentului prin **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Deschide fișierul PNG generat în&nbsp;**Affinity Photo** și&nbsp;verifică adâncimea de&nbsp;culoare și&nbsp;profilul documentului prin **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;biți pe&nbsp;canal).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Copiază grupul tău de&nbsp;straturi de&nbsp;ajustare din documentul de&nbsp;lucru deasupra stratului cu&nbsp;Hald CLUT (sau aplică ajustările în&nbsp;modulul **Develop Persona**, dezactivând în&nbsp;prealabil *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* și&nbsp;*Post-Crop Vignette*).
@@ -33,7 +33,7 @@ La&nbsp;fel ca&nbsp;în&nbsp;alte editoare, efectele spațiale și&nbsp;măștil
    * **Pixel Format:** **Use document format** sau explicit **RGB 16-bit** (16&nbsp;biți).
    * **Size:** păstrează dimensiunea originală (512×512&nbsp;px) fără redimensionare.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Încarcă fișierul salvat în&nbsp;modulul **«Convertor în&nbsp;lot»** din **Aura LUT Converter** și&nbsp;convertește-l în&nbsp;**.CUBE** (se&nbsp;recomandă grila **33×33×33**) sau în&nbsp;formatul dorit.
+6. Încarcă fișierul salvat în&nbsp;modulul **Convertor** din **Aura LUT Converter** și&nbsp;convertește-l în&nbsp;**.CUBE** (se&nbsp;recomandă grila **33×33×33**) sau în&nbsp;formatul dorit.
 
 > [!TIP]
 > Dacă creezi o&nbsp;gradare de&nbsp;culoare în&nbsp;**Affinity Photo** de&nbsp;la&nbsp;zero special pentru&nbsp;un&nbsp;viitor LUT, este foarte practic să&nbsp;așezi în&nbsp;document două straturi inferioare: o&nbsp;fotografie de&nbsp;test și&nbsp;tabela **Hald CLUT**, iar deasupra lor să&nbsp;adaugi un&nbsp;grup comun de&nbsp;straturi de&nbsp;ajustare. Potrivește culoarea privind fotografia, iar înainte de&nbsp;export ascunde pur și&nbsp;simplu stratul fotografiei pentru&nbsp;a&nbsp;rămâne doar mira **Hald CLUT** prelucrată.

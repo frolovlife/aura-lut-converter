@@ -23,7 +23,7 @@ Net als in&nbsp;andere editors veroorzaken ruimtelijke effecten en&nbsp;maskers 
 ## Stapsgewijze werkwijze via Hald CLUT
 
 1. Genereer in&nbsp;**Aura LUT Converter** een referentiekaart (**Identity Hald CLUT**&nbsp;— bij&nbsp;voorkeur **Level&nbsp;8&nbsp;— 512×512&nbsp;px** of&nbsp;**OBS CLUT**).
-2. Open het&nbsp;gedownloade PNG-bestand in&nbsp;**Affinity Photo** en&nbsp;controleer kleurdiepte en&nbsp;profiel via **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Open het&nbsp;gegenereerde PNG-bestand in&nbsp;**Affinity Photo** en&nbsp;controleer kleurdiepte en&nbsp;profiel via **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;bits per&nbsp;kanaal).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Kopieer je&nbsp;groep met&nbsp;aanpassingslagen uit&nbsp;het&nbsp;werkdocument boven de&nbsp;laag met&nbsp;de&nbsp;Hald CLUT (of&nbsp;pas bewerkingen toe in&nbsp;de&nbsp;**Develop Persona** nadat je&nbsp;*Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* en&nbsp;*Post-Crop Vignette* hebt uitgeschakeld).
@@ -33,7 +33,7 @@ Net als in&nbsp;andere editors veroorzaken ruimtelijke effecten en&nbsp;maskers 
    * **Pixel Format:** **Use document format** of&nbsp;expliciet **RGB 16-bit** (16&nbsp;bits).
    * **Size:** behoud de&nbsp;oorspronkelijke grootte (512×512&nbsp;px) zonder schalen.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Laad het&nbsp;opgeslagen bestand in&nbsp;de&nbsp;**Batchconverter** van&nbsp;**Aura LUT Converter** en&nbsp;converteer het&nbsp;naar **.CUBE** (raster **33×33×33** wordt aanbevolen) of&nbsp;het&nbsp;gewenste formaat.
+6. Voeg het&nbsp;opgeslagen bestand in&nbsp;de&nbsp;**Converter** van&nbsp;**Aura LUT Converter** en&nbsp;converteer het&nbsp;naar **.CUBE** (raster **33×33×33** wordt aanbevolen) of&nbsp;het&nbsp;gewenste formaat.
 
 > [!TIP]
 > Als je&nbsp;in&nbsp;**Affinity Photo** vanaf nul een kleurgradatie maakt speciaal voor&nbsp;een toekomstige LUT, is&nbsp;het&nbsp;erg handig om&nbsp;onderaan in&nbsp;het&nbsp;document twee lagen te&nbsp;plaatsen: een testfoto en&nbsp;de&nbsp;**Hald CLUT**-tabel, met&nbsp;daarboven een gedeelde groep aanpassingslagen. Stem de&nbsp;kleur af&nbsp;op&nbsp;de&nbsp;foto en&nbsp;verberg vóór het&nbsp;exporteren eenvoudig de&nbsp;fotolaag zodat alleen de&nbsp;bewerkte **Hald CLUT** zichtbaar blijft.

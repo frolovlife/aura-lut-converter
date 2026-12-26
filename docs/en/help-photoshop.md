@@ -34,7 +34,7 @@ As&nbsp;with any 3D&nbsp;LUT, spatial effects that depend on&nbsp;pixel coordina
 5. Save the result losslessly via **File&nbsp;&rarr; Save a&nbsp;Copy** (or&nbsp;**File&nbsp;&rarr; Export&nbsp;&rarr; Export As**):
    * Format: **PNG (16-bit)** or&nbsp;**TIFF (16-bit, uncompressed or&nbsp;LZW&nbsp;/ ZIP)**.
    * If&nbsp;using *Export As*: uncheck **Convert to&nbsp;sRGB** if&nbsp;the document is&nbsp;already sRGB, and&nbsp;keep scale at&nbsp;**100%**.
-6. Load the saved file into **Aura LUT Converter** and&nbsp;convert it&nbsp;to&nbsp;**.CUBE** (**33&times;33&times;33** grid recommended) or&nbsp;any other target format.
+6. Add the saved file into **Aura LUT Converter** and&nbsp;convert it&nbsp;to&nbsp;**.CUBE** (**33&times;33&times;33** grid recommended) or&nbsp;any other target format.
 
 > [!WARNING]
 > **Do not use Save for&nbsp;Web (Legacy):** the legacy *Save for&nbsp;Web* exporter forces **8-bit** color depth, which can introduce banding on&nbsp;smooth gradients in&nbsp;your final LUT. Always save your Hald&nbsp;CLUT via **File&nbsp;&rarr; Save a&nbsp;Copy** as&nbsp;a&nbsp;**16-bit** PNG or&nbsp;TIFF.

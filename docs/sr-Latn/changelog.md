@@ -1,5 +1,22 @@
 # Istorija verzija
 
+## v2.0
+
+Veliko arhitektonsko unapređenje: **Aura LUT Converter** je prerastao iz jednostavnog uslužnog programa u punopravan studijski alat za rad sa bojom, analizu tabela i vizuelnu kontrolu.
+
+* **Tropanelni studijski interfejs.** Radni prostor je preuređen po logici sistema za kolor-korekciju: generator referentnih tabela i konvertor levo, veliki vizuelni monitor u sredini i galerija test-tabela i fotografija desno.
+* **Novi formati, profili boja i arhive.** Dodati su uvoz i izvoz u **.CSP** (sa podrškom za ulazne krive 1D Pre-LUT), **XMP profili** za Adobe Lightroom i Camera Raw, profili boja **.ICC** / **.ICM** i paketi stilova **.COSTYLEPACK** za Capture One, kao i automatsko raspakivanje **ZIP arhiva** pri uvozu.
+* **Proširena podrška za 1D LUT.** Omogućen je uvoz profesionalnih studijskih 1D tabela: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planarni i prepleteni), **Truelight Cube**, **Digital Vision Nucoda**, kao i **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** i **.TXT**.
+* **Fleksibilna kontrola dinamičkog opsega.** Dodato je očuvanje proširenog HDR opsega bez odsecanja (za **.CUBE** i **.CSP**), meko sažimanje na granicama opsega (*Soft Knee*) i mogućnost isključivanja ulaznih 1D kriva pri uvozu **.CSP**.
+* **Hardverski GPU pogon vizuelnog monitora.** Iscrtavanje pregleda u potpunosti radi preko **WebGL2** sa hardverskim 3D teksturama i proračunima u pokretnom zarezu, što višestruko ubrzava rad pri visokim rezolucijama i gustim mrežama.
+* **Nove mogućnosti pregleda.** Dodate su test-tabela za neonske i visoko zasićene boje, kao i podesivo čuvanje snimaka pregleda u **JPG / PNG** formatu sa podešavanjem kvaliteta.
+* **Veća preciznost dijagnostike.** Doradjeni su algoritmi za analizu LUT-a, zahvaljujući čemu provera defekata i anomalija radi preciznije.
+* **Jedinstveni meni podešavanja.** Svi parametri rada, opsega boja, snimaka, matematičke obrade i evidencije grešaka okupljeni su na jednom mestu u glavnom meniju uz fleksibilno čuvanje izabranih opcija.
+* **Funkcionalniji redosled datoteka.** Dodati su prevlačenje stavki radi promene redosleda obrade, fleksibilne mogućnosti izbora datoteka i osvežena telemetrija statusa zadataka.
+* **Napredno upravljanje tastaturom.** Značajno su proširene prečice za kretanje kroz listu i galeriju, promenu režima monitora, čuvanje snimaka i pomeranje dokumentacije.
+* **Prerađena dokumentacija.** Ugrađena pomoć je temeljno dorađena, proširena i u potpunosti usklađena sa novom arhitekturom na svih 20 jezika.
+* **Osvežen vizuelni identitet i logotip.** Logotip je osmišljen na principima čistog minimalizma i funkcionalizma, gde forma strogo prati suštinu: svedena kocka sa usmerenim strelicama precizno prenosi smisao LUT konverzije i transformacije boja.
+
 ## v1.2
 
 ### Novo

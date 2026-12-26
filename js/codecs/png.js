@@ -82,6 +82,39 @@ export async function encodeObsGradedPng(floatRGB, srcSize) {
 	return await packRawToPngBlob(obs.raw, obs.dim);
 }
 
+export async function encodePng8BitRgb(rgbaData, width, height, isDisplayP3 = false) {
+	const rowBytes = 1 + width * 3;
+	const raw = new Uint8Array(height * rowBytes);
+	for (let y = 0; height > y; y++) {
+		const rowOff = y * rowBytes;
+		raw[rowOff] = 0;
+		let src = y * width * 4;
+		let dst = rowOff + 1;
+		for (let x = 0; width > x; x++) {
+			raw[dst] = rgbaData[src];
+			raw[dst + 1] = rgbaData[src + 1];
+			raw[dst + 2] = rgbaData[src + 2];
+			src += 4;
+			dst += 3;
+		}
+	}
+	const idat = await deflateRaw(raw);
+	const ihdr = new Uint8Array(13), iv = new DataView(ihdr.buffer);
+	iv.setUint32(0, width, false);
+	iv.setUint32(4, height, false);
+	ihdr[8] = 8;
+	ihdr[9] = 2;
+	const chunks = [
+		Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10),
+		makeChunk('IHDR', ihdr)
+	];
+	if (isDisplayP3) {
+		chunks.push(makeChunk('cICP', Uint8Array.of(12, 13, 0, 1)));
+	}
+	chunks.push(makeChunk('IDAT', idat), makeChunk('IEND', new Uint8Array(0)));
+	return new Blob([concat(chunks)], { type: 'image/png' });
+}
+
 export async function decodePng(buffer) {
 	const u8 = new Uint8Array(buffer), dv = new DataView(buffer);
 	const sig = Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10);

@@ -1,95 +1,119 @@
 import { ICONS } from '@ui/gfx-glyphs.js';
+import { t } from '@core/i18n.js';
 
-const confirmModal = document.getElementById('confirmModal');
-const confirmModalIcon = confirmModal ? confirmModal.querySelector('.confirm-modal-icon') : null;
-const confirmModalText = document.getElementById('confirmModalText');
-const confirmBtnYes = document.getElementById('confirmBtnYes');
-const confirmBtnNo = document.getElementById('confirmBtnNo');
 
-let confirmResolve = null;
-let confirmChoice = true;
+const dialogModal = document.getElementById('dialogModal');
+const dialogModalIcon = dialogModal ? dialogModal.querySelector('.dialog-modal-icon') : null;
+const dialogModalText = document.getElementById('dialogModalText');
+const dialogBtnYes = document.getElementById('dialogBtnYes');
+const dialogBtnNo = document.getElementById('dialogBtnNo');
 
-export function isConfirmOpen() {
-	return Boolean(confirmModal && !confirmModal.classList.contains('hidden'));
+let dialogResolve = null;
+let dialogChoice = true;
+
+export function isDialogOpen() {
+	return Boolean(dialogModal && !dialogModal.classList.contains('hidden'));
 }
 
-function setConfirmChoice(isYes) {
-	confirmChoice = Boolean(isYes);
-	if (confirmBtnYes) confirmBtnYes.classList.toggle('is-focused', confirmChoice);
-	if (confirmBtnNo) confirmBtnNo.classList.toggle('is-focused', !confirmChoice);
-	const targetBtn = confirmChoice ? confirmBtnYes : confirmBtnNo;
+function setDialogChoice(isYes) {
+	dialogChoice = Boolean(isYes);
+	if (dialogBtnYes) dialogBtnYes.classList.toggle('is-focused', dialogChoice);
+	if (dialogBtnNo) dialogBtnNo.classList.toggle('is-focused', !dialogChoice);
+	const targetBtn = dialogChoice ? dialogBtnYes : dialogBtnNo;
 	if (targetBtn) targetBtn.focus();
 }
 
-export function closeConfirm(result) {
-	if (!confirmModal || confirmModal.classList.contains('hidden')) return;
-	if (document.activeElement && confirmModal.contains(document.activeElement)) {
+export function closeDialog(result) {
+	if (!dialogModal || dialogModal.classList.contains('hidden')) return;
+	if (document.activeElement && dialogModal.contains(document.activeElement)) {
 		document.activeElement.blur();
 	}
-	confirmModal.classList.add('hidden');
-	if (confirmResolve) {
-		const fn = confirmResolve;
-		confirmResolve = null;
+	dialogModal.classList.add('hidden');
+	if (dialogResolve) {
+		const fn = dialogResolve;
+		dialogResolve = null;
 		fn(result);
 	}
 }
 
-export function askConfirm(msg, options = {}) {
-	if (!confirmModal || !confirmModalText) return Promise.resolve(false);
+export function openDialog(msg, options = {}) {
+	if (!dialogModal || !dialogModalText) return Promise.resolve(false);
 
-	const isStar = options.icon === 'star';
-	confirmModal.classList.toggle('is-update', isStar);
-	if (confirmModalIcon) {
-		confirmModalIcon.classList.toggle('is-gold', isStar);
-		confirmModalIcon.innerHTML = (isStar ? ICONS.star : ICONS.help) || '';
+	const iconType = options.icon || 'help';
+	const isStar = iconType === 'dialogStar' || iconType === 'star';
+	const iconMap = {
+		help: ICONS.dialogHelp,
+		info: ICONS.dialogInfo,
+		warn: ICONS.dialogWarn,
+		error: ICONS.dialogError,
+		close: ICONS.dialogClose,
+		stop: ICONS.dialogStop,
+		star: ICONS.dialogStar,
+		dialogStar: ICONS.dialogStar
+	};
+	dialogModal.classList.toggle('is-update', isStar);
+	if (dialogModalIcon) {
+		dialogModalIcon.classList.toggle('is-gold', isStar);
+		dialogModalIcon.classList.toggle('is-warn', iconType === 'warn');
+		dialogModalIcon.classList.toggle('is-error', iconType === 'error' || iconType === 'close' || iconType === 'stop');
+		dialogModalIcon.innerHTML = (iconMap[iconType] || ICONS.dialogHelp) || '';
 	}
 
 	if (options.title) {
-		confirmModalText.innerHTML = `<strong>${options.title}</strong><br>${msg}`;
+		dialogModalText.innerHTML = `<span class="dialog-modal-title">${options.title}</span><span class="dialog-modal-desc">${msg}</span>`;
 	} else {
-		confirmModalText.innerHTML = msg;
+		dialogModalText.innerHTML = msg;
 	}
 
+	const isSingle = Boolean(options.singleButton);
+	if (dialogBtnYes) dialogBtnYes.textContent = t(isSingle ? 'btnOk' : 'btnYes');
+	if (dialogBtnNo) dialogBtnNo.classList.toggle('hidden', isSingle);
+	const actionsBox = dialogModal.querySelector('.dialog-modal-actions');
+	if (actionsBox) actionsBox.style.gridTemplateColumns = isSingle ? '1fr' : '';
+
+	const initialChoice = isSingle ? true : (options.defaultNo ? false : true);
 	requestAnimationFrame(() => {
-		confirmModal.classList.remove('hidden');
-		setConfirmChoice(true);
+		dialogModal.classList.remove('hidden');
+		setDialogChoice(initialChoice);
 	});
+
 	return new Promise(resolve => {
-		confirmResolve = resolve;
+		dialogResolve = resolve;
 	});
 }
 
-export function handleConfirmKeydown(e) {
-	if (!isConfirmOpen()) return false;
+export function handleDialogKeydown(e) {
+	if (!isDialogOpen()) return false;
+	const isSingle = Boolean(dialogBtnNo && dialogBtnNo.classList.contains('hidden'));
 	if (e.key === 'ArrowLeft') {
 		e.preventDefault();
-		setConfirmChoice(true);
+		if (!isSingle) setDialogChoice(true);
 	} else if (e.key === 'ArrowRight') {
 		e.preventDefault();
-		setConfirmChoice(false);
+		if (!isSingle) setDialogChoice(false);
 	} else if (e.key === 'Tab') {
 		e.preventDefault();
-		setConfirmChoice(!confirmChoice);
+		if (!isSingle) setDialogChoice(!dialogChoice);
 	} else if (e.key === 'Enter') {
 		e.preventDefault();
-		closeConfirm(confirmChoice);
+		closeDialog(dialogChoice);
 	} else if (e.key === 'Escape') {
 		e.preventDefault();
-		closeConfirm(false);
+		closeDialog(false);
 	}
 	return true;
 }
 
-if (confirmModal) {
-	confirmModal.querySelectorAll('[data-confirm-close]').forEach(el => {
-		el.addEventListener('click', () => closeConfirm(false));
+if (dialogModal) {
+	dialogModal.querySelectorAll('[data-dialog-close]').forEach(el => {
+		el.addEventListener('click', () => closeDialog(false));
 	});
-	if (confirmBtnYes) {
-		confirmBtnYes.addEventListener('click', () => closeConfirm(true));
-		confirmBtnYes.addEventListener('mouseenter', () => setConfirmChoice(true));
+	if (dialogBtnYes) {
+		dialogBtnYes.addEventListener('click', () => closeDialog(true));
+		dialogBtnYes.addEventListener('mouseenter', () => setDialogChoice(true));
 	}
-	if (confirmBtnNo) {
-		confirmBtnNo.addEventListener('click', () => closeConfirm(false));
-		confirmBtnNo.addEventListener('mouseenter', () => setConfirmChoice(false));
+	if (dialogBtnNo) {
+		dialogBtnNo.addEventListener('click', () => closeDialog(false));
+		dialogBtnNo.addEventListener('mouseenter', () => setDialogChoice(false));
 	}
 }

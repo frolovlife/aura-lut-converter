@@ -23,7 +23,7 @@ As&nbsp;in&nbsp;other editors, spatial effects and&nbsp;masks that depend on&nbs
 ## Step-by-Step Workflow Using Hald&nbsp;CLUT
 
 1. Generate a&nbsp;reference (identity) **Hald&nbsp;CLUT** in&nbsp;**Aura LUT Converter** (**Level&nbsp;8&nbsp;&mdash; 512&times;512&nbsp;px** is&nbsp;optimal, or&nbsp;**OBS&nbsp;CLUT**).
-2. Open the downloaded PNG in&nbsp;**Affinity&nbsp;Photo** and&nbsp;verify the document bit depth and&nbsp;profile via **Document&nbsp;&rarr; Convert Format&nbsp;/ ICC Profile**:
+2. Open the generated PNG in&nbsp;**Affinity&nbsp;Photo** and&nbsp;verify the document bit depth and&nbsp;profile via **Document&nbsp;&rarr; Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;bits per channel).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Copy your adjustment layer group from&nbsp;your working document above the Hald&nbsp;CLUT layer (or&nbsp;apply adjustments in&nbsp;**Develop Persona** with *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction*, and&nbsp;*Post-Crop Vignette* disabled).
@@ -33,7 +33,7 @@ As&nbsp;in&nbsp;other editors, spatial effects and&nbsp;masks that depend on&nbs
    * **Pixel Format:** **Use document format** or&nbsp;explicitly **RGB 16-bit**.
    * **Size:** keep original dimensions (512&times;512&nbsp;px) without resampling.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Load the saved file into the **Batch Converter** module in&nbsp;**Aura LUT Converter** and&nbsp;convert it&nbsp;to&nbsp;**.CUBE** (**33&times;33&times;33** grid recommended) or&nbsp;your preferred format.
+6. Add the saved file into the **Converter** module in&nbsp;**Aura LUT Converter** and&nbsp;convert it&nbsp;to&nbsp;**.CUBE** (**33&times;33&times;33** grid recommended) or&nbsp;your preferred format.
 
 > [!TIP]
 > If&nbsp;you are building a&nbsp;color grade from&nbsp;scratch in&nbsp;**Affinity&nbsp;Photo** specifically for&nbsp;a&nbsp;LUT, place two layers at&nbsp;the bottom of&nbsp;your document: a&nbsp;test photo and&nbsp;the **Hald&nbsp;CLUT** chart, with a&nbsp;shared group of&nbsp;adjustment layers on&nbsp;top. Grade while viewing the photo, and&nbsp;before exporting simply hide the photo layer so&nbsp;only the graded **Hald&nbsp;CLUT** remains visible.

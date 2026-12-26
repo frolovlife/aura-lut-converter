@@ -1,5 +1,22 @@
 # Historia wersji
 
+## v2.0
+
+Duża aktualizacja architektoniczna: **Aura LUT Converter** przekształcił się z prostego narzędzia w pełnoprawne środowisko studyjne do pracy z kolorem, analizy tablic i kontroli wizualnej.
+
+* **Trzypanelowy interfejs studyjny.** Przestrzeń robocza została przeprojektowana według logiki systemów korekcji barwnej: generator tablic wzorcowych i konwerter po lewej, duży monitor wizualny pośrodku oraz galeria tablic testowych i zdjęć po prawej stronie.
+* **Nowe formaty, profile kolorów i archiwa.** Dodano import i eksport do **.CSP** (z obsługą krzywych wejściowych 1D Pre-LUT), **profili XMP** dla Adobe Lightroom i Camera Raw, profili kolorów **.ICC** / **.ICM** oraz pakietów stylów **.COSTYLEPACK** dla Capture One, a także automatyczne rozpakowywanie **archiwów ZIP** podczas importu.
+* **Rozszerzona obsługa 1D LUT.** Wprowadzono import profesjonalnych studyjnych tablic 1D: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planarny i z przeplotem), **Truelight Cube**, **Digital Vision Nucoda**, a także **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** i **.TXT**.
+* **Elastyczna kontrola zakresu dynamicznego.** Dodano zachowanie rozszerzonego zakresu HDR bez przycinania (dla **.CUBE** i **.CSP**), miękką kompresję na granicach zakresu (*Soft Knee*) oraz możliwość pomijania wejściowych krzywych 1D przy imporcie **.CSP**.
+* **Sprzętowy silnik GPU monitora wizualnego.** Renderowanie podglądu zostało w pełni przeniesione na **WebGL2** ze sprzętowymi teksturami 3D i obliczeniami zmiennoprzecinkowymi, co wielokrotnie przyspieszyło pracę przy wysokich rozdzielczościach i gęstych siatkach.
+* **Nowe możliwości podglądu.** Dodano tablicę testową neonów i wysokiego nasycenia oraz konfigurowalny zapis zrzutów w formatach **JPG / PNG** z regulacją jakości.
+* **Większa dokładność diagnostyki.** Udoskonalono algorytmy analizy LUT, dzięki czemu wykrywanie wad i anomalii działa precyzyjniej.
+* **Zunifikowane menu ustawień.** Wszystkie parametry pracy, przestrzeni barwnej, zrzutów, przetwarzania matematycznego i logów diagnostycznych zebrano w jednym miejscu w menu głównym z elastycznym zapisem opcji.
+* **Bardziej funkcjonalna kolejka plików.** Dodano zmianę kolejności metodą przeciągnij i upuść, elastyczne zaznaczanie plików oraz odświeżoną telemetrię statusu zadań.
+* **Rozbudowana obsługa klawiaturą.** Znacząco ulepszono skróty klawiszowe do nawigacji po kolejce i galerii, przełączania trybów monitora, zapisywania zrzutów oraz przewijania dokumentacji.
+* **Przepracowana dokumentacja.** Wbudowana pomoc została gruntownie rozbudowana i w pełni dostosowana do nowej architektury we wszystkich 20 językach.
+* **Odświeżona identyfikacja wizualna i logo.** Logo zostało zaprojektowane na nowo w duchu czystego minimalizmu i funkcjonalizmu, gdzie forma ściśle podąża za treścią: prosty sześcian ze strzałkami kierunkowymi trafnie oddaje istotę konwersji LUT i transformacji kolorów.
+
 ## v1.2
 
 ### Nowości

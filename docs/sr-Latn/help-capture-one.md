@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** je&nbsp;poznat po&nbsp;svom endžinu boja i&nbsp;fleksibilnom uređivaču boja (*Color Editor*), ali nema ugrađeni izvoz u&nbsp;**.CUBE**. Pomoću **Hald CLUT-a** možete preneti svoje stilove i&nbsp;kolor korekciju iz&nbsp;Capture One-a u&nbsp;punopravnu 3D&nbsp;LUT datoteku.
 
+> [!NOTE]
+> **Aura LUT Converter** podržava direktan uvoz paketa stilova **.COSTYLEPACK** i profila boja **.ICC** / **.ICM**. Ako već imate gotovu datoteku stila ili profila, dovoljno je da je jednostavno prevučete u konvertor. Uputstvo u nastavku je korisno u slučajevima kada želite da pretvorite u LUT ručnu korekciju boja ili kombinaciju podešavanja direktno iz radnog projekta Capture One.
+
 > [!IMPORTANT]
 > **Specifičnosti endžina boja Capture&nbsp;One-a:** kao i&nbsp;u&nbsp;Lightroom-u, RAW datoteke u&nbsp;Capture One-u koriste **ulazni ICC profil kamere** i&nbsp;osnovnu tonsku krivu (*Film Standard*, *Film Extra Shadow* itd.), dok se&nbsp;uvezena PNG datoteka sa&nbsp;Hald CLUT tabelom obrađuje kao gotova sRGB slika. Pored toga, Capture One prikazuje pregled na&nbsp;osnovu aktivnog recepta obrade (**Proof Profile**)&nbsp;— zato pre početka rada obavezno uključite pregled profila **sRGB**.
 
@@ -48,7 +51,7 @@ Prostorni filteri i&nbsp;efekti teksture stvaraju artefakte boja i&nbsp;šum pri
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (veličina izlazne datoteke mora ostati tačno 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (izlazno izoštravanje potpuno isključeno).
-6. Učitajte izvezenu datoteku u&nbsp;modul **«Serijski konvertor»** u&nbsp;programu **Aura LUT Converter** i&nbsp;konvertujte je&nbsp;u&nbsp;**.CUBE** (preporučuje se mreža **33×33×33**) ili drugi željeni format.
+6. Dodajte izvezenu datoteku u&nbsp;modul **Konvertor** u&nbsp;programu **Aura LUT Converter** i&nbsp;konvertujte je&nbsp;u&nbsp;**.CUBE** (preporučuje se mreža **33×33×33**) ili drugi željeni format.
 
 > [!TIP]
 > **Praktično doterivanje stila pre izvoza:** kao i&nbsp;u&nbsp;Lightroom-u, podešavanje stila na&nbsp;obojenim kvadratićima Hald CLUT-a je&nbsp;nezgodno. Uvezite u&nbsp;Capture&nbsp;One kontrolnu fotografiju u&nbsp;**16-bitnom PNG-u ili TIFF-u u&nbsp;sRGB-u**, uključite režim poređenja (**Before / After**, taster <kbd>Y</kbd>), na&nbsp;tom snimku uskladite krive i&nbsp;*Color Editor* do&nbsp;poklapanja sa&nbsp;originalnim RAW stilom, a&nbsp;zatim prenesite podešavanja na&nbsp;referentni Hald CLUT pomoću **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) i&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

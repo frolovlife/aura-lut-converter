@@ -3,7 +3,7 @@
 <details>
 <summary>As&nbsp;minhas fotografias e&nbsp;LUT são carregadas para&nbsp;algum servidor?</summary>
 
-Não. Todo o&nbsp;processamento, geração de&nbsp;tabelas, renderização de&nbsp;pré-visualização e&nbsp;criação de&nbsp;arquivos ZIP ocorrem exclusivamente na&nbsp;memória operativa do&nbsp;seu navegador. Os&nbsp;seus ficheiros e&nbsp;predefinições de&nbsp;autor nunca saem do&nbsp;seu computador.
+Não. Todo o processamento, a geração de tabelas, a renderização do monitor visual e a criação de arquivos ZIP ocorrem exclusivamente na memória RAM do seu navegador. Os seus ficheiros e predefinições pessoais nunca saem do seu computador.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ O&nbsp;tamanho compacto do&nbsp;cubo **17³** e&nbsp;os nomes curtos do&nbsp;pad
 </details>
 
 <details>
-<summary>Porque é&nbsp;que alguns ficheiros são ignorados com&nbsp;o&nbsp;estado «Já é&nbsp;.CUBE 33³»?</summary>
+<summary>Porque é que alguns ficheiros são ignorados com o estado «Duplicado»?</summary>
 
-Se&nbsp;o&nbsp;ficheiro de&nbsp;entrada já&nbsp;tiver exatamente o&nbsp;mesmo formato e&nbsp;tamanho de&nbsp;grelha selecionados na&nbsp;saída (por&nbsp;exemplo, se&nbsp;estiver a&nbsp;converter **.CUBE 33³** para&nbsp;**.CUBE 33³**), o&nbsp;conversor ignora-o para&nbsp;não reescrever em&nbsp;vão um&nbsp;ficheiro idêntico. Se&nbsp;precisar de&nbsp;guardar novamente a&nbsp;tabela noutro formato ou&nbsp;alterar a&nbsp;densidade do&nbsp;cubo, selecione o&nbsp;formato ou&nbsp;tamanho de&nbsp;grelha correspondente.
+Se um ficheiro de entrada já tiver exatamente o mesmo formato e tamanho de grelha selecionados na saída (por exemplo, ao converter **.CUBE 33³** para **.CUBE 33³**), o conversor ignora-o com o estado **«Duplicado»** para não reescrever um ficheiro idêntico sem necessidade. Se precisar de guardar novamente a tabela noutro formato ou alterar a densidade do cubo, selecione o formato ou tamanho de grelha correspondente.
 </details>
 
 <details>
-<summary>Porque é&nbsp;que as&nbsp;cores na&nbsp;pré-visualização podem diferir ligeiramente do&nbsp;meu editor de&nbsp;vídeo ou&nbsp;reprodutor?</summary>
+<summary>Porque é que as cores no monitor visual podem parecer ligeiramente diferentes do meu editor de vídeo ou leitor?</summary>
 
-A&nbsp;apresentação é&nbsp;influenciada pela gama de&nbsp;cores do&nbsp;seu monitor (**sRGB** ou&nbsp;**Display P3**&nbsp;— alternável no&nbsp;cabeçalho do&nbsp;conversor) e&nbsp;pelo espaço de&nbsp;cor do&nbsp;material original (**Rec.709** contra **Log / HLG / PQ**). O&nbsp;conversor aplica a&nbsp;LUT diretamente no&nbsp;espaço da&nbsp;gama selecionada, sem desvios ocultos de&nbsp;gama do&nbsp;sistema nem definições adicionais de&nbsp;cor no&nbsp;editor.
+A visualização depende da gama de cor do seu monitor (**sRGB** ou **Display P3** — alternada nas [definições](help-settings.md)) e do espaço de cor do material original (**Rec.709** versus **Log / HLG / PQ**). O monitor visual aplica o LUT diretamente no espaço da gama selecionada, sem desvios de gama ocultos do sistema nem definições de cor adicionais do editor.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Sim, e&nbsp;sem dupla reconversão: no&nbsp;gerador selecione de&nbsp;imediato a
 <details>
 <summary>Porque é&nbsp;que as&nbsp;minhas 1D&nbsp;LUT são convertidas num&nbsp;cubo 3D&nbsp;de&nbsp;65³?</summary>
 
-Os&nbsp;formatos **.3DL**, **.VLT**, **Hald CLUT** e&nbsp;**OBS CLUT** são, pela sua natureza, tridimensionais (3D). Para&nbsp;que possa utilizar as&nbsp;suas curvas 1D&nbsp;em quaisquer programas, câmaras e&nbsp;reprodutores de&nbsp;streaming sem a&nbsp;menor perda de&nbsp;suavidade das&nbsp;transições tonais, o&nbsp;conversor desdobra automaticamente a&nbsp;tabela 1D&nbsp;num&nbsp;cubo 3D&nbsp;de&nbsp;alta densidade com&nbsp;**65×65×65**.
-</details>
-
-<details>
-<summary>Porque é&nbsp;que algumas das&nbsp;minhas 1D&nbsp;LUT não são detetadas corretamente?</summary>
-
-Diferentes programas e&nbsp;calibradores podem utilizar a&nbsp;mesma extensão de&nbsp;ficheiro (por&nbsp;exemplo, **.lut**, **.1dl** ou&nbsp;**.1dlut**) para&nbsp;formatos estruturalmente distintos&nbsp;— desde tabelas de&nbsp;texto Iridas a&nbsp;ficheiros binários proprietários, curvas com&nbsp;cabeçalhos não padronizados ou&nbsp;tabelas com&nbsp;shaper integrado. Devido à&nbsp;ausência de&nbsp;uma norma única para&nbsp;essas extensões, um&nbsp;analisador universal nem sempre consegue identificar de&nbsp;forma inequívoca um&nbsp;dialeto raro. Nesses casos, recomenda-se exportar previamente a&nbsp;tabela a&nbsp;partir do&nbsp;programa de&nbsp;origem para&nbsp;o&nbsp;formato padrão **.CUBE**.
+Para que possa utilizar as suas curvas 1D em quaisquer programas, câmaras e leitores de streaming sem a menor perda de suavidade nas transições tonais, o conversor expande automaticamente uma tabela 1D num cubo 3D completo de alta densidade de **65³**.
 </details>

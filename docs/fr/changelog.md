@@ -1,5 +1,22 @@
 # Historique des versions
 
+## v2.0
+
+Refonte architecturale majeure : **Aura LUT Converter** passe d’un simple utilitaire à un véritable outil de studio pour le travail de la couleur, l’analyse de tables et le contrôle visuel.
+
+* **Interface de studio à trois panneaux.** L’espace de travail est réorganisé selon la logique des systèmes d’étalonnage : générateur de mires et convertisseur à gauche, grand moniteur visuel au centre, galerie de mires et de photos à droite.
+* **Nouveaux formats, profils colorimétriques et archives.** Ajout de l’import et de l’export en **.CSP** (avec prise en charge des courbes 1D Pre-LUT), des **profils XMP** pour Adobe Lightroom et Camera Raw, des profils **.ICC** / **.ICM** et des packs **.COSTYLEPACK** pour Capture One, ainsi que de l’extraction automatique des **archives ZIP** à l’import.
+* **Prise en charge étendue des LUT 1D.** Import des tables 1D professionnelles de studio : **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planaire et entrelacé), **Truelight Cube**, **Digital Vision Nucoda**, ainsi que **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** et **.TXT**.
+* **Gestion flexible de la plage dynamique.** Préservation de la plage HDR étendue sans écrêtage (pour **.CUBE** et **.CSP**), compression douce aux limites de plage (*Soft Knee*) et possibilité d’exclure les courbes 1D d’entrée lors de l’import **.CSP**.
+* **Moteur GPU matériel pour le moniteur visuel.** Le rendu de l’aperçu repose entièrement sur **WebGL2** avec textures 3D matérielles et calculs en virgule flottante, accélérant considérablement l’affichage en haute résolution et sur les grilles denses.
+* **Nouvelles fonctions d’aperçu.** Ajout d’une mire de test néon et hautes saturations, ainsi que de l’enregistrement configurable des captures en **JPG / PNG** avec réglage de la qualité.
+* **Précision accrue du diagnostic.** Les algorithmes d’analyse de LUT ont été perfectionnés pour détecter les défauts et anomalies avec une plus grande fiabilité.
+* **Menu des paramètres unifié.** Tous les réglages (sauvegarde, espace colorimétrique, captures, traitement mathématique et journaux de débogage) sont regroupés dans le menu principal avec mémorisation flexible des options.
+* **File d’attente plus fonctionnelle.** Réorganisation par glisser-déposer, sélection multiple avancée et télémétrie d’état modernisée.
+* **Contrôle clavier enrichi.** Raccourcis considérablement étendus pour naviguer dans la file et la galerie, changer de mode d’affichage, enregistrer des captures et faire défiler la documentation.
+* **Documentation entièrement refondue.** L’aide intégrée a été profondément enrichie et mise en conformité avec la nouvelle architecture dans les 20 langues.
+* **Identité visuelle et logo renouvelés.** Le logo a été repensé selon les principes du minimalisme et du fonctionnalisme, où la forme suit strictement la fonction : un cube épuré aux flèches directionnelles exprime avec justesse la conversion LUT et la transformation des couleurs.
+
 ## v1.2
 
 ### Nouveautés

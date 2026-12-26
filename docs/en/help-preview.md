@@ -1,26 +1,19 @@
-# Visual Inspection &amp;&nbsp;Selection in&nbsp;LUT Preview
+# Visual Inspection & LUT Selection
 
-The built-in **LUT Preview** module lets you evaluate any loaded LUT in&nbsp;real time before converting&nbsp;&mdash; both on&nbsp;professional diagnostic test charts and&nbsp;on&nbsp;your own photographs.
+The built-in **Visual Monitor** module lets you evaluate any added LUT in real time before conversion — both on professional calibration charts and on your own photos.
 
-## Test Charts &amp;&nbsp;Custom Photos
+## Calibration Charts & Custom Photos
 
-* **8&nbsp;built-in test charts.** Use the bottom dropdown to&nbsp;switch between specialized diagnostic charts: *Cine Mix*, *ColorChecker Classic*, *Skin Tone Palette*, *Color Wheels*, *Vectorscope Patches*, *Exposure Zones &amp;&nbsp;Tone Curves*, *Shadows &amp;&nbsp;Highlights Clipping*, and&nbsp;*Gradient Smoothness (Banding)*. Hover over the <span data-icon="info"></span> icon next to&nbsp;a&nbsp;chart name in&nbsp;the list to&nbsp;see what to&nbsp;look for.
-* **Upload your own photos.** Click **Upload Photos** or&nbsp;drag and&nbsp;drop up&nbsp;to&nbsp;**10&nbsp;images** directly into the preview stage. Your photos are never uploaded to&nbsp;any server and&nbsp;are processed locally in&nbsp;browser memory.
-* **Preview color gamut.** Use the top header menu to&nbsp;switch between **sRGB** and&nbsp;**Display P3** (if&nbsp;your display supports wide-gamut color).
+* **9 Built-in Calibration Charts.** Select specialized charts in the right-panel gallery to quickly diagnose exposure, contrast, white balance, skin tones, gradient smoothness, and color gamuts. Hover over the <span data-icon="tipInfo"></span> icon next to a thumbnail to see tips on what to look for.
+* **Adding Your Own Photos.** Click the **“+ Photo”** button in the **“My Photos”** subsection of the right panel, or drag and drop up to **15 images** directly into the gallery. Your shots are never uploaded to the internet and are processed instantaneously in browser memory; if desired, you can keep them saved across sessions in [Settings](help-settings.md).
+* **Preview Color Gamut Selection.** In Settings, you can switch between **sRGB** and **Display P3** (if your monitor and browser support wide color gamut). You can read more about working with both gamuts on the [Program Settings](help-settings.md) page.
 
-> [!NOTE]
-> **Which color gamut should I&nbsp;choose?** In&nbsp;the vast majority of&nbsp;cases, keep **sRGB** selected&nbsp;&mdash; it&nbsp;is&nbsp;the core industry standard for&nbsp;which almost all photo, video, and&nbsp;web content is&nbsp;mastered. **Display P3** is&nbsp;a&nbsp;specialized mode intended only for&nbsp;projects edited, graded, and&nbsp;delivered in&nbsp;P3 on&nbsp;calibrated wide-gamut displays. Enabling it&nbsp;for&nbsp;standard sRGB footage will make preview colors appear artificially oversaturated.
+## Comparison Modes
 
-## Before / After Comparison Modes
-
-* **Split view (default).** Drag the vertical divider left and&nbsp;right to&nbsp;compare the original image and&nbsp;the graded result side by&nbsp;side.
-* **Quick keyboard shortcuts:**
-  * <kbd>&uarr;</kbd>&nbsp;/&nbsp;<kbd>&darr;</kbd>&nbsp;&mdash; cycle through loaded LUTs in&nbsp;the queue.
-  * <kbd>&larr;</kbd>&nbsp;/&nbsp;<kbd>&rarr;</kbd>&nbsp;&mdash; switch between test charts and&nbsp;uploaded photos.
-  * <kbd>Space</kbd>&nbsp;&mdash; toggle the preview area on&nbsp;and&nbsp;off.
-  * <kbd>PgUp</kbd>&nbsp;&mdash; **WITH LUT** mode (LUT across the entire preview stage).
-  * <kbd>PgDn</kbd>&nbsp;&mdash; **WITHOUT LUT** mode (original across the entire preview stage).
-  * <kbd>Home</kbd>&nbsp;&mdash; return to&nbsp;split comparison view.
+* **Enabling Preview & Choosing a Mode.** By default, the visual monitor is turned off — enable it using the toggle switch at the bottom left of the viewport and choose one of three modes: **“Split”** (split view with a draggable curtain), **“LUT”** (LUT across the entire viewport), or **“Original”** (source image across the entire viewport).
+* **LUT Intensity (0–100%).** The slider below the viewport smoothly adjusts the strength of the applied LUT. Double-clicking the label or percentage value resets the strength to 100%.
+* **Quick Comparison Snapshot.** Click the **“Save Snapshot”** button below the viewport to save the current comparison frame as **JPG** or **PNG**.
+* **Keyboard Shortcuts.** Keyboard shortcuts are available for quickly stepping through LUTs, switching charts and photos, changing view modes, and saving snapshots. You can view the full cheat sheet in the **Keyboard Shortcuts** item of the main menu.
 
 > [!TIP]
-> **Saving resources on&nbsp;slower PCs:** if&nbsp;you are working on&nbsp;a&nbsp;slower computer or&nbsp;simply browsing and&nbsp;sorting a&nbsp;large queue of&nbsp;files without needing to&nbsp;inspect every single one, turn off&nbsp;the preview (using <kbd>Space</kbd> or&nbsp;the eye toggle at&nbsp;the bottom-left of&nbsp;the preview panel, next to&nbsp;the charts and&nbsp;photos dropdown) and&nbsp;enable it&nbsp;only when you want to&nbsp;check a&nbsp;specific LUT. This eliminates the overhead caused by&nbsp;frequent redrawing of&nbsp;large high-resolution photos.
+> **Saving resources on low-end PCs:** if you are working on a slower computer or simply browsing and sorting a large file queue without needing to inspect every single item, turn off the preview and enable it only when you want to check how a specific LUT behaves. This eliminates the overhead caused by frequent redraws of large high-resolution photos.

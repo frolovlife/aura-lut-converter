@@ -47,7 +47,7 @@ Below are quick instructions for&nbsp;loading LUTs in&nbsp;popular video editors
 
 1. In&nbsp;the **Sources** dock, right-click your camera, game capture, or&nbsp;scene and&nbsp;select **Filters**.
 2. Under **Effect Filters**, click **+** and&nbsp;add the **Apply LUT** filter.
-3. Click **Browse**, select your **.CUBE** or&nbsp;**OBS&nbsp;CLUT** (`*_OBS.png`) file, and&nbsp;adjust strength using the **Amount** slider.
+3. Click **Browse**, select your **.CUBE** or&nbsp;**OBS&nbsp;CLUT** (*_OBS.png) file, and&nbsp;adjust strength using the **Amount** slider.
 </details>
 
 <details>

@@ -3,7 +3,7 @@
 <details>
 <summary>Da&nbsp;li se&nbsp;moje fotografije i&nbsp;LUT-ovi otpremaju na&nbsp;neki server?</summary>
 
-Ne. Sva obrada, generisanje tabela, renderovanje pregleda i&nbsp;pakovanje u&nbsp;ZIP arhivu odvijaju se&nbsp;isključivo u&nbsp;radnoj memoriji vašeg pregledača. Vaše datoteke i&nbsp;autorski preseti nikada ne&nbsp;napuštaju vaš računar.
+Ne. Sva obrada, generisanje tabela, prikaz u vizuelnom monitoru i pravljenje ZIP arhiva odvijaju se isključivo u radnoj memoriji vašeg pregledača. Vaše datoteke i autorski preseti nikada ne napuštaju vaš računar.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Kompaktna veličina kocke **17³** i&nbsp;kratki nazivi po&nbsp;standardu **8.3*
 </details>
 
 <details>
-<summary>Zašto se&nbsp;neke datoteke preskaču sa&nbsp;statusom «Već .CUBE 33³»?</summary>
+<summary>Zašto se neke datoteke preskaču sa statusom «Duplikat»?</summary>
 
-Ako ulazna datoteka već ima potpuno isti format i&nbsp;veličinu mreže kao što je&nbsp;izabrano na&nbsp;izlazu (na&nbsp;primer, konvertujete **.CUBE 33³** u&nbsp;**.CUBE 33³**), konvertor je&nbsp;preskače kako ne&nbsp;bi nepotrebno prepisivao identičnu datoteku. Ako želite da&nbsp;sačuvate tabelu u&nbsp;drugom formatu ili promenite gustinu kocke, izaberite odgovarajući format ili veličinu mreže.
+Ako ulazna datoteka već ima potpuno isti format i veličinu mreže koji su izabrani na izlazu (na primer, konvertujete **.CUBE 33³** u **.CUBE 33³**), konvertor je preskače sa statusom **«Duplikat»**, kako ne bi uzalud prepisivao identičnu datoteku. Ako treba da ponovo sačuvate tabelu u drugom formatu ili promenite gustinu kocke, izaberite odgovarajući format ili veličinu mreže.
 </details>
 
 <details>
-<summary>Zašto se&nbsp;boje u&nbsp;pregledu mogu blago razlikovati od&nbsp;mog video-editora ili plejera?</summary>
+<summary>Zašto boje u vizuelnom monitoru mogu blago da se razlikuju od mog video-editora ili plejera?</summary>
 
-Na&nbsp;prikaz utiču gamut boja vašeg monitora (**sRGB** ili **Display P3**&nbsp;— menja se&nbsp;u&nbsp;zaglavlju konvertora) i&nbsp;prostor boja izvornog materijala (**Rec.709** naspram **Log / HLG / PQ**). Konvertor primenjuje LUT direktno u&nbsp;prostoru izabranog gamuta, bez skrivenih sistemskih gama pomeranja i&nbsp;dodatnih podešavanja boja u&nbsp;editoru.
+Na prikaz utiču opseg boja vašeg monitora (**sRGB** ili **Display P3** — prebacuje se u [podešavanjima](help-settings.md)) i prostor boja izvornog materijala (**Rec.709** naspram **Log / HLG / PQ**). Vizuelni monitor primenjuje LUT direktno u prostoru izabranog opsega bez skrivenih sistemskih gama-pomeraja ili dodatnih podešavanja boja u editoru.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Da, i&nbsp;to&nbsp;bez dvostruke konverzije: u&nbsp;generatoru odmah izaberite r
 <details>
 <summary>Zašto se&nbsp;moji 1D&nbsp;LUT-ovi konvertuju u&nbsp;3D&nbsp;kocku 65³?</summary>
 
-Formati **.3DL**, **.VLT**, **Hald CLUT** i&nbsp;**OBS CLUT** su&nbsp;po&nbsp;svojoj prirodi trodimenzionalni (3D). Da&nbsp;biste mogli da&nbsp;koristite svoje 1D&nbsp;krive u&nbsp;bilo kojim programima, kamerama i&nbsp;striming plejerima bez najmanjeg gubitka glatkoće tonskih prelaza, konvertor automatski razvija 1D&nbsp;tabelu u&nbsp;gustu 3D&nbsp;kocku dimenzija **65×65×65**.
-</details>
-
-<details>
-<summary>Zašto neki moji 1D&nbsp;LUT-ovi nisu ispravno prepoznati?</summary>
-
-Različiti programi i&nbsp;kalibratori mogu da&nbsp;koriste istu ekstenziju datoteke (na&nbsp;primer, **.lut**, **.1dl** ili **.1dlut**) za&nbsp;strukturno različite formate&nbsp;— od&nbsp;tekstualnih Iridas tabela do&nbsp;vlasničkih binarnih datoteka, krivih sa&nbsp;nestandardnim zaglavljima ili tabela sa&nbsp;ugrađenim shaper-om. Zbog nepostojanja jedinstvenog standarda za&nbsp;te&nbsp;ekstenzije, univerzalni parser ne&nbsp;može uvek nedvosmisleno da&nbsp;prepozna redak dijalekt. U&nbsp;takvim slučajevima preporučuje se&nbsp;da&nbsp;tabelu unapred izvezete iz&nbsp;izvornog programa u&nbsp;standardni format **.CUBE**.
+Da biste mogli da koristite svoje 1D krive u bilo kojim programima, kamerama i striming plejerima bez ikakvog gubitka glatkoće tonskih prelaza, konvertor automatski razvija 1D tabelu u punopravnu 3D kocku visoke gustine veličine **65³**.
 </details>

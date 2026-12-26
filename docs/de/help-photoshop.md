@@ -34,7 +34,7 @@ Wie in&nbsp;jeder 3D-LUT führen räumliche Effekte, die&nbsp;von&nbsp;Pixelkoor
 5. Speichern Sie&nbsp;das Ergebnis verlustfrei über **File&nbsp;→ Save a&nbsp;Copy** (oder **File&nbsp;→ Export&nbsp;→ Export As**):
    * Format: **PNG (16&nbsp;Bit)** oder&nbsp;**TIFF (16&nbsp;Bit, unkomprimiert oder&nbsp;LZW&nbsp;/ ZIP)**.
    * Bei&nbsp;*Export As*: Entfernen Sie&nbsp;das Häkchen bei&nbsp;**Convert to&nbsp;sRGB**, falls das Profil bereits sRGB ist, und&nbsp;belassen Sie&nbsp;die Skalierung strikt bei&nbsp;**100&nbsp;%**.
-6. Laden Sie&nbsp;die gespeicherte Datei in&nbsp;**Aura LUT Converter** und&nbsp;konvertieren Sie&nbsp;sie in&nbsp;**.CUBE** (empfohlen wird **33×33×33**) oder&nbsp;ein anderes gewünschtes Format.
+6. Fügen Sie&nbsp;die gespeicherte Datei in&nbsp;**Aura LUT Converter** und&nbsp;konvertieren Sie&nbsp;sie in&nbsp;**.CUBE** (empfohlen wird **33×33×33**) oder&nbsp;ein anderes gewünschtes Format.
 
 > [!WARNING]
 > **Verwenden Sie&nbsp;nicht Save for Web (Legacy):** Der veraltete Export *Save for Web* reduziert die Farbtiefe zwangsweise auf&nbsp;**8&nbsp;Bit**, wodurch in&nbsp;der fertigen LUT sichtbare Stufen auf&nbsp;sanften Verläufen entstehen können. Speichern Sie&nbsp;Hald CLUT immer über **File&nbsp;→ Save a&nbsp;Copy** als **16-Bit**-PNG oder&nbsp;-TIFF.

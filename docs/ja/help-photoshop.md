@@ -34,7 +34,7 @@
 5. **File&nbsp;→ Save a&nbsp;Copy**（または **File&nbsp;→ Export&nbsp;→ Export As**）で結果をロスレス保存します。
    * 形式：**PNG（16ビット）** または **TIFF（16ビット、無圧縮またはLZW&nbsp;/ ZIP）**。
    * *Export As* を使用する場合：プロファイルがすでにsRGBであれば **Convert to&nbsp;sRGB** のチェックを外し、拡大・縮小率は厳密に **100%** のままにします。
-6. 保存したファイルを **Aura LUT Converter** に読み込み、**.CUBE**（推奨グリッド **33×33×33**）または任意の必要形式へ変換します。
+6. 保存したファイルを **Aura LUT Converter** に追加し、**.CUBE**（推奨グリッド **33×33×33**）または任意の必要形式へ変換します。
 
 > [!WARNING]
 > **Save for Web (Legacy) は使用しないでください：** 旧式の *Save for Web* 書き出しは色深度を強制的に **8ビット** へ下げるため、最終的なLUTの滑らかなグラデーションに段差が生じる恐れがあります。Hald CLUTは必ず **File&nbsp;→ Save a&nbsp;Copy** から **16ビット** のPNGまたはTIFFで保存してください。

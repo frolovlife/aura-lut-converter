@@ -2,8 +2,11 @@
 
 **Capture&nbsp;One** славится своим цветовым движком и&nbsp;гибким редактором цвета (*Color Editor*), но&nbsp;штатного экспорта в&nbsp;**.CUBE** в&nbsp;нём нет. С&nbsp;помощью **Hald&nbsp;CLUT** вы можете перенести свои стили и&nbsp;цветокоррекцию из&nbsp;Capture&nbsp;One в&nbsp;полноценный 3D&nbsp;LUT.
 
+> [!NOTE]
+> **Aura LUT Converter** поддерживает прямой импорт пакетов стилей **.COSTYLEPACK** и&nbsp;цветовых профилей **.ICC**&nbsp;/ **.ICM**. Если у&nbsp;вас уже есть готовый файл стиля или&nbsp;профиля, достаточно просто перетащить его в&nbsp;конвертер. Инструкция ниже пригодится в&nbsp;тех случаях, когда нужно превратить в&nbsp;LUT ручную цветокоррекцию или&nbsp;комбинацию настроек прямо из&nbsp;рабочего проекта Capture&nbsp;One.
+
 > [!IMPORTANT]
-> **Особенности цветового движка Capture&nbsp;One:** как и&nbsp;в&nbsp;Lightroom, RAW-файлы в&nbsp;Capture&nbsp;One используют входной **ICC-профиль камеры** и&nbsp;базовую тоновую кривую (*Film Standard*, *Film Extra Shadow* и&nbsp;др.), тогда как импортированный PNG с&nbsp;таблицей Hald&nbsp;CLUT обрабатывается как готовое sRGB-изображение. Кроме того, Capture&nbsp;One строит превью на&nbsp;основе активного рецепта обработки (**Proof Profile**) — поэтому перед началом работы обязательно включите предпросмотр профиля **sRGB**.
+> **Особенности цветового движка Capture&nbsp;One:** как и&nbsp;в&nbsp;Lightroom, RAW-файлы в&nbsp;Capture&nbsp;One используют входной **ICC-профиль камеры** и&nbsp;базовую тоновую кривую (*Film Standard*, *Film Extra Shadow* и&nbsp;др.), тогда как импортированный PNG с&nbsp;таблицей Hald&nbsp;CLUT обрабатывается как готовое sRGB-изображение. Кроме того, Capture&nbsp;One строит превью на&nbsp;основе активного рецепта обработки (**Proof Profile**). Поэтому перед началом работы обязательно включите предпросмотр профиля **sRGB**.
 
 ## 1. Переносятся идеально (использовать смело)
 
@@ -48,7 +51,7 @@
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (размер выходного файла должен остаться строго 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (выходная резкость полностью отключена).
-6. Загрузите экспортированный файл в&nbsp;модуль **«Пакетный конвертер»** в&nbsp;**Aura LUT Converter** и&nbsp;сконвертируйте в&nbsp;**.CUBE** (рекомендуется сетка **33×33×33**) или&nbsp;другой нужный формат.
+6. Добавьте экспортированный файл в&nbsp;модуль **Конвертер** в&nbsp;**Aura LUT Converter** и&nbsp;сконвертируйте в&nbsp;**.CUBE** (рекомендуется сетка **33×33×33**) или&nbsp;другой нужный формат.
 
 > [!TIP]
 > **Удобная подгонка стиля перед экспортом:** как и&nbsp;в&nbsp;случае с&nbsp;Lightroom, настраивать стиль на&nbsp;цветных квадратиках Hald&nbsp;CLUT неудобно. Импортируйте в&nbsp;Capture&nbsp;One контрольную фотографию в&nbsp;формате **16-битного PNG или&nbsp;TIFF в&nbsp;sRGB**, включите режим сравнения (**Before / After**, клавиша <kbd>Y</kbd>), доведите на&nbsp;этом снимке кривые и&nbsp;*Color Editor* до&nbsp;совпадения с&nbsp;оригинальным RAW-стилем, а&nbsp;затем перенесите настройки на&nbsp;эталонный Hald&nbsp;CLUT через **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) и&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

@@ -34,7 +34,7 @@ Giống như mọi 3D&nbsp;LUT khác, các hiệu ứng không gian phụ thuộ
 5. Lưu kết quả không mất dữ liệu qua **File&nbsp;→ Save a&nbsp;Copy** (hoặc **File&nbsp;→ Export&nbsp;→ Export As**):
    * Định dạng: **PNG (16-bit)** hoặc **TIFF (16-bit, không nén hoặc LZW&nbsp;/ ZIP)**.
    * Nếu dùng *Export As*: bỏ chọn **Convert to&nbsp;sRGB** nếu cấu hình đã&nbsp;là&nbsp;sRGB, và&nbsp;để tỷ lệ chính xác ở&nbsp;mức **100%**.
-6. Tải tệp đã&nbsp;lưu vào **Aura LUT Converter** và&nbsp;chuyển đổi sang **.CUBE** (khuyến nghị lưới **33×33×33**) hoặc bất kỳ định dạng mong muốn nào khác.
+6. Thêm tệp đã&nbsp;lưu vào **Aura LUT Converter** và&nbsp;chuyển đổi sang **.CUBE** (khuyến nghị lưới **33×33×33**) hoặc bất kỳ định dạng mong muốn nào khác.
 
 > [!WARNING]
 > **Không sử dụng Save for Web (Legacy):** tính năng xuất cũ *Save for Web* ép giảm độ sâu màu xuống **8-bit**, điều này có&nbsp;thể làm xuất hiện các bậc phân lớp trên những dải chuyển màu mịn của LUT đầu ra. Luôn lưu Hald CLUT qua **File&nbsp;→ Save a&nbsp;Copy** ở&nbsp;định dạng **PNG** hoặc **TIFF 16-bit**.

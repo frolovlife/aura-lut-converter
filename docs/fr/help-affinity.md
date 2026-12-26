@@ -23,7 +23,7 @@ Comme dans&nbsp;les autres éditeurs, les effets spatiaux et&nbsp;les masques d�
 ## Procédure étape par&nbsp;étape via Hald CLUT
 
 1. Générez dans&nbsp;**Aura LUT Converter** une mire de&nbsp;référence (**Identity Hald CLUT**&nbsp;— de&nbsp;préférence **Level&nbsp;8&nbsp;— 512×512&nbsp;px** ou&nbsp;**OBS CLUT**).
-2. Ouvrez le&nbsp;PNG téléchargé dans&nbsp;**Affinity Photo** et&nbsp;vérifiez la&nbsp;profondeur de&nbsp;couleur et&nbsp;le&nbsp;profil du&nbsp;document via **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**&nbsp;:
+2. Ouvrez le&nbsp;PNG généré dans&nbsp;**Affinity Photo** et&nbsp;vérifiez la&nbsp;profondeur de&nbsp;couleur et&nbsp;le&nbsp;profil du&nbsp;document via **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**&nbsp;:
    * **Color Format&nbsp;:** **RGB/16** (16&nbsp;bits par&nbsp;canal).
    * **Color Profile&nbsp;:** **sRGB IEC61966-2.1**.
 3. Copiez votre groupe de&nbsp;calques de&nbsp;réglage depuis votre document de&nbsp;travail au-dessus du&nbsp;calque Hald CLUT (ou&nbsp;appliquez vos réglages dans&nbsp;**Develop Persona** après avoir désactivé *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* et&nbsp;*Post-Crop Vignette*).
@@ -33,7 +33,7 @@ Comme dans&nbsp;les autres éditeurs, les effets spatiaux et&nbsp;les masques d�
    * **Pixel Format&nbsp;:** **Use document format** ou&nbsp;explicitement **RGB 16-bit** (16&nbsp;bits).
    * **Size&nbsp;:** conservez la&nbsp;taille d’origine (512×512&nbsp;px) sans mise à&nbsp;l’échelle.
    * **ICC Profile&nbsp;:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Chargez le&nbsp;fichier enregistré dans&nbsp;le&nbsp;**Convertisseur par&nbsp;lots** d’**Aura LUT Converter** et&nbsp;convertissez-le en&nbsp;**.CUBE** (grille **33×33×33** recommandée) ou&nbsp;dans&nbsp;le&nbsp;format souhaité.
+6. Ajoutez le&nbsp;fichier enregistré dans&nbsp;le&nbsp;**Convertisseur** d’**Aura LUT Converter** et&nbsp;convertissez-le en&nbsp;**.CUBE** (grille **33×33×33** recommandée) ou&nbsp;dans&nbsp;le&nbsp;format souhaité.
 
 > [!TIP]
 > Si&nbsp;vous créez un&nbsp;étalonnage dans&nbsp;**Affinity Photo** de&nbsp;zéro spécialement pour&nbsp;une future LUT, placez deux calques tout en&nbsp;bas&nbsp;: une photo de&nbsp;test et&nbsp;la&nbsp;mire **Hald CLUT**, puis placez votre groupe de&nbsp;calques de&nbsp;réglage au-dessus. Ajustez les couleurs en&nbsp;regardant la&nbsp;photo, puis masquez simplement le&nbsp;calque de&nbsp;la&nbsp;photo avant l’exportation afin qu’il ne&nbsp;reste que le&nbsp;**Hald CLUT** étalonné.

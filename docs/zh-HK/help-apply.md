@@ -47,7 +47,7 @@
 
 1. 在 **Sources**（來源）面板中右鍵點擊攝影機、遊戲擷取或場景，然後選擇 **Filters**（濾鏡）。
 2. 在 **Effect Filters**（效果濾鏡）區域點擊 **+** 並新增 **Apply LUT**（套用 LUT）濾鏡。
-3. 點擊 **Browse**（瀏覽）並選擇 **.CUBE** 檔案或 **OBS CLUT**（`*_OBS.png`），然後使用 **Amount**（數量）滑桿調整強度。
+3. 點擊 **Browse**（瀏覽）並選擇 **.CUBE** 檔案或 **OBS CLUT**（*_OBS.png），然後使用 **Amount**（數量）滑桿調整強度。
 </details>
 
 <details>

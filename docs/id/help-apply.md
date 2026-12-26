@@ -47,7 +47,7 @@ Berikut adalah petunjuk singkat cara memuat tabel LUT yang sudah jadi di&nbsp;ed
 
 1. Pada blok **Sources** (Sumber), klik kanan kamera, tangkapan game, atau adegan lalu pilih **Filters** (Filter).
 2. Di&nbsp;bagian **Effect Filters** (Filter Efek), klik **+** dan tambahkan filter **Apply LUT** (Terapkan LUT).
-3. Klik **Browse** (Telusuri) dan pilih file **.CUBE** atau **OBS CLUT** (`*_OBS.png`), lalu atur intensitasnya dengan penggeser **Amount** (Jumlah).
+3. Klik **Browse** (Telusuri) dan pilih file **.CUBE** atau **OBS CLUT** (*_OBS.png), lalu atur intensitasnya dengan penggeser **Amount** (Jumlah).
 </details>
 
 <details>

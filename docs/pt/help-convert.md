@@ -1,29 +1,33 @@
-# Conversão em&nbsp;lote de&nbsp;LUT prontas a&nbsp;usar
+# Conversão de LUT
 
-O&nbsp;**Aura LUT Converter** permite converter numa única passagem dezenas e&nbsp;até centenas de&nbsp;tabelas de&nbsp;cores de&nbsp;um&nbsp;formato para&nbsp;outro e&nbsp;alterar a&nbsp;densidade da&nbsp;respetiva grelha com&nbsp;elevada precisão.
+O **Aura LUT Converter** permite converter numa única passagem dezenas ou mesmo centenas de tabelas de cor de um formato para outro e alterar a densidade da respetiva grelha com elevada precisão.
 
-## Que ficheiros podem ser carregados
+## Ficheiros suportados
 
-* **Cartas matriciais:** **Hald CLUT** (Level&nbsp;4–16) e&nbsp;**OBS CLUT** nos formatos **PNG** e&nbsp;**TIFF** (8&nbsp;ou&nbsp;16&nbsp;bits).
-* **3D&nbsp;LUT de&nbsp;texto:** **.CUBE**, **.3DL** e&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) de&nbsp;qualquer tamanho cúbico.
-* **1D&nbsp;LUT de&nbsp;texto:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (são expandidas automaticamente para&nbsp;um&nbsp;cubo 3D&nbsp;completo de&nbsp;65³).
+* **Tabelas matriciais:** **Hald CLUT** (Level 4–16) e **OBS CLUT** nos formatos **PNG** e **TIFF** (8 ou 16 bits).
+* **LUT 3D de texto e XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** e LUT 3D incorporadas em perfis **.XMP** (Adobe Lightroom / Camera Raw).
+* **Perfis de cor e pacotes de estilos:** **.ICC** / **.ICM** e pacotes de estilos Capture One **.COSTYLEPACK**.
+* **LUT 1D de texto:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (expandidas automaticamente num cubo 3D completo de 65³).
+* **Pastas e arquivos:** pastas inteiras ao arrastar e largar e arquivos **ZIP** com extração automática de todas as tabelas suportadas.
 
-## Como efetuar uma conversão em&nbsp;lote
+## Como efetuar a conversão
 
-1. **Adicione ficheiros à&nbsp;fila.**
-   Arraste os&nbsp;ficheiros pretendidos (ou&nbsp;todo o&nbsp;conteúdo de&nbsp;uma pasta) para&nbsp;a&nbsp;área da&nbsp;lista do&nbsp;**Conversor em&nbsp;lote** ou&nbsp;clique em&nbsp;**«Adicionar ficheiros»**. Os&nbsp;ficheiros duplicados são filtrados automaticamente.
-2. **Filtre as&nbsp;imagens Hald de&nbsp;entrada, se&nbsp;necessário.**
-   Se&nbsp;carregou uma pasta com&nbsp;ficheiros mistos e&nbsp;pretende converter apenas cartas de&nbsp;um&nbsp;nível específico (por&nbsp;exemplo, apenas **Level&nbsp;8**), selecione o&nbsp;tamanho pretendido em&nbsp;**«Filtro Hald de&nbsp;entrada»**. Este filtro não afeta ficheiros **.CUBE**, **.3DL** e&nbsp;**.VLT** prontos.
-3. **Escolha um&nbsp;ou&nbsp;mais formatos de&nbsp;saída.**
-   No&nbsp;menu **«Formato LUT de&nbsp;saída»**, marque os&nbsp;formatos pretendidos:
-   * **.CUBE**&nbsp;— padrão universal para&nbsp;edição e&nbsp;gradação de&nbsp;cor.
-   * **.3DL**&nbsp;— para&nbsp;sistemas clássicos de&nbsp;gradação e&nbsp;algumas caixas LUT.
-   * **.VLT**&nbsp;— para&nbsp;câmaras Panasonic VariCam e&nbsp;Lumix (grelha fixa de&nbsp;17³ e&nbsp;nomes até 8&nbsp;caracteres).
-   * **OBS CLUT**&nbsp;— ficheiro pronto `*_OBS.png` para&nbsp;o&nbsp;filtro «Aplicar LUT» no&nbsp;OBS Studio.
-4. **Defina o&nbsp;tamanho da&nbsp;grelha de&nbsp;saída.**
-   Para&nbsp;a&nbsp;grande maioria das&nbsp;tarefas escolha **33×33×33**. Se&nbsp;precisar de&nbsp;manter a&nbsp;densidade original do&nbsp;cubo sem alterações, escolha **Igual à&nbsp;origem (1:1)**.
-5. **Inicie a&nbsp;conversão.**
-   Clique em&nbsp;**«Converter e&nbsp;guardar»** (ou&nbsp;prima <kbd>Enter</kbd>). Se&nbsp;for convertido um&nbsp;único ficheiro para&nbsp;um&nbsp;só formato, será transferido diretamente; se&nbsp;houver vários ficheiros ou&nbsp;formatos, o&nbsp;programa criará um&nbsp;**arquivo ZIP** organizado (distribuído por&nbsp;subpastas ao&nbsp;escolher vários formatos de&nbsp;saída).
+1. **Adicione ficheiros à fila.**
+   Arraste os ficheiros pretendidos, uma pasta inteira ou um arquivo **ZIP** para a área de importação do módulo **Conversor** ou clique nela para selecionar os ficheiros manualmente. Os ficheiros duplicados são descartados automaticamente.
+2. **Escolha um ou mais formatos de saída.**
+   No menu **Formato LUT de saída**, marque os formatos pretendidos:
+   * **.CUBE** — padrão universal para edição e gradação de cor.
+   * **.3DL** — para sistemas clássicos de gradação e caixas LUT profissionais.
+   * **.CSP** — formato CineSpace com precisão de vírgula flutuante de 32 bits.
+   * **.VLT** — para câmaras Panasonic VariCam e Lumix (grelha fixa de 17³ e nomes até 8 caracteres).
+   * **.XMP** — perfil criativo para Adobe Lightroom e Camera Raw.
+   * **.ICC** — perfil de cor de dispositivo.
+   * **.COSTYLEPACK** — pacote de estilo pronto para Capture One.
+   * **OBS CLUT** — ficheiro *_OBS.png pronto para o filtro «Aplicar LUT» no OBS Studio.
+3. **Defina o tamanho da grelha de saída.**
+   Para a grande maioria das tarefas, escolha **33×33×33**. Se pretender manter a densidade original do cubo sem alterações, selecione **Igual à origem (1:1)**.
+4. **Inicie a conversão.**
+   Clique em **«Converter»** (ou prima <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Se converter um único ficheiro num único formato, o programa proporá guardá-lo diretamente; se houver vários ficheiros ou formatos, criará um **arquivo ZIP** estruturado (organizado em subpastas ao escolher vários formatos de saída).
 
 > [!NOTE]
-> **Controlo de&nbsp;qualidade e&nbsp;omissão de&nbsp;operações desnecessárias:** ao&nbsp;carregar cada ficheiro, a&nbsp;LUT é&nbsp;analisada automaticamente quanto a&nbsp;defeitos (tabela vazia, ruído, nitidez, vinhetagem)&nbsp;— se&nbsp;forem detetados problemas, surge um&nbsp;aviso na&nbsp;lista. Além disso, o&nbsp;programa ignora automaticamente conversões redundantes caso o&nbsp;ficheiro de&nbsp;origem já&nbsp;tenha o&nbsp;formato e&nbsp;o&nbsp;tamanho de&nbsp;grelha selecionados.
+> **Controlo de qualidade e omissão de operações desnecessárias:** ao carregar, cada LUT é analisado automaticamente quanto a defeitos (tabela vazia, ruído, nitidez, quebras nas curvas, vinheta) — caso sejam detetados problemas, surge um aviso na lista. Além disso, o programa ignora automaticamente conversões redundantes se o ficheiro de origem já tiver o formato e o tamanho de grelha escolhidos.

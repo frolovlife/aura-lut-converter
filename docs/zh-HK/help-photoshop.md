@@ -34,7 +34,7 @@
 5. 透過 **File&nbsp;→ Save a&nbsp;Copy**（或 **File&nbsp;→ Export&nbsp;→ Export As**）無損儲存結果：
    * 格式：**PNG（16 位元）** 或 **TIFF（16 位元，無壓縮或 LZW&nbsp;/ ZIP）**。
    * 若使用 *Export As*：如果描述檔已是 sRGB，請取消勾選 **Convert to&nbsp;sRGB**，並將縮放比例嚴格保持為 **100%**。
-6. 將儲存的檔案載入到 **Aura LUT Converter** 中，轉換為 **.CUBE**（推薦使用 **33×33×33** 網格）或任何所需的其他格式。
+6. 將儲存的檔案新增到 **Aura LUT Converter** 中，轉換為 **.CUBE**（推薦使用 **33×33×33** 網格）或任何所需的其他格式。
 
 > [!WARNING]
 > **切勿使用 Save for Web (Legacy)：** 舊版 *Save for Web* 匯出會強制將色深降至 **8 位元**，這可能導致最終 LUT 的平滑漸層出現色階斷層。請始終透過 **File&nbsp;→ Save a&nbsp;Copy** 將 Hald CLUT 儲存為 **16 位元** PNG 或 TIFF。

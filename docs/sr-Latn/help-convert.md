@@ -1,29 +1,33 @@
-# Serijska konverzija gotovih LUT-ova
+# Konverzija LUT-ova
 
-**Aura LUT Converter** omogućava da&nbsp;u&nbsp;jednom prolazu konvertujete desetine, pa&nbsp;čak i&nbsp;stotine tabela boja iz&nbsp;jednog formata u&nbsp;drugi i&nbsp;da&nbsp;sa&nbsp;visokom preciznošću promenite gustinu njihove mreže.
+**Aura LUT Converter** omogućava da u jednom prolazu prevedete desetine, pa čak i stotine tabela boja iz jednog formata u drugi i promenite gustinu njihove mreže sa visokom preciznošću.
 
-## Koje datoteke mogu da&nbsp;se&nbsp;učitaju
+## Podržane datoteke
 
-* **Rasterske karte:** **Hald CLUT** (Level&nbsp;4–16) i&nbsp;**OBS CLUT** u&nbsp;formatima **PNG** i&nbsp;**TIFF** (8&nbsp;ili 16&nbsp;bita).
-* **Tekstualni 3D&nbsp;LUT-ovi:** **.CUBE**, **.3DL** i&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) bilo koje kubne veličine mreže.
-* **Tekstualni 1D&nbsp;LUT-ovi:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (automatski se&nbsp;razvijaju u&nbsp;punu 3D&nbsp;kocku od&nbsp;65³).
+* **Rasterske tabele:** **Hald CLUT** (Level 4–16) i **OBS CLUT** u formatima **PNG** i **TIFF** (8 ili 16 bita).
+* **Tekstualni i XML 3D LUT:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** i ugrađeni 3D LUT-ovi profila **.XMP** (Adobe Lightroom / Camera Raw).
+* **Profili boja i paketi stilova:** **.ICC** / **.ICM** i paketi stilova Capture One **.COSTYLEPACK**.
+* **Tekstualni 1D LUT:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (automatski se razvijaju u punopravnu 3D kocku 65³).
+* **Folderi i arhive:** celi folderi prevlačenjem i **ZIP** arhive sa automatskim raspakivanjem svih podržanih tabela.
 
-## Kako izvršiti serijsku konverziju
+## Kako izvršiti konverziju
 
-1. **Dodajte datoteke u&nbsp;red.**
-   Prevucite željene datoteke (ili ceo sadržaj fascikle) u&nbsp;oblast liste **Serijskog konvertora** ili kliknite na&nbsp;**«Dodaj datoteke»**. Duplikati se&nbsp;automatski filtriraju.
-2. **Po&nbsp;potrebi filtrirajte ulazne Hald slike.**
-   Ako ste učitali fasciklu sa&nbsp;mešovitim datotekama i&nbsp;želite da&nbsp;konvertujete samo karte određenog nivoa (na&nbsp;primer, samo **Level&nbsp;8**), izaberite željenu veličinu u&nbsp;polju **«Ulazni Hald filter»**. Ovaj filter ne&nbsp;utiče na&nbsp;gotove datoteke **.CUBE**, **.3DL** i&nbsp;**.VLT**.
-3. **Izaberite jedan ili više izlaznih formata.**
-   U&nbsp;meniju **«Izlazni LUT format»** označite željene formate:
-   * **.CUBE**&nbsp;— univerzalni standard za&nbsp;montažu i&nbsp;kolor korekciju.
-   * **.3DL**&nbsp;— za&nbsp;klasične sisteme kolor korekcije i&nbsp;pojedine LUT boksove.
-   * **.VLT**&nbsp;— za&nbsp;kamere Panasonic VariCam i&nbsp;Lumix (fiksna mreža 17³ i&nbsp;nazivi datoteka do&nbsp;8&nbsp;znakova).
-   * **OBS CLUT**&nbsp;— gotova datoteka `*_OBS.png` za&nbsp;filter «Primeni LUT» u&nbsp;OBS Studio-u.
-4. **Podesite veličinu izlazne mreže.**
-   Za&nbsp;veliku većinu zadataka izaberite **33×33×33**. Ako originalna gustina kocke treba da&nbsp;ostane nepromenjena, izaberite **Kao izvor (1:1)**.
-5. **Pokrenite konverziju.**
-   Kliknite na&nbsp;**«Konvertuj i&nbsp;sačuvaj»** (ili pritisnite <kbd>Enter</kbd>). Ako se&nbsp;konvertuje jedna datoteka u&nbsp;jedan format, preuzeće se&nbsp;direktno; kod više datoteka ili formata program će napraviti urednu **ZIP arhivu** (raspoređenu po&nbsp;podfasciklama pri izboru više izlaznih formata).
+1. **Dodajte datoteke u red čekanja.**
+   Prevucite željene datoteke, ceo folder ili **ZIP** arhivu u oblast za uvoz modula **Konvertor** ili kliknite na nju da ručno izaberete datoteke. Ponovljene datoteke se automatski odbacuju.
+2. **Izaberite jedan ili više izlaznih formata.**
+   U meniju **Izlazni format LUT-a** označite željene formate:
+   * **.CUBE** — univerzalni standard za montažu i korekciju boja.
+   * **.3DL** — za klasične sisteme grejdinga i profesionalne LUT-boksove.
+   * **.CSP** — CineSpace format sa 32-bitnom preciznošću sa pokretnim zarezom.
+   * **.VLT** — za kamere Panasonic VariCam i Lumix (fiksna mreža 17³ i imena do 8 znakova).
+   * **.XMP** — kreativni profil za Adobe Lightroom i Camera Raw.
+   * **.ICC** — profil boja uređaja.
+   * **.COSTYLEPACK** — gotov paket stila za Capture One.
+   * **OBS CLUT** — gotova datoteka *_OBS.png za filter «Primeni LUT» u OBS Studio.
+3. **Zadajte veličinu izlazne mreže.**
+   Za ogromnu većinu zadataka birajte **33×33×33**. Ako želite da sačuvate izvornu gustinu kocke bez promene, izaberite **Kao kod izvora (1:1)**.
+4. **Pokrenite konverziju.**
+   Kliknite na **«Konvertuj»** (ili pritisnite <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Ako se konvertuje jedna datoteka u jedan format, program će ponuditi da je sačuvate direktno; ako je datoteka ili formata više — napraviće strukturiranu **ZIP arhivu** (sa rasporedom po podfolderima pri izboru više izlaznih formata).
 
 > [!NOTE]
-> **Kontrola kvaliteta i&nbsp;preskakanje suvišnih operacija:** pri učitavanju se&nbsp;svaki LUT automatski proverava na&nbsp;nedostatke (prazna tabela, šum, izoštravanje, vinjetiranje)&nbsp;— ako se&nbsp;otkriju problemi, u&nbsp;listi će se&nbsp;pojaviti upozorenje. Pored toga, program automatski preskače nepotrebne konverzije ako izvorna datoteka već ima izabrani format i&nbsp;veličinu mreže.
+> **Provera kvaliteta i preskakanje suvišnih operacija:** pri učitavanju svaki LUT se automatski proverava na defekte (praznu tabelu, šum, izoštravanje, prekide krivih, vinjetu) — pri otkrivanju problema u listi će se pojaviti upozorenje. Pored toga, program automatski preskače «prazne» konverzije ako izvorna datoteka već ima izabrani format i veličinu mreže.

@@ -1,5 +1,22 @@
 # Historial de versiones
 
+## v2.0
+
+Gran actualización arquitectónica: **Aura LUT Converter** evoluciona de una utilidad sencilla a una herramienta de estudio completa para el trabajo del color, el análisis de tablas y el control visual.
+
+* **Interfaz de estudio de tres paneles.** El espacio de trabajo se reorganiza según la lógica de los sistemas de etalonaje: generador de tablas de referencia y conversor a la izquierda, gran monitor visual en el centro y galería de cartas de prueba y fotografías a la derecha.
+* **Nuevos formatos, perfiles de color y archivos comprimidos.** Se añade importación y exportación en **.CSP** (con soporte de curvas 1D Pre-LUT), **perfiles XMP** para Adobe Lightroom y Camera Raw, perfiles **.ICC** / **.ICM** y paquetes **.COSTYLEPACK** para Capture One, además de extracción automática de **archivos ZIP** al importar.
+* **Soporte ampliado de LUT 1D.** Importación de tablas 1D profesionales de estudio: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planar e entrelazado), **Truelight Cube**, **Digital Vision Nucoda**, además de **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** y **.TXT**.
+* **Control flexible del rango dinámico.** Conservación del rango HDR extendido sin recorte (para **.CUBE** y **.CSP**), compresión suave en los límites del rango (*Soft Knee*) y opción de excluir las curvas 1D de entrada al importar **.CSP**.
+* **Motor GPU por hardware para el monitor visual.** El renderizado de la vista previa pasa íntegramente a **WebGL2** con texturas 3D por hardware y cálculos en coma flotante, multiplicando la velocidad con altas resoluciones y mallas densas.
+* **Nuevas opciones de visualización.** Se añade una carta de prueba de neón y alta saturación, y guardado configurable de capturas en **JPG / PNG** con ajuste de calidad.
+* **Mayor precisión en el diagnóstico.** Se han perfeccionado los algoritmos de análisis de LUT para detectar defectos y anomalías con mayor exactitud.
+* **Menú de ajustes unificado.** Todos los parámetros de funcionamiento, gama de color, capturas, procesamiento matemático y registros de depuración se reúnen en el menú principal con guardado flexible de opciones.
+* **Cola de archivos más funcional.** Reordenación mediante arrastrar y soltar, selección múltiple flexible y telemetría de estado renovada.
+* **Control avanzado con el teclado.** Atajos ampliados para navegar por la cola y la galería, alternar modos del monitor, guardar capturas y desplazar la documentación.
+* **Documentación renovada.** La ayuda integrada se ha reescrito, ampliado y adaptado por completo a la nueva arquitectura en los 20 idiomas.
+* **Identidad visual y logotipo actualizados.** El logotipo se ha rediseñado bajo los principios del minimalismo y el funcionalismo puro, donde la forma sigue estrictamente a la función: un cubo limpio con flechas direccionales transmite con precisión la esencia de la conversión de LUT y la transformación del color.
+
 ## v1.2
 
 ### Novedades

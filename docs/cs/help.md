@@ -3,9 +3,9 @@
 Vítejte v&nbsp;uživatelské příručce! Najdete zde vše, co vám pomůže proměnit vaši oblíbenou barevnou korekci v&nbsp;univerzální tabulky LUT, ověřit je&nbsp;na&nbsp;testovacích obrazcích a&nbsp;bez starostí je&nbsp;použít v&nbsp;jakémkoli editoru.
 
 ## Základy práce
-* [Přehled rozhraní a modulů programu (za minutu)](help-interface.md)
-* [Tvorba vlastní LUT od&nbsp;nuly](help-create.md)
-* [Dávkový převod hotových LUT](help-convert.md)
+* [Rychlý start a přehled rozhraní](help-interface.md)
+* [Podrobný popis nastavení programu](help-settings.md)
+* [Převod LUT](help-convert.md)
 * [Vizuální kontrola a&nbsp;výběr LUT](help-preview.md)
 
 ## Návody pro&nbsp;fotoeditory (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Vítejte v&nbsp;uživatelské příručce! Najdete zde vše, co vám pomůže pr
 
 ## Další informace
 * [Jak používat LUT v&nbsp;různých programech](help-apply.md)
-* [Příručka formátů a&nbsp;velikostí mřížky LUT](help-formats.md)
+* [Technické specifikace a přehled formátů](help-specs.md)
 * [Často kladené otázky (FAQ)](help-faq.md)
 <br>
 

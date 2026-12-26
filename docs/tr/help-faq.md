@@ -3,7 +3,7 @@
 <details>
 <summary>Fotoğraflarım ve LUT’larım herhangi bir sunucuya yükleniyor mu?</summary>
 
-Hayır. Tüm işleme, tablo oluşturma, önizleme oluşturma ve ZIP arşivleme işlemleri yalnızca tarayıcınızın çalışma belleğinde gerçekleşir. Dosyalarınız ve özel ön ayarlarınız bilgisayarınızdan asla dışarı çıkmaz.
+Hayır. Tüm işleme, tablo oluşturma, görsel monitör oluşturma ve ZIP arşivi derleme işlemleri yalnızca tarayıcınızın belleğinde (RAM) gerçekleşir. Dosyalarınız ve özel ön ayarlarınız asla bilgisayarınızdan dışarı çıkmaz.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Kompakt **17³** küp boyutu ve **8.3** standardındaki kısa adlar (boşluksuz 
 </details>
 
 <details>
-<summary>Bazı dosyalar neden «Zaten .CUBE 33³» durumuyla atlanıyor?</summary>
+<summary>Bazı dosyalar neden «Yinelenen» durumuyla atlanıyor?</summary>
 
-Giriş dosyası zaten çıkışta seçilen format ve ızgara boyutuyla birebir aynıysa (örneğin **.CUBE 33³** dosyasını **.CUBE 33³** olarak dönüştürüyorsanız), dönüştürücü aynı dosyayı gereksiz yere yeniden yazmamak için onu atlar. Tabloyu başka bir formatta kaydetmek veya küp yoğunluğunu değiştirmek istiyorsanız ilgili formatı veya ızgara boyutunu seçin.
+Giriş dosyası çıkış için seçilen format ve ızgara boyutuyla zaten birebir aynıysa (örneğin **.CUBE 33³** dosyasını **.CUBE 33³** formatına dönüştürüyorsanız), dönüştürücü aynı dosyayı boşuna üzerine yazmamak için dosyayı **«Yinelenen»** durumuyla atlar. Tabloyu başka bir formatta yeniden kaydetmek veya küp yoğunluğunu değiştirmek istiyorsanız uygun formatı veya ızgara boyutunu seçin.
 </details>
 
 <details>
-<summary>Önizlemedeki renkler neden video düzenleyicimden veya oynatıcımdan biraz farklı görünebilir?</summary>
+<summary>Görsel monitördeki renkler video düzenleyicimden veya oynatıcımdan neden biraz farklı görünebilir?</summary>
 
-Görüntüleme, monitörünüzün renk gamından (**sRGB** veya **Display P3**&nbsp;— dönüştürücü üst bilgisinden değiştirilebilir) ve kaynak materyalin renk alanından (**Rec.709** ve **Log / HLG / PQ**) etkilenir. Dönüştürücü, gizli sistem gama kaymaları veya düzenleyicinin ek renk ayarları olmadan LUT’u doğrudan seçilen gam alanında uygular.
+Görüntüleme, monitörünüzün renk gamından (**sRGB** veya **Display P3** — [ayarlardan](help-settings.md) değiştirilir) ve kaynak görüntünün renk alanından (**Rec.709** ve **Log / HLG / PQ**) etkilenir. Görsel monitör, gizli sistem gama kaymaları veya düzenleyicideki ek renk ayarları olmadan LUT’u doğrudan seçilen renk gamı alanında uygular.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Evet, hem de çift dönüştürme olmadan: oluşturucuda doğrudan **OBS CLUT (5
 <details>
 <summary>1D&nbsp;LUT’larım neden 65³ 3D&nbsp;küpe dönüştürülüyor?</summary>
 
-**.3DL**, **.VLT**, **Hald CLUT** ve **OBS CLUT** formatları doğası gereği üç boyutludur (3D). 1D&nbsp;eğrilerinizi ton geçişlerinin yumuşaklığından en ufak bir kayıp vermeden tüm programlarda, kameralarda ve yayın oynatıcılarında kullanabilmeniz için dönüştürücü 1D&nbsp;tabloyu otomatik olarak **65×65×65** boyutunda yoğun bir 3D&nbsp;küpe genişletir.
-</details>
-
-<details>
-<summary>Bazı 1D&nbsp;LUT’larım neden doğru tanınmıyor?</summary>
-
-Farklı programlar ve kalibratörler yapısal olarak farklı formatlar için aynı dosya uzantısını (örneğin **.lut**, **.1dl** veya **.1dlut**) kullanabilir&nbsp;— Iridas metin tablolarından özel ikili dosyalara, standart dışı başlıklı eğrilere veya yerleşik shaper içeren tablolara kadar. Bu uzantılar için tek bir standart bulunmadığından, evrensel bir ayrıştırıcı nadir bir lehçeyi her zaman kesin olarak tanıyamayabilir. Bu gibi durumlarda tablonun kaynak programdan standart **.CUBE** formatında önceden dışa aktarılması önerilir.
+1D eğrilerinizi ton geçişlerinin akıcılığından en ufak bir kayıp vermeden her türlü program, kamera ve yayın oynatıcısında kullanabilmeniz için dönüştürücü 1D tabloyu otomatik olarak **65³** boyutunda tam teşekküllü yüksek yoğunluklu bir 3D küpe genişletir.
 </details>

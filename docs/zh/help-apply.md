@@ -47,7 +47,7 @@
 
 1. 在 **Sources**（来源）面板中右键点击摄像头、游戏捕获或场景，然后选择 **Filters**（滤镜）。
 2. 在 **Effect Filters**（效果滤镜）区域点击 **+** 并添加 **Apply LUT**（应用 LUT）滤镜。
-3. 点击 **Browse**（浏览）并选择 **.CUBE** 文件或 **OBS CLUT**（`*_OBS.png`），然后使用 **Amount**（数量）滑块调整强度。
+3. 点击 **Browse**（浏览）并选择 **.CUBE** 文件或 **OBS CLUT**（*_OBS.png），然后使用 **Amount**（数量）滑块调整强度。
 </details>
 
 <details>

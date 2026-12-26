@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One**, renk motoru ve esnek renk düzenleyicisi (*Color Editor*) ile tanınır, ancak **.CUBE** formatına yerel dışa aktarma özelliğine sahip değildir. **Hald CLUT** ile Capture One’daki stillerinizi ve renk derecelendirmenizi tam teşekküllü bir 3D&nbsp;LUT dosyasına aktarabilirsiniz.
 
+> [!NOTE]
+> **Aura LUT Converter**, **.COSTYLEPACK** stil paketlerinin ve **.ICC** / **.ICM** renk profillerinin doğrudan içe aktarılmasını destekler. Elinizde hazır bir stil veya profil dosyası varsa dönüştürücüye sürüklemeniz yeterlidir. Aşağıdaki kılavuz, doğrudan aktif bir Capture One projesindeki manuel renk düzenlemesini veya ayar kombinasyonunu LUT’a dönüştürmek istediğiniz durumlarda işinize yarayacaktır.
+
 > [!IMPORTANT]
 > **Capture&nbsp;One renk motorunun özellikleri:** Lightroom’da olduğu gibi Capture One’daki RAW dosyaları da **kameranın giriş ICC profilini** ve temel bir ton eğrisini (*Film Standard*, *Film Extra Shadow* vb.) kullanırken, Hald CLUT tablosuyla içe aktarılan bir PNG dosyası hazır bir sRGB görüntüsü olarak işlenir. Ayrıca Capture One önizlemeyi etkin işleme tarifesine (**Proof Profile**) göre oluşturur&nbsp;— bu nedenle çalışmaya başlamadan önce mutlaka **sRGB** profili önizlemesini etkinleştirin.
 
@@ -48,7 +51,7 @@ Uzamsal filtreler ve doku efektleri Hald CLUT tablosuna uygulandığında renk b
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— %100** (çıkış dosyası boyutu tam olarak 512×512&nbsp;px kalmalıdır).
    * **Adjustments / Sharpening:** **No Output Sharpening** (çıkış keskinleştirme tamamen kapalı).
-6. Dışa aktarılan dosyayı **Aura LUT Converter** içindeki **«Toplu Dönüştürücü»** modülüne yükleyin ve **.CUBE** (önerilen ızgara **33×33×33**) veya istediğiniz başka bir formata dönüştürün.
+6. Dışa aktarılan dosyayı **Dönüştürücü** içindeki **«Toplu Dönüştürücü»** modülüne yükleyin ve **.CUBE** (önerilen ızgara **33×33×33**) veya istediğiniz başka bir formata dönüştürün.
 
 > [!TIP]
 > **Dışa aktarmadan önce rahat stil ince ayarı:** Lightroom’da olduğu gibi Hald CLUT’un renkli karecikleri üzerinde bir stili ayarlamak zordur. Capture&nbsp;One içine **sRGB’de 16-bit PNG veya TIFF** olarak bir kontrol fotoğrafı aktarın, karşılaştırma modunu (**Before / After**, <kbd>Y</kbd> tuşu) açın, bu kare üzerinde eğrileri ve *Color Editor* ayarlarını orijinal RAW stiliyle eşleşene kadar düzenleyin ve ardından **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) ve **Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>) ile ayarları referans Hald CLUT kartına aktarın.

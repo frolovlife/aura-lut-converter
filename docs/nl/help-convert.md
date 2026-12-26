@@ -1,29 +1,33 @@
-# Batchconversie van&nbsp;bestaande LUT’s
+# LUT-conversie
 
-Met&nbsp;**Aura LUT Converter** kun je&nbsp;in&nbsp;één keer tientallen of&nbsp;zelfs honderden kleurtabellen van&nbsp;het&nbsp;ene formaat naar het&nbsp;andere converteren en&nbsp;de&nbsp;rasterdichtheid met&nbsp;hoge nauwkeurigheid wijzigen.
+Met **Aura LUT Converter** kunt u in één keer tientallen of zelfs honderden kleurtabellen van het ene formaat naar het andere converteren en hun rasterdichtheid met hoge precisie wijzigen.
 
-## Welke bestanden kunnen worden geladen
+## Ondersteunde bestanden
 
-* **Rasterkaarten:** **Hald CLUT** (Level&nbsp;4–16) en&nbsp;**OBS CLUT** in&nbsp;de&nbsp;formaten **PNG** en&nbsp;**TIFF** (8- of&nbsp;16-bit).
-* **Tekstgebaseerde 3D-LUT’s:** **.CUBE**, **.3DL** en&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) van&nbsp;elke kubische grootte.
-* **Tekstgebaseerde 1D-LUT’s:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (worden automatisch uitgebreid tot een volledige 65³-3D-kubus).
+* **Rastertabellen:** **Hald CLUT** (Level 4–16) en **OBS CLUT** in de formaten **PNG** en **TIFF** (8 of 16 bits).
+* **Tekst- en XML-3D-LUT’s:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** en ingesloten 3D-LUT’s uit **.XMP**-profielen (Adobe Lightroom / Camera Raw).
+* **Kleurprofielen & stijlpakketten:** **.ICC** / **.ICM** en Capture One-stijlpakketten **.COSTYLEPACK**.
+* **Tekst-1D-LUT’s:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (worden automatisch uitgebreid naar een volledige 65³ 3D-kubus).
+* **Mappen & archieven:** volledige mappen bij slepen-en-neerzetten en **ZIP**-archieven met automatische extractie van alle ondersteunde tabellen.
 
-## Een batchconversie uitvoeren
+## Hoe de conversie uitvoeren
 
-1. **Voeg bestanden toe aan&nbsp;de&nbsp;wachtrij.**
-   Sleep de&nbsp;gewenste bestanden (of&nbsp;de&nbsp;volledige inhoud van&nbsp;een map) naar het&nbsp;lijstgedeelte van&nbsp;de&nbsp;**Batchconverter** of&nbsp;klik op&nbsp;**«Bestanden toevoegen»**. Dubbele bestanden worden automatisch uitgefilterd.
-2. **Filter indien nodig invoer-Hald-afbeeldingen.**
-   Als je&nbsp;een map met&nbsp;gemengde bestanden hebt geladen en&nbsp;alleen kaarten van&nbsp;een bepaald niveau wilt converteren (bijvoorbeeld alleen **Level&nbsp;8**), selecteer dan de&nbsp;gewenste grootte bij&nbsp;**«Invoer-Hald-filter»**. Dit filter heeft geen invloed op&nbsp;kant-en-klare **.CUBE**-, **.3DL**- en&nbsp;**.VLT**-bestanden.
-3. **Kies één of&nbsp;meerdere uitvoerformaten.**
-   Vink in&nbsp;het&nbsp;menu **«Uitvoer-LUT-formaat»** de&nbsp;gewenste formaten aan:
-   * **.CUBE**&nbsp;— universele standaard voor&nbsp;montage en&nbsp;color grading.
-   * **.3DL**&nbsp;— voor&nbsp;klassieke gradingsystemen en&nbsp;bepaalde LUT-boxen.
-   * **.VLT**&nbsp;— voor&nbsp;Panasonic VariCam- en&nbsp;Lumix-camera’s (vast 17³-raster en&nbsp;bestandsnamen tot 8&nbsp;tekens).
-   * **OBS CLUT**&nbsp;— kant-en-klaar bestand `*_OBS.png` voor&nbsp;het&nbsp;filter «LUT toepassen» in&nbsp;OBS Studio.
-4. **Stel de&nbsp;uitvoerrastergrootte in.**
-   Kies voor&nbsp;de&nbsp;overgrote meerderheid van&nbsp;taken **33×33×33**. Als de&nbsp;oorspronkelijke kubusdichtheid ongewijzigd moet blijven, kies dan **Zoals bron (1:1)**.
-5. **Start de&nbsp;conversie.**
-   Klik op&nbsp;**«Converteren &amp;&nbsp;opslaan»** (of&nbsp;druk op&nbsp;<kbd>Enter</kbd>). Als één bestand naar één formaat wordt geconverteerd, wordt het&nbsp;direct gedownload; bij&nbsp;meerdere bestanden of&nbsp;formaten maakt het&nbsp;programma een overzichtelijk **ZIP-archief** (ingedeeld in&nbsp;submappen wanneer meerdere uitvoerformaten zijn gekozen).
+1. **Voeg bestanden toe aan de wachtrij.**
+   Sleep de gewenste bestanden, een volledige map of een **ZIP**-archief naar het importgebied van de module **Converter** of klik erop om handmatig bestanden te kiezen. Dubbele bestanden worden automatisch uitgefilterd.
+2. **Kies een of meer uitvoerformaten.**
+   Vink in het menu **Uitvoer-LUT-formaat** de gewenste formaten aan:
+   * **.CUBE** — universele standaard voor montage en kleurcorrectie.
+   * **.3DL** — voor klassieke grading-systemen en professionele LUT-boxen.
+   * **.CSP** — CineSpace-formaat met 32-bits drijvendekommaprecisie.
+   * **.VLT** — voor Panasonic VariCam- en Lumix-camera’s (vast 17³-raster en bestandsnamen tot 8 tekens).
+   * **.XMP** — creatief profiel voor Adobe Lightroom en Camera Raw.
+   * **.ICC** — apparaatkleurprofiel.
+   * **.COSTYLEPACK** — kant-en-klaar stijlpakket voor Capture One.
+   * **OBS CLUT** — kant-en-klaar bestand *_OBS.png voor het filter “LUT toepassen” in OBS Studio.
+3. **Stel de uitvoerrastergrootte in.**
+   Kies voor de overgrote meerderheid van de taken **33×33×33**. Als u de oorspronkelijke kubusdichtheid ongewijzigd wilt behouden, kiest u **Zoals bron (1:1)**.
+4. **Start de conversie.**
+   Klik op **“Converteren”** (of druk op <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Als één bestand naar één formaat wordt geconverteerd, biedt het programma aan dit rechtstreeks op te slaan; bij meerdere bestanden of formaten wordt een gestructureerd **ZIP-archief** samengesteld (met submappen wanneer meerdere uitvoerformaten zijn geselecteerd).
 
 > [!NOTE]
-> **Kwaliteitscontrole &amp;&nbsp;overslaan van&nbsp;overbodige bewerkingen:** bij&nbsp;het&nbsp;laden wordt elke LUT automatisch gecontroleerd op&nbsp;defecten (lege tabel, ruis, verscherping, vignettering)&nbsp;— bij&nbsp;problemen verschijnt er&nbsp;een waarschuwing in&nbsp;de&nbsp;lijst. Daarnaast slaat het&nbsp;programma overbodige conversies automatisch over als het&nbsp;bronbestand al&nbsp;het&nbsp;geselecteerde formaat en&nbsp;de&nbsp;gekozen rastergrootte heeft.
+> **Kwaliteitscontrole & overslaan van overbodige bewerkingen:** bij het laden wordt elke LUT automatisch gecontroleerd op defecten (lege tabel, ruis, verscherping, curve-onderbrekingen, vignettering) — bij problemen verschijnt er een waarschuwing in de lijst. Daarnaast slaat het programma automatisch “lege” conversies over als het bronbestand al het gekozen formaat en de gekozen rastergrootte heeft.

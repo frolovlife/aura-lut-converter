@@ -34,7 +34,7 @@
 5. **File&nbsp;→ Save a&nbsp;Copy**(또는 **File&nbsp;→ Export&nbsp;→ Export As**)를 통해 결과를 무손실로 저장합니다.
    * 형식: **PNG(16비트)** 또는 **TIFF(16비트, 무압축 또는 LZW&nbsp;/ ZIP)**.
    * *Export As*를 사용하는 경우: 프로필이 이미 sRGB라면 **Convert to&nbsp;sRGB** 체크를 해제하고 비율은 반드시 **100%**로 유지하세요.
-6. 저장된 파일을 **Aura LUT Converter**에 불러와 **.CUBE**(권장 그리드 **33×33×33**) 또는 원하는 다른 형식으로 변환합니다.
+6. 저장된 파일을 **Aura LUT Converter**에 추가하여 **.CUBE**(권장 그리드 **33×33×33**) 또는 원하는 다른 형식으로 변환합니다.
 
 > [!WARNING]
 > **Save for Web (Legacy)를 사용하지 마세요:** 구형 *Save for Web* 내보내기는 색 심도를 강제로 **8비트**로 낮추어 최종 LUT의 부드러운 그라데이션에 계단 현상을 유발할 수 있습니다. Hald CLUT는 항상 **File&nbsp;→ Save a&nbsp;Copy**를 통해 **16비트** PNG 또는 TIFF로 저장하세요.

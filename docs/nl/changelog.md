@@ -1,5 +1,22 @@
 # Versiegeschiedenis
 
+## v2.0
+
+Grote architecturale vernieuwing: **Aura LUT Converter** is geëvolueerd van een eenvoudig hulpprogramma naar een volwaardige studiotool voor kleurbeheer, tabelanalyse en visuele controle.
+
+* **Drieledige studio-interface.** De werkruimte is opnieuw ingericht volgens de logica van professionele kleurcorrectiesystemen: referentietabelgenerator en converter links, een grote visuele monitor in het midden en een galerij met testkaarten en foto’s rechts.
+* **Nieuwe formaten, kleurprofielen en archieven.** Import en export toegevoegd voor **.CSP** (met ondersteuning voor 1D Pre-LUT-curves), **XMP-profielen** voor Adobe Lightroom en Camera Raw, **.ICC**- / **.ICM**-kleurprofielen en **.COSTYLEPACK**-stijlpakketten voor Capture One, evenals automatische uitpakking van **ZIP-archieven** bij import.
+* **Uitgebreide ondersteuning voor 1D LUT’s.** Import van professionele studio-1D-tabellen: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planair en geïnterlinieerd), **Truelight Cube**, **Digital Vision Nucoda**, evenals **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** en **.TXT**.
+* **Flexibel dynamisch-bereikbeheer.** Behoud van uitgebreid HDR-bereik zonder clipping (voor **.CUBE** en **.CSP**), zachte compressie aan de bereikgrenzen (*Soft Knee*) en de optie om 1D-ingangscurves uit te sluiten bij het importeren van **.CSP**.
+* **Hardware-GPU-engine voor de visuele monitor.** De weergave van het voorbeeld draait volledig op **WebGL2** met hardwarematige 3D-texturen en drijvende-kommaberekeningen, wat de snelheid bij hoge resoluties en dichte rasters aanzienlijk verhoogt.
+* **Nieuwe weergavemogelijkheden.** Testkaart voor neon- en sterk verzadigde kleuren toegevoegd, evenals instelbaar opslaan van opnamen in **JPG / PNG** met kwaliteitsregeling.
+* **Hogere diagnosenauwkeurigheid.** De LUT-analysealgoritmen zijn verfijnd zodat defecten en afwijkingen nauwkeuriger worden opgespoord.
+* **Uniform instellingenmenu.** Alle parameters voor werkwijze, kleurbereik, opnamen, wiskundige verwerking en foutopsporingslogboeken zijn samengebracht in het hoofdmenu met flexibele opslag van opties.
+* **Functionelere bestandswachtrij.** Volgorde wijzigen via slepen en neerzetten, flexibele meervoudige selectie en vernieuwde statustelemetrie.
+* **Uitgebreide toetsenbordbediening.** Sneltoetsen sterk uitgebreid voor navigatie door wachtrij en galerij, monitormodi, opnamen opslaan en scrollen door de documentatie.
+* **Vernieuwde documentatie.** De ingebouwde handleiding is grondig herzien, uitgebreid en in alle 20 talen afgestemd op de nieuwe architectuur.
+* **Vernieuwde visuele stijl en logo.** Het logo is opnieuw ontworpen volgens de principes van puur minimalisme en functionalisme, waarbij vorm strikt de functie volgt: een strakke kubus met gerichte pijlen verbeeldt treffend LUT-conversie en kleurtransformatie.
+
 ## v1.2
 
 ### Nieuw

@@ -21,20 +21,18 @@ function openPhotoDb() {
 }
 
 export async function saveAllPhotosToDb(photoRecords) {
-	try {
-		const db = await openPhotoDb();
-		const tx = db.transaction(STORE_NAME, 'readwrite');
-		const store = tx.objectStore(STORE_NAME);
-		store.clear();
-		photoRecords.forEach((rec, idx) => {
-			store.put({ ...rec, order: idx });
-		});
-		await new Promise((res, rej) => {
-			tx.oncomplete = () => res();
-			tx.onerror = () => rej(tx.error);
-		});
-		db.close();
-	} catch (e) {}
+	const db = await openPhotoDb();
+	const tx = db.transaction(STORE_NAME, 'readwrite');
+	const store = tx.objectStore(STORE_NAME);
+	store.clear();
+	photoRecords.forEach((rec, idx) => {
+		store.put({ ...rec, order: idx });
+	});
+	await new Promise((res, rej) => {
+		tx.oncomplete = () => res();
+		tx.onerror = () => rej(tx.error);
+	});
+	db.close();
 }
 
 export async function loadAllPhotosFromDb() {

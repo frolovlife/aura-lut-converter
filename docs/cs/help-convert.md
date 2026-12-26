@@ -1,29 +1,33 @@
-# Dávkový převod hotových LUT
+# Převod LUT
 
-**Aura LUT Converter** umožňuje v&nbsp;jednom kroku převést desítky či stovky barevných tabulek z&nbsp;jednoho formátu do&nbsp;druhého a&nbsp;s&nbsp;vysokou přesností změnit hustotu jejich mřížky.
+**Aura LUT Converter** umožňuje v jediném průchodu převádět desítky či dokonce stovky barevných tabulek z jednoho formátu do druhého a měnit hustotu jejich mřížky s vysokou přesností.
 
-## Podporované vstupní soubory
+## Podporované soubory
 
-* **Rastrové obrazce:** **Hald CLUT** (Level&nbsp;4–16) a&nbsp;**OBS CLUT** ve&nbsp;formátech **PNG** a&nbsp;**TIFF** (8&nbsp;nebo 16&nbsp;bitů).
-* **Textové 3D&nbsp;LUT:** **.CUBE**, **.3DL** a&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix) libovolné kubické velikosti mřížky.
-* **Textové 1D&nbsp;LUT:** **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT** (automaticky rozvinuté do&nbsp;plné 3D&nbsp;krychle 65³).
+* **Rastrové tabulky:** **Hald CLUT** (Level 4–16) a **OBS CLUT** ve formátech **PNG** a **TIFF** (8 nebo 16 bitů).
+* **Textové a XML 3D LUT:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** a vestavěné 3D LUT profilů **.XMP** (Adobe Lightroom / Camera Raw).
+* **Barevné profily a balíčky stylů:** **.ICC** / **.ICM** a balíčky stylů Capture One **.COSTYLEPACK**.
+* **Textové 1D LUT:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (automaticky se rozvinou do plnohodnotné 3D krychle 65³).
+* **Složky a archivy:** celé složky při přetažení a **ZIP** archivy s automatickým rozbalením všech podporovaných tabulek.
 
-## Jak provést dávkový převod
+## Jak provést převod
 
-1. **Přidejte soubory do&nbsp;fronty.**
-   Přetáhněte požadované soubory (nebo celý obsah složky) do&nbsp;oblasti seznamu **Dávkového převodníku** nebo klikněte na&nbsp;**«Přidat soubory»**. Duplicitní soubory jsou automaticky odfiltrovány.
-2. **Volitelně filtrujte vstupní obrázky Hald.**
-   Pokud jste načetli složku se smíšenými soubory a&nbsp;chcete převést pouze obrazce určité úrovně (např.&nbsp;pouze **Level&nbsp;8**), vyberte požadovanou velikost v&nbsp;poli **«Vstupní filtr Hald»**. Tento filtr neovlivňuje hotové soubory **.CUBE**, **.3DL** a&nbsp;**.VLT**.
-3. **Zvolte jeden nebo více výstupních formátů.**
-   V&nbsp;nabídce **«Výstupní formát LUT»** zaškrtněte požadované formáty:
-   * **.CUBE**&nbsp;— univerzální standard pro&nbsp;střih a&nbsp;color grading.
-   * **.3DL**&nbsp;— pro&nbsp;klasické gradingové systémy a&nbsp;některé LUT boxy.
-   * **.VLT**&nbsp;— pro&nbsp;kamery Panasonic VariCam a&nbsp;Lumix (pevná mřížka 17³ a&nbsp;názvy souborů do&nbsp;8&nbsp;znaků).
-   * **OBS CLUT**&nbsp;— hotový soubor `*_OBS.png` pro&nbsp;filtr «Použít LUT» v&nbsp;OBS Studio.
-4. **Nastavte velikost výstupní mřížky.**
-   Pro&nbsp;naprostou většinu úloh zvolte **33×33×33**. Pokud má původní hustota krychle zůstat beze změny, zvolte **Jako zdroj (1:1)**.
-5. **Spusťte převod.**
-   Klikněte na&nbsp;**«Převést a&nbsp;uložit»** (nebo stiskněte <kbd>Enter</kbd>). Pokud se&nbsp;převádí jeden soubor do&nbsp;jednoho formátu, stáhne se&nbsp;přímo; u&nbsp;více souborů nebo formátů program vytvoří přehledný **archiv ZIP** (rozdělený do&nbsp;podsložek při výběru více výstupních formátů).
+1. **Přidejte soubory do fronty.**
+   Přetáhněte požadované soubory, celou složku nebo **ZIP** archiv do oblasti importu modulu **Převodník** nebo na ni klikněte a vyberte soubory ručně. Opakující se soubory se odfiltrují automaticky.
+2. **Vyberte jeden nebo více výstupních formátů.**
+   V nabídce **Výstupní formát LUT** zaškrtněte požadované formáty:
+   * **.CUBE** — univerzální standard pro střih a barevné korekce.
+   * **.3DL** — pro klasické gradingové systémy a profesionální LUT boxy.
+   * **.CSP** — formát CineSpace s 32bitovou přesností s plovoucí desetinnou čárkou.
+   * **.VLT** — pro kamery Panasonic VariCam a Lumix (pevná mřížka 17³ a názvy do 8 znaků).
+   * **.XMP** — kreativní profil pro Adobe Lightroom a Camera Raw.
+   * **.ICC** — barevný profil zařízení.
+   * **.COSTYLEPACK** — hotový balíček stylu pro Capture One.
+   * **OBS CLUT** — hotový soubor *_OBS.png pro filtr „Použít LUT“ v OBS Studio.
+3. **Nastavte velikost výstupní mřížky.**
+   Pro naprostou většinu úloh zvolte **33×33×33**. Chcete-li zachovat původní hustotu krychle beze změny, vyberte **Stejná jako zdroj (1:1)**.
+4. **Spusťte převod.**
+   Klikněte na **„Převést“** (nebo stiskněte <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>). Pokud převádíte jeden soubor do jednoho formátu, program nabídne jeho přímé uložení; je-li souborů nebo formátů více, sestaví strukturovaný **ZIP archiv** (s roztříděním do podsložek při výběru více výstupních formátů).
 
 > [!NOTE]
-> **Kontrola kvality a&nbsp;přeskakování zbytečných operací:** při načtení je&nbsp;každý LUT automaticky zkontrolován na&nbsp;vady (prázdná tabulka, šum, doostření, vinětace)&nbsp;— při zjištění problémů se&nbsp;v&nbsp;seznamu zobrazí varování. Program navíc automaticky přeskočí zbytečné převody, pokud zdrojový soubor již má zvolený formát a&nbsp;velikost mřížky.
+> **Kontrola kvality a přeskočení zbytečných operací:** při načtení je každý LUT automaticky zkontrolován na vady (prázdná tabulka, šum, doostření, přerušení křivek, vinětace) — při zjištění problémů se v seznamu zobrazí upozornění. Program navíc automaticky přeskakuje „prázdné“ převody, pokud zdrojový soubor již má zvolený formát a velikost mřížky.

@@ -3,9 +3,9 @@
 ¡Bienvenido a&nbsp;la&nbsp;guía del&nbsp;usuario! Aquí encontrarás todo lo&nbsp;necesario para&nbsp;convertir tu gradación de&nbsp;color favorita en&nbsp;LUT universales, comprobarlas en&nbsp;cartas de&nbsp;prueba e&nbsp;integrarlas en&nbsp;cualquier editor sin complicaciones.
 
 ## Conceptos básicos
-* [Vista general de la interfaz y los módulos (en un minuto)](help-interface.md)
-* [Crear tu propia LUT desde cero](help-create.md)
-* [Conversión por&nbsp;lotes de&nbsp;LUT listas para&nbsp;usar](help-convert.md)
+* [Inicio rápido y vista general de la interfaz](help-interface.md)
+* [Descripción detallada de los ajustes del programa](help-settings.md)
+* [Conversión de LUT](help-convert.md)
 * [Inspección visual y&nbsp;selección de&nbsp;LUT](help-preview.md)
 
 ## Guías para&nbsp;editores de&nbsp;fotos (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@
 
 ## Información adicional
 * [Cómo aplicar LUT en&nbsp;diferentes programas](help-apply.md)
-* [Referencia de&nbsp;formatos y&nbsp;tamaños de&nbsp;cuadrícula LUT](help-formats.md)
+* [Especificaciones técnicas y referencia de formatos](help-specs.md)
 * [Preguntas frecuentes (FAQ)](help-faq.md)
 <br>
 

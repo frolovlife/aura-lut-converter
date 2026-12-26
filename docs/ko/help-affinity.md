@@ -23,7 +23,7 @@
 ## Hald CLUT를 통한 단계별 LUT 생성 절차
 
 1. **Aura LUT Converter**에서 기준 차트를 생성합니다(**Identity Hald CLUT**&nbsp;— 이상적으로는 **Level&nbsp;8&nbsp;— 512×512&nbsp;px** 또는 **OBS CLUT**).
-2. 다운로드한 PNG 파일을 **Affinity Photo**에서 열고 **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**을 통해 문서의 색 심도와 프로필을 확인합니다.
+2. 생성된 PNG 파일을 **Affinity Photo**에서 열고 **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**을 통해 문서의 색 심도와 프로필을 확인합니다.
    * **Color Format:** **RGB/16**(채널당 16비트).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. 작업 문서의 조정 레이어 그룹을 Hald CLUT 레이어 위로 복사합니다(또는 *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction*, *Post-Crop Vignette*를 먼저 비활성화한 후 **Develop Persona** 모듈에서 보정을 적용합니다).
@@ -33,7 +33,7 @@
    * **Pixel Format:** **Use document format** 또는 명시적으로 **RGB 16-bit**(16비트).
    * **Size:** 크기 조정 없이 원본 크기(512×512&nbsp;px) 유지.
    * **ICC Profile:** **Use document profile**(*sRGB IEC61966-2.1*).
-6. 저장된 파일을 **Aura LUT Converter**의 **«일괄 변환기»** 모듈에 불러와 **.CUBE**(권장 그리드 **33×33×33**) 또는 필요한 형식으로 변환합니다.
+6. 저장된 파일을 **변환기**의 **«일괄 변환기»** 모듈에 추가하여 **.CUBE**(권장 그리드 **33×33×33**) 또는 필요한 형식으로 변환합니다.
 
 > [!TIP]
 > 향후 LUT 제작을 목적으로 **Affinity Photo**에서 처음부터 컬러 그레이딩을 만드는 경우, 문서 하단에 테스트 사진과 **Hald CLUT** 테이블 두 레이어를 배치하고 그 위에 공통 조정 레이어 그룹을 추가하면 매우 편리합니다. 사진을 보면서 색상을 조정한 뒤 내보내기 전에 사진 레이어만 숨기면 처리된 **Hald CLUT**만 남게 됩니다.

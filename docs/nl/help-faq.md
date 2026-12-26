@@ -3,7 +3,7 @@
 <details>
 <summary>Worden mijn foto’s en&nbsp;LUT’s naar een server geüpload?</summary>
 
-Nee. Alle verwerking, tabelgeneratie, voorvertoningsrendering en&nbsp;ZIP-archivering vinden uitsluitend plaats in&nbsp;het&nbsp;werkgeheugen van&nbsp;je&nbsp;browser. Je&nbsp;bestanden en&nbsp;eigen presets verlaten nooit je&nbsp;computer.
+Nee. Alle verwerking, het genereren van tabellen, de weergave in de visuele monitor en het samenstellen van ZIP-archieven vinden uitsluitend plaats in het werkgeheugen van uw browser. Uw bestanden en eigen presets verlaten nooit uw computer.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ De&nbsp;compacte kubusgrootte **17³** en&nbsp;korte namen volgens de&nbsp;**8.3
 </details>
 
 <details>
-<summary>Waarom worden sommige bestanden overgeslagen met&nbsp;de&nbsp;status «Al .CUBE 33³»?</summary>
+<summary>Waarom worden sommige bestanden overgeslagen met de status “Duplicaat”?</summary>
 
-Als het&nbsp;invoerbestand al&nbsp;exact hetzelfde formaat en&nbsp;dezelfde rastergrootte heeft als bij&nbsp;uitvoer is&nbsp;geselecteerd (bijvoorbeeld bij&nbsp;conversie van&nbsp;**.CUBE 33³** naar **.CUBE 33³**), slaat de&nbsp;converter het&nbsp;over om&nbsp;niet onnodig een identiek bestand te&nbsp;herschrijven. Als je&nbsp;de&nbsp;tabel in&nbsp;een ander formaat wilt opslaan of&nbsp;de&nbsp;kubusdichtheid wilt wijzigen, selecteer dan het&nbsp;bijbehorende formaat of&nbsp;de&nbsp;gewenste rastergrootte.
+Als een invoerbestand al precies hetzelfde formaat en dezelfde rastergrootte heeft als voor de uitvoer is geselecteerd (bijvoorbeeld bij het converteren van **.CUBE 33³** naar **.CUBE 33³**), slaat de converter het over met de status **“Duplicaat”** om een identiek bestand niet onnodig te overschrijven. Als u de tabel in een ander formaat wilt opslaan of de kubusdichtheid wilt wijzigen, kiest u het juiste formaat of de gewenste rastergrootte.
 </details>
 
 <details>
-<summary>Waarom kunnen kleuren in&nbsp;de&nbsp;voorvertoning licht afwijken van&nbsp;mijn video-editor of&nbsp;mediaspeler?</summary>
+<summary>Waarom kunnen kleuren in de visuele monitor licht afwijken van mijn video-editor of speler?</summary>
 
-De&nbsp;weergave wordt beïnvloed door het&nbsp;kleurbereik van&nbsp;je&nbsp;monitor (**sRGB** of&nbsp;**Display P3**&nbsp;— omschakelbaar in&nbsp;de&nbsp;koptekst van&nbsp;de&nbsp;converter) en&nbsp;de&nbsp;kleurruimte van&nbsp;het&nbsp;bronmateriaal (**Rec.709** tegenover **Log / HLG / PQ**). De&nbsp;converter past de&nbsp;LUT rechtstreeks toe in&nbsp;de&nbsp;gekozen kleurruimte, zonder verborgen systeem-gammaverschuivingen of&nbsp;extra kleurinstellingen van&nbsp;de&nbsp;editor.
+De weergave wordt beïnvloed door het kleurbereik van uw monitor (**sRGB** of **Display P3** — om te schakelen in de [instellingen](help-settings.md)) en de kleurruimte van het bronmateriaal (**Rec.709** versus **Log / HLG / PQ**). De visuele monitor past de LUT rechtstreeks toe binnen het gekozen kleurbereik zonder verborgen systeem-gammaverschuivingen of extra kleurinstellingen van een editor.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Ja, en&nbsp;zonder dubbele herconversie: selecteer in&nbsp;de&nbsp;generator dir
 <details>
 <summary>Waarom worden mijn 1D-LUT’s geconverteerd naar een 65³-3D-kubus?</summary>
 
-Formaten zoals **.3DL**, **.VLT**, **Hald CLUT** en&nbsp;**OBS CLUT** zijn van&nbsp;nature driedimensionaal (3D). Zodat je&nbsp;je&nbsp;1D-curven in&nbsp;elk programma, elke camera en&nbsp;elke streamingspeler kunt gebruiken zonder enig verlies aan&nbsp;tonale vloeiendheid, vouwt de&nbsp;converter de&nbsp;1D-tabel automatisch uit&nbsp;tot een 3D-kubus met&nbsp;hoge dichtheid van&nbsp;**65×65×65**.
-</details>
-
-<details>
-<summary>Waarom worden sommige van&nbsp;mijn 1D-LUT’s niet correct herkend?</summary>
-
-Verschillende programma’s en&nbsp;kalibratie-instrumenten kunnen dezelfde bestandsextensie gebruiken (bijvoorbeeld **.lut**, **.1dl** of&nbsp;**.1dlut**) voor&nbsp;structureel verschillende formaten&nbsp;— van&nbsp;Iridas-teksttabellen tot eigen binaire bestanden, curven met&nbsp;niet-standaard headers of&nbsp;tabellen met&nbsp;ingebouwde shaper. Omdat er&nbsp;geen uniforme standaard bestaat voor&nbsp;deze extensies, kan een universele parser een zeldzaam dialect niet altijd eenduidig herkennen. In&nbsp;dergelijke gevallen wordt aanbevolen de&nbsp;tabel vooraf vanuit het&nbsp;oorspronkelijke programma te&nbsp;exporteren naar het&nbsp;standaardformaat **.CUBE**.
+Zodat u uw 1D-curven in elke software, camera en streaming-speler kunt gebruiken zonder het minste verlies aan vloeiende toonovergangen, vouwt de converter een 1D-tabel automatisch uit tot een volwaardige 3D-kubus met hoge dichtheid van **65³**.
 </details>

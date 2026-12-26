@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** è&nbsp;rinomato per&nbsp;il&nbsp;suo motore colore e&nbsp;il&nbsp;flessibile editor colore (*Color Editor*), ma non dispone di&nbsp;esportazione nativa in&nbsp;**.CUBE**. Con&nbsp;**Hald CLUT** puoi trasferire i&nbsp;tuoi stili e&nbsp;le&nbsp;regolazioni da&nbsp;Capture One in&nbsp;una 3D&nbsp;LUT completa.
 
+> [!NOTE]
+> **Aura LUT Converter** supporta l’importazione diretta di pacchetti di stili **.COSTYLEPACK** e profili colore **.ICC** / **.ICM**. Se disponi già di un file di stile o profilo pronto, ti basta trascinarlo nel convertitore. La guida seguente è utile quando desideri trasformare in un LUT una correzione colore manuale o una combinazione di regolazioni direttamente da un progetto Capture One in corso.
+
 > [!IMPORTANT]
 > **Particolarità del&nbsp;motore colore di&nbsp;Capture One:** come in&nbsp;Lightroom, i&nbsp;file RAW in&nbsp;Capture One utilizzano un&nbsp;**profilo ICC della fotocamera** e&nbsp;una curva tonale di&nbsp;base (*Film Standard*, *Film Extra Shadow*, ecc.), mentre un&nbsp;PNG importato con&nbsp;la&nbsp;carta Hald CLUT viene elaborato come un’immagine sRGB finita. Inoltre, Capture One costruisce l’anteprima in&nbsp;base alla ricetta di&nbsp;elaborazione attiva (**Proof Profile**)&nbsp;— pertanto prima di&nbsp;iniziare attiva obbligatoriamente l’anteprima del&nbsp;profilo **sRGB**.
 
@@ -48,7 +51,7 @@ I&nbsp;filtri spaziali e&nbsp;gli effetti di&nbsp;texture generano artefatti cro
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100&nbsp;%** (la&nbsp;dimensione del&nbsp;file di&nbsp;uscita deve restare esattamente 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (nitidezza di&nbsp;uscita completamente disattivata).
-6. Carica il&nbsp;file esportato nel&nbsp;modulo **«Convertitore batch»** di&nbsp;**Aura LUT Converter** e&nbsp;convertilo in&nbsp;**.CUBE** (si&nbsp;consiglia griglia **33×33×33**) o&nbsp;in&nbsp;un&nbsp;altro formato desiderato.
+6. Aggiungi il&nbsp;file esportato nel&nbsp;modulo **Convertitore** di&nbsp;**Aura LUT Converter** e&nbsp;convertilo in&nbsp;**.CUBE** (si&nbsp;consiglia griglia **33×33×33**) o&nbsp;in&nbsp;un&nbsp;altro formato desiderato.
 
 > [!TIP]
 > **Comoda rifinitura dello stile prima dell’esportazione:** come in&nbsp;Lightroom, regolare uno stile sui quadratini colorati di&nbsp;un&nbsp;Hald CLUT è&nbsp;scomodo. Importa in&nbsp;Capture&nbsp;One una foto di&nbsp;controllo in&nbsp;**PNG o&nbsp;TIFF a&nbsp;16&nbsp;bit in&nbsp;sRGB**, attiva la&nbsp;modalità confronto (**Before / After**, tasto <kbd>Y</kbd>), allinea su&nbsp;quello scatto le&nbsp;curve e&nbsp;il&nbsp;*Color Editor* fino a&nbsp;farli coincidere con&nbsp;lo&nbsp;stile RAW originale, quindi trasferisci le&nbsp;regolazioni sulla carta Hald CLUT di&nbsp;riferimento tramite **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) e&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

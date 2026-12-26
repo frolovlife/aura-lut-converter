@@ -3,7 +3,7 @@
 Hald CLUT를 사용하여 프리셋을 3D&nbsp;LUT로 변환할 때 Lightroom Classic의 도구를 활용하는 종합 가이드입니다. 모든 설정은 LUT 테이블의 수학적 연산이 얼마나 정확하게 재현할 수 있는지에 따라 세 그룹으로 나뉩니다.
 
 > [!IMPORTANT]
-> **RAW와 PNG/TIFF의 차이:** Lightroom Classic과 Adobe Camera Raw는 **RAW 파일**과 래스터 이미지(**JPEG, PNG, TIFF**)에 서로 다른 색상 엔진 수학을 적용합니다. Hald CLUT 기준 테이블(PNG)을 가져올 때는 카메라 프로필(예: *Adobe Color*, *Camera Vivid* 또는 타사 DCP 프로필)을 사용할 수 없으며, 화이트 밸런스가 켈빈(Kelvin) 단위에서 `-100…+100` 상대 눈금으로 재계산됩니다. 이러한 Lightroom 자체의 기술적 특성으로 인해 많은 RAW 프리셋이 100% 정확도로 LUT에 자동 전송되지 않으며 내보내기 전에 약간의 수동 미세 조정이 필요합니다.
+> **RAW와 PNG/TIFF의 차이:** Lightroom Classic과 Adobe Camera Raw는 **RAW 파일**과 래스터 이미지(**JPEG, PNG, TIFF**)에 서로 다른 색상 엔진 수학을 적용합니다. Hald CLUT 기준 테이블(PNG)을 가져올 때는 카메라 프로필(예: *Adobe Color*, *Camera Vivid* 또는 타사 DCP 프로필)을 사용할 수 없으며, 화이트 밸런스가 켈빈(Kelvin) 단위에서 -100…+100 상대 눈금으로 재계산됩니다. 이러한 Lightroom 자체의 기술적 특성으로 인해 많은 RAW 프리셋이 100% 정확도로 LUT에 자동 전송되지 않으며 내보내기 전에 약간의 수동 미세 조정이 필요합니다.
 
 ## 1. 완벽하게 전송되는 항목(안심하고 사용)
 
@@ -29,7 +29,7 @@ Hald CLUT를 사용하여 프리셋을 3D&nbsp;LUT로 변환할 때 Lightroom Cl
 * **Whites 및 Blacks(흰색 계열 및 검정 계열)**&nbsp;— 밝기 클리핑 방식으로 작동하여 LUT로 변환할 때 양 끝단의 대비를 과장하거나 뭉개는 경우가 많습니다.
   *대체 방법:* **Tone Curve**에서 양 끝점을 이동합니다.
 * **Profile(맨 위의 카메라 프로필)**&nbsp;— 사용자 지정 프로필이나 카메라 프로필(*Camera Standard*, *Vivid* 등)에는 PNG Hald CLUT 테이블에 적용되지 않는 숨겨진 LUT와 곡선이 포함되어 있습니다. 프리셋이 중립 기본 프로필(**Adobe Standard**&nbsp;/ **Color**)을 사용하면 문제가 없지만, 카메라 프로필을 사용하는 경우 PNG로 전송할 때 대비와 색조가 달라질 수 있습니다.
-* **켈빈 단위의 Temp 및 Tint(RAW 화이트 밸런스)**&nbsp;— 프리셋이 화이트 밸런스를 절대 켈빈 값(예: *As&nbsp;Shot* 또는 5500&nbsp;K)으로 저장한 경우, PNG에 적용할 때 `-100…+100` 눈금의 **Temp** 슬라이더가 RAW와 다르게 이동할 수 있습니다. Hald 테이블의 색온도가 기준 사진과 일치하는지 항상 눈으로 확인하세요.
+* **켈빈 단위의 Temp 및 Tint(RAW 화이트 밸런스)**&nbsp;— 프리셋이 화이트 밸런스를 절대 켈빈 값(예: *As&nbsp;Shot* 또는 5500&nbsp;K)으로 저장한 경우, PNG에 적용할 때 -100…+100 눈금의 **Temp** 슬라이더가 RAW와 다르게 이동할 수 있습니다. Hald 테이블의 색온도가 기준 사진과 일치하는지 항상 눈으로 확인하세요.
 
 ## 3. 전송되지 않거나 LUT를 손상시키는 항목(반드시 비활성화)
 

@@ -47,7 +47,7 @@ Aşağıda en popüler video düzenleyicilerde, fotoğraf düzenleyicilerde, yay
 
 1. **Sources** (Kaynaklar) bloğunda kameraya, oyun yakalamaya veya sahneye sağ tıklayın ve **Filters** (Filtreler) seçeneğini seçin.
 2. **Effect Filters** (Efekt Filtreleri) bölümünde **+** simgesine tıklayın ve **Apply LUT** (LUT Uygula) filtresini ekleyin.
-3. **Browse** (Gözat) düğmesine tıklayın ve **.CUBE** veya **OBS CLUT** (`*_OBS.png`) dosyasını seçin, ardından **Amount** (Miktar) kaydırıcısıyla yoğunluğu ayarlayın.
+3. **Browse** (Gözat) düğmesine tıklayın ve **.CUBE** veya **OBS CLUT** (*_OBS.png) dosyasını seçin, ardından **Amount** (Miktar) kaydırıcısıyla yoğunluğu ayarlayın.
 </details>
 
 <details>

@@ -1,8 +1,8 @@
 import { t } from '@core/i18n.js';
-import { isPreviewDisabled, setSplitViewMode } from '@core/preview-engine.js';
+import { isPreviewDisabled, setSplitViewMode, captureSnapshot } from '@core/visual-monitor.js';
 import { syncAllSelects } from '@ui/custom-dropdown.js';
-import { isDocsOpen } from '@ui/modal-md.js';
-import { askConfirm, handleConfirmKeydown } from '@ui/modal-dialog.js';
+import { isDocsOpen, openDocs } from '@ui/modal-md.js';
+import { openDialog, handleDialogKeydown } from '@ui/modal-dialog.js';
 import { getNextEnabledChartIndex, syncChartPicker } from '@ui/gallery-picker.js';
 import {
 	getFiles,
@@ -20,8 +20,39 @@ import {
 } from '@ui/import-queue.js';
 
 export function initGlobalShortcuts({ chartSel, btnRemovePhoto, btnConvert }) {
+	const stepGalleryChart = dir => {
+		if (!chartSel || !chartSel.options.length) return;
+		const next = getNextEnabledChartIndex(chartSel, dir);
+		if (0 > next) return;
+		chartSel.selectedIndex = next;
+		if (isPreviewDisabled()) {
+			if (btnRemovePhoto) btnRemovePhoto.classList.toggle('hidden', !chartSel.value.startsWith('photo_'));
+			syncAllSelects();
+			syncChartPicker();
+			return;
+		}
+		chartSel.dispatchEvent(new Event('change', { bubbles: true }));
+	};
+
+	const btnPrev = document.getElementById('btnGalleryPrev');
+	const btnNext = document.getElementById('btnGalleryNext');
+	[
+		{ btn: btnPrev, dir: -1 },
+		{ btn: btnNext, dir: 1 }
+	].forEach(({ btn, dir }) => {
+		if (!btn) return;
+		btn.addEventListener('click', () => {
+			stepGalleryChart(dir);
+			btn.classList.add('tip-dismissed');
+			btn.blur();
+		});
+		btn.addEventListener('mouseleave', () => {
+			btn.classList.remove('tip-dismissed');
+		});
+	});
+
 	document.addEventListener('keydown', async e => {
-		if (handleConfirmKeydown(e)) return;
+		if (handleDialogKeydown(e)) return;
 		if (isDocsOpen()) return;
 
 		const tag = document.activeElement && document.activeElement.tagName;
@@ -48,6 +79,17 @@ export function initGlobalShortcuts({ chartSel, btnRemovePhoto, btnConvert }) {
 				invertSelection();
 				return;
 			}
+			if (e.code === 'KeyS') {
+				e.preventDefault();
+				if (!e.repeat) captureSnapshot(e.shiftKey);
+				return;
+			}
+			if (!e.shiftKey && (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter')) {
+				if (!btnConvert || btnConvert.disabled) return;
+				e.preventDefault();
+				btnConvert.click();
+				return;
+			}
 			return;
 		}
 
@@ -63,23 +105,9 @@ export function initGlobalShortcuts({ chartSel, btnRemovePhoto, btnConvert }) {
 				navigateQueue(e.key, e.repeat);
 			}
 		} else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-			if (!chartSel) return;
-			const total = chartSel.options.length;
-			if (!total) return;
+			if (!chartSel || !chartSel.options.length) return;
 			e.preventDefault();
-
-			const dir = e.key === 'ArrowRight' ? 1 : -1;
-			const next = getNextEnabledChartIndex(chartSel, dir);
-			if (0 > next) return;
-
-			chartSel.selectedIndex = next;
-			if (isPreviewDisabled()) {
-				if (btnRemovePhoto) btnRemovePhoto.classList.toggle('hidden', !chartSel.value.startsWith('photo_'));
-				syncAllSelects();
-				syncChartPicker();
-				return;
-			}
-			chartSel.dispatchEvent(new Event('change', { bubbles: true }));
+			stepGalleryChart(e.key === 'ArrowRight' ? 1 : -1);
 		} else if (e.code === 'Space') {
 			if (tag === 'BUTTON' || tag === 'A') return;
 			if (!getFiles().length) return;
@@ -98,7 +126,7 @@ export function initGlobalShortcuts({ chartSel, btnRemovePhoto, btnConvert }) {
 			const selCount = getSelectedCount();
 			if (selCount > 0) {
 				e.preventDefault();
-				const ok = await askConfirm(t('confirmDeleteSelected', { count: selCount }));
+				const ok = await openDialog(t('confirmDeleteSelected', { count: selCount }));
 				if (ok) removeSelectedFiles();
 				return;
 			}
@@ -106,20 +134,18 @@ export function initGlobalShortcuts({ chartSel, btnRemovePhoto, btnConvert }) {
 			if (!active) return;
 			e.preventDefault();
 			removeFileById(active.id);
-		} else if (e.key === 'Enter') {
-			if (tag === 'BUTTON' || tag === 'A') return;
-			if (!btnConvert || btnConvert.disabled) return;
-			e.preventDefault();
-			btnConvert.click();
-		} else if (e.code === 'NumpadAdd' || e.code === 'Equal' || e.key === '+') {
-			e.preventDefault();
-			setSplitViewMode('lut');
-		} else if (e.code === 'NumpadSubtract' || e.code === 'Minus' || e.key === '-') {
-			e.preventDefault();
-			setSplitViewMode('orig');
-		} else if (e.code === 'NumpadDivide' || e.code === 'Slash' || e.code === 'Backslash' || e.key === '/' || e.key === '\\') {
+		} else if (e.code === 'Digit1' || e.code === 'Numpad1' || e.key === '1') {
 			e.preventDefault();
 			setSplitViewMode('split');
+		} else if (e.code === 'Digit2' || e.code === 'Numpad2' || e.key === '2') {
+			e.preventDefault();
+			setSplitViewMode('lut');
+		} else if (e.code === 'Digit3' || e.code === 'Numpad3' || e.key === '3') {
+			e.preventDefault();
+			setSplitViewMode('orig');
+		} else if (!e.shiftKey && (e.code === 'KeyH' || e.code === 'Slash' || e.code === 'NumpadDivide')) {
+			e.preventDefault();
+			openDocs('help');
 		}
 	});
 }

@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** nổi tiếng với bộ xử lý màu và&nbsp;trình chỉnh sửa màu linh hoạt (*Color Editor*), nhưng lại không có&nbsp;tính năng xuất trực tiếp sang **.CUBE**. Với **Hald CLUT**, bạn có&nbsp;thể chuyển các kiểu màu (Styles) và&nbsp;bản chỉnh màu của mình từ&nbsp;Capture&nbsp;One thành tệp 3D&nbsp;LUT hoàn chỉnh.
 
+> [!NOTE]
+> **Aura LUT Converter** hỗ trợ nhập trực tiếp các gói phong cách **.COSTYLEPACK** và hồ sơ màu **.ICC** / **.ICM**. Nếu bạn đã có sẵn tệp phong cách hoặc hồ sơ, chỉ cần kéo thả trực tiếp vào trình chuyển đổi. Hướng dẫn bên dưới sẽ hữu ích khi bạn muốn chuyển đổi phần chỉnh màu thủ công hoặc tổ hợp thiết lập ngay từ dự án Capture One đang làm việc thành LUT.
+
 > [!IMPORTANT]
 > **Đặc điểm bộ xử lý màu của Capture&nbsp;One:** giống như trong Lightroom, tệp RAW trong Capture&nbsp;One sử dụng **cấu hình ICC đầu vào của máy ảnh** và&nbsp;đường cong tông màu cơ sở (*Film Standard*, *Film Extra Shadow*, v.v.), trong khi tệp PNG nhập vào chứa bảng Hald CLUT được xử lý như một hình ảnh sRGB hoàn chỉnh. Ngoài ra, Capture&nbsp;One dựng bản xem trước dựa trên công thức xử lý đang kích hoạt (**Proof Profile**)&nbsp;— vì vậy trước khi bắt đầu, bạn bắt buộc phải bật xem trước cấu hình **sRGB**.
 
@@ -48,7 +51,7 @@ Các bộ lọc không gian và&nbsp;hiệu ứng kết cấu tạo ra lỗi mà
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (kích thước tệp đầu ra phải giữ nguyên chính xác 512×512&nbsp;px).
    * **Adjustments / Sharpening:** **No Output Sharpening** (tắt hoàn toàn làm nét đầu ra).
-6. Tải tệp đã&nbsp;xuất vào mô-đun **«Trình chuyển đổi hàng loạt»** trong **Aura LUT Converter** và&nbsp;chuyển đổi sang **.CUBE** (khuyến nghị lưới **33×33×33**) hoặc định dạng mong muốn khác.
+6. Thêm tệp đã&nbsp;xuất vào mô-đun **Trình chuyển đổi** trong **Aura LUT Converter** và&nbsp;chuyển đổi sang **.CUBE** (khuyến nghị lưới **33×33×33**) hoặc định dạng mong muốn khác.
 
 > [!TIP]
 > **Tinh chỉnh kiểu màu thuận tiện trước khi xuất tệp:** giống như trong Lightroom, việc căn chỉnh kiểu màu trên các ô&nbsp;vuông đầy màu sắc của Hald CLUT khá bất tiện. Hãy nhập vào Capture&nbsp;One một bức ảnh kiểm tra ở&nbsp;định dạng **PNG hoặc TIFF 16-bit trong sRGB**, bật chế độ so&nbsp;sánh (**Before / After**, phím <kbd>Y</kbd>), tinh chỉnh đường cong và&nbsp;*Color Editor* trên khung hình đó cho&nbsp;đến khi khớp với kiểu màu RAW gốc, sau đó chuyển các thiết lập sang biểu đồ chuẩn Hald CLUT bằng **Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) và&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

@@ -1,26 +1,19 @@
-# Inspeksi visual dan pemilihan LUT
+# Pemeriksaan Visual dan Pemilihan LUT
 
-Modul bawaan **«Pratinjau LUT»** memungkinkan Anda mengevaluasi secara real-time perilaku LUT mana pun yang dimuat bahkan sebelum konversi&nbsp;— baik pada bagan uji profesional maupun pada foto Anda sendiri.
+Modul bawaan **Monitor Visual** memungkinkan Anda menilai hasil kerja LUT mana pun yang ditambahkan secara waktu nyata sebelum konversi — baik pada bagan kalibrasi profesional maupun pada foto milik Anda sendiri.
 
-## Bagan uji dan foto pribadi
+## Bagan kalibrasi dan foto sendiri
 
-* **8&nbsp;bagan uji bawaan.** Pilih dari daftar di&nbsp;bawah bagan khusus untuk diagnostik cepat: *Campuran Sinema* umum, *ColorChecker Classic*, *Palet Warna Kulit*, *Roda Warna*, *Bidang Vectorscope*, *Zona Pencahayaan*, *Pemotongan Bayangan &amp;&nbsp;Sorotan*, serta *Kehalusan Gradasi (Banding)*. Arahkan kursor ke ikon <span data-icon="info"></span> di&nbsp;sebelah nama bagan untuk melihat hal apa saja yang perlu diperhatikan.
-* **Mengunggah foto Anda sendiri.** Klik **«Unggah Foto Anda»** atau seret hingga **10&nbsp;gambar** langsung ke area pratinjau. Foto Anda tidak dikirim ke internet dan diproses secara instan di&nbsp;memori browser.
-* **Pemilihan gamut warna pratinjau.** Di&nbsp;menu bagian atas, Anda dapat beralih antara **sRGB** dan **Display P3** (jika monitor Anda mendukung gamut warna lebar).
+* **9 bagan kalibrasi bawaan.** Pilih di galeri panel kanan tabel khusus untuk mendiagnosis pencahayaan, kontras, keseimbangan putih, warna kulit, kehalusan gradasi, dan ruang warna secara cepat. Arahkan kursor ke ikon <span data-icon="tipInfo"></span> di samping gambar mini untuk melihat petunjuk bagian mana yang perlu diperhatikan.
+* **Menambahkan foto sendiri.** Klik tombol **«+ Foto»** di subbagian **«Foto Saya»** pada panel kanan atau seret hingga **15 gambar** langsung ke galeri. Foto Anda tidak dikirim ke internet dan diproses seketika di memori peramban, serta bila diinginkan dapat disimpan antar-sesi di [pengaturan](help-settings.md).
+* **Pemilihan gamut warna pratinjau.** Di pengaturan, Anda dapat beralih antara **sRGB** dan **Display P3** (jika layar dan peramban Anda mendukung gamut warna yang diperluas). Selengkapnya mengenai karakteristik penggunaan kedua gamut tersebut dapat dibaca di halaman [pengaturan program](help-settings.md).
 
-> [!NOTE]
-> **Gamut warna mana yang harus dipilih?** Dalam sebagian besar kasus, biarkan **sRGB** terpilih&nbsp;— ini adalah standar industri dasar tempat hampir semua konten foto, video, dan web dibuat. Mode **Display P3** sangat spesifik: ditujukan hanya untuk proyek yang diedit, digradasi, dan diterbitkan secara asli dalam ruang P3 pada monitor gamut lebar yang terkalibrasi. Jika diaktifkan untuk materi sRGB biasa, warna pada pratinjau akan tampak terlalu jenuh secara artifisial.
+## Mode perbandingan
 
-## Mode perbandingan «Sebelum / Sesudah»
-
-* **Tampilan terpisah (default).** Seret garis pemisah vertikal ke kiri dan ke kanan untuk membandingkan gambar asli dengan hasil setelah penerapan LUT dalam satu bingkai yang sama.
-* **Peralihan cepat dengan keyboard:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— menelusuri LUT yang dimuat dalam daftar antrean.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— beralih antara bagan uji dan foto yang diunggah.
-  * <kbd>Spasi</kbd>&nbsp;— mengaktifkan dan menonaktifkan area pratinjau secara keseluruhan.
-  * <kbd>PgUp</kbd>&nbsp;— mode **«Dengan LUT»** (LUT diterapkan di&nbsp;seluruh area pratinjau).
-  * <kbd>PgDn</kbd>&nbsp;— mode **«Tanpa LUT»** (gambar asli di&nbsp;seluruh area pratinjau).
-  * <kbd>Home</kbd>&nbsp;— kembali ke tampilan terpisah dengan penggeser.
+* **Mengaktifkan pratinjau dan memilih mode.** Secara bawaan monitor visual dalam keadaan nonaktif — aktifkan melalui sakelar di kiri bawah area pratinjau lalu pilih salah satu dari tiga mode: **«Tirai»** (tampilan terpisah dengan tirai yang dapat digeser), **«LUT»** (LUT di seluruh area pratinjau), atau **«Asli»** (gambar sumber di seluruh area pratinjau).
+* **Intensitas LUT (0–100%).** Penggeser di bawah jendela pratinjau mengatur kekuatan penerapan LUT secara halus. Klik ganda pada label atau nilai persentase akan mengembalikan kekuatan ke 100%.
+* **Cuplikan perbandingan cepat.** Klik tombol **«Simpan cuplikan»** di bawah jendela pratinjau untuk menyimpan bingkai perbandingan saat ini ke **JPG** atau **PNG**.
+* **Pintasan keyboard.** Tersedia kombinasi tombol untuk menelusuri LUT secara cepat, mengganti bagan dan foto, mengubah mode tampilan, serta menyimpan cuplikan. Panduan lengkapnya dapat dilihat pada menu utama di bagian **Pintasan Keyboard**.
 
 > [!TIP]
-> **Menghemat sumber daya pada PC spesifikasi rendah:** jika Anda bekerja di&nbsp;komputer yang lambat atau sekadar menyortir antrean file dalam jumlah besar tanpa perlu melihat semuanya satu per satu, matikan pratinjau (dengan tombol <kbd>Spasi</kbd> atau sakelar di&nbsp;pojok kiri bawah di&nbsp;sebelah daftar bagan dan foto) lalu aktifkan kembali hanya saat Anda perlu memeriksa LUT tertentu. Ini mengurangi beban akibat penggambaran ulang foto beresolusi tinggi secara berulang.
+> **Menghemat sumber daya pada PC spesifikasi rendah:** jika Anda bekerja di komputer yang lambat atau sekadar menelusuri dan menyortir antrean berkas yang besar tanpa perlu melihat setiap berkasnya, nonaktifkan pratinjau dan aktifkan hanya saat Anda ingin melihat cara kerja LUT tertentu di daftar. Ini akan mengurangi beban akibat penggambaran ulang foto beresolusi tinggi yang sering terjadi.

@@ -1,26 +1,19 @@
-# Kontrola wizualna i&nbsp;wybór LUT-ów
+# Wizualna kontrola i wybór tablic LUT
 
-Wbudowany moduł **«Podgląd LUT»** pozwala jeszcze przed konwersją ocenić w&nbsp;czasie rzeczywistym działanie dowolnego załadowanego LUT-a&nbsp;— zarówno na&nbsp;profesjonalnych planszach testowych, jak i&nbsp;na&nbsp;własnych zdjęciach.
+Wbudowany moduł **Monitor wizualny** pozwala ocenić działanie każdej dodanej tablicy LUT w czasie rzeczywistym jeszcze przed konwersją — zarówno na profesjonalnych tablicach kalibracyjnych, jak i na własnych zdjęciach.
 
-## Plansze testowe i&nbsp;własne zdjęcia
+## Tablice kalibracyjne i własne zdjęcia
 
-* **8&nbsp;wbudowanych plansz testowych.** Wybierz z&nbsp;dolnej listy wyspecjalizowane plansze do&nbsp;szybkiej diagnostyki: uniwersalny *Miks kinowy*, *ColorChecker Classic*, *Paletę odcieni skóry*, *Koła barw*, *Pola wektoroskopu*, *Strefy ekspozycji*, *Przycinanie cieni i&nbsp;świateł* oraz *Płynność gradientów (banding)*. Najedź kursorem na&nbsp;ikonę <span data-icon="info"></span> obok nazwy planszy, aby zobaczyć, na&nbsp;co dokładnie zwrócić uwagę.
-* **Wczytywanie własnych zdjęć.** Kliknij **«Wgraj własne zdjęcia»** lub&nbsp;przeciągnij maksymalnie **10&nbsp;obrazów** bezpośrednio w&nbsp;obszar podglądu. Twoje zdjęcia nie są wysyłane do&nbsp;Internetu i&nbsp;są przetwarzane natychmiast w&nbsp;pamięci przeglądarki.
-* **Wybór przestrzeni barwnej podglądu.** W&nbsp;górnym menu możesz przełączać się między **sRGB** a&nbsp;**Display P3** (jeśli Twój monitor obsługuje szeroki gamut barw).
+* **9 wbudowanych tablic kalibracyjnych.** Wybieraj w galerii prawego panelu wyspecjalizowane tablice do szybkiej diagnostyki ekspozycji, kontrastu, balansu bieli, odcieni skóry, płynności gradientów oraz przestrzeni barwnych. Najedź kursorem na ikonę <span data-icon="tipInfo"></span> obok miniatury, aby zobaczyć podpowiedź, na co dokładnie zwrócić uwagę.
+* **Dodawanie własnych zdjęć.** Kliknij przycisk **„+ Zdjęcie”** w podsekcji **„Moje zdjęcia”** prawego panelu lub przeciągnij do **15 obrazów** bezpośrednio do galerii. Twoje zdjęcia nie są wysyłane do internetu i są przetwarzane błyskawicznie w pamięci przeglądarki, a w razie potrzeby można je zachować między sesjami w [ustawieniach](help-settings.md).
+* **Wybór przestrzeni barwnej podglądu.** W ustawieniach możesz przełączać się między **sRGB** a **Display P3** (jeśli Twój monitor i przeglądarka obsługują szeroki gamut barw). Więcej o specyfice pracy z obiema przestrzeniami przeczytasz na stronie poświęconej [ustawieniom programu](help-settings.md).
 
-> [!NOTE]
-> **Jaką przestrzeń barwną wybrać?** W&nbsp;zdecydowanej większości przypadków pozostaw **sRGB**&nbsp;— to podstawowy standard branżowy, dla&nbsp;którego tworzona jest niemal cała zawartość foto, wideo i&nbsp;internetowa. Tryb **Display P3** ma charakter specjalistyczny: jest przeznaczony wyłącznie do&nbsp;projektów montowanych, korygowanych i&nbsp;publikowanych natywnie w&nbsp;przestrzeni P3 na&nbsp;skalibrowanych monitorach szerokogamutowych. Przy zwykłych materiałach sRGB kolory w&nbsp;podglądzie będą wyglądać na&nbsp;sztucznie przesycone.
+## Tryby porównania
 
-## Tryby porównania «Przed / Po»
-
-* **Widok podzielony (domyślny).** Przeciągaj pionową linię podziału w&nbsp;lewo i&nbsp;w&nbsp;prawo, aby porównać obraz wyjściowy oraz efekt po&nbsp;zastosowaniu LUT-a na&nbsp;jednym kadrze.
-* **Szybkie przełączanie klawiaturą:**
-  * <kbd>↑</kbd>&nbsp;/&nbsp;<kbd>↓</kbd>&nbsp;— przełączanie załadowanych LUT-ów na&nbsp;liście kolejki.
-  * <kbd>←</kbd>&nbsp;/&nbsp;<kbd>→</kbd>&nbsp;— przełączanie między planszami testowymi a&nbsp;wgranymi zdjęciami.
-  * <kbd>Spacja</kbd>&nbsp;— całkowite włączanie i&nbsp;wyłączanie obszaru podglądu.
-  * <kbd>PgUp</kbd>&nbsp;— tryb **«Z&nbsp;LUT»** (LUT na&nbsp;całym obszarze podglądu).
-  * <kbd>PgDn</kbd>&nbsp;— tryb **«Bez LUT»** (oryginał na&nbsp;całym obszarze podglądu).
-  * <kbd>Home</kbd>&nbsp;— powrót do&nbsp;widoku podzielonego z&nbsp;suwakiem.
+* **Włączanie podglądu i wybór trybu.** Domyślnie monitor wizualny jest wyłączony — włącz go przełącznikiem w lewym dolnym rogu obszaru podglądu i wybierz jeden z trzech trybów: **„Kurtyna”** (widok podzielony z przesuwaną kurtyną), **„LUT”** (LUT na całym obszarze podglądu) lub **„Oryginał”** (obraz źródłowy na całym obszarze podglądu).
+* **Intensywność LUT (0–100%).** Suwak pod oknem podglądu płynnie reguluje siłę oddziaływania tablicy LUT. Dwukrotne kliknięcie etykiety lub wartości procentowej resetuje siłę do 100%.
+* **Szybki zrzut porównawczy.** Kliknij przycisk **„Zapisz zrzut”** pod oknem podglądu, aby zapisać bieżący kadr porównawczy w formacie **JPG** lub **PNG**.
+* **Skróty klawiszowe.** Do szybkiego przeglądania tablic LUT, przełączania tablic i zdjęć, zmiany trybów podglądu oraz zapisywania zrzutów przewidziano skróty klawiszowe. Pełną ściągawkę znajdziesz w pozycji **Skróty klawiszowe** menu głównego.
 
 > [!TIP]
-> **Oszczędzanie zasobów na&nbsp;słabszych komputerach:** jeśli pracujesz na&nbsp;wolniejszym komputerze lub&nbsp;po&nbsp;prostu sortujesz dużą kolejkę plików bez potrzeby oglądania każdego z&nbsp;nich, wyłącz podgląd (klawiszem <kbd>Spacja</kbd> lub&nbsp;przełącznikiem w&nbsp;lewym dolnym rogu obok listy plansz i&nbsp;zdjęć) i&nbsp;włączaj go tylko wtedy, gdy chcesz ocenić konkretny LUT. Pozwoli to uniknąć obciążenia związanego z&nbsp;częstym przerysowywaniem zdjęć o&nbsp;wysokiej rozdzielczości.
+> **Oszczędzanie zasobów na słabszych komputerach:** jeśli pracujesz na wolniejszym komputerze lub po prostu przeglądasz i sortujesz dużą kolejkę plików bez potrzeby oglądania każdego z nich, wyłącz podgląd i włączaj go tylko wtedy, gdy chcesz sprawdzić działanie konkretnej tablicy LUT na liście. Odciąży to komputer z częstego przerysowywania dużych zdjęć w wysokiej rozdzielczości.

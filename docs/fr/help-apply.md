@@ -47,7 +47,7 @@ Vous trouverez ci-dessous de&nbsp;courts guides pour&nbsp;charger vos LUT prête
 
 1. Dans&nbsp;le&nbsp;bloc **Sources**, faites un&nbsp;clic droit sur&nbsp;votre caméra, capture de&nbsp;jeu ou&nbsp;scène, puis choisissez **Filters** (Filtres).
 2. Sous **Effect Filters** (Filtres d’effet), cliquez sur&nbsp;**+** et&nbsp;ajoutez le&nbsp;filtre **Apply LUT** (Appliquer une LUT).
-3. Cliquez sur&nbsp;**Browse** (Parcourir) et&nbsp;sélectionnez un&nbsp;fichier **.CUBE** ou&nbsp;**OBS CLUT** (`*_OBS.png`), puis réglez l’intensité avec&nbsp;le&nbsp;curseur **Amount** (Quantité).
+3. Cliquez sur&nbsp;**Browse** (Parcourir) et&nbsp;sélectionnez un&nbsp;fichier **.CUBE** ou&nbsp;**OBS CLUT** (*_OBS.png), puis réglez l’intensité avec&nbsp;le&nbsp;curseur **Amount** (Quantité).
 </details>
 
 <details>

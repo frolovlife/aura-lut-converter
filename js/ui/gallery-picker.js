@@ -1,23 +1,27 @@
 import { t } from '@core/i18n.js';
 import { ICONS } from '@ui/gfx-glyphs.js';
 import { getSavedValue, saveSettingValue } from '@core/local-settings.js';
-import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos } from '@core/preview-engine.js';
+import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos, loadUserPhotos } from '@core/visual-monitor.js';
 
 const disabledIds = new Set();
 const savedGroupEnabled = {
 	charts: null,
 	photos: null
 };
-let pickerWrap = null;
-let pickerBtn = null;
-let pickerMenu = null;
+
 let selectElRef = null;
-let isOpen = false;
+let chartsGridEl = null;
+let photosGridEl = null;
+let emptyPhotosEl = null;
+let toggleChartsBtn = null;
+let togglePhotosBtn = null;
+let photoSecTitleEl = null;
+
 let isDraggingPhoto = false;
 let suppressCardClick = false;
 
 function getBuiltInIds() {
-	if (!selectElRef) return ['cine', 'checker', 'skins', 'wheels', 'vector', 'zones', 'clipping', 'banding'];
+	if (!selectElRef) return ['cine', 'checker', 'skins', 'wheels', 'vector', 'zones', 'clipping', 'banding', 'neon'];
 	return Array.from(selectElRef.options)
 		.filter(o => o.dataset.userPhoto !== '1')
 		.map(o => o.value);
@@ -95,10 +99,15 @@ export function syncDisabledChartsFromSettings(enabled) {
 	}
 }
 
+export function closeChartPicker() {
+	document.querySelectorAll('.chart-portal-tip').forEach(el => el.remove());
+}
+
 function createCornerInfoTip(tipKey) {
-	const infoWrap = document.createElement('span');
-	infoWrap.className = 'help-tip chart-card-corner-btn chart-card-info';
-	infoWrap.innerHTML = ICONS.info;
+	const infoBtn = document.createElement('span');
+	infoBtn.className = 't-info help-tip';
+	infoBtn.tabIndex = 0;
+	infoBtn.innerHTML = ICONS.tipInfo;
 
 	let portalTip = null;
 	let showTimer = null;
@@ -106,13 +115,14 @@ function createCornerInfoTip(tipKey) {
 	const showTip = () => {
 		clearTimeout(showTimer);
 		showTimer = setTimeout(() => {
+			if (!infoBtn.isConnected) return;
 			if (!portalTip) {
 				portalTip = document.createElement('span');
 				portalTip.className = 'tooltip-box tooltip-fixed chart-portal-tip';
 				portalTip.innerHTML = t(tipKey);
 				document.body.appendChild(portalTip);
 			}
-			const rect = infoWrap.getBoundingClientRect();
+			const rect = infoBtn.getBoundingClientRect();
 			const tipW = portalTip.offsetWidth || 310;
 			const tipH = portalTip.offsetHeight || 80;
 			const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, rect.right - tipW));
@@ -141,43 +151,20 @@ function createCornerInfoTip(tipKey) {
 		}
 	};
 
-	infoWrap.addEventListener('mouseenter', showTip);
-	infoWrap.addEventListener('mouseleave', hideTip);
-	infoWrap.addEventListener('click', e => e.stopPropagation());
-	return infoWrap;
-}
-
-function createBtnInfoTip(tipKey) {
-	const infoWrap = document.createElement('span');
-	infoWrap.className = 'help-tip custom-select-info is-in-btn';
-	infoWrap.innerHTML = ICONS.info;
-
-	const tipBox = document.createElement('span');
-	tipBox.className = 'tooltip-box tooltip-fixed';
-	tipBox.innerHTML = t(tipKey);
-
-	const positionTip = () => {
-		const rect = infoWrap.getBoundingClientRect();
-		const tipW = tipBox.offsetWidth || 310;
-		const tipH = tipBox.offsetHeight || 80;
-		const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, rect.right - tipW));
-		const top = rect.top - tipH - 8 >= 12 ? (rect.top - tipH - 8) : (rect.bottom + 8);
-		tipBox.style.left = left + 'px';
-		tipBox.style.top = top + 'px';
-	};
-
-	infoWrap.addEventListener('mouseenter', positionTip);
-	infoWrap.addEventListener('click', e => e.stopPropagation());
-	infoWrap.appendChild(tipBox);
-	return infoWrap;
+	infoBtn.addEventListener('mouseenter', showTip);
+	infoBtn.addEventListener('mouseleave', hideTip);
+	infoBtn.addEventListener('focus', showTip);
+	infoBtn.addEventListener('blur', hideTip);
+	infoBtn.addEventListener('click', e => e.stopPropagation());
+	return infoBtn;
 }
 
 function attachPhotoCardDrag(card, gridEl, photoIndex) {
-	card.classList.add('is-photo-draggable');
+	card.style.cursor = 'grab';
 
 	card.addEventListener('pointerdown', e => {
 		if (e.button !== 0 && e.pointerType === 'mouse') return;
-		if (e.target.closest('.chart-card-toggle, .chart-card-corner-btn')) return;
+		if (e.target.closest('.t-sw, .t-del, .t-info')) return;
 
 		const photos = getUserPhotos();
 		if (2 > photos.length) return;
@@ -190,8 +177,7 @@ function attachPhotoCardDrag(card, gridEl, photoIndex) {
 		let baseTop = 0;
 		let slotCenters = [];
 
-		const getCards = () => Array.from(gridEl.querySelectorAll('.chart-thumb-card'));
-		const previewPanel = pickerWrap ? pickerWrap.closest('.preview-panel') : null;
+		const getCards = () => Array.from(gridEl.querySelectorAll('.thumb'));
 
 		const onMove = ev => {
 			let dx = ev.clientX - startX;
@@ -209,32 +195,25 @@ function attachPhotoCardDrag(card, gridEl, photoIndex) {
 					const sr = el.getBoundingClientRect();
 					return { cx: sr.left + sr.width / 2, cy: sr.top + sr.height / 2 };
 				});
-				gridEl.classList.add('is-reordering');
-				card.classList.add('is-drag-lifted');
-				if (previewPanel) previewPanel.classList.add('is-dragging-card');
+				card.style.transition = 'none';
+				card.style.zIndex = '25';
+				card.style.cursor = 'grabbing';
+				card.style.boxShadow = '0 10px 24px rgba(0, 0, 0, 0.65), 0 0 0 1px #a7f3d0';
+				card.style.borderColor = '#a7f3d0';
+				card.style.pointerEvents = 'none';
 			}
 
-			if (pickerMenu) {
-				const mRect = pickerMenu.getBoundingClientRect();
-				const cW = card.offsetWidth || 120;
-				const cH = card.offsetHeight || 80;
-				const minLeft = mRect.left + 6;
-				const maxLeft = mRect.right - cW - 6;
-				const minTop = mRect.top + 6;
-				const maxTop = mRect.bottom - cH - 6;
-				const targetLeft = Math.max(minLeft, Math.min(maxLeft, baseLeft + dx));
-				const targetTop = Math.max(minTop, Math.min(maxTop, baseTop + dy));
-				dx = targetLeft - baseLeft;
-				dy = targetTop - baseTop;
-			}
+			const gRect = gridEl.getBoundingClientRect();
+			const cW = card.offsetWidth || 80;
+			const cH = card.offsetHeight || 54;
+			const targetLeft = Math.max(gRect.left, Math.min(gRect.right - cW, baseLeft + dx));
+			const targetTop = Math.max(gRect.top, Math.min(gRect.bottom - cH, baseTop + dy));
+			dx = targetLeft - baseLeft;
+			dy = targetTop - baseTop;
 
 			const curRect = card.getBoundingClientRect();
-			const shiftX = (baseLeft + dx) - curRect.left;
-			const shiftY = (baseTop + dy) - curRect.top;
-			const prevTx = Number(card.dataset.tx || 0);
-			const prevTy = Number(card.dataset.ty || 0);
-			const nextTx = prevTx + shiftX;
-			const nextTy = prevTy + shiftY;
+			const nextTx = Number(card.dataset.tx || 0) + (baseLeft + dx - curRect.left);
+			const nextTy = Number(card.dataset.ty || 0) + (baseTop + dy - curRect.top);
 			card.dataset.tx = String(nextTx);
 			card.dataset.ty = String(nextTy);
 			card.style.transform = `translate(${nextTx}px, ${nextTy}px)`;
@@ -251,9 +230,9 @@ function attachPhotoCardDrag(card, gridEl, photoIndex) {
 			});
 
 			if (targetIndex !== curIndex) {
-				const beforeRects = new Map();
-				cards.forEach(c => {
-					if (c !== card) beforeRects.set(c, c.getBoundingClientRect());
+				const prevRects = new Map();
+				cards.forEach(el => {
+					if (el !== card) prevRects.set(el, el.getBoundingClientRect());
 				});
 
 				if (targetIndex > curIndex) {
@@ -263,25 +242,25 @@ function attachPhotoCardDrag(card, gridEl, photoIndex) {
 				}
 				curIndex = targetIndex;
 
+				prevRects.forEach((prev, el) => {
+					const next = el.getBoundingClientRect();
+					const shiftX = prev.left - next.left;
+					const shiftY = prev.top - next.top;
+					if (shiftX || shiftY) {
+						el.style.transition = 'none';
+						el.style.transform = `translate(${shiftX}px, ${shiftY}px)`;
+						el.getBoundingClientRect();
+						el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+						el.style.transform = '';
+					}
+				});
+
 				const afterRect = card.getBoundingClientRect();
 				const adjTx = (baseLeft + dx) - afterRect.left + Number(card.dataset.tx || 0);
 				const adjTy = (baseTop + dy) - afterRect.top + Number(card.dataset.ty || 0);
 				card.dataset.tx = String(adjTx);
 				card.dataset.ty = String(adjTy);
 				card.style.transform = `translate(${adjTx}px, ${adjTy}px)`;
-
-				beforeRects.forEach((oldR, other) => {
-					const newR = other.getBoundingClientRect();
-					const invX = oldR.left - newR.left;
-					const invY = oldR.top - newR.top;
-					if (invX || invY) {
-						other.style.transition = 'none';
-						other.style.transform = `translate(${invX}px, ${invY}px)`;
-						void other.offsetWidth;
-						other.style.transition = '';
-						other.style.transform = '';
-					}
-				});
 			}
 		};
 
@@ -293,19 +272,24 @@ function attachPhotoCardDrag(card, gridEl, photoIndex) {
 			if (!started) return;
 
 			isDraggingPhoto = false;
-			if (previewPanel) previewPanel.classList.remove('is-dragging-card');
-			gridEl.classList.remove('is-reordering');
-			card.classList.remove('is-drag-lifted');
+			card.style.cursor = 'grab';
+			card.style.boxShadow = '';
+			card.style.borderColor = '';
+			card.style.pointerEvents = '';
 			delete card.dataset.tx;
 			delete card.dataset.ty;
+
+			card.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
 			card.style.transform = '';
 
-			if (curIndex !== photoIndex) {
-				reorderUserPhotos(photoIndex, curIndex);
-			}
 			setTimeout(() => {
+				card.style.zIndex = '';
+				card.style.transition = '';
+				if (curIndex !== photoIndex) {
+					reorderUserPhotos(photoIndex, curIndex);
+				}
 				suppressCardClick = false;
-			}, 40);
+			}, 505);
 		};
 
 		window.addEventListener('pointermove', onMove);
@@ -317,53 +301,45 @@ function attachPhotoCardDrag(card, gridEl, photoIndex) {
 function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 	const isDisabled = disabledIds.has(id);
 	const card = document.createElement('div');
-	card.className = 'chart-thumb-card'
-		+ (isSelected ? ' is-selected' : '')
-		+ (isDisabled ? ' is-excluded' : '');
-	card.setAttribute('role', 'option');
-	card.setAttribute('aria-selected', String(isSelected));
+	card.className = 'thumb'
+		+ (isSelected ? ' active' : '')
+		+ (isDisabled ? ' disabled' : '');
+	card.dataset.id = id;
 
 	const img = document.createElement('img');
-	img.className = 'chart-thumb-img';
+	img.className = 'thumb-img';
 	img.src = thumbUrl;
 	img.alt = label;
 	img.draggable = false;
 	card.appendChild(img);
 
-	const shade = document.createElement('div');
-	shade.className = 'chart-thumb-shade';
-	card.appendChild(shade);
+	const titleEl = document.createElement('span');
+	titleEl.className = 't-lbl';
+	titleEl.textContent = label;
+	titleEl.title = label;
+	card.appendChild(titleEl);
 
-	const titleBar = document.createElement('div');
-	titleBar.className = 'chart-thumb-title';
-	titleBar.textContent = label;
-	card.appendChild(titleBar);
-
-	const totalCount = selectElRef ? selectElRef.options.length : 8;
+	const totalCount = selectElRef ? selectElRef.options.length : 9;
 	const enabledCount = Math.max(0, totalCount - disabledIds.size);
 	const isLastEnabled = !isDisabled && enabledCount <= 1;
 
-	const toggleLabel = document.createElement('label');
-	toggleLabel.className = 'chart-card-toggle' + (isLastEnabled ? ' is-locked' : '');
-	toggleLabel.addEventListener('click', e => e.stopPropagation());
-
-	const chk = document.createElement('input');
-	chk.type = 'checkbox';
-	chk.checked = !isDisabled;
-	chk.disabled = isLastEnabled;
-	chk.addEventListener('change', () => {
+	const sw = document.createElement('span');
+	sw.className = 't-sw';
+	if (isLastEnabled) {
+		sw.style.opacity = '0.65';
+		sw.style.cursor = 'not-allowed';
+	}
+	sw.addEventListener('click', e => {
+		e.stopPropagation();
 		savedGroupEnabled[isPhoto ? 'photos' : 'charts'] = null;
-		if (!chk.checked) {
-			const curTotal = selectElRef ? selectElRef.options.length : 8;
-			if (curTotal - disabledIds.size <= 1) {
-				chk.checked = true;
-				return;
-			}
+		if (!isDisabled) {
+			const curTotal = selectElRef ? selectElRef.options.length : 9;
+			if (curTotal - disabledIds.size <= 1) return;
 			disabledIds.add(id);
 			persistDisabledCharts();
 
 			if (selectElRef && selectElRef.value === id) {
-				const nextIdx = getNextEnabledChartIndex(selectElRef, 1);
+				const nextIdx = getFallbackEnabledChartIndex(selectElRef);
 				if (nextIdx >= 0 && nextIdx !== selectElRef.selectedIndex) {
 					selectElRef.selectedIndex = nextIdx;
 					selectElRef.dispatchEvent(new Event('change', { bubbles: true }));
@@ -376,20 +352,17 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 		}
 		syncChartPicker();
 	});
-
-	const slider = document.createElement('span');
-	slider.className = 'toggle-switch toggle-switch-mini';
-	toggleLabel.append(chk, slider);
-	card.appendChild(toggleLabel);
+	card.appendChild(sw);
 
 	if (isPhoto) {
 		const delBtn = document.createElement('button');
 		delBtn.type = 'button';
-		delBtn.className = 'chart-card-corner-btn chart-card-recycle';
-		delBtn.innerHTML = ICONS.trash;
+		delBtn.className = 't-del';
+		delBtn.innerHTML = ICONS.close;
 		delBtn.addEventListener('click', e => {
 			e.stopPropagation();
 			disabledIds.delete(id);
+			persistDisabledCharts();
 			if (selectElRef) {
 				selectElRef.dispatchEvent(new CustomEvent('photo-remove-req', { detail: id }));
 			}
@@ -410,95 +383,52 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 			selectElRef.dispatchEvent(new Event('change', { bubbles: true }));
 		}
 		selectElRef.dispatchEvent(new CustomEvent('select-pick', { detail: { changed: changed } }));
-		closeChartPicker();
 	});
 
 	return card;
 }
 
-export function syncChartPicker() {
-	if (!selectElRef || !pickerBtn || !pickerMenu) return;
+function syncGroupSwitch(btnEl, groupKey, groupIds, otherGroupEnabledCount) {
+	if (!btnEl) return;
+	const enabledInGroup = groupIds.filter(id => !disabledIds.has(id));
+	const isGroupOn = enabledInGroup.length > 0;
+	const isLocked = isGroupOn && otherGroupEnabledCount === 0;
 
-	const selectedOpt = selectElRef.options[selectElRef.selectedIndex];
-	const isPhotoSel = Boolean(selectedOpt && selectedOpt.dataset.userPhoto === '1');
-	const btnIcon = pickerBtn.querySelector('.custom-select-icon');
-	const labelSpan = pickerBtn.querySelector('.custom-select-label');
-	const btnInfoSlot = pickerBtn.querySelector('.custom-select-btn-info');
+	btnEl.classList.toggle('off', !isGroupOn);
+	btnEl.style.opacity = isLocked ? '0.6' : '';
+	btnEl.style.cursor = isLocked ? 'not-allowed' : 'pointer';
 
-	if (btnIcon) {
-		btnIcon.innerHTML = isPhotoSel ? ICONS.photo : ICONS.chart;
-		btnIcon.classList.toggle('is-photo', isPhotoSel);
-	}
-	if (labelSpan) {
-		labelSpan.textContent = selectedOpt ? selectedOpt.textContent.trim() : '';
-	}
-	if (btnInfoSlot) {
-		btnInfoSlot.innerHTML = '';
-		if (selectedOpt && selectedOpt.dataset.tip) {
-			btnInfoSlot.appendChild(createBtnInfoTip(selectedOpt.dataset.tip));
-			btnInfoSlot.classList.remove('hidden');
-		} else {
-			btnInfoSlot.classList.add('hidden');
-		}
-	}
+	btnEl.onclick = e => {
+		e.stopPropagation();
+		if (!groupIds.length) return;
+		if (isGroupOn) {
+			if (otherGroupEnabledCount === 0) return;
+			savedGroupEnabled[groupKey] = enabledInGroup.slice();
+			groupIds.forEach(id => disabledIds.add(id));
+			persistDisabledCharts();
 
-	const buildSectionHeader = (titleText, groupKey, groupIds, otherGroupEnabledCount) => {
-		const enabledInGroup = groupIds.filter(id => !disabledIds.has(id));
-		const isGroupOn = enabledInGroup.length > 0;
-		const isLocked = isGroupOn && otherGroupEnabledCount === 0;
-
-		const headerRow = document.createElement('div');
-		headerRow.className = 'keys-section-title chart-section-header';
-
-		const titleSpan = document.createElement('span');
-		titleSpan.textContent = titleText;
-
-		const toggleLabel = document.createElement('label');
-		toggleLabel.className = 'chart-section-toggle' + (isLocked ? ' is-locked' : '');
-		toggleLabel.addEventListener('click', e => e.stopPropagation());
-
-		const chk = document.createElement('input');
-		chk.type = 'checkbox';
-		chk.checked = isGroupOn;
-		chk.disabled = isLocked;
-		chk.addEventListener('change', () => {
-			if (!chk.checked) {
-				if (otherGroupEnabledCount === 0) {
-					chk.checked = true;
+			if (selectElRef && disabledIds.has(selectElRef.value)) {
+				const nextIdx = getFallbackEnabledChartIndex(selectElRef);
+				if (nextIdx >= 0 && nextIdx !== selectElRef.selectedIndex) {
+					selectElRef.selectedIndex = nextIdx;
+					selectElRef.dispatchEvent(new Event('change', { bubbles: true }));
 					return;
 				}
-				savedGroupEnabled[groupKey] = enabledInGroup.slice();
-				groupIds.forEach(id => disabledIds.add(id));
-				persistDisabledCharts();
-
-				if (selectElRef && disabledIds.has(selectElRef.value)) {
-					const nextIdx = getNextEnabledChartIndex(selectElRef, 1);
-					if (nextIdx >= 0 && nextIdx !== selectElRef.selectedIndex) {
-						selectElRef.selectedIndex = nextIdx;
-						selectElRef.dispatchEvent(new Event('change', { bubbles: true }));
-						return;
-					}
-				}
-			} else {
-				const prev = savedGroupEnabled[groupKey];
-				const validPrev = Array.isArray(prev) ? prev.filter(id => groupIds.includes(id)) : [];
-				const toEnable = validPrev.length > 0 ? validPrev : groupIds;
-				toEnable.forEach(id => disabledIds.delete(id));
-				savedGroupEnabled[groupKey] = null;
-				persistDisabledCharts();
 			}
-			syncChartPicker();
-		});
-
-		const slider = document.createElement('span');
-		slider.className = 'toggle-switch toggle-switch-mini';
-		toggleLabel.append(chk, slider);
-
-		headerRow.append(titleSpan, toggleLabel);
-		return headerRow;
+		} else {
+			const prev = savedGroupEnabled[groupKey];
+			const validPrev = Array.isArray(prev) ? prev.filter(id => groupIds.includes(id)) : [];
+			const toEnable = validPrev.length > 0 ? validPrev : groupIds;
+			toEnable.forEach(id => disabledIds.delete(id));
+			savedGroupEnabled[groupKey] = null;
+			persistDisabledCharts();
+		}
+		syncChartPicker();
 	};
+}
 
-	pickerMenu.innerHTML = '';
+export function syncChartPicker() {
+	if (!selectElRef) return;
 
 	const photos = getUserPhotos();
 	const chartIds = getBuiltInIds();
@@ -506,89 +436,98 @@ export function syncChartPicker() {
 	const enabledChartsCount = chartIds.filter(id => !disabledIds.has(id)).length;
 	const enabledPhotosCount = photoIds.filter(id => !disabledIds.has(id)).length;
 
-	const chartsSec = document.createElement('div');
-	chartsSec.className = 'chart-picker-section';
-	chartsSec.appendChild(buildSectionHeader(t('chartsSectionTitle'), 'charts', chartIds, enabledPhotosCount));
+	syncGroupSwitch(toggleChartsBtn, 'charts', chartIds, enabledPhotosCount);
+	syncGroupSwitch(togglePhotosBtn, 'photos', photoIds, enabledChartsCount);
 
-	const chartsGrid = document.createElement('div');
-	chartsGrid.className = 'chart-picker-grid';
+	if (chartsGridEl) {
+		const chartOpts = Array.from(selectElRef.options).filter(o => o.dataset.userPhoto !== '1');
+		const existingCards = Array.from(chartsGridEl.children);
+		const canReuse = existingCards.length === chartOpts.length
+			&& existingCards.every((el, i) => el.dataset.id === chartOpts[i].value);
 
-	Array.from(selectElRef.options).forEach((opt, idx) => {
-		if (opt.dataset.userPhoto === '1') return;
-		chartsGrid.appendChild(buildThumbCard({
-			id: opt.value,
-			label: opt.textContent.trim(),
-			thumbUrl: renderChartThumbUrl(opt.value),
-			isSelected: idx === selectElRef.selectedIndex,
-			isPhoto: false,
-			tipKey: opt.dataset.tip || null
-		}));
-	});
-
-	chartsSec.appendChild(chartsGrid);
-	pickerMenu.appendChild(chartsSec);
-
-	if (photos.length > 0) {
-		const photosSec = document.createElement('div');
-		photosSec.className = 'chart-picker-section';
-		photosSec.appendChild(buildSectionHeader(t('photosSectionTitle'), 'photos', photoIds, enabledChartsCount));
-
-		const photosGrid = document.createElement('div');
-		photosGrid.className = 'chart-picker-grid';
-
-		photos.forEach((p, idx) => {
-			const card = buildThumbCard({
-				id: p.id,
-				label: p.name,
-				thumbUrl: p.thumbUrl || '',
-				isSelected: selectElRef.value === p.id,
-				isPhoto: true,
-				tipKey: null
+		if (canReuse) {
+			chartOpts.forEach((opt, i) => {
+				const card = existingCards[i];
+				const isSelected = selectElRef.options[selectElRef.selectedIndex] === opt;
+				const isDisabled = disabledIds.has(opt.value);
+				card.classList.toggle('active', isSelected);
+				card.classList.toggle('disabled', isDisabled);
+				const lbl = card.querySelector('.t-lbl');
+				if (lbl) {
+					const text = opt.textContent.trim();
+					lbl.textContent = text;
+					lbl.title = text;
+				}
 			});
-			attachPhotoCardDrag(card, photosGrid, idx);
-			photosGrid.appendChild(card);
-		});
+		} else {
+			closeChartPicker();
+			chartsGridEl.innerHTML = '';
+			chartOpts.forEach(opt => {
+				const isSelected = selectElRef.options[selectElRef.selectedIndex] === opt;
+				chartsGridEl.appendChild(buildThumbCard({
+					id: opt.value,
+					label: opt.textContent.trim(),
+					thumbUrl: renderChartThumbUrl(opt.value),
+					isSelected,
+					isPhoto: false,
+					tipKey: opt.dataset.tip || null
+				}));
+			});
+		}
+	}
 
-		photosSec.appendChild(photosGrid);
-		pickerMenu.appendChild(photosSec);
+	if (photoSecTitleEl) {
+		photoSecTitleEl.textContent = t('galPhotosTitleCount', { count: photos.length, max: 15 });
+	}
+
+	if (togglePhotosBtn) {
+		togglePhotosBtn.style.visibility = photos.length > 0 ? 'visible' : 'hidden';
+	}
+
+	if (photosGridEl && emptyPhotosEl) {
+		if (photos.length === 0) {
+			photosGridEl.innerHTML = '';
+			photosGridEl.classList.add('hidden');
+			emptyPhotosEl.classList.remove('hidden');
+		} else {
+			emptyPhotosEl.classList.add('hidden');
+			photosGridEl.classList.remove('hidden');
+			photosGridEl.innerHTML = '';
+			photos.forEach((p, idx) => {
+				const card = buildThumbCard({
+					id: p.id,
+					label: p.name,
+					thumbUrl: p.thumbUrl || '',
+					isSelected: selectElRef.value === p.id,
+					isPhoto: true,
+					tipKey: null
+				});
+				attachPhotoCardDrag(card, photosGridEl, idx);
+				photosGridEl.appendChild(card);
+			});
+		}
 	}
 }
 
-export function closeChartPicker() {
-	document.querySelectorAll('.chart-portal-tip').forEach(el => el.remove());
-	if (!pickerMenu || !pickerWrap || !pickerBtn || !isOpen) return;
-	isOpen = false;
-	pickerMenu.classList.add('hidden');
-	pickerWrap.classList.remove('open', 'open-up');
-	pickerBtn.setAttribute('aria-expanded', 'false');
+export function getFirstEnabledChartId() {
+	const builtIn = getBuiltInIds();
+	const firstEnabled = builtIn.find(id => !disabledIds.has(id));
+	return firstEnabled || builtIn[0] || 'cine';
 }
 
-function positionChartPickerMenu() {
-	if (!pickerBtn || !pickerMenu) return;
-	const rect = pickerBtn.getBoundingClientRect();
-	const menuW = pickerMenu.offsetWidth || 576;
-	const menuH = pickerMenu.offsetHeight || 320;
+function getFallbackEnabledChartIndex(selectEl) {
+	const opts = Array.from(selectEl.options);
+	const total = opts.length;
+	if (!total) return -1;
 
-	const openUp = (window.innerHeight - rect.bottom < menuH + 12) && (rect.top > menuH + 12);
-	pickerWrap.classList.toggle('open-up', openUp);
-
-	const desiredLeft = rect.left + (rect.width - menuW) / 2;
-	const clampedLeft = Math.max(12, Math.min(window.innerWidth - menuW - 12, desiredLeft));
-	pickerMenu.style.left = `${clampedLeft - rect.left}px`;
-}
-
-function openChartPicker() {
-	if (!pickerMenu || !pickerWrap || !pickerBtn) return;
-	document.dispatchEvent(new Event('select-open'));
-	syncChartPicker();
-	isOpen = true;
-	positionChartPickerMenu();
-	pickerWrap.classList.add('open');
-	pickerBtn.setAttribute('aria-expanded', 'true');
-	void pickerMenu.offsetWidth;
-	requestAnimationFrame(() => {
-		if (isOpen) pickerMenu.classList.remove('hidden');
-	});
+	const cur = selectEl.selectedIndex >= 0 ? selectEl.selectedIndex : 0;
+	for (let idx = cur + 1; total > idx; idx++) {
+		if (!disabledIds.has(opts[idx].value)) return idx;
+	}
+	for (let idx = cur - 1; idx >= 0; idx--) {
+		if (!disabledIds.has(opts[idx].value)) return idx;
+	}
+	return cur;
 }
 
 export function getNextEnabledChartIndex(selectEl, dir) {
@@ -612,47 +551,51 @@ export function initChartPicker(selectEl) {
 	if (!selectEl || selectEl.dataset.enhanced === '1') return;
 	selectEl.dataset.enhanced = '1';
 	selectElRef = selectEl;
+
+	chartsGridEl = document.getElementById('testChartsGrid');
+	photosGridEl = document.getElementById('userPhotosGrid');
+	emptyPhotosEl = document.getElementById('emptyPhotosHint');
+	toggleChartsBtn = document.getElementById('toggleChartsGroup');
+	togglePhotosBtn = document.getElementById('togglePhotosGroup');
+	photoSecTitleEl = document.getElementById('photoSecTitle');
+
 	loadSavedDisabledCharts();
 
-	pickerWrap = document.createElement('div');
-	pickerWrap.className = 'custom-select chart-picker-wrap';
+	/* Перетаскивание фото работает строго внутри секции «Мои фото» (#photoContainer) */
+	const photoDropZone = document.getElementById('photoContainer');
+	if (photoDropZone) {
+		const onDragEnterOver = e => {
+			if (isDraggingPhoto) return;
+			e.preventDefault();
+			e.stopPropagation();
+			if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+			photoDropZone.classList.add('dragover');
+		};
+		photoDropZone.addEventListener('dragenter', onDragEnterOver, true);
+		photoDropZone.addEventListener('dragover', onDragEnterOver, true);
+		photoDropZone.addEventListener('dragleave', e => {
+			if (!e.relatedTarget || !photoDropZone.contains(e.relatedTarget)) {
+				photoDropZone.classList.remove('dragover');
+			}
+		}, true);
+		photoDropZone.addEventListener('drop', e => {
+			if (isDraggingPhoto) return;
+			e.preventDefault();
+			e.stopPropagation();
+			photoDropZone.classList.remove('dragover');
+			const files = e.dataTransfer && e.dataTransfer.files;
+			if (files && files.length) {
+				loadUserPhotos(files);
+			}
+		}, true);
+	}
 
-	pickerBtn = document.createElement('button');
-	pickerBtn.type = 'button';
-	pickerBtn.className = 'multi-select-btn';
-	pickerBtn.setAttribute('aria-haspopup', 'listbox');
-	pickerBtn.setAttribute('aria-expanded', 'false');
-
-	const btnContent = document.createElement('div');
-	btnContent.className = 'custom-select-btn-content';
-
-	const btnIcon = document.createElement('span');
-	btnIcon.className = 'custom-select-icon';
-
-	const labelSpan = document.createElement('span');
-	labelSpan.className = 'custom-select-label';
-	btnContent.append(btnIcon, labelSpan);
-
-	const btnInfoSlot = document.createElement('span');
-	btnInfoSlot.className = 'custom-select-btn-info hidden';
-
-	pickerBtn.append(btnContent, btnInfoSlot);
-	pickerBtn.insertAdjacentHTML('beforeend', ICONS.chevronDown);
-
-	pickerMenu = document.createElement('div');
-	pickerMenu.className = 'chart-picker-menu hidden';
-	pickerMenu.setAttribute('role', 'listbox');
-	pickerMenu.addEventListener('click', e => e.stopPropagation());
-
-	selectEl.parentNode.insertBefore(pickerWrap, selectEl);
-	pickerWrap.append(selectEl, pickerBtn, pickerMenu);
-	selectEl.classList.add('sr-only-select');
-
-	pickerBtn.addEventListener('click', e => {
-		e.stopPropagation();
-		if (isOpen) closeChartPicker();
-		else openChartPicker();
-	});
+	if (emptyPhotosEl) {
+		emptyPhotosEl.addEventListener('click', () => {
+			const photoInput = document.getElementById('photoInput');
+			if (photoInput) photoInput.click();
+		});
+	}
 
 	selectEl.addEventListener('change', syncChartPicker);
 
@@ -664,7 +607,15 @@ export function initChartPicker(selectEl) {
 		}
 	}
 
-	const observer = new MutationObserver(syncChartPicker);
+	let pendingSync = false;
+	const observer = new MutationObserver(() => {
+		if (pendingSync) return;
+		pendingSync = true;
+		queueMicrotask(() => {
+			pendingSync = false;
+			syncChartPicker();
+		});
+	});
 	observer.observe(selectEl, {
 		childList: true,
 		subtree: true,
@@ -674,34 +625,5 @@ export function initChartPicker(selectEl) {
 	syncChartPicker();
 }
 
-document.addEventListener('click', () => {
-	if (!isDraggingPhoto && !suppressCardClick) closeChartPicker();
-});
-document.addEventListener('select-open', closeChartPicker);
-document.addEventListener('mouseleave', () => {
-	if (!isDraggingPhoto) closeChartPicker();
-});
-window.addEventListener('blur', () => {
-	if (!isDraggingPhoto) closeChartPicker();
-});
-
-document.addEventListener('mousemove', e => {
-	if (!isOpen || isDraggingPhoto || !pickerWrap || !pickerMenu) return;
-	if (4 >= e.clientX || 4 >= e.clientY || e.clientX >= window.innerWidth - 4 || e.clientY >= window.innerHeight - 4) {
-		closeChartPicker();
-		return;
-	}
-	const bRect = pickerWrap.getBoundingClientRect();
-	const mRect = pickerMenu.getBoundingClientRect();
-	const left = Math.min(bRect.left, mRect.left);
-	const right = Math.max(bRect.right, mRect.right);
-	const top = Math.min(bRect.top, mRect.top);
-	const bottom = Math.max(bRect.bottom, mRect.bottom);
-
-	const dx = e.clientX < left ? left - e.clientX : e.clientX > right ? e.clientX - right : 0;
-	const dy = e.clientY < top ? top - e.clientY : e.clientY > bottom ? e.clientY - bottom : 0;
-
-	if (Math.hypot(dx, dy) > 120) {
-		closeChartPicker();
-	}
-});
+window.addEventListener('blur', closeChartPicker);
+document.addEventListener('scroll', closeChartPicker, true);

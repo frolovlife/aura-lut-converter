@@ -33,7 +33,7 @@ Giống như trong các trình chỉnh sửa khác, các hiệu ứng không gia
    * **Pixel Format:** **Use document format** hoặc chọn rõ **RGB 16-bit** (16&nbsp;bit).
    * **Size:** giữ nguyên kích thước gốc (512×512&nbsp;px) không thay đổi tỷ lệ.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Tải tệp đã&nbsp;lưu vào mô-đun **«Trình chuyển đổi hàng loạt»** trong **Aura LUT Converter** và&nbsp;chuyển đổi sang **.CUBE** (khuyến nghị lưới **33×33×33**) hoặc định dạng bạn cần.
+6. Thêm tệp đã&nbsp;lưu vào mô-đun **Trình chuyển đổi** trong **Aura LUT Converter** và&nbsp;chuyển đổi sang **.CUBE** (khuyến nghị lưới **33×33×33**) hoặc định dạng bạn cần.
 
 > [!TIP]
 > Nếu bạn tạo chỉnh màu trong **Affinity Photo** từ&nbsp;đầu dành riêng cho&nbsp;một LUT tương lai, sẽ rất tiện lợi khi đặt hai lớp dưới cùng trong tài liệu: một ảnh thử nghiệm và&nbsp;bảng **Hald CLUT**, sau đó thêm một nhóm lớp điều chỉnh chung ở&nbsp;phía trên. Hãy chỉnh màu bằng cách quan sát bức ảnh, và&nbsp;trước khi xuất tệp chỉ cần ẩn lớp ảnh đi để&nbsp;chỉ còn lại biểu đồ **Hald CLUT** đã&nbsp;được xử lý.

@@ -23,7 +23,7 @@ Come negli altri editor, gli effetti spaziali e&nbsp;le&nbsp;maschere che dipend
 ## Procedura passo dopo passo tramite Hald CLUT
 
 1. Genera in&nbsp;**Aura LUT Converter** una carta di&nbsp;riferimento (**Identity Hald CLUT**; l’opzione ottimale è&nbsp;**Level&nbsp;8&nbsp;— 512×512&nbsp;px** oppure **OBS CLUT**).
-2. Apri il&nbsp;PNG scaricato in&nbsp;**Affinity Photo** e&nbsp;verifica profondità colore e&nbsp;profilo del&nbsp;documento tramite **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Apri il&nbsp;PNG generato in&nbsp;**Affinity Photo** e&nbsp;verifica profondità colore e&nbsp;profilo del&nbsp;documento tramite **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;bit per&nbsp;canale).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Copia il&nbsp;tuo gruppo di&nbsp;livelli di&nbsp;regolazione dal documento di&nbsp;lavoro sopra il&nbsp;livello con&nbsp;la&nbsp;Hald CLUT (oppure applica le&nbsp;regolazioni nel&nbsp;modulo **Develop Persona** dopo aver disattivato *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction* e&nbsp;*Post-Crop Vignette*).
@@ -33,7 +33,7 @@ Come negli altri editor, gli effetti spaziali e&nbsp;le&nbsp;maschere che dipend
    * **Pixel Format:** **Use document format** oppure esplicitamente **RGB 16-bit** (16&nbsp;bit).
    * **Size:** mantieni la&nbsp;dimensione originale (512×512&nbsp;px) senza ridimensionamento.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Carica il&nbsp;file salvato nel&nbsp;modulo **«Convertitore batch»** di&nbsp;**Aura LUT Converter** e&nbsp;convertilo in&nbsp;**.CUBE** (si&nbsp;consiglia griglia **33×33×33**) o&nbsp;nel&nbsp;formato desiderato.
+6. Aggiungi il&nbsp;file salvato nel&nbsp;modulo **Convertitore** di&nbsp;**Aura LUT Converter** e&nbsp;convertilo in&nbsp;**.CUBE** (si&nbsp;consiglia griglia **33×33×33**) o&nbsp;nel&nbsp;formato desiderato.
 
 > [!TIP]
 > Se&nbsp;stai creando una correzione colore in&nbsp;**Affinity Photo** da&nbsp;zero appositamente per&nbsp;una futura LUT, è&nbsp;molto comodo inserire nel&nbsp;documento due livelli inferiori: una foto di&nbsp;prova e&nbsp;la&nbsp;carta **Hald CLUT**, aggiungendo sopra un&nbsp;gruppo comune di&nbsp;livelli di&nbsp;regolazione. Regola il&nbsp;colore osservando la&nbsp;foto e, prima di&nbsp;esportare, nascondi semplicemente il&nbsp;livello della foto affinché resti solo la&nbsp;**Hald CLUT** elaborata.

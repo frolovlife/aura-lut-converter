@@ -1,9 +1,10 @@
 import { t } from '@core/i18n.js';
-import { initSettingsUI, syncDebugLogButton } from '@core/local-settings.js';
-import { setColorSpace, getColorSpace, isP3Supported } from '@core/preview-engine.js';
+import { initSettingsUI, syncDebugLogButton, bindRangeSlider } from '@core/local-settings.js';
+import { setColorSpace, getColorSpace, isP3Supported } from '@core/visual-monitor.js';
 import { ICONS } from '@ui/gfx-glyphs.js';
 
 const GAMUT_STORAGE_KEY = 'aura_lut_gamut_v1';
+const SHOW_GENERATOR_KEY = 'aura_lut_show_generator_v1';
 const SNAP_OPTS_KEY = 'aura_lut_snapshot_opts_v1';
 const KEEP_EXTENDED_KEY = 'aura_lut_keep_extended_v1';
 const SOFT_KNEE_KEY = 'aura_lut_soft_knee_v1';
@@ -20,7 +21,7 @@ export function getSnapshotOptions() {
 }
 
 function buildSettingsMarkup() {
-	const infoIcon = ICONS.info || '';
+	const infoIcon = ICONS.tipInfo || '';
 
 	const toggleRow = ({ labelKey, inputId = '', settingKey = '', rowId = '', tipKey = '' }) => {
 		const idAttr = inputId ? ` id="${inputId}"` : '';
@@ -50,18 +51,21 @@ function buildSettingsMarkup() {
 			<div class="settings-section-desc" data-i18n="setSaveDesc">${t('setSaveDesc')}</div>
 			${toggleRow({ labelKey: 'setOptGenSize', settingKey: 'genSize' })}
 			<hr class="settings-divider">
-			${toggleRow({ labelKey: 'setOptInFilter', settingKey: 'inFilter' })}
-			${toggleRow({ labelKey: 'setOptOutFmt', settingKey: 'outFmt' })}
-			${toggleRow({ labelKey: 'setOptOutSize', settingKey: 'outSize' })}
+			${toggleRow({ labelKey: 'lblFormat', settingKey: 'outFmt' })}
+			${toggleRow({ labelKey: 'lblGrid', settingKey: 'outSize' })}
+			<hr class="settings-divider">
+			${toggleRow({ labelKey: 'setOptPreviewState', settingKey: 'previewState' })}
 			<hr class="settings-divider">
 			${toggleRow({ labelKey: 'setOptSavedPhotos', settingKey: 'savedPhotos' })}
-			${toggleRow({ labelKey: 'setOptPreviewState', settingKey: 'previewState' })}
 			${toggleRow({ labelKey: 'setOptActiveCharts', settingKey: 'activeCharts' })}
 			${toggleRow({ labelKey: 'setOptTestChart', settingKey: 'testChart' })}
+			<hr class="settings-divider">
+			<div class="settings-section-desc settings-section-note" data-i18n="setSaveIncognitoNote">${t('setSaveIncognitoNote')}</div>
 		</div>
 
 		<div class="settings-section">
 			<div class="keys-section-title" data-i18n="setOptionsTitle">${t('setOptionsTitle')}</div>
+			${toggleRow({ labelKey: 'setOptShowGenerator', inputId: 'chkOptShowGenerator' })}
 			${toggleRow({ labelKey: 'setOptDisplayP3', inputId: 'chkOptDisplayP3', rowId: 'optDisplayP3Row', tipKey: 'tipColorSpace' })}
 			${toggleRow({ labelKey: 'setOptSnapshotPng', inputId: 'chkOptSnapshotPng', tipKey: 'tipSnapshotMode' })}
 			<div class="settings-split-row">
@@ -114,6 +118,36 @@ export function initMainMenuSettings({
 
 	initSettingsUI(onSavePrefChange);
 	syncDebugLogButton();
+
+
+	// 0. Отображение модуля генератора Hald CLUT
+	const chkOptShowGenerator = document.getElementById('chkOptShowGenerator');
+	const generatorPane = document.getElementById('generatorPane');
+
+	let showGenerator = true;
+	try {
+		const rawGen = localStorage.getItem(SHOW_GENERATOR_KEY);
+		if (rawGen === '0') showGenerator = false;
+	} catch {}
+
+	const applyGeneratorVisibility = visible => {
+		if (generatorPane) {
+			generatorPane.classList.toggle('hidden', !visible);
+		}
+		if (chkOptShowGenerator) {
+			chkOptShowGenerator.checked = Boolean(visible);
+		}
+	};
+
+	applyGeneratorVisibility(showGenerator);
+
+	if (chkOptShowGenerator) {
+		chkOptShowGenerator.addEventListener('change', () => {
+			showGenerator = chkOptShowGenerator.checked;
+			applyGeneratorVisibility(showGenerator);
+			try { localStorage.setItem(SHOW_GENERATOR_KEY, showGenerator ? '1' : '0'); } catch {}
+		});
+	}
 
 	// 1. Цветовой охват (Display P3 / sRGB)
 	const optDisplayP3Row = document.getElementById('optDisplayP3Row');
@@ -180,28 +214,20 @@ export function initMainMenuSettings({
 	const jpgSliderEl = document.getElementById('jpgQualitySlider');
 	const jpgValueEl = document.getElementById('jpgQualityValue');
 
-	const setJpgQuality = (pct, persist = true) => {
-		const clamped = Math.min(100, Math.max(50, Math.round(pct)));
-		jpgQualityPct = clamped;
-		const fillPct = ((clamped - 50) / 50) * 100;
-		if (jpgSliderEl) {
-			jpgSliderEl.value = String(clamped);
-			jpgSliderEl.style.setProperty('--fill', `${fillPct}%`);
+	const jpgCtrl = bindRangeSlider({
+		slider: jpgSliderEl,
+		valueEl: jpgValueEl,
+		resetEls: [jpgLabelEl, jpgValueEl],
+		defaultValue: 92,
+		onInput: pct => {
+			jpgQualityPct = pct;
+		},
+		onCommit: pct => {
+			jpgQualityPct = pct;
+			saveSnapshotOpts();
 		}
-		if (jpgValueEl) jpgValueEl.textContent = String(clamped);
-		if (persist) saveSnapshotOpts();
-	};
-
-	setJpgQuality(jpgQualityPct, false);
-
-	if (jpgSliderEl) {
-		jpgSliderEl.addEventListener('input', () => setJpgQuality(Number(jpgSliderEl.value)));
-		jpgSliderEl.addEventListener('pointerup', () => jpgSliderEl.blur());
-		jpgSliderEl.addEventListener('change', () => jpgSliderEl.blur());
-	}
-	const resetJpgQuality = () => setJpgQuality(92);
-	if (jpgLabelEl) jpgLabelEl.addEventListener('dblclick', resetJpgQuality);
-	if (jpgValueEl) jpgValueEl.addEventListener('dblclick', resetJpgQuality);
+	});
+	if (jpgCtrl) jpgCtrl.setValue(jpgQualityPct, { notify: false });
 
 	const snapshotBtn = document.getElementById('btnSnapshot');
 	const snapshotLabelEl = document.getElementById('snapshotFormatLabel');

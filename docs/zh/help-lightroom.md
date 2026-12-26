@@ -3,7 +3,7 @@
 使用 Hald CLUT 将预设转换为 3D&nbsp;LUT 时关于 Lightroom Classic 各项工具的完整指南。所有设置均根据 LUT 查找表数学运算能够精确还原的程度分为三组。
 
 > [!IMPORTANT]
-> **RAW 与 PNG/TIFF 的区别：** Lightroom Classic 和 Adobe Camera Raw 对 **RAW 文件**与光栅图像（**JPEG、PNG、TIFF**）采用不同的色彩引擎数学算法。导入 Hald CLUT 基准查找表（PNG）后，相机配置文件（例如 *Adobe Color*、*Camera Vivid* 或第三方 DCP 配置文件）将不可用，且白平衡会从开尔文（Kelvin）换算为 `-100…+100` 的相对刻度。由于 Lightroom 本身的这些技术特性，许多 RAW 预设无法以 100% 精度自动迁移到 LUT 中，需要在导出前进行轻微的手动微调。
+> **RAW 与 PNG/TIFF 的区别：** Lightroom Classic 和 Adobe Camera Raw 对 **RAW 文件**与光栅图像（**JPEG、PNG、TIFF**）采用不同的色彩引擎数学算法。导入 Hald CLUT 基准查找表（PNG）后，相机配置文件（例如 *Adobe Color*、*Camera Vivid* 或第三方 DCP 配置文件）将不可用，且白平衡会从开尔文（Kelvin）换算为 -100…+100 的相对刻度。由于 Lightroom 本身的这些技术特性，许多 RAW 预设无法以 100% 精度自动迁移到 LUT 中，需要在导出前进行轻微的手动微调。
 
 ## 1. 完美迁移的项目（放心使用）
 
@@ -29,7 +29,7 @@
 * **Whites 和 Blacks（白色色阶和黑色色阶）**&nbsp;— 通过亮度裁切工作，转换为 LUT 时经常在两端过度拉伸或吞没对比度。
   *替代方法：* 在 **Tone Curve** 中移动端点。
 * **Profile（最顶部的相机配置文件）**&nbsp;— 自定义配置文件或相机配置文件（*Camera Standard*、*Vivid* 等）包含隐藏的 LUT 和曲线，无法应用到 PNG Hald CLUT 查找表上。如果预设使用的是中性基础配置文件（**Adobe Standard**&nbsp;/ **Color**）则一切正常；如果使用了相机配置文件，迁移到 PNG 时对比度和色调可能会发生变化。
-* **以开尔文为单位的 Temp 和 Tint（RAW 白平衡）**&nbsp;— 如果预设以绝对开尔文值保存白平衡（例如 *As&nbsp;Shot* 或 5500&nbsp;K），应用到 PNG 时 `-100…+100` 刻度上的 **Temp** 滑块偏移效果可能与 RAW 不同。请务必通过肉眼核对 Hald 查找表上的色调冷暖是否与参考照片一致。
+* **以开尔文为单位的 Temp 和 Tint（RAW 白平衡）**&nbsp;— 如果预设以绝对开尔文值保存白平衡（例如 *As&nbsp;Shot* 或 5500&nbsp;K），应用到 PNG 时 -100…+100 刻度上的 **Temp** 滑块偏移效果可能与 RAW 不同。请务必通过肉眼核对 Hald 查找表上的色调冷暖是否与参考照片一致。
 
 ## 3. 无法迁移或会破坏 LUT 的项目（务必关闭）
 

@@ -8,85 +8,97 @@
 
 ---
 
-**Aura LUT Converter**, fotoğraf, video ve&nbsp;sinema renk düzenlemesinde (color grading) kullanılan Arama Tabloları (LUT) ile&nbsp;çalışmak için&nbsp;tasarlanmış özel bir&nbsp;araçtır. Fotoğrafçılar, videografikerler, rötuş uzmanları, video kurgucuları, koloristler, yayıncılar ve&nbsp;içerik üreticileri için&nbsp;geliştirilmiştir.
+**Toplu 3D/1D LUT dönüştürücü, görsel LUT görüntüleyici ve referans (identity) Hald CLUT oluşturucu.**
 
-Bu bağımsız web uygulaması, kendi LUT'larınızı oluşturmanız için&nbsp;kayıpsız nötr (identity) **Hald&nbsp;CLUT** şablonları üretir ve&nbsp;tetrahedral 3D&nbsp;enterpolasyon kullanarak LUT formatları arasında cerrahi hassasiyetle toplu dönüştürme yapar. Dahili etkileşimli Önce&nbsp;/ Sonra görüntüleyici, her çekim için&nbsp;doğru LUT'u değerlendirip seçmenize yardımcı olur.
-
-**Aura LUT Converter** tamamen tarayıcınızda yerel olarak çalışır&nbsp;— hiçbir dosya sunucuya yüklenmez ve&nbsp;hiçbir harici kütüphane kullanılmaz.
+Fotoğrafçılar, videografikerler, rötuş uzmanları, renk uzmanları ve yayıncılar için ücretsiz, bağımsız bir web uygulamasıdır. Tamamen tarayıcınızda çalışır — sunucuya dosya yüklemesi, kayıt ve harici bağımlılık yoktur.
 
 ## Özellikler
 
-* **Lightroom ve&nbsp;Photoshop ön ayarları&nbsp;— her kurgu yazılımına hazır.** Favori renk ön ayarlarınızı DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio ve&nbsp;kamera üstü monitörler için&nbsp;evrensel 3D&nbsp;LUT'lara dönüştürün.
-* **Tam gizlilik ve&nbsp;anında hız.** Her şey doğrudan tarayıcınızın içinde yerel olarak işlenir. Kaynak görselleriniz, ticari ön ayarlarınız ve&nbsp;test kareleriniz bilgisayarınızdan asla dışarı çıkmaz.
-* **Fotoğraflarınız ve&nbsp;test kartlarınız üzerinde gerçek zamanlı Önce&nbsp;/ Sonra incelemesi.** Etkileşimli bölme perdesiyle renk düzenlemelerini canlı karşılaştırın: referans kartlarda veya kendi fotoğraflarınızda cilt tonlarını, geçiş yumuşaklığını ve&nbsp;gölge/parlak alan kırpılmalarını kontrol edin.
-* **Bozuk LUT'lara karşı akıllı koruma.** Dönüştürücü, bir&nbsp;LUT'un yanlışlıkla vinyet, film greni veya keskinleştirme içerdiğini ya&nbsp;da boş bir&nbsp;identity tablosu olduğunu otomatik olarak algılayıp sizi uyarır.
-* **Toplu dönüştürme.** Onlarca dosyayı tek seferde sürükleyip bırakın, aynı anda birden fazla formata dönüştürün ve&nbsp;düzenli bir&nbsp;ZIP arşivi olarak indirin.
-* **Hızlı klavye iş akışı.** Sıradaki LUT'lar arasında gezinin, test kartlarını ve&nbsp;fotoğrafları değiştirin, önizlemeyi açıp kapatın ve&nbsp;listeden dosya silme işlemlerini doğrudan klavyeden yapın.
+* **Toplu dönüştürme ve referans oluşturma.** Düzinelerce LUT dosyasını tetrahedral 3D enterpolasyon kullanarak `.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.XMP` (profil), `.ICC`, `.COSTYLEPACK` ve `OBS CLUT` formatları arasında dönüştürün ve sonuçları düzenli bir ZIP arşivine paketleyin. Kendi tablolarınızı sıfırdan oluşturmak için kayıpsız 16 bit **Hald CLUT** (Levels 4–16) ve **OBS CLUT** şablonları üretin.
+* **Fotoğraf düzenleyicilerdeki ön ayarlar ve stiller — her video düzenleyiciye hazır.** Lightroom, Camera Raw, Capture One, Photoshop veya Affinity Photo renk düzenlemelerini DaVinci Resolve, Premiere Pro, Final Cut, OBS Studio ve kamera üstü monitörler için evrensel 3D LUT’lara dönüştürün — ya da tam tersi, mevcut LUT’lardan `.XMP` renk profilleri ve `.COSTYLEPACK` stilleri oluşturun.
+* **Tam kapsamlı LUT koleksiyonu görüntüleyici.** Düzinelerce tablo içeren bir klasörü veya arşivi kuyruğa yükleyin ve büyük görsel monitörde ok tuşlarıyla gezinin. Öncesi / sonrası karşılaştırması yapın, renkleri 9 kalibrasyon tablosunda veya kendi fotoğraflarınızda değerlendirin, LUT yoğunluğunu (`0–100%`) ayarlayın ve karşılaştırma görüntüleri kaydedin.
+* **Bozuk LUT’lara karşı akıllı koruma.** Dönüştürücü her dosyayı boş (identity) tablolar, gürültü ve gren, keskinleştirme yapaylıkları, eğri kopuklukları ve vinyet gibi uzamsal efektler açısından otomatik olarak denetler.
+* **Tam gizlilik ve anında hız.** Tüm dosyalar tarayıcınızın belleğinde yerel olarak çözülür ve işlenir. Kaynak dosyalarınız, ticari ön ayarlarınız ve test fotoğraflarınız bilgisayarınızdan asla çıkmaz.
+* **Esnek ayarlar ve 20 arayüz dili.** **sRGB** ve **Display P3** renk uzayları desteği, ayarların ve yüklenen fotoğrafların tarayıcıda isteğe bağlı olarak saklanması ve adım adım kılavuzlar içeren yerleşik yardım.
 
-## Tam Özellik Listesi
+## Format Desteği
 
-* **Nötr Referans (Identity) Oluşturma:**
-  * **Level&nbsp;4–16** için&nbsp;kayıpsız 16-bit **Hald CLUT** PNG şablonları.
-  * OBS Studio ve&nbsp;XSplit için&nbsp;kayıpsız 16-bit **OBS CLUT** şablonu (8×8 döşemeli düzen).
-* **Format İçe Aktarma ve&nbsp;Kod Çözme:**
-  * Raster **Hald CLUT** ve&nbsp;**OBS CLUT** görselleri: **PNG** (8/16-bit, RGB/RGBA) ve&nbsp;**TIFF** (8/16-bit, RGB/RGBA, sıkıştırılmamışın yanı sıra IBM ve&nbsp;Macintosh bayt sıralamasında **LZW** ve&nbsp;**ZIP/Deflate** sıkıştırmalı).
-  * Metin tabanlı 3D&nbsp;LUT'lar: **.CUBE** (herhangi bir kübik ızgara boyutu ve&nbsp;özel giriş sinyali aralığı), **.3DL** (8/10/12/16-bit derinlik otomatik algılama ve&nbsp;shaper tablosu desteği) ve&nbsp;**.VLT** (Panasonic VariCam&nbsp;/ Lumix).
-  * Metin tabanlı 1D&nbsp;LUT'lar: **.CUBE**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT** ve&nbsp;**.LUT** (eğrilerin 65³ 3D&nbsp;küpe otomatik genişletilmesiyle).
-* **Kalite Kontrol ve&nbsp;Tanılama:**
-  * Başlıkların, bit derinliğinin, renk modelinin (CMYK ve&nbsp;Gri Tonlama reddi), kare en-boy oranının ve&nbsp;desteklenen görüntü çözünürlüklerinin doğrulanması.
-  * Boş (identity) tablolar, gürültü ve&nbsp;gren, keskinleştirme&nbsp;/ mikro kontrast haleleri ve&nbsp;uzamsal düzensizlikler (vinyet, gradyanlar, maskeler) için&nbsp;otomatik 3D&nbsp;küp tanılaması.
-* **Toplu Dönüştürme ve&nbsp;Paketleme:**
-  * Otomatik kopya filtreleme ile&nbsp;Sürükle&nbsp;&amp;&nbsp;Bırak veya dosya seçici üzerinden çoklu dosya yükleme.
-  * Giriş Hald görsellerini seviyeye göre filtreleme ve&nbsp;gereksiz dönüştürmeleri (dosyayı tamamen aynı format ve&nbsp;ızgara boyutuna dönüştürme) otomatik atlama.
-  * Maksimum renk doğruluğu için&nbsp;(giriş ve&nbsp;çıkış ızgara boyutları farklı olduğunda) kontrol noktalarının tetrahedral 3D&nbsp;enterpolasyonu.
-  * Birden fazla çıkış formatı seçildiğinde format alt klasörlerine ayrılmış tek bir&nbsp;ZIP arşivine otomatik paketleme.
-* **Dışa Aktarma:**
-  * **.CUBE**&nbsp;— 32-bit kayan noktalı endüstri standardı format.
-  * **.3DL**&nbsp;— 10-bit shaper tablolu (0–1023) 12-bit tam sayı formatı (0–4095).
-  * **.VLT**&nbsp;— Panasonic VariCam ve&nbsp;Lumix kameralar için&nbsp;12-bit format (sabit 17³ ızgara ve&nbsp;otomatik 8.3 dosya adı biçimlendirmesi).
-  * **OBS CLUT**&nbsp;— OBS Studio ve&nbsp;XSplit için&nbsp;kayıpsız 16-bit PNG (512×512&nbsp;px, 8×8 döşemeli düzende 64³ ızgara).
-* **Etkileşimli Önizleme ve&nbsp;Kontroller:**
-  * Otomatik ekran yeteneği algılamalı seçilebilir önizleme renk gamı (**sRGB**&nbsp;/ **Display P3**).
-  * Sürüklenebilir bölme perdesi ve&nbsp;hızlı görünüm modları (Bölünmüş görünüm, Yalnızca LUT, Yalnızca orijinal) ile&nbsp;gerçek zamanlı Önce&nbsp;/ Sonra karşılaştırması.
-  * Dahili açıklamalara sahip 8&nbsp;prosedürel test kartı ve&nbsp;kopya algılamalı 10&nbsp;adede kadar kullanıcı fotoğrafı desteği.
-  * Anında canlı geçişli tam arayüz ve&nbsp;belge yerelleştirmesi.
-  * LUT kuyruğunda gezinme, öğe silme, dönüştürmeyi başlatma, test kartları/fotoğraflar arasında geçiş yapma ve&nbsp;önizleme modlarını değiştirme için&nbsp;klavye kısayolları.
+* **Tüm açık ve güncel 3D LUT ve 1D LUT formatları.** Dönüştürücü yaygın metin ve ikili 3D ve 1D tablo formatlarını (`.CUBE`, `.3DL`, `.CSP`, `.VLT`, `.ICC`, `.COSTYLEPACK`, `Hald CLUT`, `OBS CLUT` ve çeşitli 1D formatları dahil) okur ve dönüştürür.
+* **`.XMP` dosyaları.** Yerleşik 3D tablo içeren Adobe Lightroom ve Camera Raw yaratıcı profillerinin içe ve dışa aktarılmasını destekler. Sürgü ayarlarına dayalı standart geliştirme ön ayarları (pozlama, ton eğrileri, renk sürgüleri) doğrudan **desteklenmez**. Böyle bir ön ayarı LUT’a dönüştürmek için referans **Hald CLUT** görseline uygulayın ve elde edilen görseli dönüştürücüye yükleyin (ayrıntılı talimatlar uygulamanın içinde mevcuttur).
 
-## Desteklenen Izgara Boyutları
+## Çalıştırma
 
-* **Giriş kartları ve&nbsp;tabloları:** **Hald CLUT Level&nbsp;4–16** (16³–256³), herhangi bir kübik ızgara boyutunda metin tabanlı **3D&nbsp;LUT'lar** ve&nbsp;**1D&nbsp;LUT'lar** (otomatik olarak 65³'e genişletilen 256–4.096+ nokta).
-* **Çıkış tabloları:** **17³**, **25³**, **32³**, **33³**, **64³**, **65³** ve&nbsp;**Kaynakla Eşleşen (1:1)**.
+Tüm güncellemelere ve yeniliklere her zaman erişmek için uygulamayı **GitHub Pages** üzerinden **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** adresinde çevrimiçi çalıştırmanız önemle tavsiye edilir (tarayıcı yer imlerinize eklemeyi unutmayın).
 
-## Uygulamayı Çalıştırma
-
-Her zaman en&nbsp;güncel sürümü kullanmak için&nbsp;uygulamayı **GitHub Pages** üzerinden **[frolovlife.github.io/aura-lut-converter](https://frolovlife.github.io/aura-lut-converter/)** adresinde çevrimiçi çalıştırmanız (tarayıcınızda yer imlerine eklemeniz) önemle tavsiye edilir.
-
-Gerekirse depoyu indirebilir ve&nbsp;uygulamayı herhangi bir HTTP sunucusu (Python'ın dahili sunucusu veya Node.js gibi) kullanarak yerel olarak çalıştırabilirsiniz:
+Yerel olarak çalıştırmak için (güncelleme kontrolü çalışmayacaktır) derleme veya bağımlılık kurulumu gerekmez — uygulamanın kök klasöründen herhangi bir statik HTTP sunucusu başlatmanız yeterlidir:
 
 #### Seçenek 1: Python 3
-Projenin kök klasöründen terminalinizde:
+Uygulamanın kök klasöründen komut satırında:
 
 ```bash
 python -m http.server 8080
 ```
 
 #### Seçenek 2: Node.js
-Projenin kök klasöründen terminalinizde (kurulum gerekmez&nbsp;— `npx` otomatik olarak yerel bir&nbsp;sunucu başlatır):
+Uygulamanın kök klasöründen komut satırında (paket kurulumu gerekmez — `npx` yerel sunucuyu otomatik başlatır):
 
 ```bash
 npx serve -l 8080 .
 ```
 
-Çalıştırdıktan sonra modern bir&nbsp;tarayıcıda (`Chrome`, `Edge`, `Firefox`, `Safari`) `http://localhost:8080` adresini açın.
+Başlattıktan sonra modern bir tarayıcıda (`Chrome`, `Edge`, `Firefox`, `Safari`) `http://localhost:8080` adresini açın. Klasör sürükle-bırak işlemi ve en yüksek Canvas performansı için Chromium tabanlı tarayıcılar önerilir.
 
 > [!WARNING]
-> `index.html` dosyasını doğrudan diskten (`file://`) açmak, ES&nbsp;modülleri (`type="module"`) üzerindeki tarayıcı güvenlik kısıtlamaları nedeniyle çalışmayacaktır.
+> Tarayıcıların ES modülleri (`type="module"`) üzerindeki güvenlik kısıtlamaları nedeniyle `index.html` dosyasını doğrudan diskten (`file:///`) açmak çalışmayacaktır.
+
+## Klavye Kısayolları
+
+İşletim sisteminize (Windows/Linux veya macOS) uygun tam kısayol listesini görmek için uygulama üst çubuğundaki **«Klavye Kısayolları»** öğesinin üzerine gelin. Temel tuşlar:
+
+| Tuş | İşlem |
+| :--- | :--- |
+| `↑` / `↓` | Kuyruktaki önceki / sonraki LUT |
+| `Delete` / `Backspace` | Seçili dosyaları kuyruktan kaldır |
+| `Ctrl/Cmd + A` | Kuyruktaki tüm dosyaları seç |
+| `Ctrl/Cmd + Enter` | Dönüştürmeyi başlat |
+| `←` / `→` | Önceki / sonraki test tablosu veya fotoğraf |
+| `1` / `2` / `3` | Monitör modları: Bölünmüş görünüm / Yalnızca LUT / Orijinal |
+| `0` | Görsel monitörü aç / kapat |
+| `Ctrl/Cmd + S` | Anlık görüntüyü kaydet |
+| `Ctrl/Cmd + Shift + S` | Anlık görüntüyü başka formatta kaydet |
+| `H` veya `?` | Yerleşik yardımı aç |
+| `Esc` | Açık pencereyi veya menüyü kapat |
+
+## Proje Yapısı
+
+```text
+┌── index.html                  # Arayüz iskeleti
+├── assets/                     # Stiller, logolar ve yerel yazı tipleri
+├── js/
+│   ├── app.js                  # Başlatma ve modül koordinasyonu
+│   ├── core/                   # Çekirdek bileşenler
+│   ├── codecs/                 # Format ayrıştırıcıları ve oluşturucuları
+│   └── ui/                     # Arayüz bileşenleri ve modüler pencereler
+├── locales/                    # Çeviri sözlükleri (20 dil)
+└── docs/                       # Yerleşik yardım ve sürüm geçmişi
+```
 
 ---
 
 > [!NOTE]
-> Orijinal arayüz ve&nbsp;belgeler Rusça olarak yazılmıştır. Diğer dillere çeviriler yapay zeka yardımıyla oluşturulmuştur. Bir&nbsp;yanlışlık fark ederseniz veya hata bildirmek isterseniz lütfen GitHub üzerinde İngilizce veya Rusça olarak bir&nbsp;**Issue** ya&nbsp;da **Pull Request** açın.
+> Orijinal arayüz ve belgeler Rusça olarak yazılmıştır. Diğer dillere çeviriler yapay zeka yardımıyla oluşturulmuştur. Bir yanlışlık fark ederseniz veya hata bildirmek isterseniz lütfen GitHub üzerinde İngilizce veya Rusça olarak bir **Issue** veya **Pull Request** açın.
+
+Bu projeyi faydalı bulduysanız GitHub’da yıldız vermeniz başkalarının da keşfetmesine yardımcı olur ⭐
+
+Özgür **Mozilla Public License 2.0 (MPL-2.0)** lisansı altında dağıtılmaktadır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
 
 ---
 
-**Mozilla Public License 2.0 (MPL-2.0)** altında dağıtılmaktadır. Ayrıntılar için&nbsp;[LICENSE](LICENSE) dosyasına bakın.
+<p align="center">
+  Hayatına renk kat!<br>
+  <strong><a href="https://frolovlife.github.io/aura-lut-converter/">Aura LUT Converter’ı Aç →</a></strong>
+</p>
+
+---
+
+*Bu proje Adobe, Lightroom, Camera Raw, Photoshop, DaVinci Resolve, Capture One, Panasonic, OBS Studio vb. ile bağlantılı, ilişkili, yetkili, onaylı veya herhangi bir şekilde resmi olarak ilişkili değildir. Tüm ürün, şirket adları ve logolar ilgili sahiplerinin ticari markaları™ veya tescilli® ticari markalarıdır.*

@@ -47,7 +47,7 @@ Mai jos sunt prezentate instrucțiuni scurte pentru&nbsp;încărcarea LUT-urilor
 
 1. În&nbsp;blocul **Sources** (Surse), fă&nbsp;clic dreapta pe&nbsp;cameră, captura de&nbsp;joc sau scenă și&nbsp;selectează **Filters** (Filtre).
 2. În&nbsp;secțiunea **Effect Filters** (Filtre de&nbsp;efecte), fă&nbsp;clic pe&nbsp;**+** și&nbsp;adaugă filtrul **Apply LUT** (Aplică LUT).
-3. Fă&nbsp;clic pe&nbsp;**Browse** (Răsfoiește) și&nbsp;selectează un&nbsp;fișier **.CUBE** sau **OBS CLUT** (`*_OBS.png`), apoi reglează intensitatea cu&nbsp;glisorul **Amount** (Cantitate).
+3. Fă&nbsp;clic pe&nbsp;**Browse** (Răsfoiește) și&nbsp;selectează un&nbsp;fișier **.CUBE** sau **OBS CLUT** (*_OBS.png), apoi reglează intensitatea cu&nbsp;glisorul **Amount** (Cantitate).
 </details>
 
 <details>

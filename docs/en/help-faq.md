@@ -3,7 +3,7 @@
 <details>
 <summary>Are my photos and&nbsp;LUTs uploaded to&nbsp;any server?</summary>
 
-No. All processing, chart generation, preview rendering, and&nbsp;ZIP packaging happen exclusively inside your browser’s memory. Your files and&nbsp;custom presets never leave your computer.
+No. All processing, table generation, visual monitor rendering, and ZIP archive assembly take place strictly in your browser’s RAM. Your files and custom presets never leave your computer.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ The compact **17³** cube size and&nbsp;short **8.3** filenames (up&nbsp;to&nbsp
 </details>
 
 <details>
-<summary>Why are some files skipped with the status “Already .CUBE 33³”?</summary>
+<summary>Why are some files skipped with the “Duplicate” status?</summary>
 
-If&nbsp;an&nbsp;input file already matches the exact output format and&nbsp;grid size you selected (for&nbsp;instance, converting a&nbsp;**.CUBE 33³** into a&nbsp;**.CUBE 33³**), the converter skips it&nbsp;to&nbsp;avoid creating an&nbsp;identical duplicate. To&nbsp;resave the table in&nbsp;another format or&nbsp;change the cube density, select a&nbsp;different target format or&nbsp;grid size.
+If an input file already has the exact same format and grid size selected for output (for example, converting **.CUBE 33³** to **.CUBE 33³**), the converter skips it with the **“Duplicate”** status to avoid overwriting an identical file unnecessarily. If you want to re-save the table in another format or change the cube density, select the appropriate format or grid size.
 </details>
 
 <details>
-<summary>Why might colors in&nbsp;the preview look slightly different from my video editor or&nbsp;media player?</summary>
+<summary>Why might colors in the visual monitor look slightly different from my video editor or player?</summary>
 
-Display appearance depends on&nbsp;your monitor’s color gamut (**sRGB** or&nbsp;**Display P3**&nbsp;— switchable in&nbsp;the converter header) and&nbsp;the color space of&nbsp;your source footage (**Rec.709** vs. **Log / HLG / PQ**). The converter applies the LUT directly in&nbsp;the selected gamut without hidden system gamma shifts or&nbsp;extra color-management transforms applied by&nbsp;editors or&nbsp;players.
+Display appearance depends on your monitor’s color gamut (**sRGB** or **Display P3** — switched in [Settings](help-settings.md)) and the color space of the source footage (**Rec.709** vs. **Log / HLG / PQ**). The visual monitor applies the LUT directly within the selected gamut without hidden system gamma shifts or extra editor color management.
 </details>
 
 <details>
@@ -66,12 +66,5 @@ Yes, and&nbsp;without double conversion: select the **OBS CLUT (512×512&nbsp;px
 <details>
 <summary>Why are my 1D LUTs converted into a&nbsp;65³ 3D cube?</summary>
 
-Formats such as **.3DL**, **.VLT**, **Hald CLUT**, and&nbsp;**OBS CLUT** are inherently three-dimensional (3D). So&nbsp;that you can use your 1D&nbsp;curves in&nbsp;any editor, camera, or&nbsp;streaming app without losing tonal smoothness, the converter automatically expands the 1D&nbsp;table into a&nbsp;high-density **65×65×65** 3D&nbsp;cube.
+So that you can use your 1D curves in any software, camera, or streaming player without the slightest loss of tonal smoothness, the converter automatically expands a 1D table into a full high-density **65³** 3D cube.
 </details>
-
-<details>
-<summary>Why are some of&nbsp;my 1D LUT files not recognized properly?</summary>
-
-Different tools and&nbsp;calibrators may use the same file extension (such as **.lut**, **.1dl**, or&nbsp;**.1dlut**) for&nbsp;structurally different formats&nbsp;— ranging from Iridas text tables to&nbsp;proprietary binary files, curves with non-standard headers, or&nbsp;tables with an&nbsp;embedded shaper. Because there is&nbsp;no&nbsp;single standard governing these extensions, a&nbsp;universal parser cannot always identify rare dialects unambiguously. In&nbsp;such cases, export the table from&nbsp;the original software into the standard **.CUBE** format first.
-</details>
-

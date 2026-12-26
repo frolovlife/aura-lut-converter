@@ -3,7 +3,7 @@
 Hướng dẫn đầy đủ về các công cụ trong Lightroom Classic khi chuyển đổi preset thành 3D&nbsp;LUT thông qua Hald CLUT. Tất cả các thiết lập được chia thành ba nhóm tùy theo mức độ chính xác mà toán học của bảng LUT có&nbsp;thể tái tạo.
 
 > [!IMPORTANT]
-> **RAW so&nbsp;với PNG/TIFF:** Lightroom Classic và&nbsp;Adobe Camera Raw sử dụng toán học xử lý màu khác nhau cho&nbsp;**tệp RAW** và&nbsp;hình ảnh raster (**JPEG, PNG, TIFF**). Khi nhập bảng tham chiếu Hald CLUT (PNG), các cấu hình máy ảnh (ví dụ: *Adobe Color*, *Camera Vivid* hoặc cấu hình DCP của bên thứ ba) sẽ không khả dụng và&nbsp;cân bằng trắng được tính lại từ&nbsp;độ Kelvin sang thang đo tương đối `-100…+100`. Do những đặc điểm kỹ thuật này của chính Lightroom, nhiều preset RAW không thể tự động chuyển sang LUT với độ chính xác 100% mà cần tinh chỉnh thủ công nhẹ trước khi xuất tệp.
+> **RAW so&nbsp;với PNG/TIFF:** Lightroom Classic và&nbsp;Adobe Camera Raw sử dụng toán học xử lý màu khác nhau cho&nbsp;**tệp RAW** và&nbsp;hình ảnh raster (**JPEG, PNG, TIFF**). Khi nhập bảng tham chiếu Hald CLUT (PNG), các cấu hình máy ảnh (ví dụ: *Adobe Color*, *Camera Vivid* hoặc cấu hình DCP của bên thứ ba) sẽ không khả dụng và&nbsp;cân bằng trắng được tính lại từ&nbsp;độ Kelvin sang thang đo tương đối -100…+100. Do những đặc điểm kỹ thuật này của chính Lightroom, nhiều preset RAW không thể tự động chuyển sang LUT với độ chính xác 100% mà cần tinh chỉnh thủ công nhẹ trước khi xuất tệp.
 
 ## 1. Chuyển đổi hoàn hảo (sử dụng thoải mái)
 
@@ -29,7 +29,7 @@ Các công cụ này sử dụng thuật toán thích ứng hoặc phi tuyến t
 * **Whites và&nbsp;Blacks (Điểm trắng và&nbsp;Điểm đen)**&nbsp;— hoạt động bằng cách cắt độ sáng, khi chuyển sang LUT thường làm quá tay hoặc làm bết độ tương phản ở&nbsp;hai đầu.
   *Thay thế bằng gì:* dịch chuyển các điểm đầu mút trong **Tone Curve**.
 * **Profile (Cấu hình máy ảnh ở&nbsp;trên cùng)**&nbsp;— cấu hình tùy chỉnh hoặc cấu hình máy ảnh (*Camera Standard*, *Vivid*, v.v.) chứa các LUT và&nbsp;đường cong ẩn không được áp dụng lên bảng PNG Hald CLUT. Nếu preset sử dụng cấu hình cơ sở trung tính (**Adobe Standard**&nbsp;/ **Color**) thì mọi thứ đều ổn; nếu dùng cấu hình máy ảnh thì khi chuyển sang PNG độ tương phản và&nbsp;sắc thái có&nbsp;thể thay đổi.
-* **Temp và&nbsp;Tint theo độ Kelvin (Cân bằng trắng RAW)**&nbsp;— nếu preset lưu cân bằng trắng theo giá trị Kelvin tuyệt đối (ví dụ: *As&nbsp;Shot* hoặc 5500&nbsp;K), khi áp dụng lên PNG thanh trượt **Temp** trên thang `-100…+100` có&nbsp;thể dịch chuyển khác so&nbsp;với ảnh RAW. Luôn kiểm tra bằng mắt xem độ ấm của sắc thái trên bảng Hald có&nbsp;khớp với ảnh tham chiếu hay không.
+* **Temp và&nbsp;Tint theo độ Kelvin (Cân bằng trắng RAW)**&nbsp;— nếu preset lưu cân bằng trắng theo giá trị Kelvin tuyệt đối (ví dụ: *As&nbsp;Shot* hoặc 5500&nbsp;K), khi áp dụng lên PNG thanh trượt **Temp** trên thang -100…+100 có&nbsp;thể dịch chuyển khác so&nbsp;với ảnh RAW. Luôn kiểm tra bằng mắt xem độ ấm của sắc thái trên bảng Hald có&nbsp;khớp với ảnh tham chiếu hay không.
 
 ## 3. Không chuyển đổi được hoặc làm hỏng LUT (bắt buộc tắt)
 

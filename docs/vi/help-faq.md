@@ -3,7 +3,7 @@
 <details>
 <summary>Ảnh và&nbsp;bảng LUT của tôi có&nbsp;bị tải lên máy chủ nào không?</summary>
 
-Không. Toàn bộ quá trình xử lý, tạo bảng, kết xuất xem trước và&nbsp;đóng gói tệp lưu trữ ZIP đều diễn ra độc quyền trong bộ nhớ làm việc của trình duyệt. Các tệp và&nbsp;preset riêng của bạn không bao giờ rời khỏi máy tính.
+Không. Toàn bộ quá trình xử lý, tạo bảng màu, hiển thị trên màn hình trực quan và đóng gói tệp nén ZIP đều diễn ra hoàn toàn trong bộ nhớ RAM của trình duyệt. Tệp và các preset cá nhân của bạn không bao giờ rời khỏi máy tính.
 </details>
 
 <details>
@@ -37,15 +37,15 @@ Kích thước khối nhỏ gọn **17³** và&nbsp;tên ngắn theo chuẩn **8
 </details>
 
 <details>
-<summary>Tại sao một số tệp bị bỏ qua với trạng thái «Đã là .CUBE 33³»?</summary>
+<summary>Vì sao một số tệp bị bỏ qua với trạng thái «Trùng lặp»?</summary>
 
-Nếu tệp đầu vào đã&nbsp;có&nbsp;chính xác cùng định dạng và&nbsp;kích thước lưới được chọn ở&nbsp;đầu ra (ví dụ bạn đang chuyển đổi **.CUBE 33³** sang **.CUBE 33³**), trình chuyển đổi sẽ bỏ qua để&nbsp;không ghi đè một tệp giống hệt một cách vô ích. Nếu muốn lưu bảng sang định dạng khác hoặc thay đổi mật độ khối, hãy chọn định dạng hoặc kích thước lưới tương ứng.
+Nếu tệp đầu vào đã có đúng định dạng và kích thước lưới được chọn ở đầu ra (ví dụ: bạn chuyển đổi **.CUBE 33³** sang **.CUBE 33³**), trình chuyển đổi sẽ bỏ qua tệp đó với trạng thái **«Trùng lặp»** để tránh ghi đè vô ích một tệp giống hệt. Nếu bạn muốn lưu lại bảng màu sang định dạng khác hoặc thay đổi mật độ khối lập phương, hãy chọn định dạng hoặc kích thước lưới tương ứng.
 </details>
 
 <details>
-<summary>Tại sao màu sắc trong bản xem trước có&nbsp;thể hơi khác so&nbsp;với trình dựng phim hoặc trình phát của tôi?</summary>
+<summary>Vì sao màu sắc trong màn hình trực quan có thể hơi khác so với trình dựng phim hoặc trình phát của tôi?</summary>
 
-Việc hiển thị chịu ảnh hưởng bởi gam màu của màn hình (**sRGB** hoặc **Display P3**&nbsp;— có&nbsp;thể chuyển đổi trên thanh tiêu đề của trình chuyển đổi) và&nbsp;không gian màu của tài liệu nguồn (**Rec.709** so&nbsp;với **Log / HLG / PQ**). Trình chuyển đổi áp dụng LUT trực tiếp trong không gian gam màu đã&nbsp;chọn mà không có sự dịch chuyển gamma ẩn của hệ thống hay các thiết lập màu bổ sung của trình dựng phim.
+Việc hiển thị chịu ảnh hưởng bởi dải màu của màn hình (**sRGB** hoặc **Display P3** — chuyển đổi trong [cài đặt](help-settings.md)) và không gian màu của tư liệu gốc (**Rec.709** so với **Log / HLG / PQ**). Màn hình trực quan áp dụng LUT trực tiếp trong không gian dải màu đã chọn mà không có sự dịch chuyển gamma ngầm của hệ thống hay thiết lập màu bổ sung nào trong trình dựng.
 </details>
 
 <details>
@@ -66,11 +66,5 @@ Có, và&nbsp;không cần chuyển đổi hai lần: trong trình tạo hãy ch
 <details>
 <summary>Tại sao các 1D&nbsp;LUT của tôi lại được chuyển đổi thành khối 3D&nbsp;65³?</summary>
 
-Các định dạng **.3DL**, **.VLT**, **Hald CLUT** và&nbsp;**OBS CLUT** về bản chất đều là&nbsp;ba chiều (3D). Để&nbsp;bạn có&nbsp;thể sử dụng các đường cong 1D&nbsp;của mình trong mọi phần mềm, máy quay và&nbsp;trình phát trực tiếp mà không làm mất đi dù chỉ một chút độ mượt của chuyển sắc, trình chuyển đổi tự động mở rộng bảng 1D&nbsp;thành một khối 3D&nbsp;mật độ cao kích thước **65×65×65**.
-</details>
-
-<details>
-<summary>Tại sao một số 1D&nbsp;LUT của tôi không được nhận diện chính xác?</summary>
-
-Các phần mềm và&nbsp;thiết bị hiệu chuẩn khác nhau có&nbsp;thể sử dụng cùng một phần mở rộng tệp (ví dụ: **.lut**, **.1dl** hoặc **.1dlut**) cho&nbsp;các định dạng có&nbsp;cấu trúc khác nhau&nbsp;— từ&nbsp;bảng văn bản Iridas đến tệp nhị phân độc quyền, đường cong có&nbsp;tiêu đề không chuẩn hoặc bảng tích hợp sẵn shaper. Do không có tiêu chuẩn thống nhất cho&nbsp;các phần mở rộng này, trình phân tích phổ quát không phải lúc nào cũng nhận diện chính xác một biến thể hiếm gặp. Trong những trường hợp như vậy, bạn nên xuất trước bảng màu từ&nbsp;phần mềm gốc sang định dạng chuẩn **.CUBE**.
+Để bạn có thể sử dụng các đường cong 1D của mình trong mọi phần mềm, máy quay và trình phát trực tuyến mà không làm giảm dù chỉ một chút độ mượt của các bước chuyển tông màu, trình chuyển đổi sẽ tự động mở rộng bảng 1D thành một khối 3D mật độ cao đầy đủ kích thước **65³**.
 </details>

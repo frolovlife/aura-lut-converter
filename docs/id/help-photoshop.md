@@ -34,7 +34,7 @@ Seperti halnya pada 3D&nbsp;LUT mana pun, efek spasial yang bergantung pada koor
 5. Simpan hasil secara lossless melalui **File&nbsp;→ Save a&nbsp;Copy** (atau **File&nbsp;→ Export&nbsp;→ Export As**):
    * Format: **PNG (16-bit)** atau **TIFF (16-bit, tanpa kompresi atau LZW&nbsp;/ ZIP)**.
    * Jika menggunakan *Export As*: hapus centang **Convert to&nbsp;sRGB** jika profilnya sudah sRGB, dan biarkan skala tetap pada **100%**.
-6. Muat file yang disimpan ke dalam **Aura LUT Converter** dan konversi ke **.CUBE** (disarankan kisi **33×33×33**) atau format lain yang diinginkan.
+6. Tambahkan file yang disimpan ke dalam **Aura LUT Converter** dan konversi ke **.CUBE** (disarankan kisi **33×33×33**) atau format lain yang diinginkan.
 
 > [!WARNING]
 > **Jangan gunakan Save for Web (Legacy):** ekspor lama *Save for Web* secara paksa menurunkan kedalaman warna menjadi **8-bit**, yang dapat memunculkan tangga warna pada gradasi halus LUT akhir. Selalu simpan Hald CLUT melalui **File&nbsp;→ Save a&nbsp;Copy** dalam format **PNG** atau **TIFF 16-bit**.

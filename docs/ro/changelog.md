@@ -1,5 +1,22 @@
 # Istoricul versiunilor
 
+## v2.0
+
+Actualizare arhitecturală majoră: **Aura LUT Converter** a evoluat dintr-un simplu utilitar într-un instrument complet de studio pentru lucrul cu culoarea, analiza tabelelor și controlul vizual.
+
+* **Interfață de studio cu trei panouri.** Spațiul de lucru este reorganizat după logica sistemelor de colorizare: generatorul de tabele de referință și convertorul în stânga, un monitor vizual mare în centru și galeria de grile de test și fotografii în dreapta.
+* **Formate noi, profiluri de culoare și arhive.** S-au adăugat importul și exportul în **.CSP** (cu suport pentru curbele de intrare 1D Pre-LUT), **profiluri XMP** pentru Adobe Lightroom și Camera Raw, profiluri de culoare **.ICC** / **.ICM** și pachete de stiluri **.COSTYLEPACK** pentru Capture One, precum și extragerea automată a **arhivelor ZIP** la import.
+* **Suport extins pentru 1D LUT.** A fost implementat importul tabelelor 1D profesionale de studio: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planar și întrețesut), **Truelight Cube**, **Digital Vision Nucoda**, precum și **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT** și **.TXT**.
+* **Control flexibil al gamei dinamice.** S-au adăugat păstrarea gamei HDR extinse fără tăiere (pentru **.CUBE** și **.CSP**), compresia lină la limitele gamei (*Soft Knee*) și opțiunea de a exclude curbele 1D de intrare la importul **.CSP**.
+* **Motor GPU hardware pentru monitorul vizual.** Randarea previzualizării este realizată integral pe **WebGL2** cu texturi 3D hardware și calcule în virgulă mobilă, accelerând semnificativ lucrul la rezoluții mari și grile dense.
+* **Funcții noi de previzualizare.** S-au adăugat o grilă de test pentru culori neon și saturație ridicată, precum și salvarea configurabilă a capturilor în **JPG / PNG** cu reglarea calității.
+* **Precizie sporită a diagnosticării.** Algoritmii de analiză LUT au fost perfecționați pentru o detectare mai exactă a defectelor și anomaliilor.
+* **Meniu unificat de setări.** Toți parametrii de lucru, spațiul de culoare, capturile, procesarea matematică și jurnalele de depanare sunt reuniți într-un singur loc în meniul principal, cu salvarea flexibilă a opțiunilor.
+* **Coadă de fișiere mai funcțională.** S-au adăugat reordonarea prin glisare și plasare, selecția multiplă flexibilă și telemetria actualizată a stării sarcinilor.
+* **Control avansat de la tastatură.** Scurtături extinse pentru navigarea în coadă și galerie, schimbarea modurilor monitorului, salvarea capturilor și derularea documentației.
+* **Documentație refăcută.** Ajutorul integrat a fost profund revizuit, extins și aliniat complet la noua arhitectură în toate cele 20 de limbi.
+* **Identitate vizuală și siglă actualizate.** Sigla a fost regândită pe principiile minimalismului și funcționalismului pur, unde forma urmează strict conținutul: un cub sobru cu săgeți direcționale redă fidel esența conversiei LUT și a transformării culorii.
+
 ## v1.2
 
 ### Noutăți

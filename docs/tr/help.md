@@ -3,9 +3,9 @@
 Kullanım kılavuzuna hoş geldiniz! Burada favori renk derecelendirmenizi evrensel LUT’lara dönüştürmenize, test kartlarında kontrol etmenize ve herhangi bir düzenleyicide sorunsuzca kullanmanıza yardımcı olacak her şeyi bulacaksınız.
 
 ## Kullanım temelleri
-* [Arayüz ve Modüllere Genel Bakış (bir dakikada)](help-interface.md)
-* [Sıfırdan kendi LUT’unuzu oluşturma](help-create.md)
-* [Hazır LUT’ların toplu dönüştürülmesi](help-convert.md)
+* [Hızlı Başlangıç ve Arayüze Genel Bakış](help-interface.md)
+* [Program ayarlarının ayrıntılı açıklaması](help-settings.md)
+* [LUT Dönüştürme](help-convert.md)
 * [LUT’ların görsel kontrolü ve seçimi](help-preview.md)
 
 ## Fotoğraf düzenleyiciler için kılavuzlar (Hald&nbsp;CLUT)
@@ -16,7 +16,7 @@ Kullanım kılavuzuna hoş geldiniz! Burada favori renk derecelendirmenizi evren
 
 ## Ek bilgiler
 * [LUT’lar farklı programlarda nasıl uygulanır](help-apply.md)
-* [LUT Formatları ve Izgara Boyutları Başvuru Kılavuzu](help-formats.md)
+* [Teknik Özellikler ve Format Başvurusu](help-specs.md)
 * [Sıkça Sorulan Sorular (SSS)](help-faq.md)
 <br>
 

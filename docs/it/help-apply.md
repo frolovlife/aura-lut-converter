@@ -47,7 +47,7 @@ Di&nbsp;seguito sono raccolte brevi istruzioni per&nbsp;caricare le&nbsp;LUT pro
 
 1. Nel&nbsp;riquadro **Sources** (Fonti), fai clic con&nbsp;il&nbsp;tasto destro sulla fotocamera, cattura gioco o&nbsp;scena e&nbsp;seleziona **Filters** (Filtri).
 2. Nella sezione **Effect Filters** (Filtri effetto), fai clic su&nbsp;**+** e&nbsp;aggiungi il&nbsp;filtro **Apply LUT** (Applica LUT).
-3. Fai clic su&nbsp;**Browse** (Sfoglia) e&nbsp;seleziona un&nbsp;file **.CUBE** o&nbsp;**OBS CLUT** (`*_OBS.png`), quindi regola l’intensità con&nbsp;il&nbsp;cursore **Amount** (Quantità).
+3. Fai clic su&nbsp;**Browse** (Sfoglia) e&nbsp;seleziona un&nbsp;file **.CUBE** o&nbsp;**OBS CLUT** (*_OBS.png), quindi regola l’intensità con&nbsp;il&nbsp;cursore **Amount** (Quantità).
 </details>
 
 <details>

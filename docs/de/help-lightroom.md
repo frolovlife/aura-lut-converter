@@ -3,7 +3,7 @@
 Vollständiger Leitfaden zu&nbsp;den Werkzeugen in&nbsp;Lightroom Classic beim Konvertieren eines Presets in&nbsp;eine 3D-LUT über Hald CLUT. Alle Einstellungen sind in&nbsp;drei Gruppen unterteilt&nbsp;— je&nbsp;nachdem, wie genau die Mathematik von&nbsp;LUT-Tabellen sie&nbsp;abbilden kann.
 
 > [!IMPORTANT]
-> **RAW gegenüber PNG/TIFF:** Lightroom Classic und&nbsp;Adobe Camera Raw verwenden für&nbsp;**RAW-Dateien** und&nbsp;Rasterbilder (**JPEG, PNG, TIFF**) unterschiedliche Farb-Engines. Beim Importieren der&nbsp;Referenztafel Hald CLUT (PNG) stehen keine Kameraprofile (wie *Adobe Color*, *Camera Vivid* oder&nbsp;DCP-Profile von&nbsp;Drittanbietern) zur&nbsp;Verfügung, und&nbsp;der Weißabgleich wird von&nbsp;Kelvin auf&nbsp;eine relative Skala von&nbsp;`-100…+100` umgerechnet. Aufgrund dieser technischen Eigenschaften von&nbsp;Lightroom lassen sich viele RAW-Presets nicht automatisch zu&nbsp;100&nbsp;% exakt in&nbsp;eine LUT übertragen und&nbsp;erfordern vor&nbsp;dem Export eine kleine manuelle Feinabstimmung.
+> **RAW gegenüber PNG/TIFF:** Lightroom Classic und&nbsp;Adobe Camera Raw verwenden für&nbsp;**RAW-Dateien** und&nbsp;Rasterbilder (**JPEG, PNG, TIFF**) unterschiedliche Farb-Engines. Beim Importieren der&nbsp;Referenztafel Hald CLUT (PNG) stehen keine Kameraprofile (wie *Adobe Color*, *Camera Vivid* oder&nbsp;DCP-Profile von&nbsp;Drittanbietern) zur&nbsp;Verfügung, und&nbsp;der Weißabgleich wird von&nbsp;Kelvin auf&nbsp;eine relative Skala von&nbsp;-100…+100 umgerechnet. Aufgrund dieser technischen Eigenschaften von&nbsp;Lightroom lassen sich viele RAW-Presets nicht automatisch zu&nbsp;100&nbsp;% exakt in&nbsp;eine LUT übertragen und&nbsp;erfordern vor&nbsp;dem Export eine kleine manuelle Feinabstimmung.
 
 ## 1. Werden perfekt übertragen (bedenkenlos verwenden)
 
@@ -29,7 +29,7 @@ Diese Werkzeuge nutzen adaptive oder&nbsp;nichtlineare Algorithmen. Beim Speiche
 * **Whites und&nbsp;Blacks (Weiß und&nbsp;Schwarz)**&nbsp;— arbeiten mit&nbsp;Helligkeits-Clipping, das beim Konvertieren in&nbsp;eine LUT oft den Kontrast an&nbsp;den Rändern überzieht oder&nbsp;abschneidet.
   *Ersatz:* Endpunkte direkt in&nbsp;der **Tone Curve** verschieben.
 * **Profile (Kameraprofil ganz oben)**&nbsp;— benutzerdefinierte Profile oder&nbsp;Kameraprofile (*Camera Standard*, *Vivid* usw.) enthalten versteckte LUTs und&nbsp;Kurven, die&nbsp;nicht auf&nbsp;die PNG-Tafel Hald CLUT angewendet werden. Nutzt das Preset ein neutrales Basisprofil (**Adobe Standard**&nbsp;/ **Color**), passt alles; bei&nbsp;Kameraprofilen können sich Kontrast und&nbsp;Farbtöne auf&nbsp;dem PNG ändern.
-* **Temp und&nbsp;Tint in&nbsp;Kelvin (RAW-Weißabgleich)**&nbsp;— speichert ein Preset den Weißabgleich in&nbsp;absoluten Kelvin-Werten (z.&nbsp;B. *As&nbsp;Shot* oder&nbsp;5500&nbsp;K), verhält sich der Regler **Temp** auf&nbsp;der `-100…+100`-Skala beim PNG anders als beim RAW. Prüfen Sie&nbsp;daher immer visuell, ob&nbsp;die Farbtemperatur auf&nbsp;der Hald-Tafel mit&nbsp;dem Referenzfoto übereinstimmt.
+* **Temp und&nbsp;Tint in&nbsp;Kelvin (RAW-Weißabgleich)**&nbsp;— speichert ein Preset den Weißabgleich in&nbsp;absoluten Kelvin-Werten (z.&nbsp;B. *As&nbsp;Shot* oder&nbsp;5500&nbsp;K), verhält sich der Regler **Temp** auf&nbsp;der -100…+100-Skala beim PNG anders als beim RAW. Prüfen Sie&nbsp;daher immer visuell, ob&nbsp;die Farbtemperatur auf&nbsp;der Hald-Tafel mit&nbsp;dem Referenzfoto übereinstimmt.
 
 ## 3. Werden nicht übertragen oder&nbsp;zerstören die LUT (unbedingt deaktivieren)
 

@@ -2,6 +2,9 @@
 
 **Capture&nbsp;One** staat bekend om&nbsp;zijn kleurenmotor en&nbsp;flexibele kleureditor (*Color Editor*), maar heeft geen ingebouwde export naar **.CUBE**. Met&nbsp;**Hald CLUT** kun je&nbsp;je&nbsp;stijlen en&nbsp;kleurgradatie vanuit Capture&nbsp;One overzetten naar een volwaardige 3D-LUT.
 
+> [!NOTE]
+> **Aura LUT Converter** ondersteunt de directe import van **.COSTYLEPACK**-stijlpakketten en **.ICC**- / **.ICM**-kleurprofielen. Als u al een kant-en-klaar stijl- of profielbestand hebt, sleept u het eenvoudig naar de converter. De onderstaande handleiding komt van pas wanneer u een handmatige kleurcorrectie of een combinatie van aanpassingen rechtstreeks vanuit een lopend Capture One-project wilt omzetten naar een LUT.
+
 > [!IMPORTANT]
 > **Bijzonderheden van&nbsp;de&nbsp;Capture&nbsp;One-kleurenmotor:** net als in&nbsp;Lightroom gebruiken RAW-bestanden in&nbsp;Capture&nbsp;One het&nbsp;**invoer-ICC-profiel van&nbsp;de&nbsp;camera** en&nbsp;een basistintcurve (*Film Standard*, *Film Extra Shadow*, enz.), terwijl een geïmporteerd PNG-bestand met&nbsp;de&nbsp;Hald CLUT-tabel als een afgewerkte sRGB-afbeelding wordt verwerkt. Bovendien bouwt Capture&nbsp;One de&nbsp;voorvertoning op&nbsp;basis van&nbsp;het&nbsp;actieve verwerkingsrecept (**Proof Profile**)&nbsp;— schakel daarom vóór je&nbsp;begint beslist de&nbsp;voorvertoning van&nbsp;het&nbsp;**sRGB**-profiel in.
 
@@ -48,7 +51,7 @@ Ruimtelijke filters en&nbsp;textuureffecten veroorzaken kleurartefacten en&nbsp;
    * **ICC Profile:** **sRGB IEC61966-2.1**.
    * **Scale:** **Fixed&nbsp;— 100%** (de&nbsp;uitvoer moet exact 512×512&nbsp;px blijven).
    * **Adjustments / Sharpening:** **No Output Sharpening** (uitvoerverscherping volledig uitgeschakeld).
-6. Laad het&nbsp;geëxporteerde bestand in&nbsp;de&nbsp;**Batchconverter** van&nbsp;**Aura LUT Converter** en&nbsp;converteer het&nbsp;naar **.CUBE** (raster **33×33×33** wordt aanbevolen) of&nbsp;een ander gewenst formaat.
+6. Voeg het&nbsp;geëxporteerde bestand in&nbsp;de&nbsp;**Converter** van&nbsp;**Aura LUT Converter** en&nbsp;converteer het&nbsp;naar **.CUBE** (raster **33×33×33** wordt aanbevolen) of&nbsp;een ander gewenst formaat.
 
 > [!TIP]
 > **Handige stijlafstemming vóór export:** net als in&nbsp;Lightroom is&nbsp;het&nbsp;lastig om&nbsp;een look te&nbsp;beoordelen op&nbsp;de&nbsp;kleurrijke vakjes van&nbsp;een Hald CLUT. Importeer een controlefoto als **16-bits PNG of&nbsp;TIFF in&nbsp;sRGB** in&nbsp;Capture&nbsp;One, schakel de&nbsp;vergelijkingsmodus in&nbsp;(**Before / After**, toets <kbd>Y</kbd>), stem op&nbsp;die foto de&nbsp;curven en&nbsp;de&nbsp;*Color Editor* af&nbsp;op&nbsp;de&nbsp;oorspronkelijke RAW-stijl en&nbsp;zet de&nbsp;aanpassingen daarna over naar de&nbsp;referentie-Hald CLUT met&nbsp;**Copy Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>) en&nbsp;**Apply Adjustments** (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>&nbsp;/ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd>).

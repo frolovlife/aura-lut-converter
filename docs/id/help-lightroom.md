@@ -3,7 +3,7 @@
 Panduan lengkap mengenai alat di&nbsp;Lightroom Classic saat mengonversi preset menjadi 3D&nbsp;LUT melalui Hald CLUT. Semua pengaturan dibagi menjadi tiga kelompok berdasarkan seberapa akurat matematika tabel LUT dapat mereproduksinya.
 
 > [!IMPORTANT]
-> **RAW versus PNG/TIFF:** Lightroom Classic dan Adobe Camera Raw menggunakan matematika mesin warna yang berbeda untuk **file RAW** dan gambar raster (**JPEG, PNG, TIFF**). Saat mengimpor tabel referensi Hald CLUT (PNG), profil kamera (misalnya *Adobe Color*, *Camera Vivid*, atau profil DCP pihak ketiga) tidak tersedia dan keseimbangan putih dihitung ulang dari Kelvin ke skala relatif `-100…+100`. Karena karakteristik teknis Lightroom itu sendiri, banyak preset RAW tidak dapat ditransfer ke LUT secara otomatis dengan akurasi 100% dan memerlukan sedikit penyesuaian manual sebelum ekspor.
+> **RAW versus PNG/TIFF:** Lightroom Classic dan Adobe Camera Raw menggunakan matematika mesin warna yang berbeda untuk **file RAW** dan gambar raster (**JPEG, PNG, TIFF**). Saat mengimpor tabel referensi Hald CLUT (PNG), profil kamera (misalnya *Adobe Color*, *Camera Vivid*, atau profil DCP pihak ketiga) tidak tersedia dan keseimbangan putih dihitung ulang dari Kelvin ke skala relatif -100…+100. Karena karakteristik teknis Lightroom itu sendiri, banyak preset RAW tidak dapat ditransfer ke LUT secara otomatis dengan akurasi 100% dan memerlukan sedikit penyesuaian manual sebelum ekspor.
 
 ## 1. Ditransfer dengan sempurna (gunakan tanpa ragu)
 
@@ -29,7 +29,7 @@ Alat-alat ini menggunakan algoritma adaptif atau non-linear. Saat direkam ke dal
 * **Whites dan Blacks (Putih dan Hitam)**&nbsp;— bekerja dengan pemotongan kecerahan yang saat dikonversi ke LUT sering kali melebih-lebihkan atau menenggelamkan kontras di&nbsp;bagian ujung.
   *Diganti dengan apa:* geser titik ujung di&nbsp;**Tone Curve**.
 * **Profile (Profil kamera di&nbsp;bagian paling atas)**&nbsp;— profil kustom atau profil kamera (*Camera Standard*, *Vivid*, dll.) berisi LUT dan kurva tersembunyi yang tidak diterapkan pada tabel PNG Hald CLUT. Jika preset menggunakan profil dasar netral (**Adobe Standard**&nbsp;/ **Color**)&nbsp;— semuanya aman; jika menggunakan profil kamera&nbsp;— saat ditransfer ke PNG, kontras dan rona warna dapat berubah.
-* **Temp dan Tint dalam Kelvin (Keseimbangan putih RAW)**&nbsp;— jika preset menyimpan keseimbangan putih dalam nilai Kelvin absolut (misalnya *As&nbsp;Shot* atau 5500&nbsp;K), saat diterapkan pada PNG penggeser **Temp** pada skala `-100…+100` dapat bergeser berbeda dibandingkan pada RAW. Selalu periksa secara visual apakah kehangatan rona pada tabel Hald sesuai dengan foto referensi.
+* **Temp dan Tint dalam Kelvin (Keseimbangan putih RAW)**&nbsp;— jika preset menyimpan keseimbangan putih dalam nilai Kelvin absolut (misalnya *As&nbsp;Shot* atau 5500&nbsp;K), saat diterapkan pada PNG penggeser **Temp** pada skala -100…+100 dapat bergeser berbeda dibandingkan pada RAW. Selalu periksa secara visual apakah kehangatan rona pada tabel Hald sesuai dengan foto referensi.
 
 ## 3. Tidak ditransfer atau merusak LUT (wajib dinonaktifkan)
 

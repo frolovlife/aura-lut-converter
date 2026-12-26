@@ -1,5 +1,22 @@
 # Riwayat Versi
 
+## v2.0
+
+Pembaruan arsitektur besar: **Aura LUT Converter** berevolusi dari utilitas sederhana menjadi perangkat studio lengkap untuk olah warna, analisis tabel, dan inspeksi visual.
+
+* **Antarmuka studio tiga panel.** Ruang kerja ditata ulang mengikuti alur kerja sistem color grading profesional: generator tabel referensi dan konverter di kiri, monitor visual besar di tengah, serta galeri bagan uji dan foto di kanan.
+* **Format baru, profil warna, dan arsip.** Menambahkan impor dan ekspor **.CSP** (dengan dukungan kurva input 1D Pre-LUT), **profil XMP** untuk Adobe Lightroom dan Camera Raw, profil warna **.ICC** / **.ICM** dan paket gaya **.COSTYLEPACK** untuk Capture One, serta ekstraksi otomatis **arsip ZIP** saat impor.
+* **Dukungan 1D LUT yang diperluas.** Mendukung impor tabel 1D profesional kelas studio: **Sony F5LT**, **LUT16**, **Autodesk Lustre** (planar dan interleaved), **Truelight Cube**, **Digital Vision Nucoda**, serta **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.DAT**, dan **.TXT**.
+* **Kontrol rentang dinamis yang fleksibel.** Menambahkan penyimpanan rentang HDR yang diperluas tanpa pemotongan (untuk **.CUBE** dan **.CSP**), kompresi lembut di batas rentang (*Soft Knee*), serta opsi untuk mengecualikan kurva 1D input saat mengimpor **.CSP**.
+* **Mesin GPU perangkat keras untuk monitor visual.** Rendering pratinjau sepenuhnya ditenagai **WebGL2** dengan tekstur 3D perangkat keras dan perhitungan floating-point, meningkatkan kecepatan secara signifikan pada resolusi tinggi dan kisi padat.
+* **Kemampuan pratinjau baru.** Menambahkan bagan uji neon dan saturasi tinggi serta penyimpanan cuplikan pratinjau **JPG / PNG** yang dapat disesuaikan kualitasnya.
+* **Akurasi diagnostik yang lebih tinggi.** Algoritma analisis LUT disempurnakan sehingga pemeriksaan cacat dan anomali bekerja lebih akurat.
+* **Menu pengaturan terpadu.** Seluruh parameter kerja, gamut warna, cuplikan, pemrosesan matematis, dan log debug disatukan di satu tempat pada menu utama dengan penyimpanan opsi yang fleksibel.
+* **Antrean file yang lebih fungsional.** Menambahkan seret-dan-lepas untuk mengatur ulang urutan pemrosesan, alat seleksi file yang fleksibel, serta telemetri status tugas yang diperbarui.
+* **Kontrol keyboard yang lebih lengkap.** Pintasan keyboard ditingkatkan secara menyeluruh untuk navigasi antrean dan galeri, pengaturan mode monitor, penyimpanan cuplikan, dan pengguliran dokumentasi.
+* **Dokumentasi yang ditulis ulang.** Bantuan bawaan disempurnakan, diperluas, dan diselaraskan sepenuhnya dengan arsitektur baru dalam ke-20 bahasa.
+* **Identitas visual dan logo baru.** Logo dirancang ulang berdasarkan prinsip minimalisme dan fungsionalisme murni, di mana bentuk mengikuti fungsi secara ketat: kubus ringkas dengan panah terarah mencerminkan esensi konversi LUT dan transformasi warna.
+
 ## v1.2
 
 ### Baru

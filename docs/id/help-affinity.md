@@ -23,7 +23,7 @@ Seperti di&nbsp;editor lainnya, efek spasial dan masker yang bergantung pada koo
 ## Algoritma langkah demi langkah pembuatan LUT melalui Hald CLUT
 
 1. Hasilkan di&nbsp;**Aura LUT Converter** sebuah bagan referensi (**Identity Hald CLUT**&nbsp;— idealnya **Level&nbsp;8&nbsp;— 512×512&nbsp;px** atau **OBS CLUT**).
-2. Buka file PNG yang diunduh di&nbsp;**Affinity Photo** dan periksa kedalaman warna serta profil dokumen melalui **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
+2. Buka file PNG yang dihasilkan di&nbsp;**Affinity Photo** dan periksa kedalaman warna serta profil dokumen melalui **Document&nbsp;→ Convert Format&nbsp;/ ICC Profile**:
    * **Color Format:** **RGB/16** (16&nbsp;bit per saluran).
    * **Color Profile:** **sRGB IEC61966-2.1**.
 3. Salin grup lapisan penyesuaian Anda dari dokumen kerja ke atas lapisan berisi Hald CLUT (atau terapkan penyesuaian di&nbsp;modul **Develop Persona** setelah menonaktifkan *Clarity*, *Detail Refinement*, *Noise Reduction*, *Lens Correction*, dan *Post-Crop Vignette*).
@@ -33,7 +33,7 @@ Seperti di&nbsp;editor lainnya, efek spasial dan masker yang bergantung pada koo
    * **Pixel Format:** **Use document format** atau secara eksplisit **RGB 16-bit** (16&nbsp;bit).
    * **Size:** pertahankan ukuran asli (512×512&nbsp;px) tanpa pengubahan skala.
    * **ICC Profile:** **Use document profile** (*sRGB IEC61966-2.1*).
-6. Muat file yang disimpan ke dalam modul **«Konverter Massal»** di&nbsp;**Aura LUT Converter** dan konversi ke **.CUBE** (disarankan kisi **33×33×33**) atau format yang Anda butuhkan.
+6. Tambahkan file yang disimpan ke dalam modul **Konverter** di&nbsp;**Aura LUT Converter** dan konversi ke **.CUBE** (disarankan kisi **33×33×33**) atau format yang Anda butuhkan.
 
 > [!TIP]
 > Jika Anda membuat gradasi warna di&nbsp;**Affinity Photo** dari awal khusus untuk LUT mendatang, sangat praktis untuk menempatkan dua lapisan bawah di&nbsp;dokumen: satu foto uji dan tabel **Hald CLUT**, lalu menambahkan grup lapisan penyesuaian bersama di&nbsp;atasnya. Sesuaikan warna sambil melihat foto tersebut, dan sebelum ekspor cukup sembunyikan lapisan foto sehingga hanya tersisa bagan **Hald CLUT** yang telah diproses.
