@@ -441,7 +441,7 @@ button.settings-log-btn:not(:disabled):active {
 .toggle-switch::after,
 .grp-sw::after,
 .t-sw::after {
-	transition: transform 0.16s ease, width 0.12s ease, background 0.16s ease;
+	transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), width 0.08s ease-out, background 0.16s ease;
 }
 
 label:not(.is-disabled):active .toggle-switch::after,
@@ -1710,7 +1710,6 @@ button.btn.secondary.preview-nav-btn svg {
 	border-radius: 50%;
 	background: #fff;
 	transform: translateX(12px);
-	transition: transform 0.18s;
 }
 
 .grp-sw.off { background: rgba(255, 255, 255, 0.16); }
@@ -1774,7 +1773,6 @@ button.btn.secondary.preview-nav-btn svg {
 	border-radius: 50%;
 	background: #fff;
 	transform: translateX(12px);
-	transition: transform 0.15s;
 }
 
 .thumb.disabled .t-sw { background: rgba(16, 16, 16, 0.78); }
