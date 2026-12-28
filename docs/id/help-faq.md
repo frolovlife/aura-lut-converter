@@ -64,7 +64,7 @@ Bisa, dan tanpa konversi ganda: di&nbsp;generator langsung pilih bagan referensi
 </details>
 
 <details>
-<summary>Mengapa 1D&nbsp;LUT saya dikonversi menjadi kubus 3D&nbsp;65³?</summary>
+<summary>Mengapa 1D&nbsp;LUT saya dikonversi menjadi kubus 3D?</summary>
 
-Agar Anda dapat menggunakan kurva 1D Anda di berbagai program, kamera, dan pemutar streaming tanpa kehilangan kehalusan transisi tonal sedikit pun, konverter otomatis memperluas tabel 1D menjadi kubus 3D berdensitas tinggi penuh berukuran **65³**.
+Agar Anda dapat menggunakan kurva 1D Anda di berbagai program, kamera, dan pemutar streaming tanpa kehilangan kehalusan transisi tonal sedikit pun, konverter otomatis memperluas tabel 1D menjadi kubus 3D penuh. Jika ukuran kisi keluaran tertentu dipilih, kurva 1D langsung diperluas ke ukuran tersebut, sedangkan dalam mode **“Sesuai Sumber (1:1)”** digunakan kisi berdensitas tinggi berukuran **65³**.
 </details>

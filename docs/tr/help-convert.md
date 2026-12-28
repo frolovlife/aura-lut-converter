@@ -7,7 +7,7 @@
 * **Raster tablolar:** **PNG** ve **TIFF** formatlarında **Hald CLUT** (Level 4–16) ve **OBS CLUT** (8 veya 16 bit).
 * **Metin ve XML 3D LUT’lar:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** ve **.XMP** profillerindeki yerleşik 3D LUT’lar (Adobe Lightroom / Camera Raw).
 * **Renk profilleri ve stil paketleri:** **.ICC** / **.ICM** ve Capture One stil paketleri **.COSTYLEPACK**.
-* **Metin 1D LUT’lar:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (otomatik olarak tam boyutlu 65³ 3D küpe genişletilir).
+* **Metin tabanlı 1D LUT’lar:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (dışa aktarma sırasında doğrudan seçilen çıkış 3D ızgara boyutuna veya **“Kaynakla Eşleştir (1:1)”** modunda **65³** boyutuna genişletilir).
 * **Klasörler ve arşivler:** sürükle-bırak ile tüm klasörler ve desteklenen tüm tabloları otomatik çıkaran **ZIP** arşivleri.
 
 ## Dönüştürme nasıl yapılır

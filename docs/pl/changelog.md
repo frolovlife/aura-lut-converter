@@ -1,5 +1,21 @@
 # Historia wersji
 
+## v2.1
+
+### Nowości
+* **Strumieniowy potok przetwarzania o minimalnym zużyciu pamięci.** Tabele 1D LUT nie są już rozwijane do ciężkich tablic 3D podczas importu: w pamięci przechowywana jest wyłącznie źródłowa krzywa 1D, renderowana bezpośrednio na GPU w monitorze i przeliczana do siatki 3D plik po pliku podczas eksportu. Ciężkie tabele 3D (powyżej 65³, w tym Hald CLUT Level 12/16 oraz .CUBE 256³) zwalniają pamięć RAM natychmiast po weryfikacji przy imporcie i są wczytywane na żądanie (z pamięcią podręczną na 2 ostatnie pliki oraz mikro-opóźnieniem przy szybkim przewijaniu kolejki klawiaturą). Tryb strumieniowy nieznacznie spowalnia konwersję i otwieranie dużych klatek w monitorze, ale radykalnie oszczędza RAM, pozwalając trzymać w kolejce setki ciężkich tabel bez obciążania równolegle uruchomionych programów DaVinci Resolve, Photoshop i innych zasobożernych aplikacji.
+* **Wskaźnik wczytywania ciężkich tabel LUT w monitorze.** Podczas otwierania dużych tabel okno podglądu (wraz z linią podziału i uchwytem) delikatnie się przyciemnia ze wskaźnikiem oczekiwania na środku, a przycisk i skróty klawiszowe zrzutu ekranu są tymczasowo blokowane do czasu gotowości klatki.
+
+* **Ostrzeżenie przy imporcie dużych archiwów ZIP.** Przy próbie wczytania archiwum większego niż 200&nbsp;MB program z wyprzedzeniem ostrzega o ryzyku przekroczenia pamięci przydzielonej przeglądarce podczas rozpakowywania i prosi o potwierdzenie przed otwarciem.
+### Zmiany
+* **Pełne renderowanie na GPU w monitorze.** Sprzętowa akceleracja WebGL2 obejmuje teraz nie tylko główny silnik podglądu, ale także cały proceduralny generator tablic kalibracyjnych.
+* **Adaptacyjna obsługa obrazów 4K i ekranów HiDPI.** Limit rozdzielczości zdjęć użytkownika w monitorze zwiększono do 3840 px (4K), a rozdzielczość tablic testowych automatycznie dopasowuje się do gęstości pikseli ekranu.
+
+### Poprawki
+* **Import .CMS (FilmLight Nucoda).** Naprawiono błąd rozpoznawania nagłówka, przez który poprawne pliki .cms były odrzucane jako nieobsługiwane.
+* **Fałszywe ostrzeżenia dla 1D LUT.** Skalibrowano detektor nieciągłości dla logarytmicznych i filmowych krzywych 1D o stromym początkowym wznoszeniu.
+* **Dopracowanie interfejsu.** Wiersze plików w kolejce rozciągają się teraz symetrycznie przy braku paska przewijania i estetycznie zwężają po jego pojawieniu się.
+
 ## v2.0
 
 Duża aktualizacja architektoniczna: **Aura LUT Converter** przekształcił się z prostego narzędzia w pełnoprawne środowisko studyjne do pracy z kolorem, analizy tablic i kontroli wizualnej.

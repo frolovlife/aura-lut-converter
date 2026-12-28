@@ -1,4 +1,3 @@
-import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
 import { sampleTetrahedral } from '@core/math.js';
 import { appendParserLog } from '@core/local-settings.js';
 
@@ -182,7 +181,7 @@ function parseLut8Or16(view, offset, size, is16, pcs) {
 	let src = 0;
 	for (let r = 0; grid > r; r++) {
 		for (let g = 0; grid > g; g++) {
-			for (let b = 0; grid > b; b++) {
+	for (let b = 0; grid > b; b++) {
 				const dst = (b * sB + g * sG + r) * 3;
 				clutBgr[dst]     = rawClut[src];
 				clutBgr[dst + 1] = rawClut[src + 1];
@@ -280,7 +279,7 @@ function parseMabTag(view, offset, size, pcs) {
 		for (let i = 0; 12 > i; i++) mat[i] = readS15Fixed16(view, mp + i * 4);
 	}
 
-	let grid = INTERNAL_GRID_SIZE;
+	let grid = 65;
 	let clutBgr = null;
 	let prec = 2;
 	if (clutOff) {
@@ -300,7 +299,7 @@ function parseMabTag(view, offset, size, pcs) {
 		let idx = 0;
 		for (let r = 0; grid > r; r++) {
 			for (let g = 0; grid > g; g++) {
-				for (let b = 0; grid > b; b++) {
+	for (let b = 0; grid > b; b++) {
 					const dst = (b * sB + g * sG + r) * 3;
 					for (let ch = 0; 3 > ch; ch++) {
 						if (prec === 2) {
@@ -392,7 +391,7 @@ function parseMatrixTrc(view, tags) {
 	const by = readS15Fixed16(view, tags.bXYZ.offset + 12);
 	const bz = readS15Fixed16(view, tags.bXYZ.offset + 16);
 
-	const grid = INTERNAL_GRID_SIZE;
+	const grid = 65;
 	const max = grid - 1;
 	const floatRGB = new Float32Array(grid * grid * grid * 3);
 	let ptr = 0;

@@ -22,7 +22,7 @@ function buildReferenceCube(floatRGB, size) {
 	return ref;
 }
 
-export function analyzeHald(floatRGB, size, is1d = false) {
+export function analyzeHald(floatRGB, size) {
 	const warnings = [];
 	const max = size - 1;
 	const sG = size, sB = size * size;
@@ -52,7 +52,7 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 	}
 
 	// Приводим любую сетку (16³..256³) к эталонному кубу 64³ (Level 8)
-	const vSize = 64, vMax = 63, vImg = 512;
+	const vSize = 64, vMax = 63;
 	const vsG = 64, vsB = 4096;
 	const refRGB = buildReferenceCube(floatRGB, size);
 	const innerMargin = 5;
@@ -123,51 +123,41 @@ export function analyzeHald(floatRGB, size, is1d = false) {
 		warnings.push('warnSharpening');
 	}
 
-	// 3. Детектор виньетки, градиентов и масок (построчное сравнение краёв и центра в 2D)
+	// 3. Детектор виньетки, градиентов и масок (скачок на стыках 2D-тайлов 8×8 при непрерывном цвете)
 	let avgRowAnomaly = 0;
-	if (!is1d) {
-		let rowAnomalySum = 0, rowAnomalyCount = 0;
-		for (let vb = 0; vSize > vb; vb++) {
-			const yNorm = (vb * 8) / vImg;
-			if (0.25 > yNorm || yNorm > 0.75) {
-				let edgeShiftSum = 0, edgeCount = 0;
-				let midShiftSum = 0, midCount = 0;
+	let seamJumpSum = 0, seamJumpCount = 0;
+	for (let vb = 0; vSize > vb; vb++) {
+		for (let tile = 1; 8 > tile; tile++) {
+			const vgLeft = tile * 8 - 1;
+			const vgRight = tile * 8;
+			const vgPrev = vgLeft - 1;
+			const vgNext = vgRight + 1;
 
-				for (let vg = 0; vSize > vg; vg++) {
-					const blockX = vg % 8;
-					const isEdge = (blockX === 0 || blockX === 7);
-					const isMid = (blockX === 3 || blockX === 4);
-					if (!isEdge && !isMid) continue;
+			for (let vr = 2; vSize - 2 > vr; vr += 2) {
+				const idxPrev = (vb * vsB + vgPrev * vsG + vr) * 3;
+				const idxL = (vb * vsB + vgLeft * vsG + vr) * 3;
+				const idxR = (vb * vsB + vgRight * vsG + vr) * 3;
+				const idxNext = (vb * vsB + vgNext * vsG + vr) * 3;
 
-					for (let vr = 0; vSize > vr; vr++) {
-						const inLuma = 0.2126 * (vr / vMax) + 0.7152 * (vg / vMax) + 0.0722 * (vb / vMax);
-						if (inLuma > 0.05 && 0.95 > inLuma) {
-							const idx = (vb * vsB + vg * vsG + vr) * 3;
-							const outLuma = 0.2126 * refRGB[idx] + 0.7152 * refRGB[idx + 1] + 0.0722 * refRGB[idx + 2];
-							const shift = outLuma - inLuma;
-							if (isEdge) {
-								edgeShiftSum += shift;
-								edgeCount++;
-							} else {
-								midShiftSum += shift;
-								midCount++;
-							}
-						}
-					}
-				}
+				const lPrev = 0.2126 * refRGB[idxPrev] + 0.7152 * refRGB[idxPrev + 1] + 0.0722 * refRGB[idxPrev + 2];
+				const lL = 0.2126 * refRGB[idxL] + 0.7152 * refRGB[idxL + 1] + 0.0722 * refRGB[idxL + 2];
+				const lR = 0.2126 * refRGB[idxR] + 0.7152 * refRGB[idxR + 1] + 0.0722 * refRGB[idxR + 2];
+				const lNext = 0.2126 * refRGB[idxNext] + 0.7152 * refRGB[idxNext + 1] + 0.0722 * refRGB[idxNext + 2];
 
-				if (edgeCount > 0 && midCount > 0) {
-					rowAnomalySum += Math.abs((edgeShiftSum / edgeCount) - (midShiftSum / midCount));
-					rowAnomalyCount++;
-				}
+				const stepInTile = (Math.abs(lL - lPrev) + Math.abs(lNext - lR)) * 0.5;
+				const stepAtSeam = Math.abs(lR - lL);
+				const excessJump = Math.max(0, stepAtSeam - stepInTile);
+
+				seamJumpSum += excessJump;
+				seamJumpCount++;
 			}
 		}
+	}
 
-		if (rowAnomalyCount > 0) {
-			avgRowAnomaly = rowAnomalySum / rowAnomalyCount;
-			if (avgRowAnomaly > 0.015) {
-				warnings.push('warnVignette');
-			}
+	if (seamJumpCount > 0) {
+		avgRowAnomaly = seamJumpSum / seamJumpCount;
+		if (avgRowAnomaly > 0.012) {
+			warnings.push('warnVignette');
 		}
 	}
 

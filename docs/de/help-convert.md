@@ -7,7 +7,7 @@ Mit **Aura LUT Converter** können Sie Dutzende oder sogar Hunderte von Farbtabe
 * **Rastertabellen:** **Hald CLUT** (Level 4–16) und **OBS CLUT** in den Formaten **PNG** und **TIFF** (8 oder 16 Bit).
 * **Text- und XML-3D-LUTs:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** sowie eingebettete 3D-LUTs aus **.XMP**-Profilen (Adobe Lightroom / Camera Raw).
 * **Farbprofile & Stilpakete:** **.ICC** / **.ICM** und Capture One-Stilpakete **.COSTYLEPACK**.
-* **Text-1D-LUTs:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (werden automatisch in einen vollwertigen 65³-3D-Würfel erweitert).
+* **Textbasierte 1D-LUTs:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (werden beim Export direkt in die gewählte Ausgabe-3D-Rastergröße bzw. im Modus **„Wie Quelle (1:1)“** in **65³** entfaltet).
 * **Ordner & Archive:** ganze Ordner per Drag & Drop sowie **ZIP**-Archive mit automatischem Entpacken aller unterstützten Tabellen.
 
 ## So führen Sie die Konvertierung durch

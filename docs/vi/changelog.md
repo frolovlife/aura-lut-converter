@@ -1,5 +1,21 @@
 # Lịch sử phiên bản
 
+## v2.1
+
+### Tính năng mới
+* **Quy trình xử lý luồng (streaming) tiết kiệm bộ nhớ tối đa.** Các bảng 1D LUT không còn bị bung thành mảng 3D nặng nề khi nhập: bộ nhớ chỉ lưu đường cong 1D gốc, hiển thị trực tiếp bằng GPU trên màn hình xem trước và chỉ chuyển đổi sang lưới 3D từng tệp một khi xuất. Các bảng 3D lớn (trên 65³, bao gồm Hald CLUT Level 12/16 và .CUBE 256³) giải phóng RAM ngay sau bước kiểm tra khi nhập và chỉ tải theo yêu cầu (kèm bộ nhớ đệm cho 2 tệp gần nhất và độ trễ vi mô khi cuộn nhanh bằng bàn phím). Chế độ luồng làm chậm nhẹ quá trình chuyển đổi và mở khung hình lớn trong màn hình xem trước, nhưng tiết kiệm RAM vượt trội — giúp giữ hàng trăm bảng nặng trong hàng đợi mà không ảnh hưởng đến DaVinci Resolve, Photoshop hay các phần mềm ngốn tài nguyên khác đang chạy song song.
+* **Chỉ báo tải LUT nặng trên màn hình xem trước.** Khi mở bảng lớn, vùng xem trước (bao gồm đường chia và tay cầm) sẽ tối nhẹ cùng biểu tượng chờ ở chính giữa, đồng thời nút và phím tắt chụp ảnh màn hình tạm thời bị khóa cho đến khi khung hình sẵn sàng.
+
+* **Cảnh báo khi nhập tệp nén ZIP lớn.** Khi tải tệp nén có dung lượng trên 200&nbsp;MB, chương trình sẽ cảnh báo trước về nguy cơ thiếu bộ nhớ được cấp phát cho trình duyệt khi giải nén và yêu cầu xác nhận trước khi mở.
+### Thay đổi
+* **Chuyển toàn bộ kết xuất màn hình xem trước sang GPU.** Tăng tốc phần cứng WebGL2 nay không chỉ áp dụng cho bộ máy xem trước chính mà còn cho toàn bộ trình tạo bảng kiểm tra theo thủ tục.
+* **Hỗ trợ thích ứng ảnh 4K và màn hình HiDPI.** Giới hạn độ phân giải ảnh người dùng trong màn hình xem trước được nâng lên 3840 px (4K), và độ phân giải bảng kiểm tra tự động thích ứng theo mật độ điểm ảnh của màn hình.
+
+### Sửa lỗi
+* **Nhập tệp .CMS (FilmLight Nucoda).** Khắc phục lỗi nhận diện phần đầu tệp khiến các tệp .cms hợp lệ bị từ chối do không hỗ trợ.
+* **Cảnh báo sai trên 1D LUT.** Hiệu chỉnh bộ phát hiện đứt gãy cho các đường cong 1D logarit và phim có độ dốc khởi đầu lớn.
+* **Tinh chỉnh giao diện.** Các thẻ tệp trong hàng đợi nay giãn đối xứng khi không có thanh cuộn và tự động thu gọn gọn gàng khi thanh cuộn xuất hiện.
+
 ## v2.0
 
 Bản nâng cấp kiến trúc lớn: **Aura LUT Converter** đã phát triển từ một tiện ích đơn giản thành công cụ phòng thu chuyên nghiệp hoàn chỉnh cho xử lý màu, phân tích bảng màu và kiểm tra trực quan.

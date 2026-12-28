@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Dikkat',
 	importUnsupportedTitle: 'Desteklenmeyen dosyalar',
 	importUnsupportedBody: 'İçe aktarmada LUT olmayan dosyalar bulundu ({count}). Hata işaretiyle kuyruğa eklensin mi?',
+	importLargeZipTitle: 'Büyük ZIP arşivi',
+	importLargeZipBody: 'Arşiv {size}&nbsp;MB yer kaplıyor ve ayıklanırken ayrılan belleğe sığmayabilir, bu da hataya yol açabilir.<br><br>Arşiv yine de açılsın mı?',
 	tipStatusReady: 'Dönüştürmeye hazır',
 	tipStatusDone: 'Dönüştürüldü',
 	tipStatusChecking: 'Dosya kontrol ediliyor...',

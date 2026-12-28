@@ -7,7 +7,7 @@ O **Aura LUT Converter** permite converter numa única passagem dezenas ou mesmo
 * **Tabelas matriciais:** **Hald CLUT** (Level 4–16) e **OBS CLUT** nos formatos **PNG** e **TIFF** (8 ou 16 bits).
 * **LUT 3D de texto e XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** e LUT 3D incorporadas em perfis **.XMP** (Adobe Lightroom / Camera Raw).
 * **Perfis de cor e pacotes de estilos:** **.ICC** / **.ICM** e pacotes de estilos Capture One **.COSTYLEPACK**.
-* **LUT 1D de texto:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (expandidas automaticamente num cubo 3D completo de 65³).
+* **LUTs 1D de texto:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (expandidas diretamente para o tamanho de grelha 3D de saída escolhido na exportação, ou para **65³** no modo **«Igual à origem (1:1)»**).
 * **Pastas e arquivos:** pastas inteiras ao arrastar e largar e arquivos **ZIP** com extração automática de todas as tabelas suportadas.
 
 ## Como efetuar a conversão

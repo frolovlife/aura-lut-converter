@@ -7,7 +7,7 @@
 * **Rastrové tabulky:** **Hald CLUT** (Level 4–16) a **OBS CLUT** ve formátech **PNG** a **TIFF** (8 nebo 16 bitů).
 * **Textové a XML 3D LUT:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** a vestavěné 3D LUT profilů **.XMP** (Adobe Lightroom / Camera Raw).
 * **Barevné profily a balíčky stylů:** **.ICC** / **.ICM** a balíčky stylů Capture One **.COSTYLEPACK**.
-* **Textové 1D LUT:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (automaticky se rozvinou do plnohodnotné 3D krychle 65³).
+* **Textové 1D LUT:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (při exportu se rozbalují přímo do zvolené velikosti výstupní 3D mřížky nebo do **65³** v režimu **„Jako u zdroje (1:1)“**).
 * **Složky a archivy:** celé složky při přetažení a **ZIP** archivy s automatickým rozbalením všech podporovaných tabulek.
 
 ## Jak provést převod

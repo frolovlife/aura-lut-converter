@@ -64,7 +64,7 @@ Oui, et&nbsp;sans double conversion&nbsp;: sélectionnez directement la&nbsp;mir
 </details>
 
 <details>
-<summary>Pourquoi mes 1D&nbsp;LUT sont-elles converties en&nbsp;cube 3D&nbsp;65³&nbsp;?</summary>
+<summary>Pourquoi mes 1D&nbsp;LUT sont-elles converties en&nbsp;cube 3D&nbsp;?</summary>
 
-Afin que vous puissiez utiliser vos courbes 1D dans n’importe quel logiciel, caméra ou lecteur de streaming sans la moindre perte de fluidité des transitions tonales, le convertisseur déploie automatiquement une table 1D en un cube 3D complet haute densité de **65³**.
+Afin que vous puissiez utiliser vos courbes 1D dans n’importe quel logiciel, caméra ou lecteur de streaming sans la moindre perte de fluidité des transitions tonales, le convertisseur déploie automatiquement une table 1D en un cube 3D complet. Lorsqu’une taille de grille de sortie spécifique est sélectionnée, la courbe 1D s’y déploie directement, tandis qu’en mode **« Identique à la source (1:1) »**, une grille haute densité de **65³** est utilisée.
 </details>

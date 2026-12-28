@@ -64,7 +64,7 @@ Evet, hem de çift dönüştürme olmadan: oluşturucuda doğrudan **OBS CLUT (5
 </details>
 
 <details>
-<summary>1D&nbsp;LUT’larım neden 65³ 3D&nbsp;küpe dönüştürülüyor?</summary>
+<summary>1D&nbsp;LUT’larım neden 3D&nbsp;küpe dönüştürülüyor?</summary>
 
-1D eğrilerinizi ton geçişlerinin akıcılığından en ufak bir kayıp vermeden her türlü program, kamera ve yayın oynatıcısında kullanabilmeniz için dönüştürücü 1D tabloyu otomatik olarak **65³** boyutunda tam teşekküllü yüksek yoğunluklu bir 3D küpe genişletir.
+1D eğrilerinizi ton geçişlerinin akıcılığından en ufak bir kayıp vermeden her türlü program, kamera ve yayın oynatıcısında kullanabilmeniz için dönüştürücü 1D tabloyu otomatik olarak tam teşekküllü bir 3D küpe genişletir. Belirli bir çıkış ızgara boyutu seçildiğinde 1D eğri doğrudan o boyuta genişletilir; **“Kaynakla Eşleştir (1:1)”** modunda ise **65³** boyutunda yüksek yoğunluklu bir ızgara kullanılır.
 </details>

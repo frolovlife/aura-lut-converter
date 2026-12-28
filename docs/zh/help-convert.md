@@ -7,7 +7,7 @@
 * **光栅查找表：** **PNG** 和 **TIFF** 格式（8 位或 16 位）的 **Hald CLUT**（Level 4–16）与 **OBS CLUT**。
 * **文本与 XML 3D LUT：** **.CUBE**、**.3DL**、**.CSP**、**.VLT**、**.LOOK** 以及 **.XMP** 配置文件中内嵌的 3D LUT（Adobe Lightroom / Camera Raw）。
 * **色彩配置文件与样式包：** **.ICC** / **.ICM** 以及 Capture One 样式包 **.COSTYLEPACK**。
-* **文本 1D LUT：** **.CUBE**、**.CSP**、**.VLT**、**.1DLUT**、**.1DL**、**.ILUT**、**.LUT**、**.ALUT**、**.TXT**、**.DAT**（自动展开为完整的 65³ 3D 立方体）。
+* **文本 1D LUT：** **.CUBE**、**.CSP**、**.VLT**、**.1DLUT**、**.1DL**、**.ILUT**、**.LUT**、**.CMS**、**.ALUT**、**.TXT**、**.DAT**（导出时直接展开为所选的输出 3D 网格大小，或在 **“匹配源（1:1）”** 模式下展开为 **65³**）。
 * **文件夹与压缩包：** 拖拽整个文件夹，以及自动解压所有受支持查找表的 **ZIP** 压缩包。
 
 ## 如何执行转换

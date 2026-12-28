@@ -24,14 +24,13 @@ export function renderChart(type, w, h, colorSpace) {
 	const off = document.createElement('canvas');
 	off.width = w;
 	off.height = h;
-	const ctxOpts = { willReadFrequently: true };
-	if (colorSpace === 'display-p3') ctxOpts.colorSpace = 'display-p3';
+	const ctxOpts = colorSpace === 'display-p3' ? { colorSpace: 'display-p3' } : undefined;
 	const ctx = off.getContext('2d', ctxOpts);
 	const chart = registry[type] || registry.cine;
 	if (!chart) return off;
 
 	if (chart.raw) {
-		chart.draw(ctx, w, h);
+		chart.draw(ctx, w, h, colorSpace);
 		return off;
 	}
 

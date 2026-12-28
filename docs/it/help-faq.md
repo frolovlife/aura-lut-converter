@@ -64,7 +64,7 @@ Sì, e&nbsp;senza doppia conversione: nel&nbsp;generatore seleziona direttamente
 </details>
 
 <details>
-<summary>Perché le&nbsp;mie 1D&nbsp;LUT vengono convertite in&nbsp;un&nbsp;cubo 3D&nbsp;65³?</summary>
+<summary>Perché le&nbsp;mie 1D&nbsp;LUT vengono convertite in&nbsp;un&nbsp;cubo 3D?</summary>
 
-Affinché tu possa utilizzare le tue curve 1D in qualsiasi programma, fotocamera o lettore di streaming senza la minima perdita di fluidità nelle transizioni tonali, il convertitore espande automaticamente una tabella 1D in un cubo 3D completo ad alta densità da **65³**.
+Affinché tu possa utilizzare le tue curve 1D in qualsiasi programma, fotocamera o lettore di streaming senza la minima perdita di fluidità nelle transizioni tonali, il convertitore espande automaticamente una tabella 1D in un cubo 3D completo. Se viene selezionata una dimensione specifica per la griglia di uscita, la curva 1D viene espansa direttamente in essa, mentre in modalità **«Come l’originale (1:1)»** viene utilizzata una griglia ad alta densità da **65³**.
 </details>

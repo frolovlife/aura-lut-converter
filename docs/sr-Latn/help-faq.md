@@ -64,7 +64,7 @@ Da, i&nbsp;to&nbsp;bez dvostruke konverzije: u&nbsp;generatoru odmah izaberite r
 </details>
 
 <details>
-<summary>Zašto se&nbsp;moji 1D&nbsp;LUT-ovi konvertuju u&nbsp;3D&nbsp;kocku 65³?</summary>
+<summary>Zašto se&nbsp;moji 1D&nbsp;LUT-ovi konvertuju u&nbsp;3D&nbsp;kocku?</summary>
 
-Da biste mogli da koristite svoje 1D krive u bilo kojim programima, kamerama i striming plejerima bez ikakvog gubitka glatkoće tonskih prelaza, konvertor automatski razvija 1D tabelu u punopravnu 3D kocku visoke gustine veličine **65³**.
+Da biste mogli da koristite svoje 1D krive u bilo kojim programima, kamerama i striming plejerima bez ikakvog gubitka glatkoće tonskih prelaza, konvertor automatski razvija 1D tabelu u punopravnu 3D kocku. Pri izboru konkretne veličine izlazne mreže 1D kriva se razvija direktno u nju, dok se u režimu **„Kao kod izvora (1:1)“** koristi mreža visoke gustine veličine **65³**.
 </details>

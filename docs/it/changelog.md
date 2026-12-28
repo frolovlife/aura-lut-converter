@@ -1,5 +1,21 @@
 # Cronologia delle versioni
 
+## v2.1
+
+### Novità
+* **Pipeline di elaborazione in streaming a basso consumo di memoria.** Le LUT 1D non vengono più espanse in pesanti array 3D durante l’importazione: in memoria resta solo la curva 1D originale, renderizzata direttamente su GPU nel monitor e convertita in griglia 3D un file alla volta durante l’esportazione. Le tabelle 3D pesanti (oltre 65³, inclusi Hald CLUT Level 12/16 e .CUBE 256³) liberano la RAM subito dopo la verifica all’importazione e vengono caricate su richiesta (con cache per gli ultimi 2 file e micro-ritardo durante lo scorrimento rapido da tastiera). La modalità streaming rallenta leggermente la conversione e l’apertura dei file pesanti nel monitor, ma risparmia drasticamente RAM, consentendo di tenere in coda centinaia di tabelle grandi senza penalizzare DaVinci Resolve, Photoshop o altri software impegnativi.
+* **Indicatore di caricamento per LUT pesanti nel monitor.** All’apertura di tabelle di grandi dimensioni, l’area di anteprima (inclusi divisore e maniglia) si attenua delicatamente con un indicatore di attesa centrale, mentre il pulsante e le scorciatoie per gli screenshot vengono temporaneamente bloccati fino al completamento del fotogramma.
+
+* **Avviso durante l’importazione di archivi ZIP di grandi dimensioni.** Quando si tenta di caricare un archivio superiore a 200&nbsp;MB, il programma avvisa in anticipo del rischio di esaurire la memoria allocata al browser durante l’estrazione e chiede conferma prima dell’apertura.
+### Modifiche
+* **Rendering completamente su GPU nel monitor.** L’accelerazione hardware WebGL2 copre ora non solo il motore principale di anteprima, ma anche l’intero generatore procedurale di carte di calibrazione.
+* **Supporto adattivo per immagini 4K e display HiDPI.** Il limite di risoluzione delle foto utente nel monitor è stato aumentato a 3840 px (4K) e la risoluzione delle carte di test si adatta automaticamente alla densità di pixel dello schermo.
+
+### Correzioni
+* **Importazione .CMS (FilmLight Nucoda).** Risolto un errore nel riconoscimento dell’intestazione che faceva rifiutare file .cms validi come non supportati.
+* **Falsi avvisi sulle LUT 1D.** Calibrato il rilevatore di discontinuità per curve 1D logaritmiche e cinematografiche con salita iniziale ripida.
+* **Rifinitura dell’interfaccia.** Le righe dei file in coda ora si estendono simmetricamente in assenza della barra di scorrimento e si adattano con precisione quando compare.
+
 ## v2.0
 
 Importante aggiornamento architetturale: **Aura LUT Converter** si trasforma da semplice utility a strumento da studio completo per la gestione del colore, l’analisi delle tabelle e il controllo visivo.

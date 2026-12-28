@@ -1,6 +1,6 @@
 import { t } from '@core/i18n.js';
 import { initSettingsUI, syncDebugLogButton, bindRangeSlider } from '@core/local-settings.js';
-import { setColorSpace, getColorSpace, isP3Supported } from '@core/visual-monitor.js';
+import { setColorSpace, getColorSpace, isP3Supported } from '@core/monitor-controller.js';
 import { ICONS } from '@ui/gfx-glyphs.js';
 
 const GAMUT_STORAGE_KEY = 'aura_lut_gamut_v1';
@@ -12,6 +12,7 @@ const SKIP_CSP_PRELUT_KEY = 'aura_lut_skip_csp_prelut_v1';
 
 let snapshotDefaultPng = false;
 let jpgQualityPct = 92;
+
 
 export function getSnapshotOptions() {
 	return {
@@ -60,7 +61,7 @@ function buildSettingsMarkup() {
 			${toggleRow({ labelKey: 'setOptActiveCharts', settingKey: 'activeCharts' })}
 			${toggleRow({ labelKey: 'setOptTestChart', settingKey: 'testChart' })}
 			<hr class="settings-divider">
-			<div class="settings-section-desc settings-section-note" data-i18n="setSaveIncognitoNote">${t('setSaveIncognitoNote')}</div>
+			<div class="settings-section-note"><span class="settings-warn-icon" aria-hidden="true">${ICONS.queueWarn}</span><span data-i18n="setSaveIncognitoNote">${t('setSaveIncognitoNote')}</span></div>
 		</div>
 
 		<div class="settings-section">
@@ -315,4 +316,5 @@ export function initMainMenuSettings({
 			onSkipCspPreLutChange?.(chkOptSkipCspPreLut.checked);
 		});
 	}
+
 }

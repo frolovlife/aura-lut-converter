@@ -1,5 +1,4 @@
-import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
-import { cleanLine, expand1dTo3d } from '@core/math.js';
+import { cleanLine } from '@core/math.js';
 import { appendParserLog } from '@core/local-settings.js';
 
 const NUM_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
@@ -245,26 +244,29 @@ export function parse1dLut(text, ext = '1dlut') {
 	}
 
 	const initialWarnings = [];
+	let maxStep = 0;
+	let maxAccel = 0;
 	if (!expectedLen) {
 		const isPow2 = (len1d & (len1d - 1)) === 0;
 		const isPow2Plus1 = ((len1d - 1) & (len1d - 2)) === 0;
 		let hasAnomaly = !isPow2 && !isPow2Plus1;
 
 		if (!hasAnomaly && len1d >= 64) {
-			let maxStep = 0;
-			let sumStep = 0;
-			let stepCount = 0;
-			for (let i = 3; curve1d.length > i; i += 3) {
-				const dR = Math.abs(curve1d[i]     - curve1d[i - 3]);
-				const dG = Math.abs(curve1d[i + 1] - curve1d[i - 2]);
-				const dB = Math.abs(curve1d[i + 2] - curve1d[i - 1]);
-				const step = Math.max(dR, dG, dB);
+			const startIdx = Math.max(6, Math.floor(len1d * 0.02)) * 3;
+			let prevR = 0, prevG = 0, prevB = 0;
+			for (let i = startIdx; curve1d.length > i; i += 3) {
+				const dR = curve1d[i]     - curve1d[i - 3];
+				const dG = curve1d[i + 1] - curve1d[i - 2];
+				const dB = curve1d[i + 2] - curve1d[i - 1];
+				const step = Math.max(Math.abs(dR), Math.abs(dG), Math.abs(dB));
 				if (step > maxStep) maxStep = step;
-				sumStep += step;
-				stepCount++;
+				if (i > startIdx) {
+					const accel = Math.max(Math.abs(dR - prevR), Math.abs(dG - prevG), Math.abs(dB - prevB));
+					if (accel > maxAccel) maxAccel = accel;
+				}
+				prevR = dR; prevG = dG; prevB = dB;
 			}
-			const avgStep = stepCount > 0 ? (sumStep / stepCount) : 0;
-			if (maxStep > Math.max(0.05, avgStep * 10)) {
+			if (maxStep > 0.08 || maxAccel > 0.05) {
 				hasAnomaly = true;
 			}
 		}
@@ -274,15 +276,17 @@ export function parse1dLut(text, ext = '1dlut') {
 		}
 	}
 
-	const dstSize = INTERNAL_GRID_SIZE;
+	const dstSize = 65;
 	const cleanExt = String(ext || '1dlut').toLowerCase();
-	appendParserLog(`[1D] ext=.${cleanExt} flavor="${formatFlavor || 'generic'}" cols=${rows[0].length} len=${len1d} expected=${expectedLen || 'auto'} scale=${norm.bitLabel} warn=[${initialWarnings.join(',')}]`);
+	appendParserLog(`[1D] ext=.${cleanExt} flavor="${formatFlavor || 'generic'}" cols=${rows[0].length} len=${len1d} expected=${expectedLen || 'auto'} scale=${norm.bitLabel} maxStep=${maxStep.toFixed(4)} maxAccel=${maxAccel.toFixed(4)} warn=[${initialWarnings.join(',')}]`);
 
 	return {
 		is1dLut: true,
+		curve1d: curve1d,
+		len1d: len1d,
 		initialWarnings: initialWarnings,
 		autoLutSize: dstSize,
-		bitDepthInfo: `.${cleanExt} ${norm.bitLabel} 1D→3D (${len1d})`,
-		floatRGB: expand1dTo3d(curve1d, len1d, dstSize)
+		bitDepthInfo: `.${cleanExt}${norm.bitLabel === 'float' ? '' : ' ' + norm.bitLabel} 1D→3D (${len1d})`,
+		floatRGB: null
 	};
 }

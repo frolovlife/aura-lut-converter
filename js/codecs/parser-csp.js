@@ -1,4 +1,3 @@
-import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
 import { cleanLine, sampleTetrahedral, expand1dTo3d } from '@core/math.js';
 import { appendParserLog } from '@core/local-settings.js';
 
@@ -120,7 +119,7 @@ export function parseCsp(text) {
 			curve1d[i] = tokens[ptr + i];
 		}
 
-		const dstSize = INTERNAL_GRID_SIZE;
+		const dstSize = 65;
 		let floatRGB = expand1dTo3d(curve1d, size1d, dstSize);
 		if (hasPreLut) {
 			const baked = new Float32Array(floatRGB.length);
@@ -154,10 +153,12 @@ export function parseCsp(text) {
 			: `.csp 1D→3D (${size1d})`;
 
 		return {
-			is1dLut: true,
+			is1dLut: !hasPreLut,
+			curve1d: hasPreLut ? null : curve1d,
+			len1d: hasPreLut ? 0 : size1d,
 			autoLutSize: dstSize,
 			bitDepthInfo: info1d,
-			floatRGB: floatRGB
+			floatRGB: hasPreLut ? floatRGB : null
 		};
 	}
 
@@ -235,7 +236,7 @@ export function parseCsp(text) {
 	};
 
 	const baseMax = Math.max(sizeR, sizeG, sizeB);
-	const outSize = hasPreLut ? Math.max(INTERNAL_GRID_SIZE, baseMax) : baseMax;
+	const outSize = hasPreLut ? Math.max(65, baseMax) : baseMax;
 	const bakedRGB = new Float32Array(outSize * outSize * outSize * 3);
 	const inv = 1 / (outSize - 1);
 	let wPtr = 0;

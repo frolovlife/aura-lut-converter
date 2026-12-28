@@ -7,7 +7,7 @@
 * **Tabel raster:** **Hald CLUT** (Level 4–16) dan **OBS CLUT** dalam format **PNG** dan **TIFF** (8 atau 16 bit).
 * **3D LUT teks dan XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK**, serta 3D LUT tertanam dari profil **.XMP** (Adobe Lightroom / Camera Raw).
 * **Profil warna dan paket gaya:** **.ICC** / **.ICM** dan paket gaya Capture One **.COSTYLEPACK**.
-* **1D LUT teks:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (otomatis diperluas menjadi kubus 3D 65³ penuh).
+* **1D LUT Teks:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (diperluas langsung ke ukuran kisi 3D keluaran yang dipilih saat ekspor, atau ke **65³** dalam mode **“Sesuai Sumber (1:1)”**).
 * **Folder dan arsip:** seluruh folder saat seret-lepas serta arsip **ZIP** dengan ekstraksi otomatis semua tabel yang didukung.
 
 ## Cara melakukan konversi

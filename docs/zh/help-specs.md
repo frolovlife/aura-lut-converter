@@ -11,8 +11,9 @@
   * **Hald CLUT 与 OBS CLUT 光栅表：** **PNG**（8/16 位，RGB/RGBA）和 **TIFF**（8/16 位，RGB/RGBA，无压缩或采用 IBM 与 Macintosh 字节序的 **LZW** 和 **ZIP/Deflate** 压缩）。
   * **文本与 XML 3D LUT：** **.CUBE**（任意立方体尺寸以及包含扩展范围在内的 DOMAIN_MIN / DOMAIN_MAX 范围）、**.3DL**（自动识别 8/10/12/16 位色深，支持输入 shaper 表）、**.CSP**（支持 1D pre-LUT 曲线的 CineSpace）、**.VLT**（Panasonic VariCam / Lumix）、**.LOOK**（内含 3D 表的 Iridas / SpeedGrade XML）以及 **.XMP**（仅限 Adobe Lightroom 和 Camera Raw 配置文件中内嵌的 3D LUT）。
   * **色彩配置文件与样式包：** **.ICC** / **.ICM**（带有 A2B0/B2A0 / mft1/mft2/mAB/mBA 标签的设备色彩配置文件）和 **.COSTYLEPACK**（内嵌 **.ICC** 和 **.COSTYLE** 文件的 Capture One 样式包，支持自动解包提取其中的所有查找表）。
-  * **文本 1D LUT：** **.CUBE**、**.CSP**、**.VLT**、**.1DLUT**、**.1DL**、**.ILUT**、**.LUT**、**.ALUT**、**.TXT**、**.DAT**，自动将 1D 曲线展开为 65³ 3D 立方体。
+  * **文本 1D LUT：** **.CUBE**、**.CSP**、**.VLT**、**.1DLUT**、**.1DL**、**.ILUT**、**.LUT**、**.CMS**、**.ALUT**、**.TXT**、**.DAT**，导出时将 1D 曲线直接展开为目标 3D 网格（在 **“匹配源（1:1）”** 模式下展开为 **65³**）。
   * **压缩包与文件夹：** 拖拽时自动递归读取文件夹，以及解压 **ZIP** 压缩包并自动过滤重复项。
+  * **极低内存占用的流式管线：** 1D 查找表在队列中以原始曲线形式保存，导出时逐个文件展开为 3D 网格；大型 3D 查找表（超过 65³）在导入检测完成后立即释放内存，仅在需要时按需加载。
 * **质量控制与诊断：**
   * 检查文件头、色深、色彩模式（排除 CMYK 和灰度图）、正方形比例以及光栅表的有效分辨率。
   * 自动分析 3D 立方体以检测空表（Identity）、噪点与颗粒、锐化（微反差）、曲线断层以及空间不均匀性（暗角、渐变、蒙版）。

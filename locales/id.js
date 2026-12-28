@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Perhatian',
 	importUnsupportedTitle: 'File tidak didukung',
 	importUnsupportedBody: 'Ditemukan file non-LUT saat impor ({count}). Tambahkan ke antrean dengan tanda error?',
+	importLargeZipTitle: 'Arsip ZIP besar',
+	importLargeZipBody: 'Arsip ini berukuran {size}&nbsp;MB dan mungkin tidak muat di memori yang dialokasikan saat diekstrak, sehingga dapat menyebabkan kesalahan.<br><br>Tetap buka arsip?',
 	tipStatusReady: 'Siap dikonversi',
 	tipStatusDone: 'Terkonversi',
 	tipStatusChecking: 'Memeriksa file...',

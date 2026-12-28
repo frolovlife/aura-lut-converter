@@ -1,5 +1,21 @@
 # Version History
 
+## v2.1
+
+### New
+* **Low-memory streaming pipeline.** 1D LUTs are no longer expanded into heavy 3D arrays on import: only the source 1D curve is kept in memory, rendered directly on the GPU in the monitor, and expanded into a 3D grid one file at a time during export. Heavy 3D tables (above 65³, including Hald CLUT Level 12/16 and .CUBE 256³) release RAM right after import validation and load on demand (with a 2-item cache and a micro-debounce when scrolling quickly with the keyboard). Streaming mode slightly slows down batch conversion and opening heavy frames in the monitor, but drastically saves RAM—allowing hundreds of large tables in the queue without affecting DaVinci Resolve, Photoshop, or other memory-intensive apps running alongside.
+* **Heavy LUT loading indicator in the monitor.** When opening large tables, the preview stage (including the split line and handle) smoothly dims with a centered waiting indicator, while the snapshot button and shortcuts are temporarily locked until the frame is ready.
+
+* **Warning when importing large ZIP archives.** When attempting to load an archive larger than 200&nbsp;MB, the app warns in advance about the risk of running out of browser-allocated memory during extraction and asks for confirmation before opening.
+### Changes
+* **Full GPU rendering across the monitor.** Hardware WebGL2 acceleration now covers not only the main preview engine, but also the entire procedural test chart generator.
+* **Adaptive 4K image and HiDPI display support.** The user photo resolution limit in the monitor has been raised to 3840 px (4K), and test chart resolution automatically adapts to the screen pixel density.
+
+### Fixes
+* **.CMS import (FilmLight Nucoda).** Fixed a header detection bug that caused valid .cms files to be rejected as unsupported.
+* **False warnings on 1D LUTs.** Calibrated the discontinuity detector for logarithmic and film 1D curves with a steep initial toe/rise.
+* **UI polish.** Queue file rows now stretch symmetrically when no scrollbar is present and neatly adjust when the scrollbar appears.
+
 ## v2.0
 
 A major architectural overhaul: **Aura LUT Converter** has evolved from a simple utility into a full-featured studio tool for color work, table analysis, and visual inspection.

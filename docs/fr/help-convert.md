@@ -7,7 +7,7 @@
 * **Tables matricielles :** **Hald CLUT** (Level 4–16) et **OBS CLUT** aux formats **PNG** et **TIFF** (8 ou 16 bits).
 * **LUT 3D texte et XML :** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** et LUT 3D intégrées aux profils **.XMP** (Adobe Lightroom / Camera Raw).
 * **Profils colorimétriques et packs de styles :** **.ICC** / **.ICM** et packs de styles Capture One **.COSTYLEPACK**.
-* **LUT 1D texte :** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (déployées automatiquement en un cube 3D complet de 65³).
+* **LUT 1D texte :** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (déployées directement vers la taille de grille 3D de sortie choisie lors de l’exportation, ou vers **65³** en mode **« Identique à la source (1:1) »**).
 * **Dossiers et archives :** dossiers entiers par glisser-déposer et archives **ZIP** avec extraction automatique de toutes les tables prises en charge.
 
 ## Comment effectuer la conversion

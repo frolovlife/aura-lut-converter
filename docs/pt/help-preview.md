@@ -5,8 +5,8 @@ O módulo integrado **Monitor visual** permite avaliar em tempo real o comportam
 ## Cartas de calibração e fotografias próprias
 
 * **9 cartas de calibração integradas.** Escolha na galeria do painel direito tabelas especializadas para diagnosticar rapidamente exposição, contraste, balanço de brancos, tons de pele, suavidade de gradientes e gamas de cor. Passe o cursor sobre o ícone <span data-icon="tipInfo"></span> junto à miniatura para ver exatamente o que observar.
-* **Adição das suas fotografias.** Clique no botão **«+ Foto»** na subsecção **«As minhas fotos»** do painel direito ou arraste até **15 imagens** diretamente para a galeria. As suas fotografias não são enviadas para a Internet e são processadas instantaneamente na memória do navegador; se desejar, pode guardá-las entre sessões nas [definições](help-settings.md).
-* **Escolha da gama de cor de visualização.** Nas definições pode alternar entre **sRGB** e **Display P3** (caso o seu monitor e navegador suportem gama de cor ampla). Pode ler mais sobre as particularidades de ambas as gamas na página sobre as [definições do programa](help-settings.md).
+* **Adição das suas fotografias.** Clique no botão **«+ Foto»** na subsecção **«As minhas fotos»** do painel direito ou arraste até **15 imagens** diretamente para a galeria. As suas fotografias nunca são enviadas para a Internet e são processadas na **GPU (WebGL2)** em tempo real. Se desejar, pode guardá-las entre sessões nas [definições](help-settings.md). As imagens acima de **4K (3840 px)** são reduzidas automaticamente para este limite ao carregar.
+* **Escolha da gama de cor de pré-visualização.** Nas definições pode alternar entre **sRGB** e **Display P3** (se o seu monitor e navegador suportarem gama de cores alargada). Saiba mais sobre as particularidades de ambas as gamas na página sobre as [definições do programa](help-settings.md).
 
 ## Modos de comparação
 
@@ -16,4 +16,4 @@ O módulo integrado **Monitor visual** permite avaliar em tempo real o comportam
 * **Teclas de atalho.** Existem combinações de teclas para percorrer rapidamente os LUT, alternar entre cartas e fotografias, mudar modos de visualização e guardar capturas. Pode consultar a cábula completa na opção **Teclas de atalho** do menu principal.
 
 > [!TIP]
-> **Poupança de recursos em PCs menos potentes:** se trabalha num computador mais lento ou está apenas a percorrer e ordenar uma grande fila de ficheiros sem precisar de ver cada um deles, desligue a visualização e volte a ligá-la apenas quando quiser observar o efeito de um LUT específico. Isto reduzirá a carga causada pelo redesenho frequente de fotografias grandes em alta resolução.
+> **Poupança de recursos em PCs menos potentes:** se trabalha num computador mais lento ou está apenas a percorrer e ordenar uma grande fila de ficheiros sem precisar de ver cada um deles, desligue a visualização e volte a ligá-la apenas quando quiser observar o efeito de um LUT específico. Isto elimina a carga causada pelo redesenho frequente de fotografias 4K e pela leitura do disco de tabelas pesadas (**Hald CLUT Level 12/16**, **.CUBE 256³**), cuja abertura escurece a pré-visualização por 1–2 segundos com um indicador central de espera.

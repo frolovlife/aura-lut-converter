@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Thận trọng',
 	importUnsupportedTitle: 'Tệp không được hỗ trợ',
 	importUnsupportedBody: 'Đã tìm thấy tệp không phải LUT khi nhập ({count}). Thêm chúng vào hàng đợi với dấu báo lỗi?',
+	importLargeZipTitle: 'Tệp nén ZIP lớn',
+	importLargeZipBody: 'Tệp nén có dung lượng {size}&nbsp;MB và có thể không đủ bộ nhớ được cấp phát khi giải nén, dẫn đến lỗi.<br><br>Vẫn mở tệp nén này chứ?',
 	tipStatusReady: 'Sẵn sàng chuyển đổi',
 	tipStatusDone: 'Đã chuyển đổi',
 	tipStatusChecking: 'Đang kiểm tra tệp...',

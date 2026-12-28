@@ -11,8 +11,9 @@ Mô tả chi tiết các tính năng của **Aura LUT Converter**, các định 
   * **Bảng raster Hald CLUT và OBS CLUT:** **PNG** (8/16-bit, RGB/RGBA) và **TIFF** (8/16-bit, RGB/RGBA, không nén hoặc nén **LZW** và **ZIP/Deflate** theo thứ tự byte IBM và Macintosh).
   * **3D LUT văn bản và XML:** **.CUBE** (mọi kích thước khối lập phương và dải DOMAIN_MIN / DOMAIN_MAX, bao gồm dải mở rộng), **.3DL** (tự động nhận diện độ sâu 8/10/12/16-bit, hỗ trợ bảng shaper đầu vào), **.CSP** (CineSpace hỗ trợ đường cong 1D pre-LUT), **.VLT** (Panasonic VariCam / Lumix), **.LOOK** (Iridas / SpeedGrade XML có bảng 3D) và **.XMP** (chỉ hỗ trợ 3D LUT nhúng trong hồ sơ Adobe Lightroom và Camera Raw).
   * **Hồ sơ màu và gói phong cách:** **.ICC** / **.ICM** (hồ sơ màu thiết bị có thẻ A2B0/B2A0 / mft1/mft2/mAB/mBA) và **.COSTYLEPACK** (gói phong cách Capture One chứa tệp **.ICC** và **.COSTYLE** nhúng) với khả năng tự động giải nén toàn bộ bảng màu trong gói.
-  * **1D LUT văn bản:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** tự động mở rộng đường cong 1D thành khối 3D 65³.
+  * **1D LUT văn bản:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** mở rộng trực tiếp đường cong 1D sang lưới 3D đích khi xuất (hoặc sang **65³** ở chế độ **“Giống nguồn (1:1)”**).
   * **Tệp nén và thư mục:** tự động đọc đệ quy thư mục khi kéo thả và giải nén tệp **ZIP** kèm lọc trùng lặp.
+  * **Quy trình xử lý luồng tối ưu bộ nhớ:** các bảng 1D được lưu trong hàng đợi dưới dạng đường cong gốc và chỉ mở rộng thành lưới 3D từng tệp một khi xuất, còn các bảng 3D lớn (trên 65³) giải phóng RAM ngay sau khi kiểm tra lúc nhập và được nạp theo yêu cầu.
 * **Kiểm soát chất lượng và chẩn đoán:**
   * Kiểm tra tiêu đề tệp, độ sâu màu, hệ màu (loại bỏ CMYK và thang độ xám), tỷ lệ vuông và độ phân giải hợp lệ của bảng raster.
   * Tự động phân tích khối 3D để phát hiện bảng trống (identity), nhiễu và hạt phim, tăng độ nét (sharpening / vi tương phản), đứt gãy đường cong và sai lệch không gian (tối góc, dải chuyển sắc, mặt nạ).

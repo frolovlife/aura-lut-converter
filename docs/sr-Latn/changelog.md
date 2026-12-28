@@ -1,5 +1,21 @@
 # Istorija verzija
 
+## v2.1
+
+### Novo
+* **Striming obrada sa minimalnom potrošnjom memorije.** 1D LUT-ovi se pri uvozu više ne šire u velike 3D nizove: u memoriji ostaje samo izvorna 1D kriva, koja se direktno iscrtava na GPU-u u monitoru i preračunava u 3D mrežu fajl po fajl pri izvozu. Teške 3D tabele (preko 65³, uključujući Hald CLUT Level 12/16 i .CUBE 256³) oslobađaju RAM odmah nakon provere pri uvozu i učitavaju se na zahtev (sa kešom za poslednja 2 fajla i mikro-kašnjenjem pri brzom listanju liste tastaturom). Striming režim blago usporava konverziju i otvaranje velikih kadrova u monitoru, ali drastično štedi RAM — omogućavajući držanje stotina teških tabela u redu čekanja bez uticaja na istovremeno pokrenute DaVinci Resolve, Photoshop i druge zahtevne programe.
+* **Indikator učitavanja teških LUT-ova u monitoru.** Pri otvaranju velikih tabela prozor pregleda (uključujući liniju podele i ručicu) blago se zatamnjuje sa centralnim indikatorom čekanja, dok su dugme i prečice za snimak ekrana privremeno zaključani dok kadar ne bude spreman.
+
+* **Upozorenje pri uvozu velikih ZIP arhiva.** Pri pokušaju učitavanja arhive veće od 200&nbsp;MB program unapred upozorava na rizik od nedostatka memorije dodeljene pregledaču tokom raspakivanja i traži potvrdu pre otvaranja.
+### Izmenjeno
+* **Potpuno GPU iscrtavanje u monitoru.** Hardversko WebGL2 ubrzanje sada pokriva ne samo glavni mehanizam pregleda, već i ceo proceduralni generator kalibracionih tabela.
+* **Adaptivna podrška za 4K slike i HiDPI ekrane.** Ograničenje rezolucije korisničkih fotografija u monitoru povećano je na 3840 px (4K), a rezolucija test tabela se automatski prilagođava gustini piksela ekrana.
+
+### Ispravljeno
+* **Uvoz .CMS (FilmLight Nucoda).** Ispravljena je greška u prepoznavanju zaglavlja zbog koje su ispravni .cms fajlovi odbijani kao nepodržani.
+* **Lažna upozorenja na 1D LUT-ovima.** Kalibrisan je detektor prekida za logaritamske i filmske 1D krive sa strmim početnim usponom.
+* **Poliranje interfejsa.** Redovi fajlova u redu čekanja sada se simetrično šire kada nema trake za pomeranje i uredno se skupljaju kada se ona pojavi.
+
 ## v2.0
 
 Veliko arhitektonsko unapređenje: **Aura LUT Converter** je prerastao iz jednostavnog uslužnog programa u punopravan studijski alat za rad sa bojom, analizu tabela i vizuelnu kontrolu.

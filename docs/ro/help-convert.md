@@ -7,7 +7,7 @@
 * **Tabele raster:** **Hald CLUT** (Level 4–16) și **OBS CLUT** în formatele **PNG** și **TIFF** (8 sau 16 biți).
 * **LUT-uri 3D text și XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** și LUT-uri 3D încorporate în profiluri **.XMP** (Adobe Lightroom / Camera Raw).
 * **Profiluri de culoare și pachete de stiluri:** **.ICC** / **.ICM** și pachete de stiluri Capture One **.COSTYLEPACK**.
-* **LUT-uri 1D text:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (se extind automat într-un cub 3D complet de 65³).
+* **LUT 1D text:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (extinse direct la dimensiunea grilei 3D de ieșire selectate la export sau la **65³** în modul **„Ca la sursă (1:1)”**).
 * **Dosare și arhive:** dosare întregi la glisare și fixare și arhive **ZIP** cu extragerea automată a tuturor tabelelor acceptate.
 
 ## Cum se efectuează conversia

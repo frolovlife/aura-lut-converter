@@ -1,5 +1,21 @@
 # Historique des versions
 
+## v2.1
+
+### Nouveautés
+* **Pipeline de traitement en flux à faible consommation mémoire.** Les LUT 1D ne sont plus développées en lourds tableaux 3D lors de l’importation : seule la courbe 1D source est conservée en mémoire, affichée directement sur GPU dans le moniteur et convertie en grille 3D fichier par fichier lors de l’exportation. Les tables 3D volumineuses (au-delà de 65³, dont Hald CLUT Level 12/16 et .CUBE 256³) libèrent la RAM dès la vérification à l’importation et sont chargées à la demande (avec un cache de 2 fichiers et un micro-délai lors du défilement rapide au clavier). Le mode flux ralentit légèrement la conversion et l’ouverture des fichiers lourds dans le moniteur, mais économise considérablement la RAM, permettant de conserver des centaines de tables volumineuses en file d’attente sans nuire à DaVinci Resolve, Photoshop ou d’autres logiciels gourmands.
+* **Indicateur de chargement des LUT lourdes dans le moniteur.** Lors de l’ouverture de tables volumineuses, la zone d’aperçu (ligne de séparation et poignée comprises) s’assombrit légèrement avec un indicateur d’attente central, tandis que le bouton et les raccourcis de capture d’écran sont temporairement verrouillés jusqu’à l’affichage de l’image.
+
+* **Avertissement lors de l’importation d’archives ZIP volumineuses.** Lorsqu’une archive de plus de 200&nbsp;Mo est chargée, l’application prévient à l’avance du risque de dépassement de la mémoire allouée au navigateur lors de l’extraction et demande confirmation avant l’ouverture.
+### Modifications
+* **Rendu entièrement sur GPU dans le moniteur.** L’accélération matérielle WebGL2 couvre désormais non seulement le moteur d’aperçu principal, mais aussi l’ensemble du générateur procédural de mires.
+* **Prise en charge adaptative des images 4K et écrans HiDPI.** La limite de résolution des photos utilisateur dans le moniteur passe à 3840 px (4K), et la résolution des mires s’adapte automatiquement à la densité de pixels de l’écran.
+
+### Corrections
+* **Importation .CMS (FilmLight Nucoda).** Correction d’une erreur de détection d’en-tête qui rejetait des fichiers .cms valides comme non pris en charge.
+* **Fausses alertes sur les LUT 1D.** Calibrage du détecteur de discontinuités pour les courbes 1D logarithmiques et film présentant une montée initiale abrupte.
+* **Finitions de l’interface.** Les lignes de fichiers dans la file d’attente s’étirent désormais symétriquement en l’absence de barre de défilement et s’ajustent proprement lorsqu’elle apparaît.
+
 ## v2.0
 
 Refonte architecturale majeure : **Aura LUT Converter** passe d’un simple utilitaire à un véritable outil de studio pour le travail de la couleur, l’analyse de tables et le contrôle visuel.

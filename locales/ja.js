@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: '注意',
 	importUnsupportedTitle: '非対応のファイル',
 	importUnsupportedBody: 'インポートにLUT以外のファイル（{count}件）が含まれています。エラー印付きでキューに追加しますか？',
+	importLargeZipTitle: '大容量の ZIP アーカイブ',
+	importLargeZipBody: 'アーカイブのサイズは {size}&nbsp;MB で、展開時に割り当てられたメモリに収まらずエラーが発生する可能性があります。<br><br>それでもアーカイブを開きますか？',
 	tipStatusReady: '変換準備完了',
 	tipStatusDone: '変換済み',
 	tipStatusChecking: 'ファイルを確認中...',

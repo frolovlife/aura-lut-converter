@@ -64,7 +64,7 @@ Sí, y&nbsp;sin doble reconversión: en&nbsp;el&nbsp;generador selecciona direct
 </details>
 
 <details>
-<summary>¿Por qué mis 1D&nbsp;LUT se&nbsp;convierten en&nbsp;un cubo 3D&nbsp;de&nbsp;65³?</summary>
+<summary>¿Por qué mis 1D&nbsp;LUT se&nbsp;convierten en&nbsp;un cubo 3D?</summary>
 
-Para que puedas utilizar tus curvas 1D en cualquier programa, cámara o reproductor de streaming sin la menor pérdida de suavidad en las transiciones tonales, el conversor expande automáticamente una tabla 1D en un cubo 3D completo de alta densidad de **65³**.
+Para que puedas utilizar tus curvas 1D en cualquier programa, cámara o reproductor de streaming sin la menor pérdida de suavidad en las transiciones tonales, el conversor expande automáticamente una tabla 1D en un cubo 3D completo. Al elegir un tamaño de malla de salida concreto, la curva 1D se expande directamente a él, mientras que en el modo **«Igual que el origen (1:1)»** se utiliza una malla de alta densidad de **65³**.
 </details>

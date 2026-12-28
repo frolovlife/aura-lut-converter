@@ -1,5 +1,21 @@
 # Istoricul versiunilor
 
+## v2.1
+
+### Noutăți
+* **Flux de procesare în streaming cu consum minim de memorie.** Tabelele 1D LUT nu mai sunt extinse în matrice 3D voluminoase la import: în memorie este păstrată doar curba 1D sursă, randată direct pe GPU în monitor și convertită în grilă 3D fișier cu fișier la export. Tabelele 3D mari (peste 65³, inclusiv Hald CLUT Level 12/16 și .CUBE 256³) eliberează memoria RAM imediat după verificarea la import și se încarcă la cerere (cu cache pentru ultimele 2 fișiere și micro-întârziere la derularea rapidă din tastatură). Modul streaming încetinește ușor conversia și deschiderea cadrelor mari în monitor, dar economisește masiv RAM, permițând păstrarea a sute de tabele voluminoase în coadă fără a afecta DaVinci Resolve, Photoshop sau alte aplicații solicitante.
+* **Indicator de încărcare pentru LUT-uri mari în monitor.** La deschiderea tabelelor voluminoase, zona de previzualizare (inclusiv linia de separare și mânerul) se estompează ușor cu un indicator central de așteptare, iar butonul și scurtăturile pentru captură de ecran sunt blocate temporar până când cadrul este gata.
+
+* **Avertisment la importul arhivelor ZIP mari.** La încercarea de a încărca o arhivă mai mare de 200&nbsp;MB, programul avertizează din timp asupra riscului de epuizare a memoriei alocate browserului la dezarhivare și cere confirmare înainte de deschidere.
+### Modificări
+* **Randare completă pe GPU în monitor.** Accelerarea hardware WebGL2 acoperă acum nu doar motorul principal de previzualizare, ci și întregul generator procedural de mire de calibrare.
+* **Suport adaptiv pentru imagini 4K și ecrane HiDPI.** Limita de rezoluție a fotografiilor utilizatorului în monitor a fost crescută la 3840 px (4K), iar rezoluția mirelor de test se adaptează automat la densitatea de pixeli a ecranului.
+
+### Remedieri
+* **Import .CMS (FilmLight Nucoda).** A fost corectată o eroare de recunoaștere a antetului din cauza căreia fișierele .cms valide erau respinse ca neacceptate.
+* **Avertismente false pentru 1D LUT.** A fost calibrat detectorul de discontinuități pentru curbele 1D logaritmice și de film cu pantă inițială abruptă.
+* **Finisaje ale interfeței.** Rândurile fișierelor din coadă se întind acum simetric atunci când bara de derulare lipsește și se ajustează îngrijit la apariția acesteia.
+
 ## v2.0
 
 Actualizare arhitecturală majoră: **Aura LUT Converter** a evoluat dintr-un simplu utilitar într-un instrument complet de studio pentru lucrul cu culoarea, analiza tabelelor și controlul vizual.

@@ -1,4 +1,3 @@
-import { INTERNAL_GRID_SIZE } from '@core/app-constants.js';
 import { cleanLine, expand1dTo3d } from '@core/math.js';
 import { appendParserLog } from '@core/local-settings.js';
 
@@ -123,13 +122,15 @@ export function parseVlt(text) {
 		}
 
 		const norm = normalizeValues(expected1d);
-		const dstSize = INTERNAL_GRID_SIZE;
+		const dstSize = 65;
 		appendParserLog(`[VLT] mode=1D len=${size1d} bitDepth="${norm.bitLabel.trim() || 'float'}" explicitRange=${hasExplicitRange}`);
 		return {
 			is1dLut: true,
+			curve1d: norm.data,
+			len1d: size1d,
 			autoLutSize: dstSize,
 			bitDepthInfo: `.vlt${norm.bitLabel} 1D→3D (${size1d})`,
-			floatRGB: expand1dTo3d(norm.data, size1d, dstSize)
+			floatRGB: null
 		};
 	}
 

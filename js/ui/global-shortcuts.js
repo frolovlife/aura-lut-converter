@@ -1,5 +1,5 @@
 import { t } from '@core/i18n.js';
-import { isPreviewDisabled, setSplitViewMode, captureSnapshot } from '@core/visual-monitor.js';
+import { isPreviewDisabled, setSplitViewMode, captureSnapshot } from '@core/monitor-controller.js';
 import { syncAllSelects } from '@ui/custom-dropdown.js';
 import { isDocsOpen, openDocs } from '@ui/modal-md.js';
 import { openDialog, handleDialogKeydown } from '@ui/modal-dialog.js';

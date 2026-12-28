@@ -64,7 +64,7 @@ Da, și&nbsp;fără dublă conversie: în&nbsp;generator selectează direct etal
 </details>
 
 <details>
-<summary>De&nbsp;ce 1D&nbsp;LUT-urile mele sunt convertite într-un cub 3D&nbsp;de&nbsp;65³?</summary>
+<summary>De&nbsp;ce 1D&nbsp;LUT-urile mele sunt convertite într-un cub 3D?</summary>
 
-Pentru a putea folosi curbele dvs. 1D în orice programe, camere și playere de streaming fără cea mai mică pierdere a fluidității tranzițiilor tonale, convertorul extinde automat tabelul 1D într-un cub 3D complet de înaltă densitate de **65³**.
+Pentru a putea folosi curbele dvs. 1D în orice programe, camere și playere de streaming fără cea mai mică pierdere a fluidității tranzițiilor tonale, convertorul extinde automat tabelul 1D într-un cub 3D complet. La alegerea unei dimensiuni specifice a grilei de ieșire, curba 1D este extinsă direct în aceasta, iar în modul **„Ca la sursă (1:1)”** se folosește o grilă de înaltă densitate de **65³**.
 </details>

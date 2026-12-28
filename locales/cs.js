@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Opatrně',
 	importUnsupportedTitle: 'Nepodporované soubory',
 	importUnsupportedBody: 'Při importu byly nalezeny soubory, které nejsou LUT ({count}). Přidat je do fronty označené chybou?',
+	importLargeZipTitle: 'Velký ZIP archiv',
+	importLargeZipBody: 'Archiv zabírá {size}&nbsp;MB a při rozbalování se nemusí vejít do vyhrazené paměti, což může způsobit chybu.<br><br>Přesto archiv otevřít?',
 	tipStatusReady: 'Připraveno ke konverzi',
 	tipStatusDone: 'Zkonvertováno',
 	tipStatusChecking: 'Kontrola souboru...',

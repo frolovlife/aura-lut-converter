@@ -7,7 +7,7 @@
 * **Raster tables:** **Hald CLUT** (Level 4–16) and **OBS CLUT** in **PNG** and **TIFF** formats (8-bit or 16-bit).
 * **Text & XML 3D LUTs:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK**, and embedded 3D LUTs from **.XMP** profiles (Adobe Lightroom / Camera Raw).
 * **Color profiles & style packs:** **.ICC** / **.ICM** and Capture One **.COSTYLEPACK** style packs.
-* **Text 1D LUTs:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (automatically expanded into a full 65³ 3D cube).
+* **Text 1D LUTs:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (expanded directly into the selected output 3D grid size on export, or into **65³** in **“Match Source (1:1)”** mode).
 * **Folders & archives:** entire folders via drag-and-drop and **ZIP** archives with automatic extraction of all supported tables.
 
 ## How to Convert LUTs

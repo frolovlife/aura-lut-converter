@@ -5,8 +5,8 @@ Mô-đun tích hợp **Màn hình trực quan** cho phép bạn đánh giá hi�
 ## Bảng hiệu chuẩn và ảnh của bạn
 
 * **9 bảng hiệu chuẩn tích hợp.** Chọn trong thư viện ở bảng bên phải các bảng chuyên dụng để chẩn đoán nhanh độ phơi sáng, tương phản, cân bằng trắng, tông màu da, độ mượt dải chuyển sắc và không gian màu. Di chuột qua biểu tượng <span data-icon="tipInfo"></span> cạnh hình thu nhỏ để xem gợi ý cần quan sát điểm nào.
-* **Thêm ảnh của riêng bạn.** Nhấn nút **«+ Ảnh»** trong mục con **«Ảnh của tôi»** ở bảng bên phải hoặc kéo thả tối đa **15 hình ảnh** trực tiếp vào thư viện. Ảnh của bạn không được gửi lên internet mà xử lý tức thì trong bộ nhớ trình duyệt, đồng thời bạn có thể lưu giữ chúng giữa các phiên làm việc trong phần [cài đặt](help-settings.md) nếu muốn.
-* **Chọn không gian màu xem trước.** Trong phần cài đặt, bạn có thể chuyển đổi giữa **sRGB** và **Display P3** (nếu màn hình và trình duyệt của bạn hỗ trợ dải màu rộng). Bạn có thể đọc thêm về đặc điểm làm việc với cả hai dải màu tại trang [cài đặt chương trình](help-settings.md).
+* **Thêm ảnh của riêng bạn.** Nhấn nút **«+ Ảnh»** trong mục con **«Ảnh của tôi»** ở bảng bên phải hoặc kéo thả tối đa **15 hình ảnh** trực tiếp vào thư viện. Ảnh của bạn không bao giờ được tải lên mạng và được xử lý trên **GPU (WebGL2)** theo thời gian thực. Nếu muốn, bạn có thể lưu ảnh giữa các phiên làm việc trong phần [cài đặt](help-settings.md). Ảnh có độ phân giải trên **4K (3840 px)** sẽ tự động thu nhỏ về giới hạn này khi tải.
+* **Chọn dải màu xem trước.** Trong phần cài đặt, bạn có thể chuyển đổi giữa **sRGB** và **Display P3** (nếu màn hình và trình duyệt hỗ trợ dải màu rộng). Xem thêm chi tiết về cách làm việc với cả hai dải màu tại trang [cài đặt chương trình](help-settings.md).
 
 ## Các chế độ so sánh
 
@@ -16,4 +16,4 @@ Mô-đun tích hợp **Màn hình trực quan** cho phép bạn đánh giá hi�
 * **Phím tắt.** Có sẵn các tổ hợp phím để duyệt nhanh LUT, chuyển đổi bảng màu và ảnh, thay đổi chế độ xem và lưu ảnh chụp. Bạn có thể xem toàn bộ bảng tra cứu tại mục **Phím tắt** trên menu chính.
 
 > [!TIP]
-> **Tiết kiệm tài nguyên trên máy tính cấu hình yếu:** nếu bạn làm việc trên máy tính chậm hoặc chỉ đang lướt qua và sắp xếp một hàng đợi tệp lớn mà không cần xem từng tệp một, hãy tắt chế độ xem và chỉ bật lại khi muốn kiểm tra tác dụng của một LUT cụ thể trong danh sách. Điều này sẽ giảm tải do việc vẽ lại liên tục các bức ảnh lớn độ phân giải cao.
+> **Tiết kiệm tài nguyên trên máy tính cấu hình yếu:** nếu bạn làm việc trên máy tính chậm hoặc chỉ đang lướt qua và sắp xếp một hàng đợi tệp lớn mà không cần xem từng tệp một, hãy tắt chế độ xem và chỉ bật lại khi muốn kiểm tra tác dụng của một LUT cụ thể trong danh sách. Điều này giúp giảm tải do vẽ lại liên tục ảnh 4K và nạp các bảng lớn từ ổ đĩa (**Hald CLUT Level 12/16**, **.CUBE 256³**), vốn làm vùng xem trước tối nhẹ 1–2 giây với biểu tượng chờ ở chính giữa khi mở.

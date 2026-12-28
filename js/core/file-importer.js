@@ -1,4 +1,5 @@
 import { t } from '@core/i18n.js';
+import { expand1dTo3d } from '@core/math.js';
 import { openDialog } from '@ui/modal-dialog.js';
 import {
 	ALLOWED_HALD_SIZES,
@@ -36,16 +37,25 @@ function isBinaryBuffer(buf) {
 	return false;
 }
 
-export async function decodeFile(file) {
+export async function decodeFile(file, { keepHeavyFloat = false } = {}) {
 	const ext = file.name.split('.').pop().toLowerCase();
 	const baseName = file.name.replace(/\.[^/.]+$/, '');
 
 	if (TEXT_LUT_EXTS.includes(ext)) {
 		const headBuf = await file.slice(0, 8192).arrayBuffer();
-		if (isBinaryBuffer(headBuf)) {
-			throw { key: 'errUnsupported', message: 'Binary file with text LUT extension' };
+		const headBytes = new Uint8Array(headBuf);
+		const isUtf16Le = headBytes.length >= 2 && headBytes[0] === 0xFF && headBytes[1] === 0xFE;
+		const isUtf16Be = headBytes.length >= 2 && headBytes[0] === 0xFE && headBytes[1] === 0xFF;
+		let text = '';
+		if (isUtf16Le || isUtf16Be) {
+			const fullBuf = await file.arrayBuffer();
+			text = new TextDecoder(isUtf16Le ? 'utf-16le' : 'utf-16be').decode(fullBuf);
+		} else {
+			if (isBinaryBuffer(headBuf)) {
+				throw { key: 'errUnsupported', message: 'Binary file with text LUT extension' };
+			}
+			text = await file.text();
 		}
-		const text = await file.text();
 		const parsed = ext === 'cube'
 			? parseCube(text)
 			: ext === '3dl'
@@ -62,9 +72,18 @@ export async function decodeFile(file) {
 
 		const is1d = Boolean(parsed.is1dLut);
 		const warnings = Array.isArray(parsed.initialWarnings) ? parsed.initialWarnings.slice() : [];
-		for (const w of analyzeHald(parsed.floatRGB, parsed.autoLutSize, is1d)) {
-			if (!warnings.includes(w)) warnings.push(w);
+		let diagRgb = parsed.floatRGB;
+		let diagSize = parsed.autoLutSize;
+		if (!diagRgb && is1d && parsed.curve1d && parsed.len1d > 1) {
+			diagSize = 33;
+			diagRgb = expand1dTo3d(parsed.curve1d, parsed.len1d, diagSize);
 		}
+		if (diagRgb) {
+			for (const w of analyzeHald(diagRgb, diagSize)) {
+				if (!warnings.includes(w)) warnings.push(w);
+			}
+		}
+		const isHeavyText3d = !keepHeavyFloat && !is1d && parsed.autoLutSize > 65;
 		const result = {
 			rawFile: file,
 			name: file.name,
@@ -73,7 +92,9 @@ export async function decodeFile(file) {
 			isLutFile: true,
 			autoLutSize: parsed.autoLutSize,
 			bitDepthInfo: parsed.bitDepthInfo,
-			floatRGB: parsed.floatRGB,
+			floatRGB: isHeavyText3d ? null : parsed.floatRGB,
+			curve1d: parsed.curve1d || null,
+			len1d: parsed.len1d || 0,
 			warnings: warnings,
 			is1dLut: is1d,
 			isXmp: ext === 'xmp'
@@ -102,14 +123,16 @@ export async function decodeFile(file) {
 		const warnings = parsed.initialWarnings && parsed.initialWarnings.length
 			? [...parsed.initialWarnings, ...diagWarnings]
 			: diagWarnings;
+		const isHeavy = !keepHeavyFloat && parsed.autoLutSize > 65;
 		return {
+			rawFile: file,
 			name: file.name,
 			baseName: baseName,
 			srcExt: ext,
 			isLutFile: true,
 			autoLutSize: parsed.autoLutSize,
 			bitDepthInfo: parsed.bitDepthInfo,
-			floatRGB: parsed.floatRGB,
+			floatRGB: isHeavy ? null : parsed.floatRGB,
 			warnings: warnings
 		};
 	}
@@ -130,7 +153,9 @@ export async function decodeFile(file) {
 	const obsRes = detectAndUnpackObs(res.floatRGB, res.width, res.height);
 	const finalRGB = obsRes ? obsRes.floatRGB : res.floatRGB;
 	const warnings = analyzeHald(finalRGB, sz);
+	const isHeavy = !keepHeavyFloat && sz > 65;
 	return {
+		rawFile: file,
 		name: file.name,
 		baseName: baseName,
 		srcExt: ext,
@@ -140,7 +165,7 @@ export async function decodeFile(file) {
 		height: res.height,
 		autoLutSize: sz,
 		bitDepthInfo: res.bitDepthInfo,
-		floatRGB: finalRGB,
+		floatRGB: isHeavy ? null : finalRGB,
 		warnings: warnings
 	};
 }
@@ -225,6 +250,15 @@ export async function importFiles(files, { onStatus, onBatchDone } = {}) {
 				expanded.push({ __packError: f, err: err });
 			}
 		} else if (ext === 'zip') {
+			if (f.size > 200 * 1024 * 1024) {
+				const sizeMb = Math.round(f.size / (1024 * 1024));
+				const proceed = await openDialog(t('importLargeZipBody', { size: sizeMb }), {
+					title: t('importLargeZipTitle'),
+					icon: 'warn',
+					defaultNo: true
+				});
+				if (!proceed) continue;
+			}
 			try {
 				const inner = await expandZipArchive(f);
 				if (inner.length > 0) {
@@ -315,14 +349,18 @@ export async function importFiles(files, { onStatus, onBatchDone } = {}) {
 			upsertDecodedFile(entry.sig, displayName, dec);
 			const warnStr = dec.warnings && dec.warnings.length ? ` warnings=[${dec.warnings.join(',')}]` : '';
 			const s = dec.autoLutSize;
-			const m = s - 1;
-			const h = Math.floor(m / 2);
 			const fRgb = dec.floatRGB;
-			const pt = (r, g, b) => {
-				const idx = (b * s * s + g * s + r) * 3;
-				return `(${fRgb[idx].toFixed(3)},${fRgb[idx + 1].toFixed(3)},${fRgb[idx + 2].toFixed(3)})`;
-			};
-			appendParserLog(`[IMPORT OK] ${displayName} -> ${dec.bitDepthInfo} ${s}³${warnStr} | K=${pt(0, 0, 0)} M=${pt(h, h, h)} R=${pt(m, 0, 0)} G=${pt(0, m, 0)} B=${pt(0, 0, m)} W=${pt(m, m, m)}`);
+			if (fRgb) {
+				const m = s - 1;
+				const h = Math.floor(m / 2);
+				const pt = (r, g, b) => {
+					const idx = (b * s * s + g * s + r) * 3;
+					return `(${fRgb[idx].toFixed(3)},${fRgb[idx + 1].toFixed(3)},${fRgb[idx + 2].toFixed(3)})`;
+				};
+				appendParserLog(`[IMPORT OK] ${displayName} -> ${dec.bitDepthInfo} ${s}³${warnStr} | K=${pt(0, 0, 0)} M=${pt(h, h, h)} R=${pt(m, 0, 0)} G=${pt(0, m, 0)} B=${pt(0, 0, m)} W=${pt(m, m, m)}`);
+			} else {
+				appendParserLog(`[IMPORT OK] ${displayName} -> ${dec.bitDepthInfo} ${s}³${warnStr}`);
+			}
 			if (dec.extraLut) {
 				const stem = displayName.replace(/\.[^/.]+$/, '');
 				const profName = `${stem}${dec.extraLut.suffix}.xmp`;
@@ -332,6 +370,6 @@ export async function importFiles(files, { onStatus, onBatchDone } = {}) {
 		}
 	}
 
-	onBatchDone?.();
 	finalizeBatchImport();
+	onBatchDone?.();
 }

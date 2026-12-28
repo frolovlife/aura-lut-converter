@@ -2,6 +2,7 @@ import { t } from '@core/i18n.js';
 import { TEXT_LUT_EXTS, ICC_EXTS } from '@core/app-constants.js';
 import { ICONS } from '@ui/gfx-glyphs.js';
 
+
 let parsedFiles = [];
 let nextFileId = 1;
 let activeId = null;
@@ -14,6 +15,7 @@ let hooks = {};
 
 function syncQueueScrollAndMarquee() {
 	if (!els.fileListEl) return;
+	els.fileListEl.classList.toggle('has-scrollbar', els.fileListEl.scrollHeight > els.fileListEl.clientHeight);
 	els.fileListEl.querySelectorAll('.file-item-left').forEach(wrap => {
 		const nameEl = wrap.querySelector('.file-item-name');
 		if (!nameEl) return;
@@ -226,7 +228,19 @@ export function invertSelection() {
 	syncSelectionUI();
 }
 
+function releaseItemMemory(item) {
+	if (!item) return;
+	item.floatRGB = null;
+	item.curve1d = null;
+	item.rawFile = null;
+	if (item.extraLut) {
+		item.extraLut.floatRGB = null;
+		item.extraLut = null;
+	}
+}
+
 export function clearQueue() {
+	parsedFiles.forEach(releaseItemMemory);
 	parsedFiles = [];
 	activeId = null;
 	anchorId = null;
@@ -305,6 +319,7 @@ export function removeFileById(id) {
 	const wasActive = (id === activeId);
 	if (id === anchorId) anchorId = null;
 	selectedIds.delete(id);
+	releaseItemMemory(parsedFiles[idx]);
 	parsedFiles.splice(idx, 1);
 
 	if (wasActive) {
@@ -326,7 +341,12 @@ export function removeSelectedFiles() {
 	const firstRemovedIdx = parsedFiles.findIndex(x => selectedIds.has(x.id));
 	const wasActiveRemoved = activeId !== null && selectedIds.has(activeId);
 	if (anchorId !== null && selectedIds.has(anchorId)) anchorId = null;
-	parsedFiles = parsedFiles.filter(x => !selectedIds.has(x.id));
+	const kept = [];
+	for (const x of parsedFiles) {
+		if (selectedIds.has(x.id)) releaseItemMemory(x);
+		else kept.push(x);
+	}
+	parsedFiles = kept;
 	selectedIds.clear();
 
 	if (!parsedFiles.length) {
@@ -362,7 +382,10 @@ export function removeInvalidFiles() {
 	const removedIds = new Set();
 	for (const f of parsedFiles) {
 		if (isItemClean(f)) validFiles.push(f);
-		else removedIds.add(f.id);
+		else {
+			removedIds.add(f.id);
+			releaseItemMemory(f);
+		}
 	}
 
 	const wasActiveRemoved = activeId !== null && removedIds.has(activeId);
@@ -591,8 +614,8 @@ export function renderQueue() {
 			attachStatusTip('st-err-box', ICONS.queueErr, t('tipItemDuplicate', { fmt: formatLabel(exts.at(0)), src: item.autoLutSize }));
 		} else {
 			if (item.isLutFile) {
-				let lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|csp|vlt|look|xmp|1dlut|1dl|ilut|lut|txt|dat|alut|icc|icm|costylepack)/i, (_, ext) => ext.toUpperCase());
-				let rawStr = /\+\s*(?:3D|1D)\b/i.test(lutMeta) ? lutMeta : `${lutMeta} ${item.autoLutSize}³`;
+				let lutMeta = (item.bitDepthInfo || '').replace(/^\.(cube|3dl|csp|vlt|look|xmp|cms|1dlut|1dl|ilut|lut|txt|dat|alut|icc|icm|costylepack)/i, (_, ext) => ext.toUpperCase());
+				let rawStr = (item.is1dLut || /\+\s*(?:3D|1D)\b/i.test(lutMeta)) ? lutMeta : `${lutMeta} ${item.autoLutSize}³`;
 				rawStr = rawStr
 					.replace(/\b1D\s*\((\d+)\)\s*\+\s*3D\b/i, '$1\u00A0(1D)')
 					.replace(/\b1D\s*(?:→|->)\s*3D\s*\((\d+)\)(?:\s*\d+³)?/i, '$1\u00A0(1D)')
@@ -649,6 +672,7 @@ export function renderQueue() {
 			? t('btnConvertSingle', { fmt: fmtText })
 			: t('btnConvertBatch', { count: valid, fmt: fmtText });
 	}
+	syncQueueScrollAndMarquee();
 	requestAnimationFrame(syncQueueScrollAndMarquee);
 	hooks.onAfterRender?.();
 }

@@ -1,5 +1,21 @@
 # Sürüm Geçmişi
 
+## v2.1
+
+### Yenilikler
+* **Minimum bellek tüketimli akış (streaming) işleme hattı.** 1D LUT’lar içe aktarma sırasında artık ağır 3D dizilere genişletilmez: bellekte yalnızca kaynak 1D eğrisi tutulur, monitörde doğrudan GPU üzerinde çizilir ve dışa aktarma sırasında dosya bazında 3D ızgaraya dönüştürülür. Ağır 3D tablolar (65³ üzeri, Hald CLUT Level 12/16 ve .CUBE 256³ dahil) içe aktarma doğrulamasından hemen sonra RAM’i serbest bırakır ve isteğe bağlı olarak yüklenir (son 2 dosya için önbellek ve klavyeyle hızlı gezinmede mikro gecikme ile). Akış modu dönüştürmeyi ve monitörde büyük karelerin açılmasını biraz yavaşlatsa da RAM’den büyük ölçüde tasarruf sağlar; böylece aynı anda çalışan DaVinci Resolve, Photoshop ve diğer bellek yoğun programları etkilemeden kuyrukta yüzlerce ağır tablo tutulabilir.
+* **Monitörde ağır LUT yükleme göstergesi.** Büyük tablolar açılırken önizleme alanı (bölme çizgisi ve tutamaç dahil) ortada bir bekleme göstergesiyle hafifçe kararır ve kare hazır olana kadar ekran görüntüsü düğmesi ile kısayolları geçici olarak kilitlenir.
+
+* **Büyük ZIP arşivlerini içe aktarırken uyarı.** 200&nbsp;MB’tan büyük bir arşiv yüklenmeye çalışıldığında program, ayıklama sırasında tarayıcıya ayrılan belleğin yetersiz kalma riskine karşı önceden uyarır ve açmadan önce onay ister.
+### Değişiklikler
+* **Monitörde tam GPU çizimi.** Donanım hızlandırmalı WebGL2 artık yalnızca ana önizleme motorunu değil, prosedürel test tablosu oluşturucusunun tamamını da kapsar.
+* **4K görüntüler ve HiDPI ekranlar için uyarlanabilir destek.** Monitördeki kullanıcı fotoğraflarının çözünürlük sınırı 3840 px (4K) değerine yükseltildi ve test tablolarının çözünürlüğü ekran piksel yoğunluğuna otomatik olarak uyum sağlar.
+
+### Düzeltmeler
+* **.CMS içe aktarma (FilmLight Nucoda).** Geçerli .cms dosyalarının desteklenmiyor olarak reddedilmesine yol açan üstbilgi tanıma hatası düzeltildi.
+* **1D LUT’larda hatalı uyarılar.** Başlangıç eğimi dik olan logaritmik ve film 1D eğrileri için süreksizlik algılayıcı kalibre edildi.
+* **Arayüz iyileştirmeleri.** Kuyruktaki dosya satırları artık kaydırma çubuğu yokken simetrik olarak genişler ve kaydırma çubuğu göründüğünde düzgün biçimde daralır.
+
 ## v2.0
 
 Büyük mimari güncelleme: **Aura LUT Converter**, basit bir yardımcı programdan renk çalışması, tablo analizi ve görsel kontrol için tam donanımlı bir stüdyo aracına dönüştü.

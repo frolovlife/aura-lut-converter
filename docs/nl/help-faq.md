@@ -64,7 +64,7 @@ Ja, en&nbsp;zonder dubbele herconversie: selecteer in&nbsp;de&nbsp;generator dir
 </details>
 
 <details>
-<summary>Waarom worden mijn 1D-LUT’s geconverteerd naar een 65³-3D-kubus?</summary>
+<summary>Waarom worden mijn 1D-LUT’s geconverteerd naar een 3D-kubus?</summary>
 
-Zodat u uw 1D-curven in elke software, camera en streaming-speler kunt gebruiken zonder het minste verlies aan vloeiende toonovergangen, vouwt de converter een 1D-tabel automatisch uit tot een volwaardige 3D-kubus met hoge dichtheid van **65³**.
+Zodat u uw 1D-curven in elke software, camera en streaming-speler kunt gebruiken zonder het minste verlies aan vloeiende toonovergangen, vouwt de converter een 1D-tabel automatisch uit tot een volwaardige 3D-kubus. Wanneer een specifieke uitvoerrastergrootte is gekozen, wordt de 1D-curve daar direct in uitgevouwen; in de modus **‘Gelijk aan bron (1:1)’** wordt een raster met hoge dichtheid van **65³** gebruikt.
 </details>

@@ -64,7 +64,7 @@ Tak, i&nbsp;to bez podwójnej konwersji: w&nbsp;generatorze wybierz od&nbsp;razu
 </details>
 
 <details>
-<summary>Dlaczego moje 1D&nbsp;LUT-y są konwertowane na&nbsp;sześcian 3D&nbsp;65³?</summary>
+<summary>Dlaczego moje 1D&nbsp;LUT-y są konwertowane na&nbsp;sześcian 3D?</summary>
 
-Abyś mógł korzystać ze swoich krzywych 1D w dowolnych programach, kamerach i odtwarzaczach streamingowych bez najmniejszej utraty płynności przejść tonalnych, konwerter automatycznie rozwija tablicę 1D w pełnoprawny sześcian 3D o wysokiej gęstości **65³**.
+Abyś mógł korzystać ze swoich krzywych 1D w dowolnych programach, kamerach i odtwarzaczach streamingowych bez najmniejszej utraty płynności przejść tonalnych, konwerter automatycznie rozwija tablicę 1D w pełnoprawny sześcian 3D. Po wybraniu konkretnego rozmiaru wyjściowej siatki krzywa 1D jest rozwijana bezpośrednio do niego, a w trybie **„Jak w źródle (1:1)”** używana jest siatka o wysokiej gęstości **65³**.
 </details>

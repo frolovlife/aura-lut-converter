@@ -21,15 +21,15 @@ Ces outils agissent strictement pixel par&nbsp;pixel&nbsp;— ils modifient la&n
 
 Ces outils reposent sur&nbsp;des&nbsp;algorithmes adaptatifs ou&nbsp;non linéaires. Lorsqu’ils sont inscrits dans&nbsp;une grille LUT, ils perdent leur souplesse et&nbsp;faussent les images réelles&nbsp;:
 * **Contrast (Contraste)**&nbsp;— applique une courbe adaptative qui dépasse la&nbsp;plage tonale visible.
-  *Par&nbsp;quoi remplacer&nbsp;:* incurver délicatement le bas et le haut de la **Tone Curve**.
-* **Vibrance**&nbsp;— protège les teints de&nbsp;peau, mais dans une LUT cette protection est simplifiée, ce qui peut rendre les visages trop orangés.
-  *Par quoi remplacer :* remettre à 0 et augmenter la saturation de chaque couleur dans **HSL**.
-* **Highlights et Shadows (Hautes lumières et Ombres)** — dans Lightroom, ils agissent localement (en analysant les zones voisines pour préserver les détails). Dans une LUT, ils se comportent comme une courbe grossière qui aplatit l’image.
-  *Par quoi remplacer :* modeler doucement le bas et le haut dans la **Tone Curve**.
-* **Whites et Blacks (Blancs et Noirs)** — gèrent l’écrêtage de luminance, ce qui exagère ou écrase souvent le contraste aux extrémités lors de la conversion en LUT.
-  *Par quoi remplacer :* déplacer les points extrêmes dans la **Tone Curve**.
-* **Profile (Profil d’appareil photo tout en haut)** — les profils personnalisés ou d’appareil (*Camera Standard*, *Vivid*, etc.) contiennent des LUT et courbes intégrées qui ne s’appliquent pas à la mire PNG Hald CLUT. Si le préréglage utilise un profil de base neutre (**Adobe Standard** / **Color**), tout est bon ; s’il utilise un profil d’appareil, le contraste et les teintes peuvent changer sur le PNG.
-* **Temp et Tint en Kelvins (Balance des blancs RAW)** — si le préréglage enregistrait la balance des blancs en Kelvins absolus (par exemple *As Shot* ou 5500 K), son application sur un PNG peut déplacer le curseur **Temp** (-100…+100) différemment que sur un RAW. Vérifiez toujours visuellement que la chaleur de la mire Hald correspond à la photo de référence.
+  *Par&nbsp;quoi remplacer&nbsp;:* incurver délicatement le&nbsp;bas et&nbsp;le&nbsp;haut de&nbsp;la&nbsp;**Tone Curve**.
+* **Vibrance**&nbsp;— protège les teints de&nbsp;peau, mais dans&nbsp;une LUT cette protection est&nbsp;simplifiée, ce&nbsp;qui peut rendre les visages trop orangés.
+  *Par&nbsp;quoi remplacer&nbsp;:* remettre à&nbsp;0&nbsp;et&nbsp;augmenter la&nbsp;saturation de&nbsp;chaque couleur dans&nbsp;**HSL**.
+* **Highlights et&nbsp;Shadows (Hautes lumières et&nbsp;Ombres)**&nbsp;— dans&nbsp;Lightroom, ils agissent localement (en&nbsp;analysant les zones voisines pour&nbsp;préserver les détails). Dans&nbsp;une LUT, ils se&nbsp;comportent comme une courbe grossière qui aplatit l’image.
+  *Par&nbsp;quoi remplacer&nbsp;:* modeler doucement le&nbsp;bas et&nbsp;le&nbsp;haut dans&nbsp;la&nbsp;**Tone Curve**.
+* **Whites et&nbsp;Blacks (Blancs et&nbsp;Noirs)**&nbsp;— gèrent l’écrêtage de&nbsp;luminance, ce&nbsp;qui exagère ou&nbsp;écrase souvent le&nbsp;contraste aux extrémités lors de&nbsp;la&nbsp;conversion en&nbsp;LUT.
+  *Par&nbsp;quoi remplacer&nbsp;:* déplacer les points extrêmes dans&nbsp;la&nbsp;**Tone Curve**.
+* **Profile (Profil d’appareil photo tout en&nbsp;haut)**&nbsp;— les profils personnalisés ou&nbsp;d’appareil (*Camera Standard*, *Vivid*, etc.) contiennent des&nbsp;LUT et&nbsp;courbes intégrées qui ne&nbsp;s’appliquent pas à&nbsp;la&nbsp;mire PNG Hald CLUT. Si&nbsp;le&nbsp;préréglage utilise un&nbsp;profil de&nbsp;base neutre (**Adobe Standard**&nbsp;/ **Color**), tout est&nbsp;bon&nbsp;; s’il utilise un&nbsp;profil d’appareil, le&nbsp;contraste et&nbsp;les teintes peuvent changer sur&nbsp;le&nbsp;PNG.
+* **Temp et&nbsp;Tint en&nbsp;Kelvins (Balance des&nbsp;blancs RAW)**&nbsp;— si&nbsp;le&nbsp;préréglage enregistrait la&nbsp;balance des&nbsp;blancs en&nbsp;Kelvins absolus (par&nbsp;exemple *As&nbsp;Shot* ou&nbsp;5500&nbsp;K), son application sur&nbsp;un&nbsp;PNG peut déplacer le&nbsp;curseur **Temp** (-100…+100) différemment que sur&nbsp;un&nbsp;RAW. Vérifiez toujours visuellement que la&nbsp;chaleur de&nbsp;la&nbsp;mire Hald correspond à&nbsp;la&nbsp;photo de&nbsp;référence.
 
 ## 3. Ne&nbsp;se transfèrent pas ou&nbsp;cassent la&nbsp;LUT (à&nbsp;désactiver impérativement)
 
@@ -48,13 +48,13 @@ Ces outils analysent les pixels voisins, la&nbsp;géométrie de&nbsp;l’image o
 1. Importez dans&nbsp;**Lightroom Classic** la&nbsp;mire de&nbsp;référence **Hald CLUT** (ou&nbsp;**OBS CLUT**) générée dans&nbsp;**Aura LUT Converter**.
 2. Dans&nbsp;le&nbsp;module **Develop**, vérifiez sous **Basic&nbsp;→ Profile** que le&nbsp;profil de&nbsp;base **Adobe Standard** (ou&nbsp;**Color**) est&nbsp;sélectionné.
 3. Appliquez le&nbsp;préréglage souhaité, puis remettez à&nbsp;zéro toutes les corrections spatiales et&nbsp;adaptatives&nbsp;: **Contrast**, **Vibrance**, **Highlights**, **Shadows**, **Whites**, **Blacks**, **Texture**, **Clarity**, **Dehaze**, **Vignetting**, **Grain**, et&nbsp;supprimez tous les masques locaux et&nbsp;IA.
-4. Pour&nbsp;affiner les couleurs et&nbsp;le&nbsp;contraste, utilisez uniquement **White Balance**, **Exposure**, **Saturation**, **Tone Curve**, **HSL / Color Mixer**, **Color Grading**, **Calibration** et **Black & White**.
-5. Ouvrez la fenêtre d’exportation (**File → Export**) et vérifiez 4 paramètres obligatoires :
-   * **File Settings → Image Format :** strictement **PNG** ou **TIFF** (non compressé ou avec **LZW / ZIP**).
-   * **File Settings → Color Space & Bit Depth :** strictement **sRGB** et **16 bits/component**.
-   * **Image Sizing → Resize to Fit :** **décocher** (la case doit être décochée pour conserver la résolution exacte de la mire, par exemple 512×512 px).
-   * **Output Sharpening → Sharpen For :** **décocher** (netteté de sortie désactivée).
-6. Convertissez le fichier obtenu en **.CUBE** (ou autre format souhaité) dans **Aura LUT Converter**.
+4. Pour&nbsp;affiner les couleurs et&nbsp;le&nbsp;contraste, utilisez uniquement **White Balance**, **Exposure**, **Saturation**, **Tone Curve**, **HSL&nbsp;/ Color Mixer**, **Color Grading**, **Calibration** et&nbsp;**Black&nbsp;&&nbsp;White**.
+5. Ouvrez la&nbsp;fenêtre d’exportation (**File&nbsp;→ Export**) et&nbsp;vérifiez 4&nbsp;paramètres obligatoires&nbsp;:
+   * **File Settings&nbsp;→ Image Format&nbsp;:** strictement **PNG** ou&nbsp;**TIFF** (non compressé ou&nbsp;avec **LZW&nbsp;/ ZIP**).
+   * **File Settings&nbsp;→ Color Space &&nbsp;Bit Depth&nbsp;:** strictement **sRGB** et&nbsp;**16&nbsp;bits/component**.
+   * **Image Sizing&nbsp;→ Resize to&nbsp;Fit&nbsp;:** **décocher** (la&nbsp;case doit être décochée pour&nbsp;conserver la&nbsp;résolution exacte de&nbsp;la&nbsp;mire, par&nbsp;exemple 512×512&nbsp;px).
+   * **Output Sharpening&nbsp;→ Sharpen For&nbsp;:** **décocher** (netteté de&nbsp;sortie désactivée).
+6. Convertissez le&nbsp;fichier obtenu en&nbsp;**.CUBE** (ou&nbsp;autre format souhaité) dans&nbsp;**Aura LUT Converter**.
 
 > [!TIP]
-> **Astuce pratique pour un ajustement colorimétrique précis :** l’œil humain ne perçoit pas les couleurs sur les carrés colorés d’un Hald CLUT comme le fait le calcul mathématique. Il est donc bien plus pratique d’ajuster le préréglage sur une photo témoin importée dans Lightroom en tant qu’**image matricielle (PNG ou TIFF 16 bits en sRGB)** et non en RAW. Cette image passe par exactement le même moteur colorimétrique que la mire Hald CLUT : activez l’affichage de référence (**Reference View**, touche <kbd>Shift</kbd> + <kbd>R</kbd>), alignez les courbes et teintes du PNG/TIFF témoin sur le préréglage RAW d’origine, puis copiez simplement les réglages obtenus (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> → <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> sous Windows ou <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> → <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> sous macOS) vers le Hald CLUT de référence.
+> **Astuce pratique pour&nbsp;un ajustement colorimétrique précis&nbsp;:** l’œil humain ne&nbsp;perçoit pas les couleurs sur&nbsp;les carrés colorés d’un Hald CLUT comme le&nbsp;fait le&nbsp;calcul mathématique. Il&nbsp;est donc bien plus pratique d’ajuster le&nbsp;préréglage sur&nbsp;une photo témoin importée dans&nbsp;Lightroom en&nbsp;tant qu’**image matricielle (PNG ou&nbsp;TIFF 16&nbsp;bits en&nbsp;sRGB)** et&nbsp;non en&nbsp;RAW. Cette image passe par&nbsp;exactement le&nbsp;même moteur colorimétrique que la&nbsp;mire Hald CLUT&nbsp;: activez l’affichage de&nbsp;référence (**Reference View**, touche <kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>R</kbd>), alignez les courbes et&nbsp;teintes du&nbsp;PNG/TIFF témoin sur&nbsp;le&nbsp;préréglage RAW d’origine, puis copiez simplement les réglages obtenus (<kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;→ <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd> sous Windows ou&nbsp;<kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>C</kbd>&nbsp;→ <kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>V</kbd> sous macOS) vers le&nbsp;Hald CLUT de&nbsp;référence.

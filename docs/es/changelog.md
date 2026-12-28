@@ -1,5 +1,21 @@
 # Historial de versiones
 
+## v2.1
+
+### Novedades
+* **Canalización de procesamiento en flujo con bajo consumo de memoria.** Las LUT 1D ya no se expanden en pesados arreglos 3D al importar: en memoria solo se conserva la curva 1D original, que se renderiza directamente en la GPU del monitor y se convierte en cuadrícula 3D archivo por archivo al exportar. Las tablas 3D pesadas (superiores a 65³, incluidos Hald CLUT Level 12/16 y .CUBE 256³) liberan la RAM tras la verificación inicial y se cargan bajo demanda (con caché para los 2 últimos archivos y un micro-retardo al desplazarse rápido con el teclado). El modo en flujo ralentiza ligeramente la conversión y la apertura de tablas grandes en el monitor, pero ahorra enorme cantidad de RAM, permitiendo mantener cientos de archivos pesados en cola sin afectar a DaVinci Resolve, Photoshop u otros programas exigentes.
+* **Indicador de carga de LUT pesadas en el monitor.** Al abrir tablas de gran tamaño, el área de vista previa (incluidos el divisor y el tirador) se atenúa suavemente con un indicador central de espera, y tanto el botón como los atajos de captura de pantalla se bloquean temporalmente hasta que el fotograma esté listo.
+
+* **Advertencia al importar archivos ZIP grandes.** Al intentar cargar un archivo de más de 200&nbsp;MB, el programa avisa de antemano sobre el riesgo de agotar la memoria asignada al navegador durante la descompresión y solicita confirmación antes de abrirlo.
+### Cambios
+* **Renderizado completo en GPU en el monitor.** La aceleración por hardware WebGL2 abarca ahora no solo el motor principal de vista previa, sino también todo el generador procedimental de cartas de prueba.
+* **Soporte adaptativo para imágenes 4K y pantallas HiDPI.** El límite de resolución de las fotos del usuario en el monitor se amplía a 3840 px (4K), y la resolución de las cartas de prueba se adapta automáticamente a la densidad de píxeles de la pantalla.
+
+### Correcciones
+* **Importación de .CMS (FilmLight Nucoda).** Se corrigió un error en la detección de cabecera que rechazaba archivos .cms válidos como no compatibles.
+* **Falsas advertencias en LUT 1D.** Se calibró el detector de discontinuidades para curvas 1D logarítmicas y fílmicas con pendiente inicial pronunciada.
+* **Pulido de la interfaz.** Las filas de archivos en la cola ahora se extienden de forma simétrica cuando no hay barra de desplazamiento y se ajustan limpiamente cuando aparece.
+
 ## v2.0
 
 Gran actualización arquitectónica: **Aura LUT Converter** evoluciona de una utilidad sencilla a una herramienta de estudio completa para el trabajo del color, el análisis de tablas y el control visual.

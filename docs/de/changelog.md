@@ -1,5 +1,21 @@
 # Versionsverlauf
 
+## v2.1
+
+### Neu
+* **Speichersparende Streaming-Pipeline.** 1D-LUTs werden beim Import nicht mehr in große 3D-Arrays expandiert: Im Speicher verbleibt nur die ursprüngliche 1D-Kurve, die direkt auf der GPU im Monitor gerendert und erst beim Export dateiweise in ein 3D-Gitter umgerechnet wird. Schwere 3D-Tabellen (über 65³, einschließlich Hald CLUT Level 12/16 und .CUBE 256³) geben den Arbeitsspeicher direkt nach der Importprüfung frei und werden bei Bedarf geladen (mit 2-Element-Cache und Mikro-Verzögerung beim schnellen Blättern per Tastatur). Der Streaming-Modus verlangsamt die Konvertierung und das Öffnen großer Dateien im Monitor leicht, spart aber enorm viel RAM – so lassen sich Hunderte großer Tabellen in der Warteschlange halten, ohne DaVinci Resolve, Photoshop oder andere speicherintensive Programme zu beeinträchtigen.
+* **Ladeanzeige für schwere LUTs im Monitor.** Beim Öffnen großer Tabellen wird die Vorschau (samt Trennlinie und Griff) sanft abgedunkelt und zeigt mittig ein Wartesymbol, während Schaltfläche und Tastenkürzel für Screenshots bis zur Fertigstellung gesperrt bleiben.
+
+* **Warnung beim Import großer ZIP-Archive.** Beim Versuch, ein Archiv größer als 200&nbsp;MB zu laden, warnt das Programm vorab vor einem möglichen Speichermangel im Browser beim Entpacken und fragt vor dem Öffnen nach einer Bestätigung.
+### Änderungen
+* **Vollständige GPU-Darstellung im Monitor.** Neben der Haupt-Vorschau-Engine läuft nun auch der gesamte prozedurale Testtafel-Generator hardwarebeschleunigt über WebGL2.
+* **Adaptive Unterstützung für 4K-Bilder und HiDPI-Displays.** Das Auflösungslimit für eigene Fotos im Monitor wurde auf 3840 px (4K) erhöht, und die Auflösung der Testtafeln passt sich automatisch an die Pixeldichte des Bildschirms an.
+
+### Behoben
+* **.CMS-Import (FilmLight Nucoda).** Ein Fehler bei der Header-Erkennung wurde behoben, durch den gültige .cms-Dateien als nicht unterstützt abgewiesen wurden.
+* **Fehlwarnungen bei 1D-LUTs.** Die Sprung-Erkennung wurde für logarithmische und filmische 1D-Kurven mit steilem Anstieg kalibriert.
+* **Oberflächen-Feinschliff.** Dateizeilen in der Warteschlange erstrecken sich ohne Bildlaufleiste nun symmetrisch bis zum Rand und rücken bei eingeblendeter Bildlaufleiste sauber ein.
+
 ## v2.0
 
 Umfassende Architektur-Überarbeitung: **Aura LUT Converter** wurde von einem einfachen Hilfsprogramm zu einem vollwertigen Studio-Werkzeug für Farbkorrektur, Tabellenanalyse und visuelle Kontrolle weiterentwickelt.

@@ -1,5 +1,21 @@
 # Historie verzí
 
+## v2.1
+
+### Novinky
+* **Streamovací zpracování s minimální spotřebou paměti.** 1D LUT se při importu již nerozbalují do objemných 3D polí: v paměti zůstává pouze výchozí 1D křivka, která se v monitoru vykresluje přímo na GPU a do 3D mřížky se převádí po jednom souboru až při exportu. Objemné 3D tabulky (nad 65³, včetně Hald CLUT Level 12/16 a .CUBE 256³) uvolní operační paměť ihned po kontrole při importu a načítají se na vyžádání (s mezipamětí pro poslední 2 soubory a mikro-zpožděním při rychlém listování frontou pomocí klávesnice). Streamovací režim mírně zpomaluje dávkovou konverzi a otevírání velkých snímků v monitoru, ale výrazně šetří RAM – umožňuje mít ve frontě stovky velkých tabulek bez omezení souběžně spuštěných programů DaVinci Resolve, Photoshop a dalších náročných aplikací.
+* **Indikátor načítání objemných LUT v monitoru.** Při otevírání velkých tabulek se okno náhledu (včetně dělicí čáry a úchytu) jemně ztlumí se středovým indikátorem čekání a tlačítko i klávesové zkratky pro snímek obrazovky se do připravení snímku dočasně zablokují.
+
+* **Upozornění při importu velkých ZIP archivů.** Při pokusu o načtení archivu většího než 200&nbsp;MB program předem upozorní na riziko nedostatku paměti vyhrazené prohlížeči při rozbalování a vyžádá si potvrzení před otevřením.
+### Změny
+* **Plné vykreslování na GPU v monitoru.** Hardwarová akcelerace WebGL2 nyní pokrývá nejen hlavní vykreslovací jádro náhledu, ale i celý procedurální generátor kalibračních tabulek.
+* **Adaptivní podpora 4K obrázků a HiDPI displejů.** Limit rozlišení uživatelských fotografií v monitoru byl navýšen na 3840 px (4K) a rozlišení testovacích tabulek se automaticky přizpůsobuje hustotě pixelů obrazovky.
+
+### Opravy
+* **Import .CMS (FilmLight Nucoda).** Opravena chyba rozpoznávání hlavičky, kvůli které byly platné soubory .cms odmítány jako nepodporované.
+* **Falešná varování u 1D LUT.** Kalibrován detektor nespojitostí pro logaritmické a filmové 1D křivky se strmým počátečním nárůstem.
+* **Vyladění rozhraní.** Řádky souborů ve frontě se nyní bez posuvníku roztahují symetricky a při jeho zobrazení se úhledně zúží.
+
 ## v2.0
 
 Zásadní architektonická aktualizace: **Aura LUT Converter** se proměnil z jednoduché utility v plnohodnotný studiový nástroj pro práci s barvami, analýzu tabulek a vizuální kontrolu.

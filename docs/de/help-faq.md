@@ -51,20 +51,20 @@ Die Darstellung hängt vom Farbraum Ihres Monitors (**sRGB** oder **Display P3**
 <details>
 <summary>Wozu braucht OBS Studio das Format OBS CLUT, wenn es ohnehin .CUBE unterstützt?</summary>
 
-Das Format **OBS CLUT** ist&nbsp;eine native Textur für&nbsp;OBS Studio mit&nbsp;**512×512 px** (64³-Raster), die&nbsp;ohne Parsen von Textkoordinaten und&nbsp;ohne Rasterneuberechnung direkt in den Grafikspeicher geladen wird. In der Praxis bietet das drei Vorteile:
-1. **Verzögerungsfreier Start und Szenenwechsel** ohne Mikroruckler, selbst wenn mehrere aufwendige LUTs auf Quellen aktiv sind.
-2. **Höhere Tabellendichte (64³)** im Vergleich zu gewöhnlichen **.CUBE**-Dateien (33³), was Stufenbildung auf sanften Hintergrundverläufen oder Streamer-Beleuchtung verhindert.
-3. **Geringere Echtzeit-GPU-Last:** Die native PNG/RGBA-2D-Textur wird vom OBS-Shader direkt mit hardwareseitiger bilinearer Filterung ausgelesen — besonders spürbar auf schwächeren PCs und Laptops mit integrierter Grafik.
+Das Format **OBS CLUT** ist&nbsp;eine native Textur für&nbsp;OBS Studio mit&nbsp;**512×512&nbsp;px** (64³-Raster), die&nbsp;ohne Parsen von&nbsp;Textkoordinaten und&nbsp;ohne Rasterneuberechnung direkt in&nbsp;den Grafikspeicher geladen wird. In&nbsp;der Praxis bietet das drei Vorteile:
+1. **Verzögerungsfreier Start und&nbsp;Szenenwechsel** ohne Mikroruckler, selbst wenn mehrere aufwendige LUTs auf&nbsp;Quellen aktiv sind.
+2. **Höhere Tabellendichte (64³)** im&nbsp;Vergleich zu&nbsp;gewöhnlichen **.CUBE**-Dateien (33³), was Stufenbildung auf&nbsp;sanften Hintergrundverläufen oder&nbsp;Streamer-Beleuchtung verhindert.
+3. **Geringere Echtzeit-GPU-Last:** Die native PNG/RGBA-2D-Textur wird vom OBS-Shader direkt mit&nbsp;hardwareseitiger bilinearer Filterung ausgelesen&nbsp;— besonders spürbar auf&nbsp;schwächeren PCs und&nbsp;Laptops mit&nbsp;integrierter Grafik.
 </details>
 
 <details>
 <summary>Kann ich ein Preset aus&nbsp;Lightroom oder&nbsp;Photoshop in&nbsp;das Format für&nbsp;OBS Studio übertragen?</summary>
 
-Ja, und&nbsp;zwar ohne doppelte Konvertierung: Wählen Sie&nbsp;im&nbsp;Generator direkt die Referenztafel **OBS CLUT (512×512 px)**, wenden Sie&nbsp;Ihr Preset in&nbsp;Lightroom oder&nbsp;Photoshop darauf an und&nbsp;exportieren Sie&nbsp;das Ergebnis als 16-Bit-PNG — die fertige Datei lässt sich sofort im Filter «LUT anwenden» in OBS Studio nutzen. Ausführliche Hinweise zum Übertragen von Presets finden Sie in den Artikeln zu [Lightroom](help-lightroom.md) und [Photoshop](help-photoshop.md).
+Ja, und&nbsp;zwar ohne doppelte Konvertierung: Wählen Sie&nbsp;im&nbsp;Generator direkt die Referenztafel **OBS CLUT (512×512&nbsp;px)**, wenden Sie&nbsp;Ihr Preset in&nbsp;Lightroom oder&nbsp;Photoshop darauf an&nbsp;und&nbsp;exportieren Sie&nbsp;das Ergebnis als 16-Bit-PNG&nbsp;— die fertige Datei lässt sich sofort im&nbsp;Filter «LUT anwenden» in&nbsp;OBS Studio nutzen. Ausführliche Hinweise zum&nbsp;Übertragen von&nbsp;Presets finden Sie&nbsp;in&nbsp;den Artikeln zu&nbsp;[Lightroom](help-lightroom.md) und&nbsp;[Photoshop](help-photoshop.md).
 </details>
 
 <details>
-<summary>Warum werden meine 1D-LUTs in&nbsp;einen 65³-3D-Würfel konvertiert?</summary>
+<summary>Warum werden meine 1D-LUTs in&nbsp;einen 3D-Würfel konvertiert?</summary>
 
-Damit Sie Ihre 1D-Kurven in jeder Software, Kamera und Streaming-Anwendung ohne den geringsten Verlust an Tonwertabstufung nutzen können, entfaltet der Konverter eine 1D-Tabelle automatisch in einen vollwertigen hochdichten **65³**-3D-Würfel.
+Damit Sie Ihre 1D-Kurven in jeder Software, Kamera und Streaming-Anwendung ohne den geringsten Verlust an Tonwertabstufung nutzen können, entfaltet der Konverter eine 1D-Tabelle automatisch in einen vollwertigen 3D-Würfel. Bei Wahl einer festen Ausgabe-Rastergröße wird die 1D-Kurve direkt darin entfaltet; im Modus **„Wie Quelle (1:1)“** wird ein hochdichtes Raster von **65³** verwendet.
 </details>

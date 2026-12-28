@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Precaución',
 	importUnsupportedTitle: 'Archivos no compatibles',
 	importUnsupportedBody: 'Se encontraron archivos que no son LUT en la importación ({count}). ¿Añadirlos a la cola marcados con error?',
+	importLargeZipTitle: 'Archivo ZIP grande',
+	importLargeZipBody: 'El archivo ocupa {size}&nbsp;MB y es posible que no quepa en la memoria asignada al descomprimirse, lo que podría provocar un error.<br><br>¿Abrir el archivo de todos modos?',
 	tipStatusReady: 'Listo para convertir',
 	tipStatusDone: 'Convertido',
 	tipStatusChecking: 'Comprobando archivo...',

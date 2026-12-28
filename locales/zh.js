@@ -168,6 +168,8 @@ export default {
 	docsAlertCaution: '小心',
 	importUnsupportedTitle: '不支持的文件',
 	importUnsupportedBody: '导入时发现非 LUT 文件（共 {count} 个）。是否将它们标记为错误并添加到队列？',
+	importLargeZipTitle: '大型 ZIP 压缩包',
+	importLargeZipBody: '压缩包大小为 {size}&nbsp;MB，解压时可能超出分配的内存限制并导致错误。<br><br>仍要打开该压缩包吗？',
 	tipStatusReady: '准备转换',
 	tipStatusDone: '已转换',
 	tipStatusChecking: '正在检查文件...',

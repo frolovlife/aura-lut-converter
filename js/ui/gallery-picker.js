@@ -1,7 +1,7 @@
 import { t } from '@core/i18n.js';
 import { ICONS } from '@ui/gfx-glyphs.js';
 import { getSavedValue, saveSettingValue } from '@core/local-settings.js';
-import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos, loadUserPhotos } from '@core/visual-monitor.js';
+import { getUserPhotos, renderChartThumbUrl, reorderUserPhotos, loadUserPhotos } from '@core/monitor-controller.js';
 
 const disabledIds = new Set();
 const savedGroupEnabled = {

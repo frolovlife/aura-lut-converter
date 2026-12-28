@@ -168,6 +168,8 @@ export default {
 	docsAlertCaution: 'Oprez',
 	importUnsupportedTitle: 'Nepodržani fajlovi',
 	importUnsupportedBody: 'Pri uvozu su pronađeni fajlovi koji nisu LUT ({count}). Dodati ih u red označene greškom?',
+	importLargeZipTitle: 'Velika ZIP arhiva',
+	importLargeZipBody: 'Arhiva zauzima {size}&nbsp;MB i pri raspakivanju možda neće stati u dodeljenu memoriju, što može dovesti do greške.<br><br>Ipak otvoriti arhivu?',
 	tipStatusReady: 'Spremno za konverziju',
 	tipStatusDone: 'Konvertovano',
 	tipStatusChecking: 'Provera fajla...',

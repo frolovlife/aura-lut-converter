@@ -61,16 +61,35 @@ export async function encodePng16Bit(lutSize, mode) {
 
 	const dim = Math.round(Math.sqrt(lutSize * lutSize * lutSize));
 	const rowBytes = 1 + dim * 6, raw = new Uint8Array(dim * rowBytes);
-	const sG = lutSize, sB = lutSize * lutSize, max = lutSize - 1;
+	const max = Math.max(1, lutSize - 1);
+	const hi = new Uint8Array(lutSize);
+	const lo = new Uint8Array(lutSize);
+	for (let i = 0; lutSize > i; i++) {
+		const v16 = Math.round((i / max) * 65535);
+		hi[i] = (v16 >>> 8) & 0xff;
+		lo[i] = v16 & 0xff;
+	}
+
+	let r = 0, g = 0, b = 0;
 	for (let y = 0; dim > y; y++) {
-		const rowOff = y * rowBytes; raw[rowOff] = 0;
+		const rowOff = y * rowBytes;
+		raw[rowOff] = 0;
+		let p = rowOff + 1;
 		for (let x = 0; dim > x; x++) {
-			const idx = y * dim + x, b = Math.floor(idx / sB), rem = idx % sB, g = Math.floor(rem / sG), r = rem % sG;
-			const p = rowOff + 1 + x * 6;
-			const r16 = Math.round((r / max) * 65535), g16 = Math.round((g / max) * 65535), b16 = Math.round((b / max) * 65535);
-			raw[p] = (r16 >>> 8) & 0xff; raw[p + 1] = r16 & 0xff;
-			raw[p + 2] = (g16 >>> 8) & 0xff; raw[p + 3] = g16 & 0xff;
-			raw[p + 4] = (b16 >>> 8) & 0xff; raw[p + 5] = b16 & 0xff;
+			raw[p]     = hi[r];
+			raw[p + 1] = lo[r];
+			raw[p + 2] = hi[g];
+			raw[p + 3] = lo[g];
+			raw[p + 4] = hi[b];
+			raw[p + 5] = lo[b];
+			p += 6;
+			if (++r === lutSize) {
+				r = 0;
+				if (++g === lutSize) {
+					g = 0;
+					b++;
+				}
+			}
 		}
 	}
 	const blob = await packRawToPngBlob(raw, dim);

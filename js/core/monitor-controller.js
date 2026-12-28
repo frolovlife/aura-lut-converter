@@ -4,10 +4,14 @@ import { saveAllPhotosToDb, loadAllPhotosFromDb, clearPhotosDb } from '@core/pho
 import { getSnapshotOptions } from '@ui/mainmenu-settings.js';
 import { renderChart } from '@core/chart-renderer.js';
 import { encodePng8BitRgb } from '@codecs/png.js';
+import { createGpuMonitor } from '@core/monitor-renderer.js';
+import { decodeFile } from '@core/file-importer.js';
 
 const MAX_PHOTOS = 15;
-let canvas, ctx, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, snapshotBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
-let srcData = null, srcCanvas = null, gradedCanvas = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false, lutIntensity = 1;
+const MAX_PHOTO_DIM = 3840;
+
+let canvas, splitLine, stage, noneOverlay = null, lutErrorBadge = null, lutErrorText = null, toggleBtn = null, snapshotBtn = null, intensityRow = null, intensityLabel = null, intensitySlider = null, intensityValueEl = null, toastEl = null, toastTimer = null, lastToast = null;
+let gpu = null, currentSourceEl = null, currentLut = null, splitPct = 50, savedSplitPct = 50, splitHidden = false, dragging = false, isNoneMode = false, lutIntensity = 1, isHeavyLoading = false, loadingOverlayEl = null;
 let userPhotos = [], nextPhotoId = 1;
 let colorSpace = 'srgb';
 
@@ -16,24 +20,19 @@ function checkP3Support() {
 		const hasScreenGamut = window.matchMedia && window.matchMedia('(color-gamut: p3)').matches;
 		if (!hasScreenGamut) return false;
 		const test = document.createElement('canvas');
+		const gl = test.getContext('webgl2');
+		if (gl && 'drawingBufferColorSpace' in gl) {
+			gl.drawingBufferColorSpace = 'display-p3';
+			return gl.drawingBufferColorSpace === 'display-p3';
+		}
 		const c = test.getContext('2d', { colorSpace: 'display-p3' });
-		if (!c || typeof c.getContextAttributes !== 'function') return false;
-		return c.getContextAttributes().colorSpace === 'display-p3';
-	} catch (e) {
+		return Boolean(c && typeof c.getContextAttributes === 'function' && c.getContextAttributes().colorSpace === 'display-p3');
+	} catch {
 		return false;
 	}
 }
 
 const p3Supported = checkP3Support();
-
-function recreateContext() {
-	if (!canvas) return;
-	const opts = { willReadFrequently: true };
-	if (colorSpace === 'display-p3' && p3Supported) {
-		opts.colorSpace = 'display-p3';
-	}
-	ctx = canvas.getContext('2d', opts);
-}
 
 function showToast(key, vars) {
 	if (!stage) return;
@@ -97,11 +96,11 @@ function syncPreviewLabels() {
 		}
 	}
 
-	const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
+	const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && (currentLut.floatRGB || currentLut.curve1d || currentLut.rawFile));
 	const sliderDisabled = isNoneMode || isOrigOnly;
 	if (intensitySlider) intensitySlider.disabled = sliderDisabled;
 	if (intensityRow) intensityRow.classList.toggle('is-disabled', sliderDisabled);
-	if (snapshotBtn) snapshotBtn.disabled = sliderDisabled || !hasValidLut;
+	if (snapshotBtn) snapshotBtn.disabled = sliderDisabled || !hasValidLut || isHeavyLoading;
 }
 
 function syncLutErrorBadge() {
@@ -125,8 +124,21 @@ function persistPreviewState() {
 	saveSettingValue('previewState', getPreviewStateSnapshot());
 }
 
+function setHeavyLoading(active) {
+	isHeavyLoading = Boolean(active);
+	if (stage) stage.classList.toggle('is-lut-loading', isHeavyLoading);
+	if (isHeavyLoading && stage && !loadingOverlayEl) {
+		loadingOverlayEl = document.createElement('div');
+		loadingOverlayEl.className = 'preview-loading-overlay';
+		loadingOverlayEl.innerHTML = '<svg class="preview-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>';
+		stage.appendChild(loadingOverlayEl);
+	}
+	syncPreviewLabels();
+}
+
 function setNoneMode(active, skipSave = false) {
 	isNoneMode = Boolean(active);
+	if (isNoneMode) setHeavyLoading(false);
 	if (toggleBtn) toggleBtn.classList.toggle('is-off', isNoneMode);
 	if (noneOverlay) noneOverlay.hidden = !isNoneMode;
 	if (canvas) canvas.style.visibility = isNoneMode ? 'hidden' : '';
@@ -139,27 +151,25 @@ function setNoneMode(active, skipSave = false) {
 	if (!skipSave) persistPreviewState();
 }
 
-function renderPhotoCanvas(img, w, h) {
+function scalePhotoIfNeeded(img) {
+	const natW = img.naturalWidth || img.width;
+	const natH = img.naturalHeight || img.height;
+	if (MAX_PHOTO_DIM >= natW && MAX_PHOTO_DIM >= natH) {
+		return { sourceEl: img, w: natW, h: natH };
+	}
+	const k = MAX_PHOTO_DIM / Math.max(natW, natH);
+	const w = Math.round(natW * k);
+	const h = Math.round(natH * k);
 	const off = document.createElement('canvas');
 	off.width = w;
 	off.height = h;
-	const opts = { willReadFrequently: true };
-	if (colorSpace === 'display-p3' && p3Supported) opts.colorSpace = 'display-p3';
+	const opts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
 	off.getContext('2d', opts).drawImage(img, 0, 0, w, h);
-	return off;
-}
-
-function makeLayerCanvas(imgData, csOpts) {
-	const off = document.createElement('canvas');
-	off.width = imgData.width;
-	off.height = imgData.height;
-	off.getContext('2d', csOpts).putImageData(imgData, 0, 0);
-	return off;
+	return { sourceEl: off, w, h };
 }
 
 let cachedCanvasOffsetLeft = 0;
 let cachedCanvasWidth = 0;
-let lastDrawnSx = null;
 
 function syncStageBounds() {
 	if (!canvas || !stage) return;
@@ -182,104 +192,25 @@ function updateSplitLinePosition() {
 	}
 }
 
-function drawRegion(fromX, toX) {
-	if (!srcCanvas) return;
-	const w = canvas.width, h = canvas.height;
-	const x0 = Math.max(0, Math.min(w, Math.floor(fromX)));
-	const x1 = Math.max(0, Math.min(w, Math.ceil(toX)));
-	const rw = x1 - x0;
-	if (0 >= rw) return;
-
-	const sx = Math.round((splitPct / 100) * w);
-	lastDrawnSx = sx;
-
-	// Левая часть полосы (до шторки — оригинал)
-	const leftEnd = Math.min(x1, sx);
-	if (leftEnd > x0) {
-		ctx.globalAlpha = 1;
-		ctx.drawImage(srcCanvas, x0, 0, leftEnd - x0, h, x0, 0, leftEnd - x0, h);
-	}
-
-	// Правая часть полосы (после шторки — с LUT)
-	const rightStart = Math.max(x0, sx);
-	if (x1 > rightStart) {
-		const rwRight = x1 - rightStart;
-		ctx.globalAlpha = 1;
-		ctx.drawImage(srcCanvas, rightStart, 0, rwRight, h, rightStart, 0, rwRight, h);
-		if (gradedCanvas && gradedCanvas !== srcCanvas && lutIntensity > 0) {
-			ctx.globalAlpha = lutIntensity;
-			ctx.drawImage(gradedCanvas, rightStart, 0, rwRight, h, rightStart, 0, rwRight, h);
-			ctx.globalAlpha = 1;
-		}
-	}
-}
-
 function draw() {
-	if (!srcCanvas) return;
-	drawRegion(0, canvas.width);
+	if (!currentSourceEl || !gpu) return;
+	gpu.setSplit(splitPct);
 	updateSplitLinePosition();
 }
 
-function applyLutToImageData(srcImgData, lutItem, csOpts) {
-	const src = srcImgData.data;
-	const dst = csOpts
-		? ctx.createImageData(srcImgData.width, srcImgData.height, csOpts)
-		: ctx.createImageData(srcImgData.width, srcImgData.height);
-	const out = dst.data;
-	const lut = lutItem.floatRGB, sz = lutItem.autoLutSize, max = sz - 1, sG = sz, sB = sz * sz;
-
-	for (let i = 0; src.length > i; i += 4) {
-		const fr = (src[i] / 255) * max, fg = (src[i + 1] / 255) * max, fb = (src[i + 2] / 255) * max;
-		const r0 = fr | 0, r1 = max > r0 ? r0 + 1 : max, dr = fr - r0;
-		const g0 = fg | 0, g1 = max > g0 ? g0 + 1 : max, dg = fg - g0;
-		const b0 = fb | 0, b1 = max > b0 ? b0 + 1 : max, db = fb - b0;
-		const i000 = (b0 * sB + g0 * sG + r0) * 3, i111 = (b1 * sB + g1 * sG + r1) * 3;
-		let w0, w1, w2, w3, cA, cB;
-
-		if (dr >= dg) {
-			if (dg >= db) { w0 = 1 - dr; w1 = dr - dg; w2 = dg - db; w3 = db; cA = (b0 * sB + g0 * sG + r1) * 3; cB = (b0 * sB + g1 * sG + r1) * 3; }
-			else if (dr >= db) { w0 = 1 - dr; w1 = dr - db; w2 = db - dg; w3 = dg; cA = (b0 * sB + g0 * sG + r1) * 3; cB = (b1 * sB + g0 * sG + r1) * 3; }
-			else { w0 = 1 - db; w1 = db - dr; w2 = dr - dg; w3 = dg; cA = (b1 * sB + g0 * sG + r0) * 3; cB = (b1 * sB + g0 * sG + r1) * 3; }
-		} else {
-			if (db >= dg) { w0 = 1 - db; w1 = db - dg; w2 = dg - dr; w3 = dr; cA = (b1 * sB + g0 * sG + r0) * 3; cB = (b1 * sB + g1 * sG + r0) * 3; }
-			else if (db >= dr) { w0 = 1 - dg; w1 = dg - db; w2 = db - dr; w3 = dr; cA = (b0 * sB + g1 * sG + r0) * 3; cB = (b1 * sB + g1 * sG + r0) * 3; }
-			else { w0 = 1 - dg; w1 = dg - dr; w2 = dr - db; w3 = db; cA = (b0 * sB + g1 * sG + r0) * 3; cB = (b0 * sB + g1 * sG + r1) * 3; }
-		}
-
-		out[i]     = Math.min(255, Math.max(0, ((w0 * lut[i000]     + w1 * lut[cA]     + w2 * lut[cB]     + w3 * lut[i111])     * 255 + 0.5) | 0));
-		out[i + 1] = Math.min(255, Math.max(0, ((w0 * lut[i000 + 1] + w1 * lut[cA + 1] + w2 * lut[cB + 1] + w3 * lut[i111 + 1]) * 255 + 0.5) | 0));
-		out[i + 2] = Math.min(255, Math.max(0, ((w0 * lut[i000 + 2] + w1 * lut[cA + 2] + w2 * lut[cB + 2] + w3 * lut[i111 + 2]) * 255 + 0.5) | 0));
-		out[i + 3] = 255;
+function setSource(sourceEl) {
+	if (isNoneMode) setNoneMode(false);
+	currentSourceEl = sourceEl;
+	if (gpu) {
+		gpu.setColorSpace(colorSpace);
+		gpu.setSource(sourceEl);
+		gpu.setLut(currentLut);
+		gpu.setIntensity(lutIntensity);
+		gpu.setSplit(splitPct);
 	}
-	return dst;
-}
-
-function applyLut() {
 	syncLutErrorBadge();
 	syncPreviewLabels();
-	if (!srcData || isNoneMode) return;
-	if (!currentLut || currentLut.errorKey || currentLut.errorRaw || !currentLut.floatRGB) {
-		gradedCanvas = srcCanvas;
-		draw();
-		return;
-	}
-	const csOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
-	const gradedImgData = applyLutToImageData(srcData, currentLut, csOpts);
-	gradedCanvas = makeLayerCanvas(gradedImgData, csOpts);
-	draw();
-}
-
-function setSource(off) {
-	if (isNoneMode) setNoneMode(false);
-	canvas.width = off.width;
-	canvas.height = off.height;
-	recreateContext();
-	const ctxOpts = { willReadFrequently: true };
-	const readOpts = colorSpace === 'display-p3' && p3Supported ? { colorSpace: 'display-p3' } : undefined;
-	if (readOpts) ctxOpts.colorSpace = 'display-p3';
-	srcData = off.getContext('2d', ctxOpts).getImageData(0, 0, canvas.width, canvas.height, readOpts);
-	srcCanvas = off;
-	applyLut();
+	updateSplitLinePosition();
 }
 
 const chartThumbCache = new Map();
@@ -292,21 +223,38 @@ export function renderChartThumbUrl(type) {
 	return url;
 }
 
+let currentChartType = null;
+let lastChartDimW = 0;
+
+function getOptimalChartSize() {
+	const dpr = Math.max(1, window.devicePixelRatio || 1);
+	const physW = Math.round((window.screen?.width || 1920) * dpr);
+	if (physW >= 3200) return { w: 2560, h: 1760 };
+	if (physW >= 2200) return { w: 1920, h: 1320 };
+	return { w: 1280, h: 880 };
+}
+
 export function loadTestChart(type) {
+	currentChartType = type;
 	const cs = (colorSpace === 'display-p3' && p3Supported) ? 'display-p3' : 'srgb';
-	setSource(renderChart(type, 1280, 880, cs));
+	const { w, h } = getOptimalChartSize();
+	lastChartDimW = w;
+	setSource(renderChart(type, w, h, cs));
 }
 
 export function showUserPhoto(id) {
+	currentChartType = null;
 	const item = userPhotos.find(p => p.id === id);
-	if (!item) return;
-	if (item.cs !== colorSpace && item.img) {
-		item.canvas = renderPhotoCanvas(item.img, item.w, item.h);
+	if (!item || !item.img) return;
+	if (!item.sourceEl || item.cs !== colorSpace) {
+		const scaled = scalePhotoIfNeeded(item.img);
+		item.sourceEl = scaled.sourceEl;
+		item.w = scaled.w;
+		item.h = scaled.h;
 		item.cs = colorSpace;
 	}
-	setSource(item.canvas);
+	setSource(item.sourceEl);
 }
-
 export function loadUserPhotos(fileList) {
 	const rawFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
 	if (!rawFiles.length) return;
@@ -353,9 +301,8 @@ export function loadUserPhotos(fileList) {
 			const img = new Image();
 			img.onload = () => {
 				if (userPhotos.length >= MAX_PHOTOS || userPhotos.some(p => p.sig === sig)) return;
-				let w = img.width, h = img.height;
-				if (w > 1280 || h > 1280) { const k = 1280 / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
-				const off = renderPhotoCanvas(img, w, h);
+				const scaled = scalePhotoIfNeeded(img);
+				const w = scaled.w, h = scaled.h;
 
 				const thumbCanvas = document.createElement('canvas');
 				thumbCanvas.width = 240;
@@ -366,14 +313,26 @@ export function loadUserPhotos(fileList) {
 				const scale = Math.min(240 / w, 160 / h);
 				const tw = Math.round(w * scale);
 				const th = Math.round(h * scale);
-				tCtx.drawImage(off, Math.round((240 - tw) / 2), Math.round((160 - th) / 2), tw, th);
+				tCtx.drawImage(scaled.sourceEl, Math.round((240 - tw) / 2), Math.round((160 - th) / 2), tw, th);
 				const thumbUrl = thumbCanvas.toDataURL('image/jpeg', 0.82);
 
 				file.arrayBuffer().then(rawBuf => {
 					if (userPhotos.length >= MAX_PHOTOS || userPhotos.some(p => p.sig === sig)) return;
 					const id = 'photo_' + (nextPhotoId++);
-					userPhotos.push({ id: id, name: file.name, sig: sig, img: img, w: w, h: h, canvas: off, thumbUrl: thumbUrl, rawBuf: rawBuf, rawType: file.type || 'image/jpeg', cs: colorSpace });
-					setSource(off);
+					userPhotos.push({
+						id: id,
+						name: file.name,
+						sig: sig,
+						img: img,
+						w: w,
+						h: h,
+						sourceEl: scaled.sourceEl,
+						thumbUrl: thumbUrl,
+						rawBuf: rawBuf,
+						rawType: file.type || 'image/jpeg',
+						cs: colorSpace
+					});
+					setSource(scaled.sourceEl);
 					syncPhotosDb();
 					window.dispatchEvent(new CustomEvent('photo-loaded', { detail: id }));
 				});
@@ -402,7 +361,7 @@ export async function syncPhotosDb() {
 				rawType: p.rawType || 'image/jpeg'
 			}));
 		await saveAllPhotosToDb(records);
-	} catch (e) {}
+	} catch {}
 }
 
 export async function restoreSavedUserPhotos() {
@@ -424,25 +383,23 @@ export async function restoreSavedUserPhotos() {
 			URL.revokeObjectURL(url);
 			if (!img) continue;
 
-			const w = rec.w || img.width;
-			const h = rec.h || img.height;
-			const off = renderPhotoCanvas(img, w, h);
+			const scaled = scalePhotoIfNeeded(img);
 			const id = 'photo_' + (nextPhotoId++);
 			userPhotos.push({
 				id: id,
 				name: rec.name,
 				sig: rec.sig,
 				img: img,
-				w: w,
-				h: h,
-				canvas: off,
+				w: scaled.w,
+				h: scaled.h,
+				sourceEl: scaled.sourceEl,
 				thumbUrl: rec.thumbUrl || '',
 				rawBuf: rec.rawBuf,
 				rawType: rec.rawType || 'image/jpeg',
 				cs: colorSpace
 			});
 		}
-	} catch (e) {}
+	} catch {}
 	return userPhotos;
 }
 
@@ -528,14 +485,65 @@ export function setSplitViewMode(mode) {
 	persistPreviewState();
 }
 
-export function setLut(lutItem) {
-	currentLut = lutItem;
-	applyLut();
-}
+const heavyLutCache = new Map();
+let setLutSeq = 0;
+let heavyDecodeTimer = null;
 
+export function setLut(lutItem) {
+	clearTimeout(heavyDecodeTimer);
+	currentLut = lutItem;
+	if (!lutItem) {
+		setLutSeq++;
+		heavyLutCache.clear();
+	}
+	syncLutErrorBadge();
+	if (!currentSourceEl || isNoneMode || !gpu) {
+		setHeavyLoading(false);
+		return;
+	}
+
+	if (!lutItem || lutItem.errorKey || lutItem.errorRaw || lutItem.floatRGB || (lutItem.curve1d && lutItem.len1d > 1)) {
+		setLutSeq++;
+		setHeavyLoading(false);
+		gpu.setLut(lutItem);
+		draw();
+		return;
+	}
+
+	if (lutItem.rawFile) {
+		const cacheKey = lutItem.sig || lutItem.name;
+		const cached = heavyLutCache.get(cacheKey);
+		if (cached) {
+			setLutSeq++;
+			setHeavyLoading(false);
+			heavyLutCache.delete(cacheKey);
+			heavyLutCache.set(cacheKey, cached);
+			gpu.setLut({ ...lutItem, floatRGB: cached });
+			draw();
+			return;
+		}
+		const reqId = ++setLutSeq;
+		setHeavyLoading(true);
+		heavyDecodeTimer = setTimeout(() => {
+			decodeFile(lutItem.rawFile, { keepHeavyFloat: true }).then(dec => {
+				if (reqId !== setLutSeq || currentLut !== lutItem || !dec?.floatRGB) return;
+				heavyLutCache.set(cacheKey, dec.floatRGB);
+				if (heavyLutCache.size > 2) {
+					const oldestKey = heavyLutCache.keys().next().value;
+					heavyLutCache.delete(oldestKey);
+				}
+				gpu.setLut({ ...lutItem, floatRGB: dec.floatRGB });
+				draw();
+				setHeavyLoading(false);
+			}).catch(() => {
+				if (reqId === setLutSeq) setHeavyLoading(false);
+			});
+		}, 120);
+	}
+}
 export function captureSnapshot(invertFormat = false) {
-	const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && currentLut.floatRGB);
-	if (isNoneMode || !hasValidLut || !canvas || !srcCanvas) return false;
+	const hasValidLut = Boolean(currentLut && !currentLut.errorKey && !currentLut.errorRaw && (currentLut.floatRGB || currentLut.curve1d || currentLut.rawFile));
+	if (isNoneMode || isHeavyLoading || !hasValidLut || !canvas || !currentSourceEl || !gpu) return false;
 	const { defaultPng, jpgQuality } = getSnapshotOptions();
 	const isPng = defaultPng ? !invertFormat : Boolean(invertFormat);
 	const chartSelect = document.getElementById('testChartSelect');
@@ -563,10 +571,12 @@ export function captureSnapshot(invertFormat = false) {
 
 	if (isPng) {
 		const useP3 = colorSpace === 'display-p3' && p3Supported;
-		const readOpts = useP3 ? { colorSpace: 'display-p3' } : undefined;
-		const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height, readOpts);
-		encodePng8BitRgb(imgData.data, canvas.width, canvas.height, useP3).then(triggerDownload);
+		const frame = gpu.readPixelsTopDown();
+		if (frame) {
+			encodePng8BitRgb(frame.data, frame.width, frame.height, useP3).then(triggerDownload);
+		}
 	} else {
+		gpu.render();
 		canvas.toBlob(triggerDownload, 'image/jpeg', jpgQuality);
 	}
 
@@ -577,12 +587,36 @@ export function captureSnapshot(invertFormat = false) {
 	return true;
 }
 
+let screenCheckTimer = null;
+
+function checkScreenResolutionChange() {
+	if (!currentChartType || isNoneMode) return;
+	const { w } = getOptimalChartSize();
+	if (w !== lastChartDimW) {
+		loadTestChart(currentChartType);
+	}
+}
+
 window.addEventListener('resize', () => {
 	if (canvas && !isNoneMode) {
 		syncStageBounds();
 		draw();
+		clearTimeout(screenCheckTimer);
+		screenCheckTimer = setTimeout(checkScreenResolutionChange, 180);
 	}
 });
+
+function watchDevicePixelRatio() {
+	const dpr = window.devicePixelRatio || 1;
+	try {
+		const mq = window.matchMedia(`(resolution: ${dpr}dppx)`);
+		mq.addEventListener('change', () => {
+			checkScreenResolutionChange();
+			watchDevicePixelRatio();
+		}, { once: true });
+	} catch {}
+}
+watchDevicePixelRatio();
 
 window.addEventListener('lang-change', () => {
 	if (toastEl && toastEl.classList.contains('visible') && lastToast) {
@@ -592,7 +626,7 @@ window.addEventListener('lang-change', () => {
 
 export function initPreview() {
 	canvas = document.getElementById('previewCanvas');
-	recreateContext();
+	gpu = createGpuMonitor(canvas);
 	splitLine = document.getElementById('splitLine');
 	stage = document.getElementById('previewStage');
 	noneOverlay = document.getElementById('previewNoneOverlay');
@@ -623,6 +657,7 @@ export function initPreview() {
 		formatValue: pct => `${pct}%`,
 		onInput: pct => {
 			lutIntensity = pct / 100;
+			if (gpu) gpu.setIntensity(lutIntensity);
 			draw();
 		}
 	});
@@ -652,21 +687,6 @@ export function initPreview() {
 	});
 
 	let dragRect = null;
-	let splitRaf = null;
-
-	const flushCanvasSplit = () => {
-		splitRaf = null;
-		if (!srcCanvas || isNoneMode) return;
-		const w = canvas.width;
-		const nextSx = Math.round((splitPct / 100) * w);
-		if (lastDrawnSx === null) {
-			drawRegion(0, w);
-		} else {
-			const minX = Math.min(lastDrawnSx, nextSx) - 2;
-			const maxX = Math.max(lastDrawnSx, nextSx) + 2;
-			drawRegion(minX, maxX);
-		}
-	};
 
 	const move = e => {
 		if (isNoneMode) return;
@@ -682,8 +702,8 @@ export function initPreview() {
 		const x = latest.touches ? latest.touches.item(0).clientX : latest.clientX;
 		splitPct = Math.min(100, Math.max(0, ((x - dragRect.left) / dragRect.width) * 100));
 		savedSplitPct = splitPct;
+		if (currentSourceEl && gpu) gpu.setSplit(splitPct);
 		updateSplitLinePosition();
-		if (!splitRaf) splitRaf = requestAnimationFrame(flushCanvasSplit);
 	};
 
 	let downX = 0;

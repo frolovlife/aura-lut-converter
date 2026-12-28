@@ -1,5 +1,21 @@
 # Versiegeschiedenis
 
+## v2.1
+
+### Nieuw
+* **Streaming-verwerkingspijplijn met minimaal geheugengebruik.** 1D-LUT’s worden bij het importeren niet langer uitgevouwen tot zware 3D-arrays: alleen de oorspronkelijke 1D-curve blijft in het geheugen, wordt direct op de GPU in de monitor weergegeven en pas bij het exporteren bestand voor bestand omgezet naar een 3D-raster. Zware 3D-tabellen (groter dan 65³, waaronder Hald CLUT Level 12/16 en .CUBE 256³) geven het werkgeheugen direct na de importcontrole vrij en worden op aanvraag geladen (met een cache voor de 2 laatste bestanden en een micro-vertraging bij snel bladeren met het toetsenbord). De streamingmodus maakt de conversie en het openen van grote bestanden in de monitor iets trager, maar bespaart drastisch RAM, zodat honderden grote tabellen in de wachtrij kunnen blijven staan zonder DaVinci Resolve, Photoshop of andere zware programma’s te hinderen.
+* **Laadindicator voor zware LUT’s in de monitor.** Bij het openen van grote tabellen wordt het voorbeeldvenster (inclusief scheidingslijn en greep) zacht gedimd met een wachticoon in het midden, terwijl de knop en sneltoetsen voor schermafbeeldingen tijdelijk worden vergrendeld totdat het beeld gereed is.
+
+* **Waarschuwing bij het importeren van grote ZIP-archieven.** Bij een poging om een archief groter dan 200&nbsp;MB te laden, waarschuwt het programma vooraf voor het risico op een tekort aan toegewezen browsergeheugen tijdens het uitpakken en vraagt het om bevestiging vóór het openen.
+### Wijzigingen
+* **Volledige GPU-weergave in de monitor.** Hardwarematige WebGL2-versnelling wordt nu niet alleen gebruikt voor de hoofdengine van de monitor, maar ook voor de gehele procedurele generator van testkaarten.
+* **Adaptieve ondersteuning voor 4K-afbeeldingen en HiDPI-schermen.** De resolutielimiet voor eigen foto’s in de monitor is verhoogd naar 3840 px (4K) en de resolutie van testkaarten past zich automatisch aan de pixeldichtheid van het scherm aan.
+
+### Opgelost
+* **Import van .CMS (FilmLight Nucoda).** Een fout in de headerherkenning is opgelost waardoor geldige .cms-bestanden als niet-ondersteund werden geweigerd.
+* **Valse waarschuwingen bij 1D-LUT’s.** De discontinuïteitsdetector is gekalibreerd voor logaritmische en filmische 1D-curves met een steile beginstijging.
+* **Interface-afwerking.** Bestandsrijen in de wachtrij worden nu symmetrisch uitgerekt wanneer er geen schuifbalk is en schuiven netjes in zodra deze verschijnt.
+
 ## v2.0
 
 Grote architecturale vernieuwing: **Aura LUT Converter** is geëvolueerd van een eenvoudig hulpprogramma naar een volwaardige studiotool voor kleurbeheer, tabelanalyse en visuele controle.

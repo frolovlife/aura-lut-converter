@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Let op',
 	importUnsupportedTitle: 'Niet-ondersteunde bestanden',
 	importUnsupportedBody: 'Er zijn bestanden gevonden die geen LUT zijn ({count}). Toevoegen aan de wachtrij met een foutmelding?',
+	importLargeZipTitle: 'Groot ZIP-archief',
+	importLargeZipBody: 'Het archief is {size}&nbsp;MB groot en past bij het uitpakken mogelijk niet in het toegewezen geheugen, wat tot een fout kan leiden.<br><br>Archief toch openen?',
 	tipStatusReady: 'Klaar om te converteren',
 	tipStatusDone: 'Geconverteerd',
 	tipStatusChecking: 'Bestand controleren...',

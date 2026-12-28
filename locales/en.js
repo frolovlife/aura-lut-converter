@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Caution',
 	importUnsupportedTitle: 'Unsupported files',
 	importUnsupportedBody: 'Non-LUT files were found in the import ({count}). Add them to the queue marked with an error?',
+	importLargeZipTitle: 'Large ZIP archive',
+	importLargeZipBody: 'The archive is {size}&nbsp;MB in size and may not fit into allocated memory when extracted, which could cause an error.<br><br>Open the archive anyway?',
 	tipStatusReady: 'Ready to convert',
 	tipStatusDone: 'Converted',
 	tipStatusChecking: 'Checking file...',

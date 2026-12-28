@@ -4,6 +4,12 @@ import { ICONS } from '@ui/gfx-glyphs.js';
 const HOTKEY_COLUMNS = [
 	[
 		{
+			titleKey: 'panelGlobalTitle',
+			rows: [
+				{ keys: [{ text: 'Esc', wide: true }], labelKey: 'keyCloseModal' }
+			]
+		},
+		{
 			titleKey: 'panelConverterTitle',
 			rows: [
 				{ keys: [{ icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: '/', labelKey: 'keyNavLuts' },
@@ -44,12 +50,6 @@ const HOTKEY_COLUMNS = [
 				{ keys: [{ icon: 'arrowUp' }, { icon: 'arrowDown' }], joiner: '/', labelKey: 'keyDocsScroll' },
 				{ keys: [{ text: 'PgUp', mac: 'Fn&nbsp;{arrowUp}', wide: true }, { text: 'PgDn', mac: 'Fn&nbsp;{arrowDown}', wide: true }], joiner: '/', labelKey: 'keyNavPage' },
 				{ keys: [{ text: 'Home', mac: 'Fn&nbsp;{arrowLeft}', wide: true }, { text: 'End', mac: 'Fn&nbsp;{arrowRight}', wide: true }], joiner: '/', labelKey: 'keyDocsHomeEnd' }
-			]
-		},
-		{
-			titleKey: 'panelGlobalTitle',
-			rows: [
-				{ keys: [{ text: 'Esc', wide: true }], labelKey: 'keyCloseModal' }
 			]
 		}
 	]

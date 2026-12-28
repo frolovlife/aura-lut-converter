@@ -5,8 +5,8 @@ Ugrađeni modul **Vizuelni monitor** omogućava da procenite rad bilo kog dodato
 ## Kontrolne tabele i sopstvene fotografije
 
 * **9 ugrađenih kontrolnih tabela.** Birajte u galeriji desnog panela specijalizovane tabele za brzu dijagnostiku ekspozicije, kontrasta, balansa bele, tonova kože, glatkoće gradijenata i opsega boja. Pređite kursorom preko ikone <span data-icon="tipInfo"></span> pored sličice da biste videli savet na šta tačno treba obratiti pažnju.
-* **Dodavanje sopstvenih fotografija.** Kliknite na dugme **«+ Foto»** u pododeljku **«Moje fotografije»** desnog panela ili prevucite do **15 slika** direktno u galeriju. Vaši snimci se ne šalju na internet i obrađuju se trenutno u memoriji pregledača, a po želji ih možete sačuvati između sesija u [podešavanjima](help-settings.md).
-* **Izbor opsega boja prikaza.** U podešavanjima možete prebacivati između **sRGB** i **Display P3** (ako vaš monitor i pregledač podržavaju prošireni opseg boja). Više o osobenostima rada sa oba opsega možete pročitati na stranici o [podešavanjima programa](help-settings.md).
+* **Dodavanje sopstvenih fotografija.** Kliknite na dugme **«+ Foto»** u pododeljku **«Moje fotografije»** desnog panela ili prevucite do **15 slika** direktno u galeriju. Vaše fotografije se ne šalju na internet i obrađuju se na **GPU-u (WebGL2)** u realnom vremenu. Po želji ih možete sačuvati između sesija u [podešavanjima](help-settings.md). Snimci rezolucije iznad **4K (3840 px)** pri učitavanju se smanjuju na ovu granicu.
+* **Izbor opsega boja pregleda.** U podešavanjima možete prebacivati između **sRGB** i **Display P3** (ako vaš monitor i pregledač podržavaju prošireni opseg boja). Više o radu sa oba opsega možete pročitati na stranici o [podešavanjima programa](help-settings.md).
 
 ## Režimi poređenja
 
@@ -16,4 +16,4 @@ Ugrađeni modul **Vizuelni monitor** omogućava da procenite rad bilo kog dodato
 * **Prečice na tastaturi.** Za brzo listanje LUT-ova, prebacivanje tabela i fotografija, promenu režima prikaza i čuvanje snimaka predviđene su kombinacije tastera. Kompletan podsetnik možete pogledati u stavci **Prečice na tastaturi** glavnog menija.
 
 > [!TIP]
-> **Ušteda resursa na slabijim računarima:** ako radite na sporijem računaru ili jednostavno listate i sortirate veliki red datoteka bez potrebe da gledate svaku od njih, isključite prikaz i uključujte ga samo kada želite da pogledate rad konkretnog LUT-a na listi. Time ćete ukloniti opterećenje izazvano čestim ponovnim iscrtavanjem velikih fotografija u visokoj rezoluciji.
+> **Ušteda resursa na slabijim računarima:** ako radite na sporijem računaru ili jednostavno listate i sortirate veliki red datoteka bez potrebe da gledate svaku od njih, isključite prikaz i uključujte ga samo kada želite da pogledate rad konkretnog LUT-a na listi. Time se uklanja opterećenje izazvano čestim ponovnim iscrtavanjem 4K fotografija i učitavanjem teških tabela sa diska (**Hald CLUT Level 12/16**, **.CUBE 256³**), pri čijem otvaranju se prozor pregleda na 1–2 sekunde zatamnjuje sa centralnim indikatorom čekanja.

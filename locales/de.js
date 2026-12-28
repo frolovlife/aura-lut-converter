@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Achtung',
 	importUnsupportedTitle: 'Nicht unterstützte Dateien',
 	importUnsupportedBody: 'Beim Import wurden Dateien gefunden, die keine LUTs sind ({count}). Als fehlerhaft markiert zur Warteschlange hinzufügen?',
+	importLargeZipTitle: 'Großes ZIP-Archiv',
+	importLargeZipBody: 'Das Archiv ist {size}&nbsp;MB groß und passt beim Entpacken möglicherweise nicht in den zugewiesenen Speicher, was zu einem Fehler führen kann.<br><br>Archiv trotzdem öffnen?',
 	tipStatusReady: 'Bereit zur Konvertierung',
 	tipStatusDone: 'Konvertiert',
 	tipStatusChecking: 'Datei wird geprüft...',

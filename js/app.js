@@ -4,6 +4,7 @@ import { isSettingEnabled, getSavedValue, saveSettingValue, checkStorageAvailabi
 import { refreshLoggerLabels, syncDebugLogButton } from '@core/logger.js';
 import { decodeFile, importFiles } from '@core/file-importer.js';
 import { downloadBlob, isNoOpConversion, hasAnyValidTask, runBatchExport } from '@core/file-exporter.js';
+import { encodePng16Bit } from '@codecs/png.js';
 import {
 	initPreview,
 	setLut,
@@ -15,7 +16,7 @@ import {
 	getUserPhotos,
 	clearUserPhotos,
 	isPreviewDisabled
-} from '@core/visual-monitor.js';
+} from '@core/monitor-controller.js';
 
 import { hydrateIcons } from '@ui/gfx-glyphs.js';
 import { hydrateFlags } from '@ui/gfx-flags.js';
@@ -58,60 +59,13 @@ function hidePreloader() {
 	setTimeout(() => preloader.remove(), 500);
 }
 
-function buildIdentityHaldBlob(sizeVal) {
-	return new Promise((resolve, reject) => {
-		const isObs = sizeVal === 'obs_64';
-		const level = isObs ? 8 : Number(sizeVal);
-		const cubeSize = level * level;
-		const imgSize = isObs ? 512 : level * level * level;
-
-		const canvas = document.createElement('canvas');
-		canvas.width = imgSize;
-		canvas.height = imgSize;
-		const ctx = canvas.getContext('2d');
-		const imgData = ctx.createImageData(imgSize, imgSize);
-		const data = imgData.data;
-		const max = cubeSize - 1;
-
-		if (isObs) {
-			for (let b = 0; cubeSize > b; b++) {
-				const tileX = (b & 7) * 64;
-				const tileY = (b >> 3) * 64;
-				const bVal = Math.round((b / max) * 255);
-				for (let g = 0; cubeSize > g; g++) {
-					const gVal = Math.round((g / max) * 255);
-					const rowOffset = ((tileY + g) * 512 + tileX) * 4;
-					for (let r = 0; cubeSize > r; r++) {
-						const idx = rowOffset + r * 4;
-						data[idx] = Math.round((r / max) * 255);
-						data[idx + 1] = gVal;
-						data[idx + 2] = bVal;
-						data[idx + 3] = 255;
-					}
-				}
-			}
-		} else {
-			let ptr = 0;
-			for (let b = 0; cubeSize > b; b++) {
-				const bVal = Math.round((b / max) * 255);
-				for (let g = 0; cubeSize > g; g++) {
-					const gVal = Math.round((g / max) * 255);
-					for (let r = 0; cubeSize > r; r++) {
-						data[ptr++] = Math.round((r / max) * 255);
-						data[ptr++] = gVal;
-						data[ptr++] = bVal;
-						data[ptr++] = 255;
-					}
-				}
-			}
-		}
-
-		ctx.putImageData(imgData, 0, 0);
-		canvas.toBlob(blob => {
-			if (blob) resolve({ blob, isObs, level, cubeSize, imgSize });
-			else reject(new Error('Failed to encode PNG'));
-		}, 'image/png');
-	});
+async function buildIdentityHaldBlob(sizeVal) {
+	const isObs = sizeVal === 'obs_64';
+	const level = isObs ? 8 : Number(sizeVal);
+	const cubeSize = level * level;
+	const imgSize = isObs ? 512 : level * level * level;
+	const { blob } = await encodePng16Bit(cubeSize, isObs ? 'obs' : 'hald');
+	return { blob, isObs, level, cubeSize, imgSize };
 }
 
 function initHeaderDropdowns() {
@@ -296,7 +250,9 @@ async function initApp() {
 			statusCountPct.textContent = typeof pct === 'number' ? `${pct}%` : '';
 		}
 		if (statusProgressBar) {
-			statusProgressBar.style.width = typeof pct === 'number' ? `${pct}%` : '100%';
+			const val = typeof pct === 'number' ? pct : 100;
+			statusProgressBar.style.width = `${val}%`;
+			statusProgressBar.style.setProperty('--pct', String(val));
 		}
 	};
 

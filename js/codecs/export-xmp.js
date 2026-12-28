@@ -1,5 +1,5 @@
 import { sampleTetrahedral } from '@core/math.js';
-import { APP_NAME, APP_VERSION, APP_SIGNATURE, APP_URL } from '@core/app-constants.js';
+import { APP_NAME, APP_VERSION, APP_SIGNATURE, APP_URL, formatSourceInfo } from '@core/app-constants.js';
 
 const Z85_CHARS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-:+=^!/*?`'|()[]{}@%$#";
 
@@ -212,11 +212,7 @@ export async function buildXmpProfile(floatRGB, srcSize, title, sourceMeta) {
 	const cleanTitle = (title || 'Aura Profile').trim();
 	const uuidHex = md5HexUpper(new TextEncoder().encode(`AuraLUT:${APP_VERSION}:${tableHash}:${cleanTitle}:${now.getTime()}`));
 	const safeTitle = escapeXml(cleanTitle);
-	const srcLabel = escapeXml(
-		sourceMeta && typeof sourceMeta === 'object' && sourceMeta.name
-			? `${sourceMeta.name} (${sourceMeta.autoLutSize}x${sourceMeta.autoLutSize}x${sourceMeta.autoLutSize})`
-			: cleanTitle
-	);
+	const srcLabel = escapeXml(formatSourceInfo(sourceMeta) || cleanTitle);
 
 	const rdfNs = 'http:/' + '/www' + '.w3' + '.org/1999/02/22-rdf-syntax-ns#';
 	const crsNs = 'http:/' + '/ns' + '.adobe' + '.com/camera-raw-settings/1.0/';

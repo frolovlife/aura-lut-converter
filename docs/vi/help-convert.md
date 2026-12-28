@@ -7,7 +7,7 @@
 * **Bảng raster:** **Hald CLUT** (Level 4–16) và **OBS CLUT** ở định dạng **PNG** và **TIFF** (8 hoặc 16 bit).
 * **3D LUT văn bản và XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** và 3D LUT nhúng trong hồ sơ **.XMP** (Adobe Lightroom / Camera Raw).
 * **Hồ sơ màu và gói phong cách:** **.ICC** / **.ICM** và gói phong cách Capture One **.COSTYLEPACK**.
-* **1D LUT văn bản:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (tự động mở rộng thành khối 3D 65³ đầy đủ).
+* **1D LUT dạng văn bản:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (được mở rộng trực tiếp sang kích thước lưới 3D đầu ra đã chọn khi xuất, hoặc sang **65³** ở chế độ **“Giống nguồn (1:1)”**).
 * **Thư mục và tệp nén:** toàn bộ thư mục khi kéo thả và tệp nén **ZIP** với tính năng tự động giải nén mọi bảng màu được hỗ trợ.
 
 ## Cách thực hiện chuyển đổi

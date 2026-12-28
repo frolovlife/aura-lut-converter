@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: 'Ostrożnie',
 	importUnsupportedTitle: 'Nieobsługiwane pliki',
 	importUnsupportedBody: 'Podczas importu znaleziono pliki niebędące LUT ({count}). Dodać je do kolejki oznaczone błędem?',
+	importLargeZipTitle: 'Duże archiwum ZIP',
+	importLargeZipBody: 'Archiwum zajmuje {size}&nbsp;MB i podczas rozpakowywania może nie zmieścić się w przydzielonej pamięci, co doprowadzi do błędu.<br><br>Mimo to otworzyć archiwum?',
 	tipStatusReady: 'Gotowy do konwersji',
 	tipStatusDone: 'Skonwertowano',
 	tipStatusChecking: 'Sprawdzanie pliku...',

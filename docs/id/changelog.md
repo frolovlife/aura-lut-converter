@@ -1,5 +1,21 @@
 # Riwayat Versi
 
+## v2.1
+
+### Baru
+* **Alur pemrosesan streaming dengan penggunaan memori minimal.** 1D LUT tidak lagi diperluas menjadi array 3D yang berat saat diimpor: hanya kurva 1D asli yang disimpan di memori, dirender langsung di GPU pada monitor, dan dikonversi ke kisi 3D satu per satu saat ekspor. Tabel 3D besar (di atas 65³, termasuk Hald CLUT Level 12/16 dan .CUBE 256³) membebaskan RAM segera setelah pemeriksaan impor dan dimuat sesuai permintaan (dengan cache untuk 2 file terakhir serta jeda mikro saat menggulir cepat dengan papan ketik). Mode streaming sedikit memperlambat konversi dan pembukaan frame besar di monitor, tetapi menghemat RAM secara drastis—memungkinkan ratusan tabel berat berada di antrean tanpa mengganggu DaVinci Resolve, Photoshop, atau aplikasi berat lain yang berjalan bersamaan.
+* **Indikator pemuatan LUT berat di monitor.** Saat membuka tabel berukuran besar, area pratinjau (termasuk garis pemisah dan pegangan) meredup lembut dengan ikon tunggu di tengah, sementara tombol dan pintasan tangkapan layar dikunci sementara hingga gambar siap.
+
+* **Peringatan saat mengimpor arsip ZIP besar.** Saat mencoba memuat arsip berukuran lebih dari 200&nbsp;MB, program memperingatkan terlebih dahulu tentang risiko kehabisan memori yang dialokasikan peramban saat ekstraksi dan meminta konfirmasi sebelum membuka.
+### Perubahan
+* **Perenderan GPU penuh pada monitor.** Akselerasi perangkat keras WebGL2 kini mencakup tidak hanya mesin pratinjau utama, tetapi juga seluruh generator bagan uji prosedural.
+* **Dukungan adaptif untuk gambar 4K dan layar HiDPI.** Batas resolusi foto pengguna di monitor ditingkatkan menjadi 3840 px (4K), dan resolusi bagan uji secara otomatis menyesuaikan dengan kepadatan piksel layar.
+
+### Perbaikan
+* **Impor .CMS (FilmLight Nucoda).** Memperbaiki bug deteksi header yang menyebabkan file .cms yang valid ditolak sebagai tidak didukung.
+* **Peringatan palsu pada 1D LUT.** Mengkalibrasi detektor diskontinuitas untuk kurva 1D logaritmik dan film dengan kemiringan awal yang curam.
+* **Penyempurnaan antarmuka.** Baris file di antrean kini melebar secara simetris saat bilah gulir tidak ada dan menyesuaikan dengan rapi saat bilah gulir muncul.
+
 ## v2.0
 
 Pembaruan arsitektur besar: **Aura LUT Converter** berevolusi dari utilitas sederhana menjadi perangkat studio lengkap untuk olah warna, analisis tabel, dan inspeksi visual.

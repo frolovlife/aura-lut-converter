@@ -168,6 +168,8 @@ export default {
 	docsAlertCaution: 'Atenție',
 	importUnsupportedTitle: 'Fișiere neacceptate',
 	importUnsupportedBody: 'La import au fost găsite fișiere care nu sunt LUT ({count}). Le adăugați în coadă marcate cu eroare?',
+	importLargeZipTitle: 'Arhivă ZIP mare',
+	importLargeZipBody: 'Arhiva ocupă {size}&nbsp;MB și la dezarhivare s-ar putea să nu încapă în memoria alocată, ceea ce poate duce la o eroare.<br><br>Deschideți arhiva oricum?',
 	tipStatusReady: 'Pregătit pentru conversie',
 	tipStatusDone: 'Convertit',
 	tipStatusChecking: 'Se verifică fișierul...',

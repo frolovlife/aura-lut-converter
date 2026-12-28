@@ -64,7 +64,7 @@ Có, và&nbsp;không cần chuyển đổi hai lần: trong trình tạo hãy ch
 </details>
 
 <details>
-<summary>Tại sao các 1D&nbsp;LUT của tôi lại được chuyển đổi thành khối 3D&nbsp;65³?</summary>
+<summary>Tại sao các 1D&nbsp;LUT của tôi lại được chuyển đổi thành khối 3D?</summary>
 
-Để bạn có thể sử dụng các đường cong 1D của mình trong mọi phần mềm, máy quay và trình phát trực tuyến mà không làm giảm dù chỉ một chút độ mượt của các bước chuyển tông màu, trình chuyển đổi sẽ tự động mở rộng bảng 1D thành một khối 3D mật độ cao đầy đủ kích thước **65³**.
+Để bạn có thể sử dụng các đường cong 1D của mình trong mọi phần mềm, máy quay và trình phát trực tuyến mà không làm giảm dù chỉ một chút độ mượt của các bước chuyển tông màu, trình chuyển đổi sẽ tự động mở rộng bảng 1D thành một khối 3D mật độ cao đầy đủ. Khi chọn kích thước lưới đầu ra cụ thể, đường cong 1D được mở rộng trực tiếp sang kích thước đó, còn ở chế độ **“Giống nguồn (1:1)”** hệ thống sử dụng lưới mật độ cao **65³**.
 </details>

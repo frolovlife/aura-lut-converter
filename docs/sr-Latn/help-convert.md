@@ -7,7 +7,7 @@
 * **Rasterske tabele:** **Hald CLUT** (Level 4–16) i **OBS CLUT** u formatima **PNG** i **TIFF** (8 ili 16 bita).
 * **Tekstualni i XML 3D LUT:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** i ugrađeni 3D LUT-ovi profila **.XMP** (Adobe Lightroom / Camera Raw).
 * **Profili boja i paketi stilova:** **.ICC** / **.ICM** i paketi stilova Capture One **.COSTYLEPACK**.
-* **Tekstualni 1D LUT:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (automatski se razvijaju u punopravnu 3D kocku 65³).
+* **Tekstualni 1D LUT-ovi:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (pri izvozu se razvijaju direktno u izabranu veličinu izlazne 3D mreže ili u **65³** u režimu **„Kao kod izvora (1:1)“**).
 * **Folderi i arhive:** celi folderi prevlačenjem i **ZIP** arhive sa automatskim raspakivanjem svih podržanih tabela.
 
 ## Kako izvršiti konverziju

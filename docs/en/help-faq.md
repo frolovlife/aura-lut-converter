@@ -64,7 +64,7 @@ Yes, and&nbsp;without double conversion: select the **OBS CLUT (512×512&nbsp;px
 </details>
 
 <details>
-<summary>Why are my 1D LUTs converted into a&nbsp;65³ 3D cube?</summary>
+<summary>Why are my 1D LUTs converted into a&nbsp;3D cube?</summary>
 
-So that you can use your 1D curves in any software, camera, or streaming player without the slightest loss of tonal smoothness, the converter automatically expands a 1D table into a full high-density **65³** 3D cube.
+So that you can use your 1D curves in any software, camera, or streaming player without the slightest loss of tonal smoothness, the converter automatically expands a 1D table into a full 3D cube. When a specific output grid size is chosen, the 1D curve expands directly into it; in **“Match Source (1:1)”** mode, a high-density **65³** grid is used.
 </details>

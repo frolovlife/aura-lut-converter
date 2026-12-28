@@ -64,7 +64,7 @@ Ano, a&nbsp;to bez dvojité konverze: v&nbsp;generátoru rovnou vyberte referen�
 </details>
 
 <details>
-<summary>Proč se&nbsp;moje 1D&nbsp;LUT převádějí na&nbsp;3D&nbsp;krychli 65³?</summary>
+<summary>Proč se&nbsp;moje 1D&nbsp;LUT převádějí na&nbsp;3D&nbsp;krychli?</summary>
 
-Abyste mohli své 1D křivky používat v jakýchkoli programech, kamerách a streamovacích přehrávačích bez sebemenší ztráty plynulosti tonálních přechodů, převodník automaticky rozvine 1D tabulku do plnohodnotné 3D krychle o vysoké hustotě **65³**.
+Abyste mohli své 1D křivky používat v jakýchkoli programech, kamerách a streamovacích přehrávačích bez sebemenší ztráty plynulosti tonálních přechodů, převodník automaticky rozvine 1D tabulku do plnohodnotné 3D krychle. Při volbě konkrétní velikosti výstupní mřížky se 1D křivka rozvine přímo do ní a v režimu **„Jako u zdroje (1:1)“** se použije síť s vysokou hustotou **65³**.
 </details>

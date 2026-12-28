@@ -1,6 +1,7 @@
 import { t } from '@core/i18n.js';
 import { FLOAT_EXPORT_EXTS } from '@core/app-constants.js';
-import { prepareFloatRgbForTarget } from '@core/math.js';
+import { prepareFloatRgbForTarget, expand1dTo3d } from '@core/math.js';
+import { decodeFile } from '@core/file-importer.js';
 import { appendExportLog } from '@core/local-settings.js';
 import { createZipBlob } from '@core/zip.js';
 import { encodeObsGradedPng } from '@codecs/png.js';
@@ -43,16 +44,30 @@ export function hasAnyValidTask(item, exts, ch) {
 	return exts.some(f => !isNoOpConversion(item, f, ch));
 }
 
+async function resolveItemFloatRgb(it, targetGridSize = null) {
+	if (it.floatRGB) return { floatRGB: it.floatRGB, srcSize: it.autoLutSize };
+	if (it.is1dLut && it.curve1d && it.len1d > 1) {
+		const directSize = targetGridSize || it.autoLutSize;
+		return { floatRGB: expand1dTo3d(it.curve1d, it.len1d, directSize), srcSize: directSize };
+	}
+	if (it.rawFile) {
+		const dec = await decodeFile(it.rawFile, { keepHeavyFloat: true });
+		return { floatRGB: dec.floatRGB, srcSize: it.autoLutSize };
+	}
+	return { floatRGB: null, srcSize: it.autoLutSize };
+}
+
 async function buildSingleOutput(it, dst, f, customTitle) {
-	const rgb = prepareFloatRgbForTarget(it.floatRGB, FLOAT_EXPORT_EXTS.has(f));
-	if (f === '3dl') return build3dlTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
-	if (f === 'csp') return buildCspTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
-	if (f === 'vlt') return buildVltTetrahedral(rgb, it.autoLutSize, customTitle || it.baseName, it);
-	if (f === 'xmp') return await buildXmpProfile(rgb, it.autoLutSize, it.baseName, it);
-	if (f === 'obs') return await encodeObsGradedPng(rgb, it.autoLutSize);
-	if (f === 'icc') return new Blob([buildIccProfile(rgb, it.autoLutSize, dst, it.baseName)], { type: 'application/vnd.iccprofile' });
-	if (f === 'costylepack') return await buildCostylePackBlob([{ baseName: it.baseName, floatRGB: rgb, autoLutSize: it.autoLutSize, dstSize: dst }]);
-	return buildCubeTetrahedral(rgb, it.autoLutSize, dst, it.baseName, it);
+	const { floatRGB: srcFloat, srcSize } = await resolveItemFloatRgb(it, dst);
+	const rgb = prepareFloatRgbForTarget(srcFloat, FLOAT_EXPORT_EXTS.has(f));
+	if (f === '3dl') return build3dlTetrahedral(rgb, srcSize, dst, it.baseName, it);
+	if (f === 'csp') return buildCspTetrahedral(rgb, srcSize, dst, it.baseName, it);
+	if (f === 'vlt') return buildVltTetrahedral(rgb, srcSize, customTitle || it.baseName, it);
+	if (f === 'xmp') return await buildXmpProfile(rgb, srcSize, it.baseName, it);
+	if (f === 'obs') return await encodeObsGradedPng(rgb, srcSize);
+	if (f === 'icc') return new Blob([buildIccProfile(rgb, srcSize, dst, it.baseName)], { type: 'application/vnd.iccprofile' });
+	if (f === 'costylepack') return await buildCostylePackBlob([{ baseName: it.baseName, floatRGB: rgb, autoLutSize: srcSize, dstSize: dst }]);
+	return buildCubeTetrahedral(rgb, srcSize, dst, it.baseName, it);
 }
 
 function getOutName(it, dst, f, customTitle) {
@@ -118,12 +133,17 @@ export async function runBatchExport({ valid, totalFilesCount, exts, ch, onStatu
 			onStatus?.(t('statusPackingZip'), 'info', 'statusPackingZip', null, 55);
 			await new Promise(r => requestAnimationFrame(r));
 			const t0 = performance.now();
-			const packItems = tasks.map(({ it }) => ({
-				baseName: it.baseName,
-				floatRGB: prepareFloatRgbForTarget(it.floatRGB, false),
-				autoLutSize: it.autoLutSize,
-				dstSize: getTargetDstForFormat(it, 'costylepack', ch)
-			}));
+			const packItems = [];
+			for (const { it } of tasks) {
+				const dstSize = getTargetDstForFormat(it, 'costylepack', ch);
+				const { floatRGB: srcFloat, srcSize } = await resolveItemFloatRgb(it, dstSize);
+				packItems.push({
+					baseName: it.baseName,
+					floatRGB: prepareFloatRgbForTarget(srcFloat, false),
+					autoLutSize: srcSize,
+					dstSize: dstSize
+				});
+			}
 			const packBlob = await buildCostylePackBlob(packItems);
 			const outName = `CaptureOne_Styles_${packItems.length}files.costylepack`;
 			downloadBlob(packBlob, outName);

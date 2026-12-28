@@ -734,9 +734,13 @@
 	margin-left: 0;
 }
 
+.markdown-body p > a:has(img) {
+	display: inline-block;
+	margin: 0.25rem 0.2rem;
+}
+
 .markdown-body p > a:has(img) > img {
-	margin-left: 0;
-	margin-right: 0;
+	margin: 0;
 }
 
 .markdown-body p > img:only-child,

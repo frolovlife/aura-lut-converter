@@ -169,6 +169,8 @@ export default {
 	docsAlertCaution: '주의',
 	importUnsupportedTitle: '지원되지 않는 파일',
 	importUnsupportedBody: '가져오기에서 LUT가 아닌 파일({count}개)이 발견되었습니다. 오류 표시와 함께 대기열에 추가할까요?',
+	importLargeZipTitle: '대용량 ZIP 아카이브',
+	importLargeZipBody: '아카이브 크기가 {size}&nbsp;MB이므로 압축 해제 시 할당된 메모리에 들어가지 않아 오류가 발생할 수 있습니다.<br><br>그래도 아카이브를 여시겠습니까?',
 	tipStatusReady: '변환 준비 완료',
 	tipStatusDone: '변환됨',
 	tipStatusChecking: '파일 확인 중...',

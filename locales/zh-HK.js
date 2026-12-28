@@ -168,6 +168,8 @@ export default {
 	docsAlertCaution: '小心',
 	importUnsupportedTitle: '不支援的檔案',
 	importUnsupportedBody: '匯入時發現非 LUT 檔案（共 {count} 個）。是否將它們標記為錯誤並加入佇列？',
+	importLargeZipTitle: '大型 ZIP 壓縮檔',
+	importLargeZipBody: '壓縮檔大小為 {size}&nbsp;MB，解壓時可能超出分配的記憶體限制並導致錯誤。<br><br>仍要開啟該壓縮檔嗎？',
 	tipStatusReady: '準備轉換',
 	tipStatusDone: '已轉換',
 	tipStatusChecking: '正在檢查檔案...',

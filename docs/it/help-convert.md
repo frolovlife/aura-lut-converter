@@ -7,7 +7,7 @@
 * **Tabelle raster:** **Hald CLUT** (Level 4–16) e **OBS CLUT** nei formati **PNG** e **TIFF** (8 o 16 bit).
 * **LUT 3D testuali e XML:** **.CUBE**, **.3DL**, **.CSP**, **.VLT**, **.LOOK** e LUT 3D incorporate nei profili **.XMP** (Adobe Lightroom / Camera Raw).
 * **Profili colore e pacchetti di stili:** **.ICC** / **.ICM** e pacchetti di stili Capture One **.COSTYLEPACK**.
-* **LUT 1D testuali:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.ALUT**, **.TXT**, **.DAT** (vengono espansi automaticamente in un cubo 3D completo da 65³).
+* **LUT 1D testuali:** **.CUBE**, **.CSP**, **.VLT**, **.1DLUT**, **.1DL**, **.ILUT**, **.LUT**, **.CMS**, **.ALUT**, **.TXT**, **.DAT** (espanse direttamente nella dimensione di griglia 3D di uscita selezionata durante l’esportazione, oppure in **65³** in modalità **«Come l’originale (1:1)»**).
 * **Cartelle e archivi:** intere cartelle tramite trascinamento e archivi **ZIP** con estrazione automatica di tutte le tabelle supportate.
 
 ## Come eseguire la conversione
