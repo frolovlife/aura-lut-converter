@@ -331,8 +331,9 @@ function buildThumbCard({ id, label, thumbUrl, isSelected, isPhoto, tipKey }) {
 	}
 	sw.addEventListener('click', e => {
 		e.stopPropagation();
+		const curDisabled = disabledIds.has(id);
 		savedGroupEnabled[isPhoto ? 'photos' : 'charts'] = null;
-		if (!isDisabled) {
+		if (!curDisabled) {
 			const curTotal = selectElRef ? selectElRef.options.length : 9;
 			if (curTotal - disabledIds.size <= 1) return;
 			disabledIds.add(id);
@@ -446,12 +447,19 @@ export function syncChartPicker() {
 			&& existingCards.every((el, i) => el.dataset.id === chartOpts[i].value);
 
 		if (canReuse) {
+			const totalEnabled = Math.max(0, selectElRef.options.length - disabledIds.size);
 			chartOpts.forEach((opt, i) => {
 				const card = existingCards[i];
 				const isSelected = selectElRef.options[selectElRef.selectedIndex] === opt;
 				const isDisabled = disabledIds.has(opt.value);
+				const isLastEnabled = !isDisabled && totalEnabled <= 1;
 				card.classList.toggle('active', isSelected);
 				card.classList.toggle('disabled', isDisabled);
+				const sw = card.querySelector('.t-sw');
+				if (sw) {
+					sw.style.opacity = isLastEnabled ? '0.65' : '';
+					sw.style.cursor = isLastEnabled ? 'not-allowed' : '';
+				}
 				const lbl = card.querySelector('.t-lbl');
 				if (lbl) {
 					const text = opt.textContent.trim();
@@ -492,19 +500,39 @@ export function syncChartPicker() {
 		} else {
 			emptyPhotosEl.classList.add('hidden');
 			photosGridEl.classList.remove('hidden');
-			photosGridEl.innerHTML = '';
-			photos.forEach((p, idx) => {
-				const card = buildThumbCard({
-					id: p.id,
-					label: p.name,
-					thumbUrl: p.thumbUrl || '',
-					isSelected: selectElRef.value === p.id,
-					isPhoto: true,
-					tipKey: null
+			const existingPhotoCards = Array.from(photosGridEl.children);
+			const canReusePhotos = existingPhotoCards.length === photos.length
+				&& existingPhotoCards.every((el, i) => el.dataset.id === photos[i].id);
+
+			if (canReusePhotos) {
+				const totalEnabled = Math.max(0, selectElRef.options.length - disabledIds.size);
+				photos.forEach((p, i) => {
+					const card = existingPhotoCards[i];
+					const isDisabled = disabledIds.has(p.id);
+					const isLastEnabled = !isDisabled && totalEnabled <= 1;
+					card.classList.toggle('active', selectElRef.value === p.id);
+					card.classList.toggle('disabled', isDisabled);
+					const sw = card.querySelector('.t-sw');
+					if (sw) {
+						sw.style.opacity = isLastEnabled ? '0.65' : '';
+						sw.style.cursor = isLastEnabled ? 'not-allowed' : '';
+					}
 				});
-				attachPhotoCardDrag(card, photosGridEl, idx);
-				photosGridEl.appendChild(card);
-			});
+			} else {
+				photosGridEl.innerHTML = '';
+				photos.forEach((p, idx) => {
+					const card = buildThumbCard({
+						id: p.id,
+						label: p.name,
+						thumbUrl: p.thumbUrl || '',
+						isSelected: selectElRef.value === p.id,
+						isPhoto: true,
+						tipKey: null
+					});
+					attachPhotoCardDrag(card, photosGridEl, idx);
+					photosGridEl.appendChild(card);
+				});
+			}
 		}
 	}
 }
